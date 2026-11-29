@@ -6,7 +6,7 @@
 
 ---
 
-## Skills Map (22 Main + 8 shared + 96 Profile-Specific = 126)
+## Skills Map (22 Main + 8 shared + 97 Profile-Specific = 127)
 
 ### 📚 PDF & Book Summarization _(in `hermes-main-profile/`)_
 
@@ -178,6 +178,21 @@ Also refreshed (live had drifted ahead of the backup): `career-coaching`, `caree
 
 ---
 
+## Second pass 2026-11-22
+
+| Change | Skill | Profile |
+|--------|-------|---------|
+| **New** | **fiction-book-summaries** | `book-summarizer` |
+| Refreshed | **branding-ci** (dropped `references/branding-sources.md` → live `.archive/`; added `references/panomete-brand.md` + `scripts/color_audit.py`) | `ui-ux` |
+| Refreshed | deckcraft-decks, figcraft-design-system, kien-thai, thai-health-navigation, mermaid-render-validation, swe-knowledge-vault-refine | as filed |
+| Refreshed | hermes-profile-setup, oralita-book-sum-obs (42 files) | `hermes-main-profile` |
+
+**SOULs: all 19 verified in sync** (18 profiles + main) against `soul-collection/`. No action needed — the apparent mismatch on 15 of them is only CRLF (live) vs LF (collection) line endings; content is byte-identical after normalising. `health-guide-soul.md` exists and is registered.
+
+> ⚠️ **Bundled-skill edits are not backed up and will vanish on a Hermes upgrade.** The `hermes-agent` skill was extended with `references/provider-plugin-windows.md` (Windows MAX_PATH provider-plugin staging, sub-profile credential isolation, expired-OAuth diagnosis) and edits to `references/native-mcp.md`. Because `hermes-agent` ships with Hermes, `hermes update` can overwrite it. Keep that knowledge in a user-authored skill if it must survive.
+
+---
+
 ## Skill Lifecycle
 
 ```
@@ -205,4 +220,4 @@ These skills were consolidated into others. Full content preserved in `archived/
 
 ---
 
-*Last updated: 2026-11-22*
+*Last updated: 2026-11-22 (second pass)*

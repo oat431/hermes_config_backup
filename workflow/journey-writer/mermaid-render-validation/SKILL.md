@@ -69,6 +69,13 @@ Do it as one deterministic pass, separate from any prose editing:
 
 Never let a prose-editing agent touch fences in the same pass. Two writers on one file region is a silent overwrite, not a merge conflict you can see.
 
+## Render quirks that look like theme bugs
+
+- **Drop shadows on every node** = mermaid 11+/12 `neo` look (CSS `[data-look="neo"].node rect{filter:drop-shadow(...)}`), not the theme. Fix with `"look":"classic"` in the init. Verify with the count of `<g ... data-look="neo"` elements in the SVG (the CSS selector text also contains the string, so grep the element pattern, not the bare string).
+- **`&(` / `&)` in labels** = HTML entities `&#40;`. mermaid's own entity syntax is `#40;` (no ampersand); it decodes `#40;` and leaves the `&` visible. Rewrite `&#(\d+);` → `#\1;` inside mermaid blocks. Named entities (`&lt;`) render fine.
+- **Serif fallback in mmdc PNGs** even with Sarabun installed: headless Edge quirk; Obsidian uses its own fonts. Don't chase it.
+- **Vault auto-backup flips EOL mid-task**: an obsidian-git commit (core.autocrlf=true) between two edit steps rewrote CRLF files to LF. Re-check CRLF/LF counts vs the pre-task backup at the END, not only after your own writes.
+
 ## Failure classes (both pre-exist in source; theming/appends only inherit them)
 
 1. **Mis-fenced block** — closing ``` sits far later (or is missing): headings/tables/blockquotes swallowed inside the diagram. Fix per block: find the last real diagram line, insert one ``` there; the orphaned later fence re-pairs with its own content. Unterminated mermaid at EOF is the same class.

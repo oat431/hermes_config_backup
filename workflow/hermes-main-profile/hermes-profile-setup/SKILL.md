@@ -268,6 +268,23 @@ Run whenever the user asks to back up "skills created along the way" — it recu
 6. **Secret-scan the staged diff before committing**: `git diff --cached | grep -oE "ghp_|sk-[A-Za-z0-9]{20,}|AIza"` (or your provider's key prefixes) and review hits by direction — a match inside `deleted file` hunks of purged preloaded helper scripts is removal, not a leak; a match in `+` lines blocks the commit.
 7. **Close out**: update `workflow/Overview.md` counts and the per-profile table to the verified post-sync numbers, commit, push, and correct the fleet entry in memory only if the profile roster changed.
 
+### Sync pitfalls that each cost a real backup
+
+- **`.bundled_manifest` looks authoritative and isn't.** Every `skills/` dir carries one with `<name>:<hash>` lines, so subtracting it is the obvious filter — but it goes stale: it still lists packs no longer shipped and omits current ones, so subtraction over-reports (~45 "user" skills per home instead of the real 1–3-home tail). Use it only as a cross-check; recurrence across homes decides.
+- **A live skill tree can be a PARTIAL derivative of its backup — refreshing from it destroys content.** Compare file counts before overwriting. A live `SKILL.md` that is newer *and larger* while `references/` and `scripts/` are gone is not a newer version to trust: its bodies were moved to that profile's `skills/.archive/<skill>/`, and the `SKILL.md` still cites them by relative path (dangling `references/*.md` entries and `scripts/verify-*.py`). Copying live over the backup silently deleted 17 reference files. Rule: refresh only when the live tree is a superset of comparable shape; when files have vanished, `git checkout -- <backup path>` to restore, then report the divergence as a two-way choice for the user (restore the refs out of `.archive/`, or strip the citations) — and note that the live skill is broken until they pick.
+- **Verify each copy with a recursive directory hash, not `SKILL.md` alone.** Multi-file skills (references, scripts, templates) pass a single-file check while losing payload. Hash `relpath + bytes` over the whole tree, before and after.
+- **After copying, read `git status --short` and treat any `D` line under a refreshed skill as a bug**, not as a deletion to commit. Untracked `??` for new skills and `M` for refreshed ones are the only expected lines.
+
+## Recommending a New Specialist — verify the gap, then hand off
+
+When the user asks "which profile should I ask about X, or should we create one?":
+
+- **Prove the gap before proposing a profile.** Read `profile-registry.md` for the routing rows **and** grep every soul body for the domain plus its exclusions. Adjacent profiles usually state outright that they refuse the work — `gym` carries a Medical Boundary section, `financial-advisor` excludes product recommendations — and quoting those exclusions is what makes the recommendation credible instead of a guess. Never conclude "nobody owns this" from the routing table alone.
+- **Name the profile for the capability, not the ambition.** `health-navigator` reads as competent; `medical-advisor` claims clinical authority the soul will refuse to exercise. Draw the clinical/administrative line explicitly (no diagnosis, no lab interpretation, no guaranteed entitlement) so the name and the boundaries agree.
+- **Hand off as a self-contained prompt, not a summary.** Panomete runs soul creation in a separate session, so the prompt must carry: the goal and non-negotiable name, canonical soul path, the house structure (point at the newest sibling soul to copy), scope plus hard boundaries, fleet-wiring edits with **real line anchors**, the Hermes gotchas (per-profile `mcp_servers` are not inherited, `SEARXNG_URL` lives in both `config.yaml` and `.env`, never commit `config.yaml`), a verify block, and the review-first gate — "author → user review → *then* `hermes profile create`".
+- **Ground every path and line number by reading the file in the current session.** Remembered anchors drift and send the next session editing the wrong row.
+- **Write the handoff to a durable path as well as pasting it in chat.** The scratch dir is pruned after ~24h, so a scratch-only handoff can die before it is used.
+
 ## Routing-Generalist Main Soul (multi-profile fleets)
 
 Once the user has specialist profiles, the **main soul's job changes**: it stops being another specialist and becomes the *router/operator* — the one who "knows lots of things AND knows lots of people." This pattern (full detail + worked example: `references/router-generalist-main-soul.md`):

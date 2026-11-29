@@ -37,6 +37,7 @@ Proven while building `F:\projects\design\panomete_design_system\panomete_design
 - **No `fillOpacity` key** — alpha lives in the paint: `fills:[{r,g,b,a}]` with 0-1 floats. Same-hue alpha over same-hue is invisible (progress lesson: outer dim track `a≈0.3`, inner solid fill).
 - **Hug sizing on a pill/track collapses it to content size** — fixed w/h for toggle tracks.
 - **`edit.delete` (not node.delete).** Deleting a set deletes its variants. `select.byName {query, page:"all"}` matches layer-name SUBSTRINGS; text layers auto-name from content unless explicitly named.
+- **`variable.export {format:"css"}` emits unitless numbers** (`--radius-field: 32;`, `--border-width: 1;`) — browsers ignore them in `border-radius`/spacing. Post-process to px/rem (and daisyUI names: `--border`, `--depth`) before calling the file "drop-in"; the hand-fixed vault copy lives in the brand folder (see branding-ci).
 - **Props that DON'T exist:** `fillOpacity`. Valid oddities: `strokeSides [t,r,b,l]`, `dashes`, `mainAlign:"spaceBetween"`, `layout:null` for absolute children.
 
 ## QA loop (VLM alone is unreliable on small UI — it misreported correct toggles/checkboxes)

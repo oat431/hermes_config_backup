@@ -54,7 +54,7 @@ Tor Browser on main OS is enough for casual exploration. Escalate to **Tails** (
 ## User preferences (Panomete)
 
 - Step-by-step structure, checklists, tables (trust levels), plain-language legal framing, explain every command (e.g. what `certutil` does).
-- Full step-by-step note lives in the vault: `F:\obsidian_note\oralita_md\personal\note\darkweb-exploration.md` (follow local sibling-file naming conventions when updating).
+- Full step-by-step note lives in the vault: `F:\obsidian_note\oralita_md\personal\note\NOTE_02_darkweb-exploration.md` (follow local sibling-file naming conventions when updating).
 - Direct, risk-first tone; no FUD; proportionate controls (start simple, escalate only if needed).
 
 ## Pitfalls

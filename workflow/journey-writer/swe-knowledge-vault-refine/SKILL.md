@@ -49,7 +49,11 @@ Broken links are common (old note names before consolidations). Build a filename
 
 ## Panomete mermaid theme
 
-Brand source (LOCKED v1.0): `F:\obsidian_note\oralita_md\personal\brand\03_style-guide.md` + `02_visual-identity.md`. Palette: primary #1FB854, secondary #1EB88E, accent #1FB8AB, neutral #19362D, base-100 #1B1717, base-200 #161212, base-content #CAC9C9, neutral-content #CDD3D1, info #00B5FF, success #00A96E, warning #FFBE00, error #FF5861. RULE: black text on saturated fills (never white on green).
+**CURRENT = brand v1.2 (2026-11-23). Read `F:\obsidian_note\oralita_md\personal\brand\00_README.md` then `05_data-viz.md` §6 and paste that init verbatim; it supersedes everything in the v1.0 section below.** v1.2 diagram rules as applied to math-for-software-engineering-note (2026-11-24, 14/14 render): replace init with the §6 block, inserting `"look":"classic"` after `"theme":"base"` (mermaid 11+ defaults to the `neo` look, whose CSS adds `drop-shadow` to every node; brand rule 13 says no shadows; `look` is ignored harmlessly by older mermaid and avoids CSS braces inside a directive). Delete ALL `style` lines (status #00B5FF/#FFBE00/#FF5861 and accent #1FB8AB fills are forbidden as fills; subgraphs then take the theme's #161212/#3A3434). Green once: `classDef hero fill:#19362D,stroke:#1FB854,stroke-width:2px,color:#CDD3D1` + `class <ID> hero` on ONE focus node; edges stay gray (no green linkStyle). Focus pick: the node that already had the green fill (usually START); when several were green, pick the node the section is about (parse tree: the `4 * 2` term; hub diagram: the node with most inbound edges) and list the picks for the user. >9 nodes: list, don't split (count `<g class="node ` in the SVG). Fix `&#40;`-style label entities to mermaid-native `#40;` (mermaid turns `&#40;` into a visible `&(`); `&lt;`/`&gt;` are fine. User wants one note shown before/after first, then OK, then batch.
+
+### Legacy v1.0 (superseded, kept for history)
+
+Brand source (was LOCKED v1.0): `F:\obsidian_note\oralita_md\personal\brand\03_style-guide.md` + `02_visual-identity.md`. Palette: primary #1FB854, secondary #1EB88E, accent #1FB8AB, neutral #19362D, base-100 #1B1717, base-200 #161212, base-content #CAC9C9, neutral-content #CDD3D1, info #00B5FF, success #00A96E, warning #FFBE00, error #FF5861. RULE: black text on saturated fills (never white on green).
 
 Mermaid in Obsidian can't read the daisyUI CSS vars — bake hex values into `%%{init: {'theme':'base','themeVariables':{...}}}%%` blocks. Three variants:
 
