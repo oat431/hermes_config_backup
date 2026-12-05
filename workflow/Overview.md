@@ -6,7 +6,7 @@
 
 ---
 
-## Skills Map (22 Main + 8 shared + 97 Profile-Specific = 127)
+## Skills Map (23 Main + 8 shared + 97 Profile-Specific = 128)
 
 ### 📚 PDF & Book Summarization _(in `hermes-main-profile/`)_
 
@@ -63,6 +63,7 @@
 | **hermes-web-backends** | Fixing or configuring Hermes `web_search`/`web_extract` backends (firecrawl, searxng, tavily, exa, parallel, ddgs). Provider capability matrix + troubleshooting. |
 | **hermes-setup-replication** | Replicating a Hermes install onto a new Windows machine — souls, skills, profiles handoff pack. Windows HERMES_HOME + install one-liner + runbook pointer. |
 | **mcp-server-patterns** | Adding or troubleshooting MCP servers in Hermes Agent (filesystem, github, postgres, drawio, searxng). |
+| **hermes-mcp-lazy-ttl-fix** | `mcp_servers.<name>.lazy: true` set but every server still spawns at boot. Patches the `ttl_ms=0` guard in `tools/mcp/schema_cache.py` (upstream #127942 / PR #135112), then re-verifies via `_register_lazy_from_cache`. **Re-run `scripts/reapply_ttl_fix.py` after every `hermes update`** — the update overwrites the patched file. |
 | **skill-library-maintenance** | Reviewing or improving a Hermes skill library — consolidation, curation, health checks. |
 
 ### 📦 Profile-Specific Skills
@@ -220,4 +221,4 @@ These skills were consolidated into others. Full content preserved in `archived/
 
 ---
 
-*Last updated: 2026-11-22 (second pass)*
+*Last updated: 2026-12-06 (main-profile pass)*
