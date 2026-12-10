@@ -1,9 +1,25 @@
 ---
 name: hermes-mcp-lazy-ttl-fix
 description: Use when mcp lazy spawns all servers anyway.
+version: 1.1.0
+author: OraMesLita
+license: MIT
+metadata:
+  hermes:
+    tags: [mcp, lazy, config, windows, performance]
+    related_skills: [hermes-mcp-cost-tuning]
 ---
 
 # Re-apply the MCP `lazy: true` fix after a Hermes update
+
+## When to Use
+
+- `mcp_servers.<name>.lazy: true` is configured but servers still spawn at boot.
+- A multi-profile install shows dozens of MCP children under one `gateway run`.
+- You just ran `hermes update` and MCP process count jumped back up.
+
+Use `references/measuring-mcp-cost.md` for the PowerShell recipes that count MCP
+processes and attribute them to a parent; `scripts/reapply_ttl_fix.py` applies the patch.
 
 ## Symptom
 
@@ -67,6 +83,17 @@ A server still eager is normally a **fingerprint miss**, not a failure: `lazy` r
 prior live connect to fill the cache, and any config edit to that server entry changes
 `config_fingerprint()`. It connects once, rewrites the cache, and is lazy from then on.
 
+**Do not infer which knob fired from a log line.** `stdio session recycled after
+idle_timeout_seconds` proves `idle_timeout_seconds` worked — it says nothing about `lazy`, and
+that message appears even when lazy is completely broken. Only the `_register_lazy_from_cache`
+counts above prove lazy. Attributing an idle-recycle win to `lazy` reports a fix that is not
+there.
+
+**Confirm a drop is caused by this bug, not by your own probing.** Every verification step that
+calls a tool or runs `hermes mcp list` re-spawns servers eagerly, so a process count taken right
+after testing measures your own activity. Sample the count in a fresh session before touching
+anything, and again after an idle window, before crediting a config change.
+
 ## After `hermes update`
 
 `hermes update` overwrites `hermes-agent/`, so this patch is lost and every server goes
@@ -79,3 +106,18 @@ legacy `ttl_ms: 0` cache.
 `mcp_servers.<name>.idle_timeout_seconds` recycles an idle stdio server and works
 independently of this bug — pair it with `lazy` (`900` = 15 min). `single_instance: true`
 keeps one live child system-wide for single-writer servers (e.g. postgres).
+
+Disabling a server per profile (`enabled: false`) is narrower than deleting the block: comment
+the block out instead of removing it, so the shape and secrets stay recoverable, and disable
+the already-disabled ones rather than adding `lazy` keys to them.
+
+## Editing many configs at once
+
+`hermes -p <profile> config set` is the safe writer for one key; for fleet-wide edits, script
+it against the YAML but **re-parse every file afterwards** with `yaml.safe_load` and print the
+effective per-server keys. A silently mis-indented block still parses as a mapping and only
+fails at MCP connect time, in a different session. Keep a `.bak-<reason>` beside each file so a
+single `cp` reverts it.
+
+Note that `enabled: false` entries legitimately carry no `lazy`/`idle_timeout_seconds` — do not
+flag them as malformed in that check.

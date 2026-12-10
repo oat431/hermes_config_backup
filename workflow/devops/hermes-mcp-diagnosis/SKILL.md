@@ -22,14 +22,33 @@ Call 2-3 **read-only** tools from the server (e.g. `search_repositories`, `list_
 `get_file_contents`). Real data back = the server is alive; the problem is elsewhere.
 Never test liveness with a write tool.
 
+**Attribute the failure before fixing it.** A wrapper MCP that fronts a service (search, database,
+browser) can return "degraded / all backends timed out" while the MCP itself is perfectly fine — the
+upstream service may be mid-restart. Check the upstream's uptime (`docker inspect <name> --format
+'{{.State.StartedAt}}'`) before condemning the MCP; a container restarted seconds ago fails every probe
+until its backends warm, and a retry a minute later usually passes.
+
 ## 2. Check package health (the usual root cause)
 
 ```bash
 npm view <pkg> version deprecated time.modified
 ```
 
-`deprecated: Package no longer supported` = frozen package. Record the publish date and compare
-with today; `2025.4.8` in late 2026 means ~19 months of missing API coverage.
+`deprecated: Package no longer supported` = frozen package. Record the publish date and compare with
+today; a build dated the previous year means many months of missing API coverage.
+
+`npm view` reports the registry's latest, **not what is running**. For `npx`-launched servers the live
+build is the cached copy — `hermes mcp list` shows the command, not a version. Read the cached manifest:
+
+```bash
+npm view <pkg> version   # what the registry offers
+for f in $(find "$LOCALAPPDATA/npm-cache/_npx" -maxdepth 4 -path "*node_modules/<pkg>/package.json"); do
+  grep -o '"version": *"[^"]*"' "$f" | head -1   # what actually runs
+done
+```
+
+Equal numbers = current, no action needed. Container images are a different question — compare digests
+and live endpoints per the `docker-service-updates` skill.
 
 ## 3. Separate "syntax error" from invalid arguments
 

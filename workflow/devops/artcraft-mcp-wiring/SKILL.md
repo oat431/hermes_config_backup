@@ -34,8 +34,8 @@ The storytold "ArtCraft" desktop apps install a CLI next to the GUI; the CLI dou
 | PhotoCraft | `C:\Program Files\PhotoCraft\photocraft-cli.exe` | 0.7.0 |
 | LightCraft | `C:\Program Files\LightCraft\lightcraft-cli.exe` | 0.6.0 |
 | DeckCraft | `C:\Program Files\DeckCraft\deckcraft-cli.exe` | 0.6.1 |
-| FigCraft | `C:\Program Files\FigCraft\figcraft-cli.exe` | 0.6.0 |
-| PdfCraft | `C:\Program Files\PdfCraft\pdfcraft-cli.exe` | (not wired anywhere yet) |
+| FigCraft | `C:\Program Files\FigCraft\figcraft-cli.exe` | 0.19.0 (2026-12-06) |
+| PdfCraft | `C:\Program Files\PdfCraft\pdfcraft-cli.exe` | 0.23.2 (2026-12-06) |
 
 Updates ship through the ArtCraft Launcher, not the CLIs. Wiring survives version bumps — re-verify with `hermes mcp test` after updates.
 
@@ -97,8 +97,10 @@ mcp_servers:
 - Counts differ slightly from raw server counts: Hermes adds `list_resources`/`read_resource` wrappers (e.g. LightCraft 17 → 19 visible, PhotoCraft 21 → 23, DeckCraft 25 → 27).
 - LightCraft library is created on first open if the path doesn't exist — a headless `mcp test` is enough to seed it.
 
-## Wired state (last updated 2026-10-13)
+## Wired state (last updated 2026-12-06)
 
-- `photo-artisan` profile: `photocraft` (read `F:\photo`, write `F:\photo\exports`), `lightcraft` (`--compact --library "F:\photo\LightCraft Library"`); broken `github` stub disabled. E2E verified: agent called `doc_inspect` / saw 19 + 23 tools.
-- `deck` profile: `deckcraft` (headless); `github` stub disabled; existing `powerpoint` (uvx ppt-mcp) server untouched. E2E verified: `new_presentation` + `inspect_document`, 27 tools visible.
-- `ui-ux` profile: `figcraft` (headless); E2E verified: built `mobile-app` starter template, screenshot described by the agent, PNG exported to disk (227 KB), 22 tools visible (18 + resource/prompt wrappers). Note: ui-ux `searxng` still points at `http://localhost:7008` (suspect stale; fleet uses the Tailscale URL) — flagged, not changed.
+- `photo-artisan` profile: `photocraft` (read `F:\photo`, write `F:\photo\exports`), `lightcraft` (`--compact --library "F:\photo\LightCraft Library"`). E2E verified: agent called `doc_inspect` / saw 19 + 23 tools. **2026-12-06: removed the disabled `github` stub and `drawio`.**
+
+- `deck` profile: `deckcraft` (headless). E2E verified: `new_presentation` + `inspect_document`, 25 tools visible. **2026-12-06: removed the disabled `github` stub and `powerpoint` (uvx ppt-mcp) — deckcraft supersedes PPTX work — and dropped `drawio`.**
+- `ui-ux` profile: `figcraft` (headless, `--automation-read-root F:\design` + `F:\obsidian_note\oralita_md\personal\brand`, `--automation-write-root F:\design`); E2E verified 2026-12-06 on figcraft-cli 0.19.0: 24 tools discovered, agent called `inspect_document` and reported the untitled doc + 28 catalog tools. Earlier 0.6.0 wiring was lost from the config at some point — re-checked from `.bak-lazy`, it was already absent before the 2026-12-06 lazy/idle edit. **`--headless` requires at least one `--automation-*-root`, and each root dir must already exist** or the server refuses to start.
+- `educator`, `journey-writer`, `book-summarizer`: `pdfcraft` 0.23.2 (read `F:\obsidian_note`, write `F:\pdf`). E2E verified 2026-12-06: 217 tools discovered in all three; Thai body text created, saved, rendered and re-extracted correctly. **Flag repeatability differs per app — PdfCraft rejects a second `--automation-read-root` (`mcp: --automation-read-root given twice`) and dies with only `Connection closed` on the Hermes side, while FigCraft accepts repeats.** Deep how-to lives in the `pdf-authoring` skill.

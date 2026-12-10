@@ -112,6 +112,27 @@ When the user takes, brings, or asks about personality/values tests — their ow
 - **Verify test-site URLs live before recommending** (`curl -s -o /dev/null -w "%{http_code}" <url>`): assessment hosts and mirror paths rot without notice; never hand the user an unverified link.
 - **Company-mandated tests:** coach answer-honestly-but-consistently (these instruments carry lie scales; faking badly scores worse than ordinary), treat the hiring *process* as the culture signal rather than the test result, and give the flip question to ask in interviews: "how does the team actually use these results?"
 
+## Meaning / Ikigai Exploration ("I like X as a hobby, not as a job")
+
+When the user questions the work itself rather than a specific application, run a grill and build an exploration folder. Depth (layout, question-bank skeleton, scorecard, verified citations, Thai market signals): `references/ikigai-exploration.md`.
+
+- **Split the two questions:** life ikigai (small, plural, relational; needs no pay) vs work fit (the four-circle diagram as a checklist only — it is a Western remix, not the Japanese concept). Merging them early turns the next love into the next resented job.
+- **Diagnose the drain before naming a profession:** separate the work content from conditions (control, pace, commute, money-centric culture) and from life-change confounds (new city, probation). Users blame "the work" for a commute; check the private leaving-reasons note against the current job before believing either.
+- **Expect the pick-list to be rejected:** an "Other" answer that ignores every offered option means the frame was wrong — that is the finding. Log it verbatim and re-rank the hypotheses.
+- **Ask the sharing form, don't assume it:** 1:1 mentoring, peer debate, writing/structuring, and presenting are different jobs; a strong STAR story (e.g. mentoring) can be competence, not energy.
+- **Overjustification check before monetizing a hobby:** test whether it survives a syllabus, a schedule, scores, an unchosen audience, and repetition.
+- **Cheapest experiments first, inside the current job:** grep the JD for training/enablement/governance items — job crafting beats job hopping during probation. Score every experiment on the /30 card (commit ≥24) and write the decision rules before the data.
+- **Feelings questions in `clarify`:** the first choice is auto-tagged "(Recommended)"; tell the user to ignore it on non-factual questions.
+- **An untracked prep folder is not intent:** it can be a workflow test (real case: a CODA prep pack was a loop-engineering workshop, not a job search). Ask before treating it as an active application.
+
+## New Job Titles & Work Domains
+
+When the user asks what a buzzword role is (FDE, vibe coder, prompt engineer) or how work can be mapped while titles churn, load `references/new-job-titles.md`:
+
+- **Name the layer first:** needs (millennia) -> work domains (decades) -> occupations (~10-year revisions) -> tasks (years) -> titles (months). Most "new jobs" are new titles over old tasks.
+- **Decode, don't define:** tasks -> parent occupation code -> what is genuinely new -> knowledge domains -> lifecycle stage; then classify it as occupation, specialization, practice, or rename.
+- **Prove it live:** an O*NET keyword search on the title shows whether the official map has absorbed it yet.
+
 ## Improvement TODO Tracker
 
 Maintain one living tracker at the career-folder root (`00-Improvement-TODO.md`) — career-level facts about the user, per the vault rule in `career-artifact-prep`:
@@ -128,6 +149,26 @@ The interview-prep vault is career HQ, not just interview prep: it grows phase f
 - **Close the phase in place.** Write a final outcome note in the phase folder: what happened, exact numbers/terms, the honest trade-off, what remains (no marketingspeak). Flip the phase index frontmatter to `status: complete` and put a `🏁 RESOLVED <what>` block at the top of the index. Dated checklists get a one-line resolved banner under the header — never rewritten; they are the archive.
 - **Open the next phase as its own folder** with a numbered `00-Index` hub (e.g. `life-in-bangkok/` after a relocation — housing, budget, settling checklist). The active folder owns living facts; closed folders link forward instead of duplicating them.
 - **Move the tracker item**: flip the finished item into ✅ Done with its artifact link, and add the new phase's open item with a link to its checklist — the tracker is the cross-phase map.
+
+## Cross-Vault Moves (career HQ ↔ other vaults)
+
+Before recommending a move out of the interview-prep vault, run these checks and decide by the note's *job*, not its topic:
+
+- **Destination scope:** read the target vault's README first. `Sahachan_Document` (local-only) became the user's **life vault** on 2026-11-30 by his decision: records first, working notes in their own numbered folders (`09_Job/` = employment history + career-notes hub, `10_Education/` = credentials). He prefers new numbered domain folders over mixing working notes into record folders.
+- **Gate working-notes migrations on a verified backup** of the destination. The career vault moves into `09_Job/` in one pass only after the life vault's encrypted backup exists (Phase 2 plan in `09_Job/00_Job-Index.md`).
+- **Split mixed notes:** move the record half into the records vault and keep the living half under the same filename, so every inbound link survives (real case: `01-Housing` → lease record `08_Accounts-Contracts/01-Lease-Family-Park.md`; the commute stayed).
+- **Migrate whole trees, not slices:** wikilinks inside one vault resolve by name, so a one-pass whole-vault move keeps every internal link; partial moves across vaults break them.
+- **Never draft personal notes in `oralita_md`: it is a PUBLIC repo** with Obsidian Git "vault backup" commits. A personal draft gets published on the next backup, and moving it out afterwards leaves it in history (this happened to the document register, commit `f8d0785`). Check any git-backed vault first: `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/<owner>/<repo>` returns 200 for public and 404 for private or missing.
+- **Public code names (user's decision, 2026-11-30):** in `oralita_md` and any other public writing, Sahachan → Panomete (keep the capitals: `SAHACHAN-LAPTOP` → `PANOMETE-LAPTOP`); omit the surname; home condo and soi → "Oralita Sleep Place"; income and age → `XX,XXX` THB and `XX`. Employers and the university stay real (already public), as do the handles `oat431`, `flowero` and `Oralita`. The canonical table is in `Sahachan_Document/README.md`. He chose not to rewrite history, so the old commits stay readable; don't re-propose a force-push unless he raises it.
+- **When code-naming:** search case-insensitively, replace with capitals preserved, change bytes only (no line-ending churn), and check the word-level diff before committing. Keep the real name out of the commit message. Verify on GitHub by fetching the files with commit-pinned `raw.githubusercontent.com` URLs, which bypass the CDN cache.
+- **Audit leaks with counts, not content:** use `git grep -liE` and `git log -S` and print only filenames and match counts, so the audit doesn't copy personal data into the transcript.
+- **Open a cross-referenced note before trusting its description.** The register described `oralita_md/wishes/` as living-will preferences; it is a collection of blessing snippets.
+- **Life-document gap checks:** `Sahachan_Document/00_Document-Catalog.md` is the menu (19 life domains, status marks ✅ 🆕 ❓ ⏳ 🔍 —); the register holds only documents that exist now (41 rows; keep it under 60). Grep the vault per domain before recommending anything, and add register rows only for documents the user holds.
+- **Backup and versioning:** career HQ is git-backed (private GitHub). A local-only vault with no recorded encrypted backup is a downgrade for notes edited weekly.
+- **Who points at it:** grep every profile's `memories/` and `SOUL.md` (read-only) for the folder path. Moving a folder another profile remembers orphans that profile, and you may not edit its memory.
+- **Links and PII spread:** count inbound `[[links]]` (they die across vaults) and grep the PII (address, unit) across all files. Moving one note rarely removes PII from the repo, and git history keeps it anyway; say so plainly.
+- **Then:** recommend, get explicit approval per move (a timed-out form = no approval; log the open decisions in the tracker), copy → verify → delete, repoint links to plain paths, leave pointers both ways.
+- **Career events create documents** (contracts, 50 ทวิ, work certificates, education certificates, probation letters): register them in the records vault even when every career note stays put. Two employers in one tax year = two 50 ทวิ for the return.
 
 ## Thai Market Specifics
 
@@ -181,6 +222,9 @@ Never claim "Full Professional" on a B2 cert — interviewers probe English live
 - **Anchor patches to the signature, not the body** — overloaded factories share identical bodies (`of(String)` / `of(double)` both containing `new BigDecimal(value)`); a body-level replace silently breaks the overload that was already correct. Put the signature line in the old_string and replace once.
 - **Never state an exact count for a non-deterministic check** — a concurrency probe reports 8 failures on one run and 9 on the next. Write "expect 8, sometimes 9" or the user concludes the artifact is broken and reports it as your bug.
 - **Cross-vault wikilinks die silently** — each top-level folder under `F:\obsidian_note\` is its own Obsidian vault, so a `[[note]]` from the interview-prep vault to swe-knowledge resolves to nothing. Link cross-vault with a plain code path (`career-path/01_.../02_Debugging_Method.md`), wikilinks only inside the same vault.
+- **JobsDB blocks automated reads** — HTTP 403 for URL fetchers, and a Cloudflare "Just a moment…" page that never clears in the automation browser. One diagnostic attempt, then stop: use search-engine snippets (LinkedIn, Monster, Indeed, JobTopGun listings) as market *signals*, and state in the artifact that listing counts were not collected.
+- **Run a wikilink resolver after every vault write** — parse every `[[...]]` in touched files and require exactly one basename (or path-suffix) match. It catches links that died when folders moved (real case: OCEAN notes moved into `summary/OCEAN/` and three tracker links silently broke).
+- **Fetch page content with the searxng MCP's `web_url_read`** (via tool_search → tool_call; HTML→markdown and PDF text extraction both work) or `curl -s -L -A "Mozilla/5.0" <url>` and grep what you need; `web_extract` is bound to the search-only SearXNG backend, so switch after one failure rather than retrying. Pages over ~5 MB are rejected (find a mirror or a summary page); very large results — Wikipedia articles especially — spill to a cache file that `read_file`/`execute_code` can page through instead of re-fetching.
 
 ## Related Skills
 

@@ -6,7 +6,7 @@
 
 ---
 
-## Skills Map (23 Main + 8 shared + 97 Profile-Specific = 128)
+## Skills Map (24 Main + 8 shared + 102 Profile-Specific = 134)
 
 ### 📚 PDF & Book Summarization _(in `hermes-main-profile/`)_
 
@@ -194,6 +194,35 @@ Also refreshed (live had drifted ahead of the backup): `career-coaching`, `caree
 
 ---
 
+## Third pass 2026-12-07
+
+### New (6)
+
+| Profile | Skill | Use when |
+|---------|-------|----------|
+| `hermes-main-profile` | **pdf-authoring** | Producing or editing PDF deliverables. Producer-choice (Markdown converter vs PdfCraft vs word processor), Thai font constraints, verification gates. Ships `references/pdfcraft-tool-map.md` (217 tools / 34 groups). |
+| `devops` | **android-phone-automation** | Automating an Android phone over ADB. |
+| `devops` | **docker-service-updates** | Rolling service updates across a Docker Compose host. |
+| `devops` | **homelab-server-recovery** | Bringing a homelab server back after a failure. |
+| `career-coach` | **hermes-soul-maintenance** | Creating or revising a SOUL with the career-coach mentor. |
+| `career-coach` | **occupation-vault-authoring** | Building an occupation/career-path vault. |
+
+### Refreshed (5)
+
+| Skill | Profile | What grew |
+|-------|---------|-----------|
+| **career-coaching** | `career-coach` | +`references/ikigai-exploration.md`, +`references/new-job-titles.md` (8 → 10 files) |
+| **hermes-mcp-lazy-ttl-fix** | `hermes-main-profile` | +`references/measuring-mcp-cost.md` (2 → 3 files) |
+| **hermes-profile-setup** | `hermes-main-profile` | +662 B SKILL.md |
+| **hermes-mcp-diagnosis** | `devops` | +1122 B SKILL.md |
+| **artcraft-mcp-wiring** | `devops` | PdfCraft 0.23.2 wired, FigCraft 0.19.0, removals recorded |
+
+Skipped as community/preloaded: `find-skills`, `grill-me`, `grill-with-docs`.
+
+**Housekeeping:** removed stale `__pycache__/*.pyc` from two skill folders (`oralita-book-sum-obs`, `thai-translation-pipeline`) — the backup carried compiled Python that never belongs in a repo. `oralita-book-sum-obs` (protected) was verified **content-identical** to live; its earlier "drift" was only those `.pyc` files.
+
+---
+
 ## Skill Lifecycle
 
 ```
@@ -221,4 +250,4 @@ These skills were consolidated into others. Full content preserved in `archived/
 
 ---
 
-*Last updated: 2026-12-06 (main-profile pass)*
+*Last updated: 2026-12-07 (third pass)*
