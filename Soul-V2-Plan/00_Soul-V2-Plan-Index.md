@@ -41,6 +41,7 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | 05 | [[05_Rollout-and-Validation]] | Phases, pilot, test prompts, success criteria, rollback |
 | 06 | [[06_Example-IT-Support]] | Worked example: the `it-support` soul, 4 hats, 2 new packs (`examples/it-support/`), sample sessions, and the same parts as a graph node |
 | 07 | [[07_Hermes-Fit]] | Checked against the Hermes source: v2 runs natively (souls, skill index, bundles, shared dirs, auto_load), the self-evolving skill loop keeps working, and 3 settings to get right |
+| 08 | [[08_Agent-Knowledge-Base]] | Idea to settle before v2: a private central knowledge layer for agents (agent-first folders, one owner per item, others link; `_common/` for ownerless rules and styles), link and staleness checks, RAG only on evidence |
 
 ## Open decisions (yours)
 

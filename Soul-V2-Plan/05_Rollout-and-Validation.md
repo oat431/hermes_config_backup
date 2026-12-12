@@ -15,7 +15,7 @@ Each phase ends with a commit to this repo. Nothing touches a live v1 profile un
 
 | Phase | Work | Output | Done when |
 |---|---|---|---|
-| **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]] | Updated index | All seven decisions written down |
+| **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]]; settle K1–K6 and start the agents knowledge base ([[08_Agent-Knowledge-Base]]) | Updated index; private KB repo with `_common/guides/` and the `it-support/` agent folder | All decisions written down |
 | **1. Skill reorg** | Diff the duplicate candidates, build `workflow-v2/` by copying, merge duplicates, move misplaced skills, write `network-ops` | `workflow-v2/` + `Overview.md` | No two skills share a name or a trigger phrase; every v1 skill is either in `workflow-v2/` or listed as archived |
 | **2. Template** | Write the v2 soul template and one hat skill template | `soul-collection/_templates/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3 |
 | **3. Pilot: `it-support`** | Write the soul, `hat-devops-engineer`, `hat-site-reliability-engineer`, `hat-technical-writer`; create the profile; install only its packs | New profile next to v1 `devops` | Passes the pilot test set below |

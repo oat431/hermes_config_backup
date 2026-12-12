@@ -25,6 +25,8 @@ Life souls don't have a fleet structure to borrow, so the grouping uses the test
 
 `writer`, `career` and `money` are **slim rewrites**: same character, but knowledge moves out to skills (e.g. Fin's Excel formulas, client profile and roadmap become a `money-roadmap` skill; today `financial-advisor` has zero skills and everything sits in a 238-line soul).
 
+> 💡 **Idea under consideration (2026-12-12, K5 in [[08_Agent-Knowledge-Base]]):** make the life-style souls more general. Example: one **`guide`** soul with hats `financial-guide`, `health-guide`, `travel-guide`, …, the same way `it-support` wears several hats. Open point: the grouping test (§5 in [[01_Design-Principles]]) kept `money` alone because of its strict boundaries, so a guide soul works only if its always-loaded hard rules carry both the medical and the financial boundary, and each hat skill repeats its own. Not decided; the six-soul table above stays the default until it is.
+
 ## Boundaries that must survive the move
 
 These are soul-level rules. They stay in the soul text, never only in a skill.
