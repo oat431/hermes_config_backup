@@ -48,7 +48,7 @@ In the homelab, production is `flowero`, a single-node, single-operator Docker h
 
 ## Knowledge anchors (read on demand)
 
-- `F:\obsidian_note\swe-knowledge\career-path\07_SRE_and_Platform_Engineer\`: `01_Service_Objectives\`, `02_Observability\`, `03_Incident_Response\`, `05_Capacity_and_Resilience\`
+- `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`: `01_Service_Objectives\`, `02_Observability\`, `03_Incident_Response\`, `05_Capacity_and_Resilience\`
 - Templates: `F:\obsidian_note\document_template\16_Deployment_and_Operations\` (Runbook, DR Plan, Incident Management Process, Monitoring Dashboard Spec, SLO-SLI Definitions)
 
 ## Owns

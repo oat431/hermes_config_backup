@@ -144,7 +144,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 | Pointers (in agent maps and `sources:`) | **Link check**: does every path still exist? | Script in `scripts/`. Run it after any vault restructure |
 | Cards | **Staleness check**: did a source change after `source_checked`? | Weekly job (Hermes cron) compares `source_checked` with each source's last git commit, lists stale cards; the agent drafts updates; Panomete approves |
 
-> The planned merge of `swe-knowledge/career-path/` into `occupation-knowledge` is the first real test: every pointer to `career-path/` breaks at once, and the link check lists them all.
+> The career paths now live in `occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/`, and removing `swe-knowledge/career-path/` is planned ([[09_Knowledge-Base-Folder]]). Pointers in this knowledge base use the new location from the start.
 
 ## RAG stance
 
@@ -164,7 +164,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 1. Create the private repo `oralita-agent-knowledge-base` with `00_index.md`, `01_glossary.md`, `README.md`, `_common/facts/paths.md` and `_common/guides/rules/` + `styles/` (house rules and styles, which already exist scattered across v1 souls and `CLAUDE.md`).
 2. Create `it-support/` first (the pilot soul in [[06_Example-IT-Support]]): `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
-3. Add the link-check script before the career-path merge.
+3. Add the link-check script before the `knowledge_base/` move.
 4. Write cards only where the pilot visibly struggles.
 5. Other agent folders follow the v2 rollout order in [[05_Rollout-and-Validation]]; each starts as just a `00_map.md`.
 
@@ -172,12 +172,12 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 Pointers must survive a move to Linux, and someone who clones the repo should normally change **nothing**.
 
-- Write every pointer outside this repo as **`VAULTS_ROOT/<vault>/<path>`** with forward slashes, e.g. `VAULTS_ROOT/swe-knowledge/career-path/07_SRE_and_Platform_Engineer/`.
+- Write every pointer outside this repo as **`VAULTS_ROOT/<vault>/<path>`** with forward slashes, e.g. `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`.
 - Links inside this repo are plain `[[wikilinks]]`; they are already portable.
 - **`VAULTS_ROOT` defaults to the parent folder of the knowledge base.** Clone it beside your other vaults and every pointer resolves with no edits:
 
   ```text
-  <anywhere>/obsidian_note/                  ← VAULTS_ROOT (parent of the KB)
+  <anywhere>/obsidian_note/knowledge_base/   ← VAULTS_ROOT (parent of the KB; see doc 09)
   ├── oralita-agent-knowledge-base/          ← AGENT_KB_ROOT
   ├── swe-knowledge/
   └── occupation-knowledge/
@@ -234,7 +234,7 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 
 ### Steps
 
-1. **Pick your vaults folder** (e.g. `F:/obsidian_note` or `~/obsidian_note`). This becomes `VAULTS_ROOT`.
+1. **Create your knowledge folder** (e.g. `F:/obsidian_note/knowledge_base` or `~/obsidian_note/knowledge_base`). This becomes `VAULTS_ROOT`.
 2. **Clone the knowledge base into it:**
 
    ```bash
@@ -247,7 +247,8 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 4. **Override paths only if needed.** If your vaults are **not** the knowledge base's parent folder, set `VAULTS_ROOT` in `_common/facts/paths.md`. Otherwise leave it alone.
 5. **Write your facts.** For each agent you use, copy its `facts/_template-*.md` to a real file and fill it in (e.g. `it-support/facts/_template-homelab.md` → `it-support/facts/homelab.md`: your host, services, DNS setup, backups). Do the same for `_common/facts/`.
 6. **Connect Hermes.** Install the v2 souls and skills (see `Hermes-Setup-Install.md` in `hermes_config_backup`). Each hat skill points to `AGENT_KB_ROOT/<agent>/00_map.md`.
-7. **Run the link check** from the repo's `scripts/` folder. Read the result:
+7. **Run the link check** from the repo's `scripts/` folder. Read the result
+
 
    | Result | Meaning | Action |
    |---|---|---|
@@ -261,13 +262,13 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 ### Updating
 
 - `git pull` in the knowledge base, then re-run the link check.
-- After a learning vault is restructured (e.g. the `career-path` → `occupation-knowledge` merge), the link check lists every pointer to fix.
+- After a learning vault is restructured (e.g. the `career-path` removal or the `knowledge_base/` move), the link check lists every pointer to fix.
 
 ## Decisions (2026-12-12)
 
 | # | Decision | Status |
 |---|---|---|
-| K1 | Repo name **`oralita-agent-knowledge-base`**, at `VAULTS_ROOT/oralita-agent-knowledge-base` (beside the other vaults in `obsidian_note`) | ✅ Decided |
+| K1 | Repo name **`oralita-agent-knowledge-base`**, at `VAULTS_ROOT/oralita-agent-knowledge-base`, where `VAULTS_ROOT` = `obsidian_note/knowledge_base/` (beside the other knowledge repos; [[09_Knowledge-Base-Folder]]) | ✅ Decided |
 | K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the knowledge base's parent folder, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
 | K3 | `_common/guides/rules/` **replaces** the per-soul "Working with Panomete" sections; each soul keeps a 3–5 line hard-rules summary + "read the rules first" | ✅ Decided |
 | K4 | `it-support/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared it-support works for anyone's server | ✅ Decided; migration pending |
