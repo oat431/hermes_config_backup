@@ -1,0 +1,106 @@
+---
+title: "Skill Library Reorg"
+tags: [hermes, skills, plan, v2, cleanup]
+created: 2026-12-12
+status: draft
+---
+
+# 04 · Skill Library Reorg
+
+> **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[03_Life-Style-V2]] · **Next:** [[05_Rollout-and-Validation]]
+
+V2 souls share skills across what used to be separate profiles, so skills must be organized **by domain, not by the profile that wrote them**. This is the biggest piece of work in the plan, and it pays off for v1 too.
+
+## 1. New layout: `workflow-v2/`
+
+`workflow/` stays untouched as the v1 backup. `workflow-v2/` is built by copying (not moving) skills into domain packs.
+
+```text
+workflow-v2/
+├── hats/                      # 17 SDLC positions + life modes (new; extracted from v1 souls)
+│   ├── hat-site-reliability-engineer/
+│   └── hat-fitness-coach/ ...
+├── packs/
+│   ├── ops-homelab/           # homelab-*, docker-service-updates, keycloak-deployment
+│   ├── ops-network/           # network-ops (new), nginx-streaming-proxy
+│   ├── ops-windows/           # windows-pc-ops
+│   ├── ops-release/           # release-readiness-audit, devops-doc-authoring
+│   ├── dev-go/                # go-backend (merged), go-background-scheduler-api-poller
+│   ├── dev-web/               # react-vite-spa, full-stack-repository-bootstrap
+│   ├── dev-ai/                # ai-chatbot-grounded-retrieval, personal-ai-notes
+│   ├── spec-and-docs/         # project specs, templates, construction-docs, ADRs
+│   ├── qa-and-review/         # code review, PR follow-up, Playwright, checklists
+│   ├── security-compliance/   # security-review-pass, privacy, ISO
+│   ├── design/                # figcraft, penpot, branding-ci, drawio-diagrams
+│   ├── vault/                 # all Obsidian vault build/fill/audit/maintain skills (merged)
+│   ├── language/              # kien-thai, kode-thai, thai-translation-pipeline, bilingual, localization
+│   ├── learning/              # book summaries, curriculum, lessons, exercises
+│   ├── presentation/          # presentation-design, deckcraft-decks, pptx-deck-series, slidev
+│   ├── career/                # coaching, artifacts, interview prep (merged), job-hunting-loop-repo
+│   ├── wellbeing/             # fitness-coaching, weekly-training-review, thai-health-navigation
+│   ├── studio/                # lightcraft-mcp, personal-audio-guidance, android-phone-automation
+│   ├── writing/               # campaign-journal, wiki-lore-research, writing-practice-audit, snippets
+│   ├── money/                 # money-roadmap (new, extracted from financial-advisor soul)
+│   └── hermes-admin/          # profile setup, MCP, replication, soul maintenance (main soul only)
+└── shared/                    # find-skills, grill-me, web-research, yuanbao, hermes-desktop-plugins
+```
+
+> Hermes indexes every `SKILL.md` under a profile's `skills\` folder; the category folder is cosmetic (`Hermes-Setup-Install.md` Step 5). So each v2 profile installs **only the packs its routing table names**. That keeps trigger collisions low.
+
+## 2. Duplicates to merge (candidates)
+
+Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold the other's unique `references/` in, archive the loser under `workflow/archived/`.
+
+| Topic | Skills today | Target |
+|---|---|---|
+| Go backend | `go-fiber-api` (main), `go-fiber-api-server` (full-stack), `go-fiber-backend-development`, `go-backend-api`, `go-backend-service`, `go-hexagonal-api` (all 4 under product-owner) | `go-backend` (+ `go-hexagonal-api` as a reference if it's a distinct style) |
+| Keycloak | `keycloak-deployment`, `keycloak-docker` | `keycloak-deployment` |
+| Windows PC | `windows-pc-audit`, `windows-pc-ops` (both ship `pc-audit-probe.ps1`) | `windows-pc-ops` |
+| Homelab | `homelab-infra-setup`, `homelab-infrastructure`, `homelab-server-setup` (main) + 4 in `archived/` + `homelab-infra-audit`, `homelab-microservice-deployment`, `homelab-server-recovery` (devops) | Keep the three devops skills as the live set; fold anything unique from main's three into them |
+| Obsidian vault | `obsidian-vault-builder` (main + shared, identical), `obsidian-vault-filling`, `vault-completion`, `obsidian-vault-maintenance` (main + shared), `obsidian-vault-audit`, `knowledge-vault-audit`, `knowledge-vault-scaffolding` (qa), `knowledge-vault-curation` (devops), `knowledge-base-maintenance` (full-stack), `knowledge-base-quality-audit`, `vault-restructuring` (product-owner), `obsidian-vault-restructuring`, `obsidian-note-authoring` (educator), `vault-note-cleanup`, `vault-readme-enhance`, `swe-knowledge-vault-refine` (journey-writer), `note-plaintext-cleanup` (llmops) | 4–5 skills: `vault-build` (build + fill + complete), `vault-audit`, `vault-maintain` (links, frontmatter, cleanup), `vault-restructure`, `note-authoring` |
+| Project docs / specs | `project-document-templates`, `md-project-document-templates`, `document-template-authoring`, `software-specification` (main), `project-spec-authoring`, `spec-document-elicitation` (product-owner), `project-spec-docs` (ui-ux), `spec-driven-design` (full-stack) | `spec-authoring`, `doc-templates`, keep `spec-driven-design` |
+| Requirements interview | `grill-me`, `grill-with-docs` (shared), `grill-me-requirements`, `po-requirements-elicitation` (product-owner) | `grill-me` (shared) + `requirements-elicitation` |
+| PR review | `github-pr-qa-followup` (full-stack), `github-pr-follow-up-review` (qa) | `pr-follow-up-review` |
+| Checklists | `checklist-review` (full-stack), `checklist-audit` (qa), `evidence-based-document-audit` (product-owner) | `checklist-audit` + `document-audit` |
+| Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | `presentation-design`, `deckcraft-decks`, `slidev`; fold the two main skills in |
+| Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | `interview-prep` |
+| Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | `wishes-snippet-library` |
+| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between `career` and `learning` |
+
+## 3. Misplaced skills to move
+
+| Skill | Sits under | Moves to |
+|---|---|---|
+| `go-*` (4) | product-owner | `dev-go` (worker) |
+| `interview-answer-cards`, `interview-prep-coaching`, `job-hunting-loop-repo` | full-stack | `career` |
+| `nginx-streaming-proxy` | ui-ux | `ops-network` (it-support) |
+| `android-phone-automation` | devops | `studio` (its references are UAPP / audio settings) |
+| `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` | devops | `hermes-admin` (main) |
+| `hermes-soul-maintenance` | career-coach | `hermes-admin` (main) |
+| `knowledge-vault-curation` | devops | `vault` |
+| `privacy-regulatory-research` | product-owner | `security-compliance` (auditor) |
+| `iso-standards-compliance-review` | educator | `security-compliance` (auditor) |
+| `doc-localization` | qa | `language` |
+| `mermaid-render-validation` | journey-writer | `vault` (diagram checks for any note) |
+| `drawio-diagrams` | full-stack | `design` |
+| `web-research` | full-stack | `shared` |
+| `online-profile-cards` | journey-writer | `career` (GitHub profile READMEs) |
+| `publish-personal-project` | data-engineer | `dev-web` (GitHub publishing, not data) |
+| `construction-docs` | full-stack | `spec-and-docs` |
+| `tor-darkweb-exploration` | security-engineer | Review: keep under auditor or archive |
+
+## 4. New skills to write
+
+| Skill | Why | Source |
+|---|---|---|
+| `network-ops` | Your IT-Support example needs it and it doesn't exist; DNS is the homelab's recurring failure mode | `homelab-server-recovery/references/dns-resolver-chain.md`, `homelab-microservice-deployment/references/adguard-dns-filtering.md` + `tailscale-cicd-bridge.md`, `archived/homelab-server-setup/references/tailscale-setup.md` + `cloudflare-tunnel-setup.md` + `nginx-proxy-patterns.md`, the DNS rules in `devops-engineer-soul.md` |
+| `money-roadmap` | `financial-advisor` has no skills; roadmap, client profile and Excel formulas sit in the soul | `financial-advisor-soul.md` |
+| 17 SDLC hat skills | See [[02_AI-SDLC-V2]] | v1 souls + `R0x-*.md` |
+| Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
+
+## 5. Skill quality bar (every v2 skill)
+
+- `description:` starts with **"Use when …"** and names concrete triggers; no two skills in one profile share a trigger phrase.
+- `metadata.hermes.related_skills` lists siblings in the same pack.
+- One skill per folder; long material goes to `references/`, runnable code to `scripts/`.
+- Update `workflow/Overview.md` → write `workflow-v2/Overview.md` with the pack map.

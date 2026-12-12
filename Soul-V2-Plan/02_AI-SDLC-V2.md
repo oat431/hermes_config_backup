@@ -1,0 +1,130 @@
+---
+title: "AI-SDLC V2"
+tags: [hermes, soul, fleet, plan, v2, ai-sdlc]
+created: 2026-12-12
+status: draft
+---
+
+# 02 · AI-SDLC-v2: five fleet souls
+
+> **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[01_Design-Principles]] · **Next:** [[03_Life-Style-V2]]
+> **Folder:** `soul-collection/AI-SDLC-v2/` (new; `AI-SDLC/` untouched)
+
+The five souls follow the five fleets in the roles vault (`document_template\25_Merge_Documents\roles\`). The 17 positions become **hat skills**, so the documents' `owner_persona` values keep working unchanged, and a fleet can later split back into one agent per position (higher tiers) without editing any document.
+
+## The five souls
+
+| Profile (D1) | Fleet | Hats it wears (positions) | Character |
+|---|---|---|---|
+| `manager` 🎯 | Manager | product-manager, project-manager | Decides why and when. Outcome-first, scope-cutting, risk-aware |
+| `designer` 🧭 | Designer | business-analyst, software-architect, ux-designer | Decides what and how it fits, before code. Asks, models, trades off |
+| `worker` ⚙️ | Worker | tech-lead, software-engineer, data-engineer, ml-engineer | Builds it. Spec-driven, PR-based, test-first |
+| `auditor` 🔍 | Auditor | qa-lead, qa-engineer, security-engineer, compliance-officer, safety-engineer | Checks it independently. Evidence over opinion; never audits its own work |
+| `it-support` 🚀 | Operator | devops-engineer, site-reliability-engineer, technical-writer | Ships it, runs it, explains it. Homelab, network, PC ops, releases |
+
+### Why these five and not fewer
+
+- **Worker ≠ Auditor.** Fleet rule 1. If one soul writes the code and also reviews it, the review is not independent. Keeping them apart is the one merge this plan refuses.
+- **Designer ≠ Worker.** The Designer's job is to stop and decide before code exists; the Worker's instinct is to start building. Different default stance.
+- **Manager ≠ Designer.** "Should we build it at all" is a different question from "what exactly is it"; the v1 tie-break table already routes them apart.
+- **it-support** carries your example directly: devops + network (+ Windows PC ops) in one soul, with skills loaded per session.
+
+## Hats → hat skills
+
+Each hat skill is built from the matching `R0x-*.md` role file (owns, reviews, reads first, done when, must not) plus the matching section of the v1 soul.
+
+| Hat skill | v2 soul | Built from (v1 soul section + role file) |
+|---|---|---|
+| `hat-product-manager` | manager | `product-owner-soul.md` + R01 |
+| `hat-project-manager` | manager | `product-owner-soul.md` + R02 |
+| `hat-business-analyst` | designer | `product-owner-soul.md` (requirements) + R03 |
+| `hat-software-architect` | designer | `full-stack-developer-soul.md` (architecture, ADRs) + R04 |
+| `hat-ux-designer` | designer | `ui-ux-designer-soul.md` + R05 |
+| `hat-tech-lead` | worker | `full-stack-developer-soul.md` + R06 |
+| `hat-software-engineer` | worker | `full-stack-developer-soul.md` + R07 |
+| `hat-data-engineer` | worker | `data-engineer-soul.md` + R08 |
+| `hat-ml-engineer` | worker | `llmops-soul.md` + R09 |
+| `hat-qa-lead` | auditor | `qa-engineer-soul.md` + R10 |
+| `hat-qa-engineer` | auditor | `qa-engineer-soul.md` + R11 |
+| `hat-security-engineer` | auditor | `security-engineer-soul.md` + R12 |
+| `hat-compliance-officer` | auditor | `security-engineer-soul.md` (privacy, governance) + R13 |
+| `hat-safety-engineer` | auditor | `qa-engineer-soul.md` + R14 (build last; T7 only) |
+| `hat-devops-engineer` | it-support | `devops-engineer-soul.md` + R15 |
+| `hat-site-reliability-engineer` | it-support | `devops-engineer-soul.md` (Homelab Mode, SLO, incident) + R16 |
+| `hat-technical-writer` | it-support | `full-stack-developer-soul.md` (docs) + R17 |
+
+## Skill routing per soul (first draft)
+
+Pack names refer to [[04_Skill-Library-Reorg]].
+
+### it-support (pilot)
+
+| Trigger | Hat | Load first |
+|---|---|---|
+| DNS, AdGuard, Tailscale, Cloudflare tunnel, Nginx, firewall, "can't reach" | site-reliability-engineer | `network-ops` |
+| Server moved / rebooted / down | site-reliability-engineer | `homelab-server-recovery`, `network-ops` |
+| Deploy a service, compose, update an image | devops-engineer | `homelab-microservice-deployment`, `docker-service-updates` |
+| Release, pipeline, release checklist | devops-engineer | `release-readiness-audit`, `devops-doc-authoring` |
+| Infra audit | site-reliability-engineer | `homelab-infra-audit` |
+| Keycloak | devops-engineer | `keycloak-deployment` |
+| Windows PC problem | site-reliability-engineer | `windows-pc-ops` |
+| Runbook, user guide, changelog | technical-writer | `devops-doc-authoring` |
+
+### worker
+
+| Trigger | Hat | Load first |
+|---|---|---|
+| Go API / service | software-engineer | `go-backend` |
+| React / Vite frontend | software-engineer | `react-vite-spa` |
+| New repo, monorepo bootstrap | tech-lead | `full-stack-repository-bootstrap` |
+| Conventions, code review rules | tech-lead | `spec-driven-design` |
+| Pipeline, ETL, data quality | data-engineer | `hat-data-engineer` (+ pack once built) |
+| RAG, agent, prompt, eval | ml-engineer | `ai-chatbot-grounded-retrieval`, `personal-ai-notes` |
+| Background poller / scheduler | software-engineer | `go-background-scheduler-api-poller` |
+
+### auditor
+
+| Trigger | Hat | Load first |
+|---|---|---|
+| Test plan, test strategy | qa-lead | `spec-driven-qa-authoring` |
+| Review a PR / follow up review comments | qa-engineer | `pr-follow-up-review`, `spec-driven-code-review` |
+| Playwright suite | qa-engineer | `playwright-suite-health-review` |
+| Security review, threat model | security-engineer | `security-review-pass` |
+| Privacy, PDPA, ISO | compliance-officer | `privacy-regulatory-research`, `iso-standards-compliance-review` |
+| Checklist audit | qa-lead | `checklist-audit` |
+
+### manager and designer
+
+| Trigger | Soul · Hat | Load first |
+|---|---|---|
+| Product brief, backlog, user stories | manager · product-manager | `requirements-to-backlog` |
+| Plan, schedule, risks | manager · project-manager | `project-launch-checklist` |
+| Requirements interview | designer · business-analyst | `grill-me`, `po-requirements-elicitation` |
+| SRS / spec writing | designer · business-analyst | `project-spec-authoring` |
+| Architecture, ADR, trade study | designer · software-architect | `technology-selection-trade-study`, `obsidian-decision-note` |
+| Wireframe, design system, brand | designer · ux-designer | `figcraft-design-system`, `branding-ci`, `penpot-mcp` |
+
+## Handoffs (go in every AI-SDLC-v2 soul)
+
+```text
+manager ──goals──> designer ──specs──> worker ──builds──> auditor ──verdict──> it-support
+   ^                                     ^                   │
+   └────── change requests, risks ───────┴──── defects ──────┘
+```
+
+- A soul never reviews or signs off what it produced. Worker output → Auditor. Auditor finds a bug → hands back to Worker to fix.
+- Security *decides what a gate checks* (auditor); it-support *implements the gate* (same split as the v1 tie-break table).
+- Cross-fleet disagreements go to `manager` (project-manager hat).
+
+## v1 → v2 mapping
+
+| v1 profile | v2 home | Notes |
+|---|---|---|
+| `product-owner` | manager + designer (business-analyst) | Its Go skills move to worker |
+| `full-stack` | worker + designer (architect) + it-support (writer) | Its interview/career skills move to Life-Style `career` |
+| `data-engineer` | worker | Hat skill needs most new content (only 1 pack today) |
+| `llmops` | worker | |
+| `qa` | auditor | Its vault-audit skills move to the shared vault pack |
+| `security-engineer` | auditor | |
+| `devops` | it-support | Its Hermes/MCP skills move to main |
+| `ui-ux` | designer | D2: or keep as own profile |

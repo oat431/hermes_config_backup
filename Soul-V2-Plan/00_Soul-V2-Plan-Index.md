@@ -1,0 +1,59 @@
+---
+title: "Soul V2 Plan Index"
+tags: [hermes, soul, fleet, plan, v2]
+created: 2026-12-12
+status: draft
+---
+
+# Soul V2 Plan: AI-SDLC-v2 and Life-Style-v2
+
+> **What this is:** the improvement plan for a second soul collection built on the **role soul + skill** model. One soul per role family; specific knowledge comes from skills loaded at the start of a session ("talk to IT-Support, load `network-ops` first").
+> **What this is not:** an edit of the current souls. `soul-collection/AI-SDLC/` and `soul-collection/Life Styles/` stay exactly as they are and keep running. V2 is built next to them, tested side by side, and only replaces a v1 profile when it proves itself.
+
+## Why
+
+| Today (v1) | Problem |
+|---|---|
+| 18 profiles (17 specialists + main), one soul per job | Many souls share the same background, so routing is fuzzy (the main soul already needs a tie-break table) |
+| Souls are 110–350 lines, 4,333 lines total | Most of each soul is knowledge (vault paths, curricula tables, formulas), loaded every session whether needed or not |
+| Skills live under the profile that happened to write them | Duplicates and misplaced skills: Go skills under `product-owner`, interview skills under `full-stack`, `nginx-streaming-proxy` under `ui-ux` |
+| Each profile has its own memory | Related history is split across profiles (homelab facts in `devops`, PC facts mixed in too) |
+
+Your roles vault already designed the answer: `document_template\25_Merge_Documents\roles\R00-Roles-Index.md` says *"Positions are hats, not headcount."* V2 makes the souls follow it.
+
+## Target at a glance
+
+| Collection | v1 profiles | v2 profiles |
+|---|---|---|
+| AI-SDLC | 8 | 5 (one per fleet: manager, designer, worker, auditor, it-support) |
+| Life Style | 10 | 6 (wellbeing, learning, studio, writer, career, money) |
+| Main | 1 | 1 (unchanged soul; new registry) |
+| **Total** | **19** | **12** |
+
+## Documents
+
+| # | Document | Covers |
+|---|---|---|
+| 01 | [[01_Design-Principles]] | The role soul + skill model, soul anatomy and size budget, hat vs pack skills, when to merge and when not |
+| 02 | [[02_AI-SDLC-V2]] | Five fleet souls, the hats each wears, v1 → v2 mapping |
+| 03 | [[03_Life-Style-V2]] | Six life souls, groupings and boundaries, v1 → v2 mapping |
+| 04 | [[04_Skill-Library-Reorg]] | `workflow-v2/` layout, duplicates to merge, misplaced skills to move, skills to extract from v1 souls |
+| 05 | [[05_Rollout-and-Validation]] | Phases, pilot, test prompts, success criteria, rollback |
+
+## Open decisions (yours)
+
+| # | Decision | Default in this plan |
+|---|---|---|
+| D1 | Profile slugs for the five fleet souls | `manager`, `designer`, `worker`, `auditor`, `it-support` |
+| D2 | Does `ui-ux` join the Designer soul, or stay its own profile? | Joins Designer as the `ux-designer` hat |
+| D3 | Life-Style grouping: six souls, or fold `writer` into `studio` (five)? | Six |
+| D4 | Where does `audiophile` live: `studio` (media craft + gear) or its own profile? | `studio` |
+| D5 | Pilot soul | `it-support` (your own example: devops + network) |
+| D6 | How long v1 and v2 run side by side before a v1 profile is retired | 2 weeks of real use per pair |
+| D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `profile-registry-v2.md` first; main soul edit only with your OK |
+
+## Guardrails
+
+- No v1 `SOUL.md`, profile `config.yaml`, or live profile folder is modified by this plan. New profiles are created; old ones are retired only after D6.
+- The main soul (`hermes-main-soul.md`) is changed only with explicit permission (D7).
+- Every phase ends with a commit in this repo, so any step can be reverted.
