@@ -1,0 +1,11 @@
+# /sre-move — server moved, router changed, "set it back up"
+name: sre-move
+description: "Server moved or router reset: SRE hat + hardware, network and recovery packs"
+skills:
+  - hat-site-reliability-engineer
+  - hardware-ops
+  - network-ops
+  - homelab-server-recovery
+instruction: >
+  Announce the hat. Read the newest audit in audit\server\ first. Read-only sweep before any change;
+  write the rollback before DNS, firewall or Tailscale changes. Router and UFW steps go to Panomete.

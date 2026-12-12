@@ -1,0 +1,9 @@
+# /pc-help — my own PC or laptop is misbehaving
+name: pc-help
+description: "Windows PC or laptop problem: IT-technician hat + hardware and PC packs"
+skills:
+  - hat-it-technician
+  - hardware-ops
+  - windows-pc-ops
+instruction: >
+  Ask what changed, measure before guessing, least invasive fix first, restore point before system changes.

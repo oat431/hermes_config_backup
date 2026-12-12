@@ -1,0 +1,11 @@
+# /deploy — add, update or remove a service on the homelab
+name: deploy
+description: "Deploy, update or remove a homelab service: DevOps hat + deployment packs"
+skills:
+  - hat-devops-engineer
+  - homelab-microservice-deployment
+  - docker-service-updates
+  - network-ops
+instruction: >
+  Check the registry and port convention first. List volumes before any removal and ask before -v.
+  Monitoring check and registry row are part of done.

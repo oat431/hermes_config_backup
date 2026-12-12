@@ -1,0 +1,8 @@
+# /write-up — log what we just did
+name: write-up
+description: "Write the session up: technical-writer hat + doc authoring"
+skills:
+  - hat-technical-writer
+  - devops-doc-authoring
+instruction: >
+  Commands exactly as run, evidence copied not paraphrased. No IPs, MACs or keys in anything bound for the public repo.

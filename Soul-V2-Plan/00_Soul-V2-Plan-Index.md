@@ -39,6 +39,8 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | 03 | [[03_Life-Style-V2]] | Six life souls, groupings and boundaries, v1 → v2 mapping |
 | 04 | [[04_Skill-Library-Reorg]] | `workflow-v2/` layout, duplicates to merge, misplaced skills to move, skills to extract from v1 souls |
 | 05 | [[05_Rollout-and-Validation]] | Phases, pilot, test prompts, success criteria, rollback |
+| 06 | [[06_Example-IT-Support]] | Worked example: the `it-support` soul, 4 hats, 2 new packs (`examples/it-support/`), sample sessions, and the same parts as a graph node |
+| 07 | [[07_Hermes-Fit]] | Checked against the Hermes source: v2 runs natively (souls, skill index, bundles, shared dirs, auto_load), the self-evolving skill loop keeps working, and 3 settings to get right |
 
 ## Open decisions (yours)
 
