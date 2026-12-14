@@ -1,8 +1,8 @@
 # SWEBOK v4 Ch16 — Computing Foundations Gap Analysis
 
 > **Date:** 2026-07-21
-> **Vault:** `F:\obsidian_note\swe-knowledge\computing-foundation-note`
-> **SWEBOK Reference:** `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\16_Computing_Foundations.md`
+> **Vault:** `~/knowledge_base/swe-knowledge/computing-foundation-note`
+> **SWEBOK Reference:** `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/16_Computing_Foundations.md`
 
 ## Coverage Summary
 

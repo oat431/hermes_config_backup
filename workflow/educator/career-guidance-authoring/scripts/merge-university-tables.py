@@ -11,7 +11,7 @@ Output: 4 columns: University | Faculty | Location | Notable Features
 
 Usage:
   python3 merge-university-tables.py <career_folder>
-  python3 merge-university-tables.py F:/obsidian_note/general-knowledge/career/nurse
+  python3 merge-university-tables.py ~/knowledge_base/general-knowledge/career/nurse
 """
 
 import os
@@ -158,7 +158,7 @@ def process_career(career_path, display_name):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         print("Usage: python3 merge-university-tables.py <career_folder>")
-        print("Example: python3 merge-university-tables.py F:/obsidian_note/general-knowledge/career/nurse")
+        print("Example: python3 merge-university-tables.py ~/knowledge_base/general-knowledge/career/nurse")
         sys.exit(1)
     
     career_path = sys.argv[1]

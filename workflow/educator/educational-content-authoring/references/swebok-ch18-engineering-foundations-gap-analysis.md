@@ -1,8 +1,8 @@
 # SWEBOK v4 Ch18 — Engineering Foundations Gap Analysis
 
 > **Session:** 2026-07-21
-> **Vault:** `F:\obsidian_note\swe-knowledge\engineering-foundation-note`
-> **Reference:** `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\18_Engineering_Foundations.md`
+> **Vault:** `~/knowledge_base/swe-knowledge/engineering-foundation-note`
+> **Reference:** `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/18_Engineering_Foundations.md`
 
 ## Vault Structure
 

@@ -3,7 +3,7 @@
 **Date:** 2026-07-21
 **Book:** Software Architecture in Practice, 4th Edition by Bass, Clements & Kazman
 **PDF:** 620 pages, 5.9 MB
-**Target:** `F:\obsidian_note\swe-knowledge\software-engineering-note\02_Software_Architecture`
+**Target:** `~/knowledge_base/swe-knowledge/software-engineering-note/02_Software_Architecture`
 
 ## Topic Mapping
 

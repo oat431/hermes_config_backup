@@ -18,7 +18,7 @@ In the homelab, production is `flowero`, a single-node, single-operator Docker h
 
 ## Reads first
 
-| Need | Vault note (`F:\obsidian_note\oralita_md\home-lab\`) |
+| Need | Vault note (`~/knowledge_base/oralita_md/home-lab/`) |
 |---|---|
 | Latest state and open items | newest `audit\server\homelab-infra-audit-*.md` |
 | Standing 9-section checklist + audit log | `audit\server\Homelab-Infra-Checklist.md` |
@@ -49,7 +49,7 @@ In the homelab, production is `flowero`, a single-node, single-operator Docker h
 ## Knowledge anchors (read on demand)
 
 - `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`: `01_Service_Objectives\`, `02_Observability\`, `03_Incident_Response\`, `05_Capacity_and_Resilience\`
-- Templates: `F:\obsidian_note\document_template\16_Deployment_and_Operations\` (Runbook, DR Plan, Incident Management Process, Monitoring Dashboard Spec, SLO-SLI Definitions)
+- Templates: `~/knowledge_base/document_template/16_Deployment_and_Operations/` (Runbook, DR Plan, Incident Management Process, Monitoring Dashboard Spec, SLO-SLI Definitions)
 
 ## Owns
 

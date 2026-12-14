@@ -31,7 +31,7 @@ A research paper, preprint, or technical report the user wants as ONE durable no
 
 Present the split as a table (file / covers / source pages) in one clarify when a big report first appears; afterwards apply the convention. Full pattern and worked example: `references/large-report-splits.md`.
 
-Default landing zone for this user's paper summaries: `F:/obsidian_note/oralita_md/daily-paper/` with a kebab-case filename (e.g. `deepseek-llm-scaling-with-longtermism.md`). Confirm destination and depth the first time a new paper or format comes up; afterwards apply the established convention and state it in the report instead of re-asking. oralita_md and ai-knowledge are separate Obsidian vaults, so cross-vault `[[wikilinks]]` do not resolve; reference other vaults as plain code paths.
+Default landing zone for this user's paper summaries: `~/knowledge_base/oralita_md/daily-paper/` with a kebab-case filename (e.g. `deepseek-llm-scaling-with-longtermism.md`). Confirm destination and depth the first time a new paper or format comes up; afterwards apply the established convention and state it in the report instead of re-asking. oralita_md and ai-knowledge are separate Obsidian vaults, so cross-vault `[[wikilinks]]` do not resolve; reference other vaults as plain code paths.
 
 ## Always-On Rules
 

@@ -3,7 +3,7 @@
 **Created:** Session 2026-08-05  
 **Total files:** 7  
 **Total size:** 56.6 KB  
-**Location:** `F:\obsidian_note\swe-knowledge\career-path\02_Senior_Software_Engineer\01_Technical_Ownership\`
+**Location:** `~/knowledge_base/swe-knowledge/career-path/02_Senior_Software_Engineer/01_Technical_Ownership/`
 
 ## File Structure
 

@@ -277,7 +277,7 @@ Everything else (container lifecycle, DB provisioning, Nginx configs, realm JSON
 
 ## Obsidian Documentation Pattern
 
-Operational knowledge lives in Obsidian at `F:\obsidian_note\oralita_md\`, NOT in the spec folder and NOT on the homelab server. **The vault gets reorganized between sessions — always verify the current structure with a quick `ls` before writing docs** (paths below changed once already: `home-lab-installation/` → `home-lab/`, and Quick Note guides moved into `home-lab/obsidian-livesync/`).
+Operational knowledge lives in Obsidian at `~/knowledge_base/oralita_md/`, NOT in the spec folder and NOT on the homelab server. **The vault gets reorganized between sessions — always verify the current structure with a quick `ls` before writing docs** (paths below changed once already: `home-lab-installation/` → `home-lab/`, and Quick Note guides moved into `home-lab/obsidian-livesync/`).
 
 Structure (as of 2026-08):
 
@@ -465,9 +465,9 @@ curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:PORT/
 
 ### Documentation Workflow
 
-When consolidating services, create a running guide in the user's **Obsidian vault** (`F:\obsidian_note\oralita_md\home-lab\miscellaneous\` — verify the path first; the vault gets reorganized). The user reviews and edits docs locally in Obsidian — server-side docs get ignored.
+When consolidating services, create a running guide in the user's **Obsidian vault** (`~/knowledge_base/oralita_md/home-lab/miscellaneous/` — verify the path first; the vault gets reorganized). The user reviews and edits docs locally in Obsidian — server-side docs get ignored.
 
-Also update the port reference in `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md` when ports change.
+Also update the port reference in `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md` when ports change.
 
 ### Sequential Review Preference
 

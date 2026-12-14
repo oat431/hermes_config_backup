@@ -6,8 +6,8 @@ When scanning for old-path references after a vault move, classify each hit befo
 
 | Form | Example | Where it appears | Action |
 |---|---|---|---|
-| Absolute path | `F:\obsidian_note\old-parent\subfolder\File.md` | SOUL.md section headers, skill frontmatter `description`, table cells, footer lines | Replace with new absolute path |
-| Absolute path (forward slash) | `F:/obsidian_note/old-parent/subfolder/` | Python code blocks, shell commands, some prose | Replace with new forward-slash path |
+| Absolute path | `~/knowledge_base/old-parent/subfolder/File.md` | SOUL.md section headers, skill frontmatter `description`, table cells, footer lines | Replace with new absolute path |
+| Absolute path (forward slash) | `~/knowledge_base/old-parent/subfolder/` | Python code blocks, shell commands, some prose | Replace with new forward-slash path |
 | Relative with prefix | `old-parent/subfolder/File.md` | Table cells in SOUL.md, skill `references/` files | Replace with `subfolder/` (folder now at vault root) |
 | Standalone relative | `subfolder\File.md` (backslash) or `subfolder/File.md` | Backtick-quoted paths in table cells | Replace with `new_name\` or `new_name/` |
 | Obsidian wikilink (external) | `[[old-folder/subfolder/Note-Name]]` | Career-path notes, BOK chapters | Convert to absolute path `F:\path\to\note.md` |

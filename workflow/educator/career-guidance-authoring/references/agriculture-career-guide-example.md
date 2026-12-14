@@ -1,7 +1,7 @@
 # Agriculture Career Guide — Example Reference
 
 ## Overview
-- **Path:** `F:\obsidian_note\general-knowledge\career\agriculture\`
+- **Path:** `~/knowledge_base/general-knowledge/career/agriculture/`
 - **Files:** 7 files, ~55 KB
 - **Pattern:** E (Broad Profession, No Single Governing License)
 - **Key distinction:** No mandatory professional license for most roles; career paths span farming, agribusiness, food science, AgriTech, and sustainability

@@ -16,7 +16,7 @@ metadata:
 
 # Personal AI Notes (Panomete's vault)
 
-Write notes into `F:\obsidian_note\oralita_md\personal\ai\` (git repo) matching the established house style. Used for the Applied-AI knowledge series (applied concepts, frameworks, tools, security).
+Write notes into `~/knowledge_base/oralita_md/personal/ai/` (git repo) matching the established house style. Used for the Applied-AI knowledge series (applied concepts, frameworks, tools, security).
 
 ## When to Use
 

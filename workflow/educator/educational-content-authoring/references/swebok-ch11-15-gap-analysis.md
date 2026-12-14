@@ -2,8 +2,8 @@
 
 > **Session:** 2026-07-21
 > **Task:** Multi-chapter SWEBOK gap analysis for chapters 11-15
-> **Vault:** `F:\obsidian_note\swe-knowledge\software-engineering-note\`
-> **Reference:** `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\`
+> **Vault:** `~/knowledge_base/swe-knowledge/software-engineering-note/`
+> **Reference:** `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/`
 
 ## Multi-Chapter Batch Workflow Pattern
 

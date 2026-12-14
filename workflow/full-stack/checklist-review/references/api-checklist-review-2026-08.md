@@ -1,7 +1,7 @@
 # Backend API Checklist Review — 2026-08-05
 
 ## Context
-Reviewed `F:\obsidian_note\swe-knowledge\checklist\api-checklist\api.md` — a 200-line, 17-section backend project checklist. Last updated 2026-06-11.
+Reviewed `~/knowledge_base/swe-knowledge/checklist/api-checklist/api.md` — a 200-line, 17-section backend project checklist. Last updated 2026-06-11.
 
 ## Assessment Framework Used
 Rated gaps in three tiers:

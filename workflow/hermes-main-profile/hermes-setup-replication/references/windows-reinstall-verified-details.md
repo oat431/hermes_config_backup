@@ -14,7 +14,7 @@ grep -A 10 -i "web:" "$HERMES_HOME/config.yaml"
 sed 's/=.*/=<redacted>/' "$HERMES_HOME/.env"
 # profiles / skills / soul collection layout
 ls "$HERMES_HOME/profiles/" && ls "$HERMES_HOME/skills/"
-ls 'F:/obsidian_note/oralita_md/soul-collection/'
+ls "$HOME/knowledge_base/oralita_md/soul-collection/"
 ```
 
 ## Install facts

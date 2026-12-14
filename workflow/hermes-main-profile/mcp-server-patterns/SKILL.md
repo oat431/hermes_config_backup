@@ -46,7 +46,7 @@ filesystem:
     - -y
     - '@modelcontextprotocol/server-filesystem'
     - F:\projects          # ALL subdirs automatically accessible
-    - F:\obsidian_note     # ALL Obsidian vaults
+    - ~/knowledge_base     # ALL Obsidian vaults
 ```
 
 **Why this works:** The server treats specified directories as allowed roots. Any path under them is automatically accessible, including future subdirectories.

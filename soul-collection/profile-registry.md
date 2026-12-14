@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for routing. The main `OraMesLita` soul reads this to recommend the right specialist profile. Also the backup manifest for re-installing Hermes on a new device.
 >
-> **Source of truth:** `F:\obsidian_note\hermes_config_backup\soul-collection\`
+> **Source of truth:** `~/knowledge_base/hermes_config_backup/soul-collection/`
 > Each profile's full soul lives there; live copies are `$HERMES_HOME\profiles\<name>\SOUL.md`. Backups: `profiles\_soul_backup_*\` (profile-local).
 
 ## Routing Quick-Reference

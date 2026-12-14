@@ -59,7 +59,7 @@ Worked example: ITOPPLUS AI Engineer take-home presentation (2026-09-01).
 
 ### Source pools
 - Completed project: `F:\interview\ITOPPLUS\sahachan-ai-engineer-takehome-complete\` (Python chatbot, 30 SKUs, 23 tests, DECISION_LOG)
-- Interview prep: `F:\obsidian_note\interview-preparation\ITOPPLUS\` (6 files: company overview, battle card, fit assessment, assignment defense, knowledge gaps, practice plan)
+- Interview prep: `~/knowledge_base/interview-preparation/ITOPPLUS/` (6 files: company overview, battle card, fit assessment, assignment defense, knowledge gaps, practice plan)
 - Template tree: `F:\projects\project_spec\template\` (33 files — assessed at ~40% fit)
 
 ### Verdict delivered
@@ -77,7 +77,7 @@ Worked example: ITOPPLUS AI Engineer take-home presentation (2026-09-01).
 - README template from `031_README_developer_guide.md` (not needed — code is already built)
 
 ### Output
-4 files, 53.6 KB total, in `F:\obsidian_note\interview-preparation\ITOPPLUS\project_presentation\`
+4 files, 53.6 KB total, in `~/knowledge_base/interview-preparation/ITOPPLUS/project_presentation/`
 
 ## Pitfalls Specific to This Variant
 

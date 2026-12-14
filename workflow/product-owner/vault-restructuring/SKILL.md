@@ -74,7 +74,7 @@ Search the source vault AND all related locations for references pointing INTO t
 - `[[old-folder/subfolder/Template-Name]]` wikilinks — these are now broken. Repoint to absolute path.
 - `old-folder/subfolder/` path references in prose — repoint.
 - **Hermes profiles**: check `SOUL.md` files, skill `SKILL.md` files, and `references/` files across ALL profiles (the old path appears in section headers, table cells, and footers). Each profile's `skills/` dir is independent — the same shared skill is copied per-profile and must be updated in each copy.
-- **Hermes backup**: if `F:\obsidian_note\hermes_config_backup` exists, it mirrors the live profiles (`soul-collection/` + `workflow/`). Sync it in the same pass — same replacement strategy, same skill-name exclusions.
+- **Hermes backup**: if `~/knowledge_base/hermes_config_backup` exists, it mirrors the live profiles (`soul-collection/` + `workflow/`). Sync it in the same pass — same replacement strategy, same skill-name exclusions.
 - **Project context files**: `AGENTS.md`, `.hermes.md`, `CLAUDE.md` in any vault the user works in (e.g., `oralita_md/CLAUDE.md`).
 - **External knowledge dirs**: any sibling vault that references the moved folder (e.g., `ai-knowledge/`).
 

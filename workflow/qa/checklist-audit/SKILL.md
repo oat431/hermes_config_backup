@@ -34,7 +34,7 @@ Understand the document's structure, purpose, audience, and existing cross-refer
 Read all relevant knowledge base files that could inform the audit. Use `terminal` with `find` if directory structure is unclear:
 
 ```bash
-find "F:/obsidian_note/swe-knowledge/career-path/<domain>" -name "*.md" -type f | sort
+find "$HOME/knowledge_base/swe-knowledge/career-path/<domain>" -name "*.md" -type f | sort
 ```
 
 Batch reads in parallel for efficiency. Target:
@@ -127,7 +127,7 @@ After auditing a checklist, check if its folder follows the vault pattern: **gen
 
 ### Identifying Expansion Candidates
 
-1. List all checklist folders: `find "F:/obsidian_note/swe-knowledge/checklist" -type d`
+1. List all checklist folders: `find "$HOME/knowledge_base/swe-knowledge/checklist" -type d`
 2. Count files per folder — folders with 3+ files have the pattern (e.g., `api-checklist/` has `api.md` + `fastapi.md`, `spring-boot-api.md`, etc.)
 3. Folders with only 1 file are expansion candidates
 

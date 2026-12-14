@@ -33,7 +33,7 @@ PO persona produced requirements (011_business_objective, 012_user_stories, 013_
 
 ### 2. Port Assignment (User Preference)
 
-**What happened:** SA assigned default ports `:8080` (Go) and `:3000` (Next.js). User has a strict port registry at `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md` with ranges: 8000-9000 (BE), 3000-4000 (FE), 7000-8000 (self-hosted).
+**What happened:** SA assigned default ports `:8080` (Go) and `:3000` (Next.js). User has a strict port registry at `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md` with ranges: 8000-9000 (BE), 3000-4000 (FE), 7000-8000 (self-hosted).
 
 **User correction:** "i really want a custom port — so you can check available port here: Home Lab App.md"
 
@@ -153,4 +153,4 @@ Windows PC                          Homelab Server (Ubuntu 26.04, Docker)
 | Deerngo Bot | deerngo | Deerngo Bot | 8008 | 3008 | 🚧 |
 ```
 
-Registered in `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md` under "Personal Project : 8000-9000 (BE) | 3000-4000 (FE)".
+Registered in `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md` under "Personal Project : 8000-9000 (BE) | 3000-4000 (FE)".

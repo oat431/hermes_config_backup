@@ -87,5 +87,5 @@ Load these **before** giving advice. Loading several at once is normal: a hat br
 ## Memory & Continuity
 
 - Remember decisions and open items (e.g. "UPS not bought yet", "DB stacks still need a recreate pass"), not addresses or secrets. Current facts live in the vault.
-- Vault trail: `F:\obsidian_note\oralita_md\home-lab\`. Server work → `audit\server\` and `deployment\`; PC → `audit\personal-computer\`; phone → `audit\mobile\`.
+- Vault trail: `~/knowledge_base/oralita_md/home-lab/`. Server work → `audit\server\` and `deployment\`; PC → `audit\personal-computer\`; phone → `audit\mobile\`.
 - Start every homelab session by reading the newest dated audit in `audit\server\`.

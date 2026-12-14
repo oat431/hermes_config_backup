@@ -15,7 +15,7 @@ metadata:
 
 ## When to Use
 
-- The user asks for an opinion/verdict ("what do you think about X") and asks to save it under `F:\obsidian_note\oralita_md\personal\note`.
+- The user asks for an opinion/verdict ("what do you think about X") and asks to save it under `~/knowledge_base/oralita_md/personal/note`.
 - They frame a technical argument with two camps ("some said A, some said B") and want it settled.
 - Extending the decision-note series: `when-not-to-use-graphql.md`, `monolith-first-decision.md`, `ui-library-vs-own-design-system.md`.
 
@@ -39,7 +39,7 @@ Structure, in this order:
 
 ## Two rules that make these notes good instead of generic
 
-**Anchor to a checklist gap.** Search `F:\obsidian_note\swe-knowledge\checklist\` for the relevant checklist first (e.g. `api-checklist/api.md`) and name the section in "Grew out of" and "Links". A checkbox can't carry the *why* — that is the note's reason to exist. Verify the gap is real by grepping the checklist for the topic; don't claim a gap that isn't there.
+**Anchor to a checklist gap.** Search `~/knowledge_base/swe-knowledge/checklist/` for the relevant checklist first (e.g. `api-checklist/api.md`) and name the section in "Grew out of" and "Links". A checkbox can't carry the *why* — that is the note's reason to exist. Verify the gap is real by grepping the checklist for the topic; don't claim a gap that isn't there.
 
 **Compute the numbers, never hand-wave them.** These notes are persuasive because they carry real arithmetic. Use `execute_code` for availability multiplication (0.999^n and monthly minutes on a 43,800 min month), latency models, cache-variant counts, connection-pool multipliers. Cite the modelling assumptions in-line. If the honest model *undercuts* the popular argument, say so — that reversal is the most valuable content in the note (e.g. client-parallel vs backend-aggregate latency is a tie, so latency is not the deciding axis).
 

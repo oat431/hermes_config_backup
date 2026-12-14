@@ -9,7 +9,7 @@ Take a project built from personal material (vault notes, own profile, local key
 
 ## Design proposal first
 
-This user's projects start from a design proposal note in `F:\obsidian_note\oralita_md\personal\ai\` (published via the oat431/oralita_md repo). The proposal carries the thesis, design decisions, architecture, and **roadmap**. The README links the public proposal URL and does NOT duplicate roadmap or design rationale.
+This user's projects start from a design proposal note in `~/knowledge_base/oralita_md/personal/ai/` (published via the oat431/oralita_md repo). The proposal carries the thesis, design decisions, architecture, and **roadmap**. The README links the public proposal URL and does NOT duplicate roadmap or design rationale.
 
 ## README house conventions (user-corrected — apply without being asked)
 

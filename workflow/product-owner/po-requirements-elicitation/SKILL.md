@@ -347,7 +347,7 @@ See `references/essential-document-catalog-audit.md` for the contamination-scan 
 
 ## Template Library Conventions (swe-knowledge/document_template, schema v2)
 
-The vault template library at `F:\obsidian_note\document_template\` uses frontmatter `schema_version: 2` on all 363 templates: `canonical_name`, `doc_form` (heavy/light/record), `applicability` (universal/conditional/evidence/technique), `min_project_tier` (1-7), `tier_trigger`, `minimum_form`, plus overlap fields (`overlap_group`/`source_of_truth`/`overlap_note`).
+The vault template library at `~/knowledge_base/document_template/` uses frontmatter `schema_version: 2` on all 363 templates: `canonical_name`, `doc_form` (heavy/light/record), `applicability` (universal/conditional/evidence/technique), `min_project_tier` (1-7), `tier_trigger`, `minimum_form`, plus overlap fields (`overlap_group`/`source_of_truth`/`overlap_note`).
 
 - **7-tier project maturity model** (Founder's categorization, source: `checklist/release-checklist/release.md` §Project Tier Scoping Matrix): 🧪 POC → 🔧 Prototype → 🏠 Internal → 🟢 Small-Prod → 🔵 Medium-Prod → 🟣 Prod-Grade → 🔴 Mission-Critical/Regulated. When tailoring docs for a project, first determine its tier, then take templates with `min_project_tier <= tier` whose trigger applies.
 - `00_Essential Document/7-Tier Applicability Matrix.md` is a GENERATED view over frontmatter — regenerate via script after any frontmatter change; never hand-edit.

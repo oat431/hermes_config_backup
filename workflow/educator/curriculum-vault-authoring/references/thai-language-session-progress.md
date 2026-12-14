@@ -6,7 +6,7 @@
 
 | Strand | Status | Files Created | Notes |
 |---|---|---|---|
-| 00_ภาพรวม (Master) | ✅ Complete | 1 | `F:\obsidian_note\general-knowledge\ภาษาไทย\00_ภาพรวม.md` |
+| 00_ภาพรวม (Master) | ✅ Complete | 1 | `~/knowledge_base/general-knowledge/ภาษาไทย/00_ภาพรวม.md` |
 | สาระที่ 1: การอ่าน | ✅ Complete | 17 (1 overview + 16 topics) | All topic notes created |
 | สาระที่ 2: การเขียน | ✅ Complete | 16 (1 overview + 15 topics) | All topic notes created |
 | สาระที่ 3: การฟัง การดู และการพูด | ✅ Complete | 11 (1 overview + 10 topics) | Created 2026-08-02, session 3 |
@@ -23,7 +23,7 @@ All 5 strands of the Thai language BOK are fully populated with topic notes. The
 
 ### Technique: Musical-Style Format for Literature (วรรณคดีและวรรณกรรม)
 
-The user pointed to `F:\obsidian_note\oralita_md\musical\` as a format reference. This vault uses a hierarchical structure where each musical has a `00_overview.md` and individual song notes with lyric + translation + detail table + grammar points.
+The user pointed to `~/knowledge_base/oralita_md/musical/` as a format reference. This vault uses a hierarchical structure where each musical has a `00_overview.md` and individual song notes with lyric + translation + detail table + grammar points.
 
 **Adaptation for literature:**
 - Era folders replace flat numbered files (สมัยสุโขทัย/, สมัยอยุธยา/, etc.)

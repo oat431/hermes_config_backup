@@ -1,7 +1,7 @@
 # Accountant Career Guide — Example Reference
 
 ## Overview
-- **Path:** `F:\obsidian_note\general-knowledge\career\accountant\`
+- **Path:** `~/knowledge_base/general-knowledge/career/accountant/`
 - **Files:** 7 files, ~55 KB
 - **Pattern:** F (Hard Exam + Corporate Pipeline)
 - **Key distinction:** CPA exam is hard (~30-50% pass rate); Big 4 firms are the primary career pipeline; multiple credential paths (CPA, CMA, CIA, CFE, CFA)

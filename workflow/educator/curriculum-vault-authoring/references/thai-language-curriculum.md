@@ -44,7 +44,7 @@
 
 ## Strand Completion Status
 
-> Topic notes created in `F:\obsidian_note\general-knowledge\ภาษาไทย\` (fully-Thai format, not bilingual).
+> Topic notes created in `~/knowledge_base/general-knowledge/ภาษาไทย/` (fully-Thai format, not bilingual).
 
 | # | Strand | Status | Files | Notes |
 |---|---|---|---|---|

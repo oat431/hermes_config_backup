@@ -12,7 +12,7 @@ metadata:
 
 # Brand CI docs — audit, amend, apply
 
-For brand/CI folders that an AI reads before making decks, infographics, dashboards. The user's own system is Panomete (`F:\obsidian_note\oralita_md\personal\brand\`) — current state, open items and file map in `references/panomete-brand.md`.
+For brand/CI folders that an AI reads before making decks, infographics, dashboards. The user's own system is Panomete (`~/knowledge_base/oralita_md/personal/brand/`) — current state, open items and file map in `references/panomete-brand.md`.
 
 ## When to Use
 - User asks "can we improve / add to my brand / CI / style guide".

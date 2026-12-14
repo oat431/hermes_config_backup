@@ -187,9 +187,10 @@ Each strand folder gets its own overview with:
 Use Python with `from hermes_tools import write_file` to create 3 notes per batch. This is the proven sweet spot for context management:
 
 ```python
+import os
 from hermes_tools import write_file
 
-base = "F:/obsidian_note/general-knowledge/ภาษาไทย/การอ่าน"
+base = os.path.expanduser("~/knowledge_base/general-knowledge/ภาษาไทย/การอ่าน")
 
 write_file(f"{base}/07_การอ่านวิเคราะห์.md", """---
 tags: [...]

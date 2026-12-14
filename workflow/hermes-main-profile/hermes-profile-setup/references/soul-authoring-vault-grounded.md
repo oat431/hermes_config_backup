@@ -1,7 +1,7 @@
 # Authoring Vault-Grounded SOULs — Worked Reference
 
 Session detail from building/upgrading the AI-SDLC + Life Styles soul collections
-(root: `F:\obsidian_note\oralita_md\soul-collection\`).
+(root: `~/knowledge_base/oralita_md/soul-collection/`).
 
 ## The grill-me session pattern (before writing)
 

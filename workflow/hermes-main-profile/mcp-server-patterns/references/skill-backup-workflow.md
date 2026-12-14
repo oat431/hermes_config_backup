@@ -19,17 +19,17 @@ Hermes Skills → Obsidian Vault → New Machine
 ls -d ~/AppData/Local/hermes/skills/*/*/SKILL.md | sed 's|.*/skills/||' | sed 's|/SKILL.md||' | sort
 
 # Compare with vault
-ls -d /f/obsidian_note/oralita_md/workflow/*/SKILL.md | sed 's|.*/workflow/||' | sed 's|/SKILL.md||' | sort
+ls -d ~/knowledge_base/oralita_md/workflow/*/SKILL.md | sed 's|.*/workflow/||' | sed 's|/SKILL.md||' | sort
 ```
 
 ### 2. Copy Skills to Vault
 
 ```bash
 # Copy skill directory (SKILL.md + references/)
-cp -r ~/AppData/Local/hermes/skills/<category>/<skill-name> /f/obsidian_note/oralita_md/workflow/
+cp -r ~/AppData/Local/hermes/skills/<category>/<skill-name> ~/knowledge_base/oralita_md/workflow/
 
 # Or copy entire category if multiple skills
-cp -r ~/AppData/Local/hermes/skills/<category>/* /f/obsidian_note/oralita_md/workflow/
+cp -r ~/AppData/Local/hermes/skills/<category>/* ~/knowledge_base/oralita_md/workflow/
 ```
 
 ### 3. Update Overview.md
@@ -58,8 +58,8 @@ When skills are consolidated (absorbed into others):
 
 ```bash
 # Move to archived subfolder
-mkdir -p /f/obsidian_note/oralita_md/workflow/archived
-mv /f/obsidian_note/oralita_md/workflow/<old-skill> /f/obsidian_note/oralita_md/workflow/archived/
+mkdir -p ~/knowledge_base/oralita_md/workflow/archived
+mv ~/knowledge_base/oralita_md/workflow/<old-skill> ~/knowledge_base/oralita_md/workflow/archived/
 ```
 
 Update Overview.md to note absorption:
@@ -75,15 +75,15 @@ Update Overview.md to note absorption:
 
 ```bash
 # Count skills in vault
-echo "Active: $(ls -d /f/obsidian_note/oralita_md/workflow/*/SKILL.md | wc -l)"
-echo "Archived: $(ls -d /f/obsidian_note/oralita_md/workflow/archived/*/SKILL.md 2>/dev/null | wc -l)"
+echo "Active: $(ls -d ~/knowledge_base/oralita_md/workflow/*/SKILL.md | wc -l)"
+echo "Archived: $(ls -d ~/knowledge_base/oralita_md/workflow/archived/*/SKILL.md 2>/dev/null | wc -l)"
 ```
 
 ## Restoring on New Machine
 
 ```bash
 # Copy all skills into Hermes
-cp -r F:/obsidian_note/oralita_md/workflow/* ~/AppData/Local/hermes/skills/
+cp -r ~/knowledge_base/oralita_md/workflow/* ~/AppData/Local/hermes/skills/
 
 # Verify
 hermes skills list | grep local
@@ -117,10 +117,10 @@ After backup:
 
 ```bash
 # Check vault structure
-ls -la /f/obsidian_note/oralita_md/workflow/
+ls -la ~/knowledge_base/oralita_md/workflow/
 
 # Verify all user-created skills are present
-comm -23 <(ls -d ~/AppData/Local/hermes/skills/*/*/SKILL.md | sed 's|.*/skills/||' | sed 's|/SKILL.md||' | sort) <(ls -d /f/obsidian_note/oralita_md/workflow/*/SKILL.md | sed 's|.*/workflow/||' | sed 's|/SKILL.md||' | sort)
+comm -23 <(ls -d ~/AppData/Local/hermes/skills/*/*/SKILL.md | sed 's|.*/skills/||' | sed 's|/SKILL.md||' | sort) <(ls -d ~/knowledge_base/oralita_md/workflow/*/SKILL.md | sed 's|.*/workflow/||' | sed 's|/SKILL.md||' | sort)
 ```
 
 If the command returns any skills, they're missing from the vault backup.

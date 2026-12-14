@@ -1,6 +1,6 @@
 # Panomete brand CI — state and file map
 
-Folder: `F:\obsidian_note\oralita_md\personal\brand\` (vault is git-tracked, Obsidian Git auto-commits). Template origin: `oralita_md\templates\brand\00_brand-roadmap.md`. Current version **1.2 (2026-11-23)**.
+Folder: `~/knowledge_base/oralita_md/personal/brand/` (vault is git-tracked, Obsidian Git auto-commits). Template origin: `oralita_md\templates\brand\00_brand-roadmap.md`. Current version **1.2 (2026-11-23)**.
 
 | File | Role |
 | --- | --- |

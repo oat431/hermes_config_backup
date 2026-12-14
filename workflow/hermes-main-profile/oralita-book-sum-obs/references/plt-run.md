@@ -4,7 +4,7 @@
 **Book:** *Principles and Practice of Programming Language*
 **Pages:** 429
 **PDF Size:** 1.2 MB (small book)
-**Target:** `F:\obsidian_note\swe-knowledge\computing-foundation-note\Programming Language Theory`
+**Target:** `~/knowledge_base/swe-knowledge/computing-foundation-note/Programming Language Theory`
 
 ## Run Stats
 

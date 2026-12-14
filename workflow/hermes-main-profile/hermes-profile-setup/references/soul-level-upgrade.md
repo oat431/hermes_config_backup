@@ -1,6 +1,6 @@
 # Soul Level-Up: Career-Path Upgrade
 
-Worked example: `full-stack-developer-soul.md` upgraded mid → senior (2026-08-05), against `F:\obsidian_note\swe-knowledge\career-path\02_Senior_Software_Engineer\`.
+Worked example: `full-stack-developer-soul.md` upgraded mid → senior (2026-08-05), against `~/knowledge_base/swe-knowledge/career-path/02_Senior_Software_Engineer/`.
 
 ## When to Use
 User has a career-path vault and asks to upgrade an existing specialist soul ("review both and tell me if we can upgrade").

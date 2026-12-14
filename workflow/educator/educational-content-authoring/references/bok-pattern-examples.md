@@ -4,7 +4,7 @@ Concrete examples from the swe-knowledge vault showing the established BOK overv
 
 ## Top-Level Overview Pattern (Body of Knowledge - Overview.md)
 
-From `F:\obsidian_note\swe-knowledge\body-of-knowledge\Body of Knowledge - Overview.md`:
+From `~/knowledge_base/swe-knowledge/body-of-knowledge/Body of Knowledge - Overview.md`:
 
 **Structure:**
 1. YAML frontmatter: `tags: [overview, body-of-knowledge, ...]`
@@ -24,7 +24,7 @@ From `F:\obsidian_note\swe-knowledge\body-of-knowledge\Body of Knowledge - Overv
 
 ## Subject Overview Pattern (e.g., SWEBOK v4 - Overview.md)
 
-From `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\SWEBOK v4 - Overview.md`:
+From `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/SWEBOK v4 - Overview.md`:
 
 **Structure:**
 1. YAML frontmatter: `tags: [overview, swebok]`
@@ -44,7 +44,7 @@ From `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\SWEBOK v4 - Overvi
 
 ## Math-Sci BOK Pattern (created 2026-07-18)
 
-From `F:\obsidian_note\general-knowledge\body-of-knowledge\`:
+From `~/knowledge_base/general-knowledge/body-of-knowledge/`:
 
 **Top-level overview adds:**
 - Inter-subject mermaid diagram with labeled edges ("rates of change", "reaction rates")

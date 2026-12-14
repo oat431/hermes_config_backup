@@ -27,8 +27,8 @@ metadata:
 2. **Fiber v3 for REST**, not stdlib `net/http`. Framework choice must be an explicit **ADR in the architecture doc** — the user rejected a silent stdlib default ("you skip the project decision and goes straight to the mux"). gRPC stays native grpc-go.
 3. **Module path = repo name** (`github.com/<user>/<repo>`); rename everywhere (go.mod, imports, proto go_package, Makefile `--go_opt=module=`) and regenerate protobuf when it changes.
 4. **Clean-code authority = the user's vault notes.** Audit against them before claiming done:
-   - `F:\obsidian_note\swe-knowledge\computing-foundation-note\Clean Code Simplify\` — functions <20 lines, 0–3 params (parameter objects for 4+), no boolean params, rule of three for duplication, no dead/speculative code, DRY.
-   - `F:\obsidian_note\swe-knowledge\checklist\api-checklist\fiber-v3-api.md` — Fiber checklist with tier matrix; apply per tier (prototype: skip OTel/Swagger/helmet/rate-limit/Viper).
+   - `~/knowledge_base/swe-knowledge/computing-foundation-note/Clean Code Simplify/` — functions <20 lines, 0–3 params (parameter objects for 4+), no boolean params, rule of three for duplication, no dead/speculative code, DRY.
+   - `~/knowledge_base/swe-knowledge/checklist/api-checklist/fiber-v3-api.md` — Fiber checklist with tier matrix; apply per tier (prototype: skip OTel/Swagger/helmet/rate-limit/Viper).
 5. **Comment policy:** one-line doc per exported symbol (golint) + why-rationale comments (security, races, design decisions). NO section markers (`// ---- x ----`), no restatements of code, no dead code. Tests keep intent comments.
 6. TTL is signing policy → lives in the JWT manager, not passed per call. One verifier shared by REST middleware and gRPC interceptor.
 

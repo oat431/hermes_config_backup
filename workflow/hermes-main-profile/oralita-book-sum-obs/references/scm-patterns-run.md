@@ -1,7 +1,7 @@
 # SCM Patterns (Berczuk & Appleton) — Run Log
 
 **Book:** Software Configuration Management Patterns — 275 pages, 3 MB
-**Target:** F:\obsidian_note\swe-knowledge\software-engineering-note\08_Software_Configuration_Management\
+**Target:** ~/knowledge_base/swe-knowledge/software-engineering-note/08_Software_Configuration_Management/
 **Result:** 5 files, 95 KB, 2 batches
 
 ## Key Insight

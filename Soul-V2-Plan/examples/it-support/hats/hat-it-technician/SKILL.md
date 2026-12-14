@@ -18,7 +18,7 @@ This hat is not one of the 17 kit positions, so it is **never used in a graph bu
 
 ## Reads first
 
-| Need | Vault note (`F:\obsidian_note\oralita_md\home-lab\`) |
+| Need | Vault note (`~/knowledge_base/oralita_md/home-lab/`) |
 |---|---|
 | Past PC fixes | `audit\personal-computer\` |
 | Phone audits | `audit\mobile\` |

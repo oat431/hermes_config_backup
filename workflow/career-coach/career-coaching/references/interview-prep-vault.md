@@ -4,7 +4,7 @@ Use when the user has a **confirmed upcoming interview** (recruiter email / JD /
 
 ## Vault structure (user's numbered-file + wikilink convention)
 
-Create under `F:\obsidian_note\interview-preparation\<company>\`:
+Create under `~/knowledge_base/interview-preparation/<company>/`:
 
 | File | Content |
 |---|---|

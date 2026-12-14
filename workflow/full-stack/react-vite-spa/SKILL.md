@@ -19,7 +19,7 @@ Class-level skill for React 19 + Vite + TypeScript SPA work on this setup — ad
 
 ## Stack conventions (follow the user's checklist, not habit)
 
-The user maintains `F:\obsidian_note\swe-knowledge\checklist\web-checklist\react-js.md` — consult it before frontend work. Key positions it takes (verified in practice):
+The user maintains `~/knowledge_base/swe-knowledge/checklist/web-checklist/react-js.md` — consult it before frontend work. Key positions it takes (verified in practice):
 
 | Topic | Convention |
 |---|---|

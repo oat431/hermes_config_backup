@@ -6,7 +6,7 @@ Social Studies (สังคมศึกษา ศาสนา และวั�
 
 ## File Location
 
-Topic notes go in `F:\obsidian_note\general-knowledge\Social Studies\` (NOT in `body-of-knowledge/`).
+Topic notes go in `~/knowledge_base/general-knowledge/Social Studies/` (NOT in `body-of-knowledge/`).
 
 ## File Naming
 

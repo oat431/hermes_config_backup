@@ -1,6 +1,6 @@
 # Checklist Library Architecture (2026-08-05)
 
-Library root: `F:\obsidian_note\swe-knowledge\checklist\`
+Library root: `~/knowledge_base/swe-knowledge/checklist/`
 
 ## Mental model
 

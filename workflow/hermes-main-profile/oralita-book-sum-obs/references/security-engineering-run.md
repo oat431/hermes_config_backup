@@ -1,7 +1,7 @@
 # Security Engineering Run Log
 
 **Book:** Security Engineering 3rd Ed by Ross Anderson (1212pp, 9.1 MB)
-**Target:** `F:\obsidian_note\swe-knowledge\software-engineering-note\13_Software_Security\`
+**Target:** `~/knowledge_base/swe-knowledge/software-engineering-note/13_Software_Security/`
 
 | Metric | Value |
 |--------|-------|

@@ -112,7 +112,7 @@ mcp_servers:
   recipe in its own `native-mcp` reference.
 
 Current wiring (2026-12-06, pdfcraft-cli **0.23.2**, 217 tools): `educator`, `journey-writer`,
-`book-summarizer` — read root `F:\obsidian_note`, write root `F:\pdf`.
+`book-summarizer` — read root `~/knowledge_base`, write root `F:\pdf`.
 The full tool inventory and parameter gotchas are in `references/pdfcraft-tool-map.md`.
 
 ## Verify before delivering

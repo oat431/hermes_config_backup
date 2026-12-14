@@ -36,7 +36,7 @@ Before running any SSH commands, read the user's port registry to understand the
 
 ```bash
 # Common location for homelab port registries
-cat "F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md"
+cat "$HOME/knowledge_base/oralita_md/Quick Note/Home Lab App.md"
 # Or ask the user: "Do you have a port allocation document?"
 ```
 
@@ -90,7 +90,7 @@ This changed the deployment model from "everything on Windows PC" to:
 - Cloudflare Tunnel -> systemd service on homelab
 - streamer.bot -> Windows PC, connects via LAN `192.168.1.121:8008`
 
-**Port assignment note:** After SSH, also confirmed port registry at `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md` — next available: 8008 (BE), 3008 (FE). Registered new service in the registry.
+**Port assignment note:** After SSH, also confirmed port registry at `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md` — next available: 8008 (BE), 3008 (FE). Registered new service in the registry.
 
 ## Impact on Design Documents
 

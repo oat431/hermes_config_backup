@@ -18,7 +18,7 @@ toolchain failures), or a dated follow-up to a previous PC audit.
 
 ## Vault conventions (mirror the homelab server tree)
 
-Folder: `F:/obsidian_note/oralita_md/home-lab/audit/personal-computer/`
+Folder: `~/knowledge_base/oralita_md/home-lab/audit/personal-computer/`
 
 | File | Purpose | Shape |
 |------|---------|-------|

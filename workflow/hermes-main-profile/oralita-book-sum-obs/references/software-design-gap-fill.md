@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-21
 **Source:** SWEBOK v4 Ch 03 — Software Design (no PDF book used)
-**Target:** `F:\obsidian_note\swe-knowledge\software-engineering-note\03_Software_Design\`
+**Target:** `~/knowledge_base/swe-knowledge/software-engineering-note/03_Software_Design/`
 
 ## Overview
 

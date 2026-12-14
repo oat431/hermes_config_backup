@@ -47,7 +47,7 @@ work-careers-technology/
 Topic notes belong outside `body-of-knowledge`, for example:
 
 ```text
-F:\obsidian_note\general-knowledge\work-careers-technology
+~/knowledge_base/general-knowledge/work-careers-technology
 ```
 
 ## Strand overview template
@@ -141,7 +141,7 @@ Keep the exact claim supported by each source clear. The national curriculum is 
 For 10+ consistent files, use `execute_code` with `hermes_tools.write_file` and print each `bytes_written` value. Batch by strand or by 4–9 files. After writing:
 
 ```bash
-find "F:/obsidian_note/general-knowledge/work-careers-technology" -type f -name '*.md' | sort
+find "$HOME/knowledge_base/general-knowledge/work-careers-technology" -type f -name '*.md' | sort
 ```
 
 Run these checks:

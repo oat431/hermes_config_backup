@@ -18,9 +18,9 @@ Ask which surface the diagram will live in (dark note, light vault, print). The 
 
 Panomete reference set (**v1.2, 2026-11-23, wins over everything below**: `00_README.md` → `05_data-viz.md` §6 holds the exact diagram init + `hero` classDef; gray edges/borders, green on one node only, no status/accent fills. The role map in §4 below is legacy v1.0):
 
-- `F:\obsidian_note\oralita_md\personal\brand\panomete.tokens.css` — raw tokens
-- `F:\obsidian_note\oralita_md\personal\brand\02_visual-identity.md` — palette, type, iconography, WCAG notes
-- `F:\obsidian_note\oralita_md\personal\brand\03_style-guide.md` — chart colors, dark-slide spec
+- `~/knowledge_base/oralita_md/personal/brand/panomete.tokens.css` — raw tokens
+- `~/knowledge_base/oralita_md/personal/brand/02_visual-identity.md` — palette, type, iconography, WCAG notes
+- `~/knowledge_base/oralita_md/personal/brand/03_style-guide.md` — chart colors, dark-slide spec
 
 ## 2. Base theme
 

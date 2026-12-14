@@ -1,6 +1,6 @@
 # Clean-code audit — the user's checklist (distilled)
 
-Source: `F:\obsidian_note\swe-knowledge\computing-foundation-note\Clean Code Simplify\` — three notes: `01 Naming & Functions.md`, `02 Code Smells & Refactoring.md`, `03 Comments & Documentation.md` (overview in `Clean Code Overview.md`). When the user asks "is the code clean?" or "check against my notes", READ the notes first, then audit.
+Source: `~/knowledge_base/swe-knowledge/computing-foundation-note/Clean Code Simplify/` — three notes: `01 Naming & Functions.md`, `02 Code Smells & Refactoring.md`, `03 Comments & Documentation.md` (overview in `Clean Code Overview.md`). When the user asks "is the code clean?" or "check against my notes", READ the notes first, then audit.
 
 ## Core rules
 

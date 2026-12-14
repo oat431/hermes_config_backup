@@ -137,11 +137,11 @@ Skills created inside individual specialist profiles (not in the main library). 
 
 ```bash
 # Copy main-profile skills into Hermes
-cp -r F:/obsidian_note/hermes_config_backup/workflow/hermes-main-profile/* ~/AppData/Local/hermes/skills/
+cp -r ~/knowledge_base/hermes_config_backup/workflow/hermes-main-profile/* ~/AppData/Local/hermes/skills/
 
 # Copy profile-specific skills back into each profile
 # (for each profile <name>):
-cp -r F:/obsidian_note/hermes_config_backup/workflow/<name>/* \
+cp -r ~/knowledge_base/hermes_config_backup/workflow/<name>/* \
       ~/AppData/Local/hermes/profiles/<name>/skills/
 
 # Verify

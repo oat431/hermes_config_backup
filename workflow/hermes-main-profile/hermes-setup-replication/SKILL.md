@@ -23,8 +23,8 @@ metadata:
 
 - Windows HERMES_HOME = `%LOCALAPPDATA%\hermes` (never `~/.hermes` on Windows).
 - Windows install one-liner (PowerShell, no admin): `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` — installs uv, Python 3.11, Node.js, ripgrep, ffmpeg, and a portable Git Bash (MinGit) into `%LOCALAPPDATA%\hermes\git`.
-- Canonical runbook lives in the backup repo: `F:\obsidian_note\hermes_config_backup\Hermes-Setup-Install.md`. Update it when the reference setup changes; the skill stays the condensed procedure.
-- Backup repo (canonical handoff source): `F:\obsidian_note\hermes_config_backup` → GitHub `oat431/hermes_config_backup`. Layout: `soul-collection/` (17 souls + registry), `workflow/` = `hermes-main-profile/` + `shared-skills/` + per-profile folders. See `references/backup-repo-layout.md`.
+- Canonical runbook lives in the backup repo: `~/knowledge_base/hermes_config_backup/Hermes-Setup-Install.md`. Update it when the reference setup changes; the skill stays the condensed procedure.
+- Backup repo (canonical handoff source): `~/knowledge_base/hermes_config_backup` → GitHub `oat431/hermes_config_backup`. Layout: `soul-collection/` (17 souls + registry), `workflow/` = `hermes-main-profile/` + `shared-skills/` + per-profile folders. See `references/backup-repo-layout.md`.
 - Panomete's fleet: 17 profiles (main + 16 specialists incl. audiophile, llmops), each with SOUL.md + config.yaml (provider/model/MCP). All profiles + main use one single provider + one uniform default model (currently xiaomi `mimo-v2.6-pro`). **Don't hardcode the current model here** — the runbook's Step 2 is the live source; providers change every few months (OpenRouter → alibaba token plan → xiaomi), and a stale model name in a handoff guide is a wrong install. When the fleet migrates, update the runbook AND this section together.
 
 ## Workflow
@@ -36,11 +36,11 @@ metadata:
 
 ## Handoff Pack (run on the source machine)
 
-- **Backup repo is the pack.** `F:\obsidian_note\hermes_config_backup` (pushed to GitHub `oat431/hermes_config_backup`) is the canonical restore source — souls, skills, runbook. `oralita_md` is STALE legacy; never point a new machine there.
+- **Backup repo is the pack.** `~/knowledge_base/hermes_config_backup` (pushed to GitHub `oat431/hermes_config_backup`) is the canonical restore source — souls, skills, runbook. `oralita_md` is STALE legacy; never point a new machine there.
 - **Main skills:** copy folders from `workflow/hermes-main-profile/<skill>\` → target `%LOCALAPPDATA%\hermes\skills\<category>\<skill>\`. `hermes skills install` accepts ONLY registry IDs or URLs — folder copy is the manual install path, and the only path for manual/protected skills.
 - **Profile skills:** each profile's custom skills are backed up under `workflow/<profile-name>\`. Restore: copy `workflow/<name>/*` → `%LOCALAPPDATA%\hermes\profiles\<name>\skills\`. They are NOT in the main skills dir — forgetting them loses per-profile capabilities (devops has 6, educator 10, full-stack 11, product-owner 12, qa 6, etc.).
 - `oralita-book-sum-obs` requires its 3 related skills to work fully: `obsidian`, `bok-essential-documents`, `ocr-and-documents` (copy their whole category folders).
-- **Soul:** canonical copy = `F:\obsidian_note\hermes_config_backup\soul-collection\hermes-main-soul.md` → target `%LOCALAPPDATA%\hermes\SOUL.md` (back up the fresh default first). Profile souls live in `soul-collection\AI-SDLC\` and `soul-collection\Life Styles\` — hash-verify live `SOUL.md` vs backup when syncing (`md5` match = synced).
+- **Soul:** canonical copy = `~/knowledge_base/hermes_config_backup/soul-collection/hermes-main-soul.md` → target `%LOCALAPPDATA%\hermes\SOUL.md` (back up the fresh default first). Profile souls live in `soul-collection\AI-SDLC\` and `soul-collection\Life Styles\` — hash-verify live `SOUL.md` vs backup when syncing (`md5` match = synced).
 - **Profile config:** lean copy = `SOUL.md` + `memories/` + `config.yaml` (~28 KB). `hermes profile export` works but ships 100+ MB of caches (state.db, sessions, audio_cache, delegation logs) — prefer lean unless full fidelity is explicitly wanted. NOTE: each profile's config.yaml needs its own `mcp_servers` block (not inherited from main) and `_config_version` (missing it triggers "gateway needs setup" on load).
 - **NEVER put real API keys in the pack.** Each machine owns its own keys (target owner pastes their own). Secret-scan the pack before committing: `grep -rE 'ghp_|sk-[A-Za-z0-9]{20,}|API_KEY\s*=\s*\S' workflow/ soul-collection/`.
 

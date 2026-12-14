@@ -31,7 +31,7 @@ live under `home-lab/audit/server`; PC notes under `home-lab/audit/personal-comp
 
 ## Vault output conventions (mirror the server audits)
 
-- Folder: `F:\obsidian_note\oralita_md\home-lab\audit\personal-computer\`
+- Folder: `~/knowledge_base/oralita_md/home-lab/audit/personal-computer/`
 - English docs, table-driven, status column OK / WARN / FAIL (server style uses emoji; ASCII is safe in files)
 - Dated snapshot: `personal-computer-audit-YYYY-MM-DD.md` - System Overview table, then numbered sections (1. Hardware & Base Platform, 2. Storage & Disk Health, 3. Memory & Performance, 4. Networking, 5. Security, 6. Software & Toolchain, 7. Services, 8. Event Log Findings, 9. Findings & Recommendations), Related links at end
 - Index: `Personal-Computer-Checklist.md` with frontmatter `tags: [personal-computer, moc, checklist]`, an Audit Log table of dated notes (wikilinks), Standing Checklist of the 9 sections, Related links

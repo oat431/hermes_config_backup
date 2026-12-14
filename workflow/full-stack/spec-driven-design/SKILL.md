@@ -126,7 +126,7 @@ Grill BEFORE writing any document. The answers change everything — domain name
 - For each open decision in the PO's handoff (DEC-D01, DEC-D02, etc.), present the options and get the user's call
 - Tech stack choices: language version, framework, ORM/DB library, CSS framework
 - If the PO already made decisions (DEC-001, DEC-002, etc.), confirm them — don't re-litigate
-- **Port allocation**: Read the user's port registry (e.g., `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md`) BEFORE assigning ports. Follow the existing ranges (e.g., 8000-9000 BE, 3000-4000 FE). Pick the next available, not arbitrary ports like 8080/3000. Register the new service in the port registry after the user confirms.
+- **Port allocation**: Read the user's port registry (e.g., `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md`) BEFORE assigning ports. Follow the existing ranges (e.g., 8000-9000 BE, 3000-4000 FE). Pick the next available, not arbitrary ports like 8080/3000. Register the new service in the port registry after the user confirms.
 
 #### Round 3 — Service Architecture (Medium/Complex only)
 - What's the domain scheme? Subdomain-based or path-based?
@@ -203,7 +203,7 @@ Grill BEFORE writing any document. The answers change everything — domain name
 
 - **⚠️ `patch` TOOL ON WINDOWS — BACKSLASH PATHS REQUIRED**: The `patch` tool's `path` parameter requires Windows backslash paths (`r"F:\projects\..."`) on Windows hosts. Forward slashes (`F:/projects/...`) work for `search_files`, `terminal`, and `read_file`, but `patch` silently fails to find the file with forward slashes. Use raw string literals to avoid escaping issues. If `patch` returns "Could not find a match" when you know the string exists, check the path format first.
 
-- **⚠️ ARBITRARY PORT ASSIGNMENT**: Never assign ports like 8080, 3000, 5000 without checking the user's port registry first. Homelab users have strict port allocation schemes (e.g., 8000-9000 for backend, 3000-4000 for frontend, 7000-8000 for self-hosted). Assigning 8080 when 8008 is the next available breaks their naming convention and port map. Read the registry (commonly at `F:\obsidian_note\oralita_md\Quick Note\Home Lab App.md` or similar), pick the next available port in the correct range, and offer to register the new service in the registry after user confirms.
+- **⚠️ ARBITRARY PORT ASSIGNMENT**: Never assign ports like 8080, 3000, 5000 without checking the user's port registry first. Homelab users have strict port allocation schemes (e.g., 8000-9000 for backend, 3000-4000 for frontend, 7000-8000 for self-hosted). Assigning 8080 when 8008 is the next available breaks their naming convention and port map. Read the registry (commonly at `~/knowledge_base/oralita_md/Quick Note/Home Lab App.md` or similar), pick the next available port in the correct range, and offer to register the new service in the registry after user confirms.
 
 - **⚠️ SED REPLACEMENT MISSES TABLE-FORMATTED PORTS**: When bulk-replacing ports across design docs (e.g., `sed -i 's/:8080/:8008/g' *.md`), the pattern `:8080` only matches ports with a colon prefix. Ports in markdown tables often appear as bare numbers (e.g., `| 8080 | Go Backend |` in a port map table). After any sed-based port replacement, run `grep -rn "OLD_PORT" *.md` to catch remaining references in table cells, prose, and headers. Better yet, use the `patch` tool for targeted replacements — it handles context better and won't silently miss table-formatted values.
 

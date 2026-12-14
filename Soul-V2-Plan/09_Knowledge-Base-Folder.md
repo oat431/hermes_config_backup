@@ -2,146 +2,143 @@
 title: "Knowledge Base Folder"
 tags: [hermes, plan, v2, knowledge-base, migration, vault-layout]
 created: 2026-12-12
-status: draft
+status: in progress
 ---
 
-# 09 · Step zero: move the knowledge repos under `knowledge_base/`
+# 09 · Step zero: one root at `~/knowledge_base`
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Related:** [[08_Agent-Knowledge-Base]] (Paths, Setup runbook)
-> **Why first:** every pointer written after this move uses the new layout, so doing it before the agent knowledge base and v2 avoids rewriting pointers twice.
+> **Why first:** every pointer written after this uses the new root, so doing it before the agent knowledge base and v2 avoids rewriting pointers twice.
 
-## Target layout
+## Decision (2026-12-14)
+
+Every repo lives under **one root, `~/knowledge_base`**: the knowledge vaults, `hermes_config_backup` and `oralita_md` alike. `~` is the home folder, so the same path works on every machine:
+
+| OS | `~/knowledge_base` is |
+|---|---|
+| Windows | `C:\Users\<you>\knowledge_base` |
+| Linux / macOS | `/home/<you>/knowledge_base` · `/Users/<you>/knowledge_base` |
+
+This replaces the earlier idea of a `knowledge_base/` subfolder inside `F:\obsidian_note` with junctions at the old paths. Files end up on C: (about 150 MB with git history; C: has 156 GB free).
 
 ```text
-F:/obsidian_note/
-├── knowledge_base/                        ← VAULTS_ROOT (one root for all knowledge)
-│   ├── oralita-agent-knowledge-base/      ← AGENT_KB_ROOT (new, private)
-│   ├── swe-knowledge/
-│   ├── occupation-knowledge/
-│   ├── general-knowledge/
-│   ├── cs-knowledge/
-│   ├── ai-knowledge/
-│   └── …                                  ← every knowledge repo cloned here
-├── hermes_config_backup/                  ← config, stays at the root
-├── oralita_md/                            ← temporary notebook, stays (K4: home-lab moves into the agent KB)
-└── … personal / project folders           ← stay
+~/knowledge_base/                          ← VAULTS_ROOT
+├── oralita-agent-knowledge-base/          ← AGENT_KB_ROOT (new, private)
+├── swe-knowledge/
+├── occupation-knowledge/
+├── general-knowledge/
+├── cs-knowledge/  ai-knowledge/  document_template/  interview-preparation/
+├── hermes_config_backup/                  ← config
+├── oralita_md/                            ← temporary notebook (K4: home-lab moves into the agent KB)
+└── … personal and project folders
 ```
 
-This fits [[08_Agent-Knowledge-Base]] exactly: `VAULTS_ROOT` defaults to the parent of the agent knowledge base, which is now `knowledge_base/`. A new machine needs `mkdir knowledge_base`, then clones into it. The Setup runbook's step 1 becomes "your vaults folder = `<root>/knowledge_base`".
+This fits [[08_Agent-Knowledge-Base]]: `VAULTS_ROOT` is the parent of the agent knowledge base, which is `~/knowledge_base`.
 
-**Rule that follows:** the agent knowledge base only points **inside** `knowledge_base/`. Anything it needs from outside (e.g. home-lab notes in `oralita_md`) moves in first.
+## How to write the path
 
-## Before the move: remove `swe-knowledge/career-path/`
+Notes, souls and skills say `~/knowledge_base/<repo>/…` with forward slashes. Some tools need a different spelling:
 
-The career paths already live in `occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/` (copied 2026-12-03: 1,053 notes → 1,055; the old `00_Career_Path_Overview.md` became `00_overview` / `00_guide` / `00_path`). The removal is already planned in **`occupation-knowledge/MIGRATION_PLAN.md`**, Phases 2b and 3. That file stays the authoritative checklist; this section only fixes the **order** and the **v2 view**.
-
-**Order:** finish the career-path removal **before** the `knowledge_base/` move. `swe-knowledge` shrinks from 1,865 to about 810 notes, and nothing has to be junctioned or rewritten twice.
-
-**What still points at `swe-knowledge/career-path` (scan of 2026-12-13):**
-
-| Where | Count | Covered by |
+| Where the path is used | Write | Why |
 |---|---|---|
-| `swe-knowledge` notes outside `career-path` | 8 links in 5 notes | MIGRATION_PLAN Phase 3 (listed in its `HANDOFF.md`) |
-| Other vaults | `interview-preparation` 6 files, `oralita_md` 5, `occupation-knowledge` 3 | Not in MIGRATION_PLAN yet: add to Phase 3 |
-| `hermes_config_backup` | 33 full paths + ~80 relative `career-path\` rows under a `swe-knowledge` heading (v1 souls, skills) | MIGRATION_PLAN Phase 2b |
-| Live Hermes | 9 `SOUL.md`, 25 skill files | MIGRATION_PLAN Phase 2b (SOUL files only after you approve the diff) |
-| v2 plan docs | updated 2026-12-13 to the new location | Done |
+| Notes, souls, skills (prose, tables, backticks) | `~/knowledge_base/swe-knowledge/…` | Hermes' file tools expand `~` (`tools/file_tools.py`, `file_operations_search.py`) |
+| bash, **unquoted** | `~/knowledge_base/…` | bash expands `~` |
+| bash, **quoted** (paths with spaces) | `"$HOME/knowledge_base/…"` | bash does **not** expand `~` inside quotes |
+| Python code | `os.path.expanduser("~/knowledge_base/…")` | `open()` and `os.walk()` don't expand `~` |
+| PowerShell | `~\knowledge_base\…` or `$HOME\knowledge_base\…` | Both work |
+| cmd.exe | `%USERPROFILE%\knowledge_base\…` | cmd doesn't know `~` |
+| YAML frontmatter, JSON for the MCP filesystem server | `~/knowledge_base/…` | Stored as text; the MCP filesystem server expands `~` |
 
-**v1 decision (C1, open).** Nobody depends on these vaults seriously yet, so v1 pointers may simply break. Two ways:
+## Status
 
-| Option | Effect | Cost |
+| Phase | What | State |
 |---|---|---|
-| A. Delete, accept breakage | v1 souls and skills that read the career path get "not found" and answer from general knowledge | None now; v1 is being replaced anyway |
-| B. Delete, then a junction `swe-knowledge/career-path` → the new `software_engineer/` folder | Old paths keep resolving (same folder layout; only the overview file is renamed) | One command; remove it with the other junctions. Must be re-pointed if `occupation-knowledge` itself moves into `knowledge_base/` |
+| 1. Interim junction | `C:\Users\Admin\knowledge_base` → `F:\obsidian_note`, so the new path works before anything moves | ✅ 2026-12-14 |
+| 2. Rewrite repo paths | 175 notes (317 paths) and 15 Python scripts across 11 folders: `F:\obsidian_note\…` → `~/knowledge_base/…` | ✅ 2026-12-14 |
+| 3. Live Hermes + backup souls | 16 live `SOUL.md`, 19 `config.yaml` (MCP filesystem root), memories, live skills, and the 16 `soul-collection/*-soul.md` copies | ⬜ Needs your OK on the diff (CLAUDE.md rule) |
+| 4. Fresh clone onto C: | Replace the junction with real clones (steps below) | ⬜ Panomete, after phase 3 |
 
-Proposal: **A** for `hermes_config_backup` (rewrite its paths in Phase 2b, since v2 is written fresh anyway) and **B** only if a v1 profile you use daily (e.g. `devops`) starts failing.
+Until phase 4, both paths reach the same files: `F:\obsidian_note\swe-knowledge` and `~/knowledge_base/swe-knowledge` are one folder.
 
-## Which folders move (M1, your call)
+### Interim junction caveats
 
-| Folder | Git repo | Notes | Proposal |
+- **Search from `C:\Users\Admin` sees the vaults** through the junction. Everything / `everyfile` may list each note twice (F: and C:) until phase 4.
+- **Backups of the home folder may follow the junction** and copy every vault. Check any OneDrive or backup job that covers `C:\Users\Admin`.
+- **Keep opening the vaults in Obsidian from `F:\obsidian_note`** until phase 4.
+
+## Before the fresh clone: what would be lost
+
+A delete-and-clone keeps only what is on GitHub. Checked 2026-12-14:
+
+| Folder | Git | Files | Do before phase 4 |
 |---|---|---|---|
-| `swe-knowledge` | ✅ | 1,865 (≈810 after the career-path removal) | Move |
-| `occupation-knowledge` | ✅ | 1,170 | Move (already holds the career paths) |
-| `general-knowledge` | ✅ | 797 | Move |
-| `cs-knowledge` | ✅ | 124 | Move |
-| `ai-knowledge` | ✅ | 34 | Move |
-| `document_template` | ✅ | 447 | Move? Templates are reference knowledge, and the roles vault lives here |
-| `interview-preparation` | ✅ | 98 | Move? Learning material, but also personal prep |
-| `psychology_book` | — | 12 | Move? Not a git repo yet |
-| `sre-knowledge` | — | 2 | Move, or merge into `swe-knowledge` |
-| `algorithmic-foundations` | — | 0 | Move or delete (empty) |
-| `hermes_config_backup` | ✅ | — | **Stay** (config, not knowledge) |
-| `oralita_md` | ✅ | 395 | **Stay** (temporary notebook) |
-| `bg3_adventure_memo`, `oralita_health`, `oralita_plan_overview`, `Sahachan_Document`, `panomete-tech`, `panomete_platform` | mixed | — | **Stay** (personal or project) |
+| `Sahachan_Document` | — | 50 | Make a repo, or copy by hand |
+| `panomete_platform` | — | 28 | Make a repo, or copy by hand |
+| `psychology_book` | — | 17 | Make a repo, or copy by hand |
+| `oralita_health` | — | 8 | Make a repo (private), or copy by hand |
+| `oralita_plan_overview` | — | 6 | Make a repo, or copy by hand |
+| `panomete-tech` | — | 6 | Make a repo, or copy by hand |
+| `sre-knowledge` | — | 2 | Copy, or merge into `swe-knowledge` |
+| `algorithmic-foundations` | — | 0 | Delete (empty) |
+| Every git repo | ✅ | — | `git status` clean and nothing ahead of `origin` |
 
-## Impact (scan of 2026-12-12)
+**Git-ignored files are not on GitHub either.** Copy these by hand:
 
-Hardcoded `F:\obsidian_note\…` paths that would break:
-
-| Where | Count | Affected by the move? |
+| Repo | Ignored on purpose | Files |
 |---|---|---|
-| `hermes_config_backup` (souls, skills, docs) | 282 occurrences | Partly: `swe-knowledge` 101, `general-knowledge` 44, `document_template` 24, `interview-preparation` 7, `occupation-knowledge` 5, `cs-knowledge` 1 (≈180 if all move). `oralita_md` 63 and `hermes_config_backup` 18 stay valid |
-| Live Hermes souls (`SOUL.md`) | 16 files, ~76 occurrences | Yes, where they point at moved vaults |
-| Live Hermes skills | main 24 files / 43 · profiles 295 files / 474 | Yes. Profiles hold copies, so the same reference repeats |
-| Hermes memories | 30 files mention the vault root | Possibly (old paths in remembered facts) |
-| Hermes `config.yaml` (MCP roots) | 22 × `F:\obsidian_note` | **No**: the root is unchanged, and `knowledge_base/` sits inside it |
-| Global `CLAUDE.md` | 1 (vault conventions apply under `F:\obsidian_note\`) | **No** |
-| Obsidian vault list | one entry per vault | Yes: reopen each moved vault from its new path |
+| `occupation-knowledge` | `HANDOFF.md`, `MIGRATION_PLAN.md`, `.migration/` (local-only migration notes and scripts) | 3 + scripts |
+| `oralita_md` | `writing/01_audit/`, `writing/review/`, `writing/short_story/`, one image in `.trash/` | 12 |
+| 10 repos | `.obsidian/` (workspace, plugins, Obsidian Git settings) | Per vault: copy `.obsidian/` over, or set the plugins up again |
 
-## Approach: move + junction, then fix at leisure
+To list them for any repo: `git -C <repo> ls-files --others --ignored --exclude-standard`.
 
-Rewriting ~600 references before anything works again is the risky way. Instead:
+Also outside the vaults:
+- **Claude Code project memory** is keyed by folder path (`C:\Users\Admin\.claude\projects\F--obsidian-note-hermes-config-backup\memory\`). Sessions opened from the new path start with an empty memory: copy that `memory\` folder to the new project's folder.
+- **Obsidian's vault list** points at the F: paths. Reopen each vault from its new path.
 
-1. **Move** each repo into `knowledge_base/`.
-2. **Leave a directory junction** at the old path pointing to the new one. Every old reference (v1 souls, skills, memories) keeps working on day one.
-3. **Write all new things against the new layout** (agent knowledge base, v2 souls and skills).
-4. **Fix old references gradually.** The `hermes_config_backup` copy first (it's the source of truth), then re-sync live skills. v1 `SOUL.md` files need your OK to edit; they can simply ride on the junctions until v1 is retired.
-5. **Remove the junctions** when a scan finds zero old paths, or when v1 is retired.
+## Phase 4 steps (fresh clone)
 
-> A junction is Windows' folder link (`mklink /J`). Git, Obsidian and Hermes see a normal folder. On Linux the same idea is a symlink.
-
-### Junction caveats
-
-- **Search tools see everything twice** (Everything / `everyfile`, recursive grep from the root): once under the old path, once under `knowledge_base/`. Expect duplicate hits until the junctions are removed.
-- **Backups may follow junctions** and copy a repo twice. Check any rclone / OneDrive job that covers `F:\obsidian_note`.
-- **Open each vault from its new path** in Obsidian, not through the junction, so plugin state (Obsidian Git) belongs to the real folder.
-
-## Steps
-
-0. **Finish the career-path removal** (section above, MIGRATION_PLAN Phases 2b–3).
-1. **Decide M1** (table above).
-2. **Clean state:** in every repo that moves, commit and push, then confirm `git status` is clean.
-3. **Close** Obsidian and stop the Hermes gateway (open files block a move on Windows).
-4. **Move and link.** For each repo, in PowerShell:
+1. **Close** Obsidian and stop the Hermes gateway.
+2. **Check** every repo: `git status` clean, `git log @{u}..` empty. Copy or commit the non-git folders (table above).
+3. **Remove the interim junction**, which deletes only the link, never `F:\obsidian_note`:
 
    ```powershell
-   New-Item -ItemType Directory -Path F:\obsidian_note\knowledge_base -Force
-   Move-Item F:\obsidian_note\swe-knowledge F:\obsidian_note\knowledge_base\swe-knowledge
-   New-Item -ItemType Junction -Path F:\obsidian_note\swe-knowledge -Target F:\obsidian_note\knowledge_base\swe-knowledge
+   cmd /c rmdir C:\Users\Admin\knowledge_base
    ```
 
-   The first line creates `knowledge_base/` once. The second moves the repo. The third leaves a junction at the old path so old references still resolve.
-5. **Verify** each moved repo: `git -C F:\obsidian_note\knowledge_base\<repo> status` is clean and `remote -v` is unchanged.
-6. **Reopen** each moved vault in Obsidian from `knowledge_base\<repo>`.
-7. **Smoke test:** start the gateway; in a v1 profile, ask something that reads a moved vault (e.g. a v1 soul's `swe-knowledge` BOK table). It should work through the junction.
-8. **Fix references in `hermes_config_backup`** (source of truth), commit, then re-sync live skills as in `Hermes-Setup-Install.md`.
-9. **Remove junctions** later, per repo, once the old-path scan for that repo is zero:
+   ⚠️ Never `Remove-Item -Recurse` or `rmdir /s` on a junction: Windows PowerShell 5.1 can follow it and delete the real files.
+4. **Clone** every repo:
 
    ```powershell
-   cmd /c rmdir F:\obsidian_note\swe-knowledge
+   New-Item -ItemType Directory -Path ~\knowledge_base
+   Set-Location ~\knowledge_base
+   git clone https://github.com/oat431/swe-knowledge.git
    ```
 
-   `rmdir` **without `/s`** removes only the junction, never the target. ⚠️ Don't use `Remove-Item -Recurse` or `rmdir /s` on a junction: Windows PowerShell 5.1 can follow it and delete the real repo's contents.
+   Repeat `git clone` for each repo. Then copy the non-git folders in.
+5. **Rename, don't delete,** the old folder: `Rename-Item F:\obsidian_note obsidian_note_old`. Any path still pointing at F: now fails loudly instead of silently reading old files.
+6. **Reopen** each vault in Obsidian from `~\knowledge_base\<repo>`. Check Obsidian Git's settings in each.
+7. **Smoke test:** start the gateway and ask a v1 profile something that reads a vault (e.g. a soul's `swe-knowledge` BOK table).
+8. **Delete `F:\obsidian_note_old`** after a week without problems.
 
 ### Rollback
 
-Remove the junction, then move the folder back. Git history and remotes are untouched by either step.
+Before step 5: remove the new folder and recreate the junction (`New-Item -ItemType Junction -Path C:\Users\Admin\knowledge_base -Target F:\obsidian_note`). After step 5: rename `obsidian_note_old` back first.
+
+## Done: `swe-knowledge/career-path/` and `general-knowledge/career/` removed (2026-12-14)
+
+The career paths live in `occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/`, the eight career profiles under their lineages. `occupation-knowledge/MIGRATION_PLAN.md` (Phases 2b and 3) stays the authoritative checklist.
+
+- Each old folder holds only a `README.md` that maps old → new.
+- 11 inbound links in `swe-knowledge` and 17 references in `interview-preparation` and `oralita_md` now point into `occupation-knowledge`. The link check found no new broken links.
+- Still open: `oralita_md/personal/work/` (Phase 3), and the v1 Hermes references (Phase 2b, option A below).
 
 ## Decisions
 
 | # | Question | Status |
 |---|---|---|
-| M1 | Which folders move (table above) | Open |
-| M2 | Keep junctions until v1 is retired, or fix every reference now | Proposal: keep junctions; fix `hermes_config_backup` first |
+| M1 | Which folders go under the root | ✅ All of them (2026-12-14) |
+| M2 | Junctions at the old paths, or rewrite now | ✅ Rewrite now; one interim junction for the root only |
 | M3 | Folder name `knowledge_base` (underscore) | ✅ Your choice; repos inside keep their own names |
-| C1 | Career-path removal: accept v1 breakage (A) or junction to the new folder (B) | Proposal: A, B only if a daily v1 profile fails |
+| M4 | Where the root lives | ✅ `~/knowledge_base` on C:, by fresh clone |
+| C1 | Career-path removal: accept v1 breakage (A) or junction to the new folder (B) | ✅ A: removed; v1 references get rewritten in phase 3 |

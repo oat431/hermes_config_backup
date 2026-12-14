@@ -10,13 +10,13 @@ backslash and forward-slash references.
 
 Defaults:
     soul-dir   = current directory
-    vault-root = F:/obsidian_note/swe-knowledge
+    vault-root = ~/knowledge_base/swe-knowledge
 """
 import os
 import re
 import sys
 
-DEFAULT_VAULT = "F:/obsidian_note/swe-knowledge"
+DEFAULT_VAULT = os.path.expanduser("~/knowledge_base/swe-knowledge")
 
 
 def extract_refs(text: str):

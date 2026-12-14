@@ -13,7 +13,7 @@ metadata:
 
 # Occupation Vault Authoring
 
-Fill and extend `F:\obsidian_note\occupation-knowledge\` — a career knowledge vault organized by the 13 lineages of work. Every occupation lives under exactly one lineage with three core notes (overview / guide / path) plus a source register. The vault's own README and HANDOFF define the layout and migration state; this skill is the procedure and the pitfalls for adding content without breaking its conventions.
+Fill and extend `~/knowledge_base/occupation-knowledge/` — a career knowledge vault organized by the 13 lineages of work. Every occupation lives under exactly one lineage with three core notes (overview / guide / path) plus a source register. The vault's own README and HANDOFF define the layout and migration state; this skill is the procedure and the pitfalls for adding content without breaking its conventions.
 
 ## When to Use
 

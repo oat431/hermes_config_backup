@@ -1,7 +1,7 @@
 # Quality and Test Engineering: Specialist Path Worked Example
 
 **Built:** 2026-08-05  
-**Location:** `F:\obsidian_note\swe-knowledge\career-path\10_Quality_and_Test_Engineering\`  
+**Location:** `~/knowledge_base/swe-knowledge/career-path/10_Quality_and_Test_Engineering/`  
 **Stats:** 44 files, 483 KB, 35 Mermaid diagrams, 0 em-dashes
 
 ## Overview

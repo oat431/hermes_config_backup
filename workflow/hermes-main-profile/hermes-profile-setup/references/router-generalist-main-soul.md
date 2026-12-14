@@ -2,7 +2,7 @@
 
 Session detail from re-purposing the main Hermes SOUL (OraMesLita) into a
 routing-generalist after building the specialist fleet (AI-SDLC ×5 + Life Styles
-×4). Root: `F:\obsidian_note\oralita_md\soul-collection\`.
+×4). Root: `~/knowledge_base/oralita_md/soul-collection/`.
 
 ## When this pattern applies
 

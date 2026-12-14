@@ -383,7 +383,7 @@ If the user says "use grill-me" (or asks an open-ended "what should I add / what
 - **Facts first:** scan the vault yourself (file counts, existing audits, link checker) so no question asks for something you could look up.
 - **Round 1:** ask every decision whose prerequisites are settled — typically audience/purpose, domain scope (use `multi_select` with up to 4 cluster choices, then drill into topics per selected cluster next round), language, depth, placement. One `clarify` call, max 5 questions, recommended option FIRST so the UI marks it '(Recommended)'.
 - **Round 2:** ask only what depends on Round 1's answers (sequencing, book pipeline, root naming/structure, BOK integration). Repeat until the frontier is empty.
-- **Synthesize:** present a locked-decisions table + open items; if the user asked for a written proposal, save it (general-knowledge vault convention: `F:/obsidian_note/general-knowledge/Audit/more-topic-proposal-YYYYMMDD.md`).
+- **Synthesize:** present a locked-decisions table + open items; if the user asked for a written proposal, save it (general-knowledge vault convention: `~/knowledge_base/general-knowledge/Audit/more-topic-proposal-YYYYMMDD.md`).
 
 ### Phase 2: Research the Domain
 
@@ -1158,7 +1158,7 @@ Use `search_files(pattern='keyword', target='content')` to find mentions of BOK-
 **If the vault is on a non-C: drive (e.g., F:\) and `search_files` returns "IO error... path specified"**, fall back to `grep` via `terminal`. This happens consistently on F:\ drives; don't retry `search_files` with different path formats — switch to `grep` immediately:
 
 ```bash
-cd "F:/obsidian_note/swe-knowledge/vault-folder" && \
+cd "$HOME/knowledge_base/swe-knowledge/vault-folder" && \
 grep -l -i -E "keyword1|keyword2|keyword3" 01_Chapter_Folder/*.md
 ```
 
@@ -1167,7 +1167,7 @@ Use MSYS forward-slash paths (not `F:\`) — `cd "F:/path"` works in the git-bas
 **Batch keyword checks**: When checking coverage across multiple chapters, batch all grep checks into one `terminal` call with `echo` separators. This avoids 5+ round-trips:
 
 ```bash
-cd "F:/obsidian_note/swe-knowledge/vault" && \
+cd "$HOME/knowledge_base/swe-knowledge/vault" && \
 echo "=== Ch01 formal methods ===" && grep -l -i -E "formal|theorem" 01_Folder/*.md && \
 echo "=== Ch02 ADLs ===" && grep -l -i -E "ADL|ArchiMate" 02_Folder/*.md && \
 echo "=== Ch03 DSLs ===" && grep -l -i -E "DSL|aspect" 03_Folder/*.md

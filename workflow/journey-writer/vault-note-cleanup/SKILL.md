@@ -294,7 +294,7 @@ region overwrite silently. Tell any prose agent the fenced blocks are off-limits
 
 ## Handoffs
 
-Long jobs get a handoff pack in `F:\obsidian_note\.backups\<job>-<date>\`: `handoff.md`, `inventory.md`
+Long jobs get a handoff pack in `~/knowledge_base/.backups/<job>-<date>/`: `handoff.md`, `inventory.md`
 (every line, OLD vs NEW, tagged AUTO/REVIEW), `plan_auto.json`, `plan_review.json`, `scan_raw.json`,
 plus before/after snapshots of the folder. Write one when stopping mid-job so the next session can
 continue without re-scanning, and read it before re-deriving anything.

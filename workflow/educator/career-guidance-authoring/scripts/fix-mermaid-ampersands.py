@@ -9,11 +9,11 @@ Only operates inside ```mermaid ... ``` blocks.
 Usage:
   python3 fix-mermaid-ampersands.py <root_directory>
 
-  Defaults to F:\obsidian_note\general-knowledge\career\ if no arg given.
+  Defaults to ~/knowledge_base/general-knowledge/career/ if no arg given.
 """
 import os, re, sys
 
-root = sys.argv[1] if len(sys.argv) > 1 else r'F:\obsidian_note\general-knowledge\career'
+root = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(r'~\knowledge_base\general-knowledge\career')
 count = 0
 
 for dirpath, dirs, files in os.walk(root):

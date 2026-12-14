@@ -6,7 +6,7 @@ ignoring path, heading (#...), and alias (|...). Handles the escaped-pipe
 markdown-table form [[note\\|alias]] and skips embeds ![[...]].
 
 Usage:
-    python broken_links.py "F:/obsidian_note/general-knowledge" [--collisions]
+    python broken_links.py ~/knowledge_base/general-knowledge [--collisions]
 
 Output:
     - broken-link count by top-level folder

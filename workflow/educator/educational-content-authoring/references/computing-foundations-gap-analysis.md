@@ -134,7 +134,7 @@ Notes were created as each subagent returned, not waiting for all to complete.
 
 When `execute_code`'s `read_file` returned empty content for the AI-SE file (possibly due to file encoding or size), falling back to `terminal cp` worked:
 ```bash
-cp "C:\Users\Admin\AI-SE-Intersection.md" "F:\obsidian_note\...\09_AI_SE_Intersection.md"
+cp "C:\Users\Admin\AI-SE-Intersection.md" "$HOME/knowledge_base/.../09_AI_SE_Intersection.md"
 ```
 
 ### Overview Update Pattern

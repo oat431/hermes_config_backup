@@ -164,7 +164,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 1. Create the private repo `oralita-agent-knowledge-base` with `00_index.md`, `01_glossary.md`, `README.md`, `_common/facts/paths.md` and `_common/guides/rules/` + `styles/` (house rules and styles, which already exist scattered across v1 souls and `CLAUDE.md`).
 2. Create `it-support/` first (the pilot soul in [[06_Example-IT-Support]]): `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
-3. Add the link-check script before the `knowledge_base/` move.
+3. Add the link-check script before the fresh clone into `~/knowledge_base` (doc 09, phase 4).
 4. Write cards only where the pilot visibly struggles.
 5. Other agent folders follow the v2 rollout order in [[05_Rollout-and-Validation]]; each starts as just a `00_map.md`.
 
@@ -177,7 +177,7 @@ Pointers must survive a move to Linux, and someone who clones the repo should no
 - **`VAULTS_ROOT` defaults to the parent folder of the knowledge base.** Clone it beside your other vaults and every pointer resolves with no edits:
 
   ```text
-  <anywhere>/obsidian_note/knowledge_base/   ← VAULTS_ROOT (parent of the KB; see doc 09)
+  ~/knowledge_base/                          ← VAULTS_ROOT (parent of the KB; see doc 09)
   ├── oralita-agent-knowledge-base/          ← AGENT_KB_ROOT
   ├── swe-knowledge/
   └── occupation-knowledge/
@@ -234,7 +234,7 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 
 ### Steps
 
-1. **Create your knowledge folder** (e.g. `F:/obsidian_note/knowledge_base` or `~/obsidian_note/knowledge_base`). This becomes `VAULTS_ROOT`.
+1. **Create your knowledge folder.** The default is `~/knowledge_base` (Windows: `C:\Users\<you>\knowledge_base`). This becomes `VAULTS_ROOT`.
 2. **Clone the knowledge base into it:**
 
    ```bash
@@ -262,13 +262,13 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 ### Updating
 
 - `git pull` in the knowledge base, then re-run the link check.
-- After a learning vault is restructured (e.g. the `career-path` removal or the `knowledge_base/` move), the link check lists every pointer to fix.
+- After a learning vault is restructured (e.g. the `career-path` removal or the move to `~/knowledge_base`), the link check lists every pointer to fix.
 
 ## Decisions (2026-12-12)
 
 | # | Decision | Status |
 |---|---|---|
-| K1 | Repo name **`oralita-agent-knowledge-base`**, at `VAULTS_ROOT/oralita-agent-knowledge-base`, where `VAULTS_ROOT` = `obsidian_note/knowledge_base/` (beside the other knowledge repos; [[09_Knowledge-Base-Folder]]) | ✅ Decided |
+| K1 | Repo name **`oralita-agent-knowledge-base`**, at `VAULTS_ROOT/oralita-agent-knowledge-base`, where `VAULTS_ROOT` = `~/knowledge_base` (beside the other knowledge repos; [[09_Knowledge-Base-Folder]]) | ✅ Decided |
 | K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the knowledge base's parent folder, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
 | K3 | `_common/guides/rules/` **replaces** the per-soul "Working with Panomete" sections; each soul keeps a 3–5 line hard-rules summary + "read the rules first" | ✅ Decided |
 | K4 | `it-support/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared it-support works for anyone's server | ✅ Decided; migration pending |

@@ -6,7 +6,7 @@ description: Convert study notes into spoken interview answer cards.
 # Interview Answer Cards
 
 Convert the user's structured question lists / study notes (typically under
-`F:\obsidian_note\interview-preparation\<company>\`) into drill-ready **answer cards**:
+`~/knowledge_base/interview-preparation/<company>/`) into drill-ready **answer cards**:
 short spoken-style answers sized for verbal rehearsal, placed in a sibling `note/` folder
 inside the vault.
 

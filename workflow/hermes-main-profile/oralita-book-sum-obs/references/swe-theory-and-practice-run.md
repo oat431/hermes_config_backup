@@ -3,7 +3,7 @@
 **Date:** 2026-07-18
 **Book:** *Software Engineering: Theory and Practice* by Shari Lawrence Pfleeger & Joanne Atlee, 4th Edition
 **PDF:** `F:\books\Engineering_Foundation\SWE_Theory_and_Practice.pdf` (4.3 MB, 783 pages)
-**Target:** `F:\obsidian_note\swe-knowledge\engineering-foundation-note\`
+**Target:** `~/knowledge_base/swe-knowledge/engineering-foundation-note/`
 **Combined with:** Engineering Fundamentals by Moaveni (physics/math, files 01-09)
 
 ## Outcome
@@ -44,7 +44,7 @@ The overview file uses a two-part structure:
 
 ## Lessons Learned
 
-1. **Sub-agent directory routing** — The Ch14 sub-agent wrote to `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\19_Future_of_Software_Engineering.md` instead of the target directory. **Fix:** Check file locations after every batch, especially for files dispatched late or standalone. Move with `mcp_filesystem_move_file` if misplaced.
+1. **Sub-agent directory routing** — The Ch14 sub-agent wrote to `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/19_Future_of_Software_Engineering.md` instead of the target directory. **Fix:** Check file locations after every batch, especially for files dispatched late or standalone. Move with `mcp_filesystem_move_file` if misplaced.
 
 2. **4 files missing wikilinks** — Sub-agents for Ch4, Ch5, Ch10-11, Ch12-13 produced files with zero `[[wikilinks]]`. **Fix:** After batch completion, run `grep -c "\[\[" file` for each file. For files with 0 links, append a `## Related` section with appropriate wikilinks using the `append` approach (open file with `a` mode and write).
 

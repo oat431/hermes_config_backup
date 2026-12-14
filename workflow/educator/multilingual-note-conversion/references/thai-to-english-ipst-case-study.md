@@ -4,7 +4,7 @@ Worked example from a session that converted 7 Chemistry notes (topics 01–07) 
 
 ## Source / target context
 
-- **Source vault:** `F:/obsidian_note/general-knowledge/Science/Advance/Chemistry/`
+- **Source vault:** `~/knowledge_base/general-knowledge/Science/Advance/Chemistry/`
 - **Target style file:** `01_Measurement_and_Scientific_Method.md` in the adjacent Physics folder.
 - **Source format:** Thai prose narrative with English in tables/code/formulas, plus Thai on title lines (e.g. `# Atomic Structure — โครงสร้างอะตอม`).
 - **Target format:** English prose narrative; Thai kept in `(...)` parens for technical terms; same line counts as originals (179/186/230/202/233/266/324 for the 7 files).

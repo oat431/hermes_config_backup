@@ -5,7 +5,7 @@
 - **Author:** Karl Wiegers
 - **Pages:** 673
 - **Size:** 22 MB
-- **Target:** `F:\obsidian_note\swe-knowledge\software-engineering-note\01_Software_Requirements\`
+- **Target:** `~/knowledge_base/swe-knowledge/software-engineering-note/01_Software_Requirements/`
 
 ## Structure
 5 Parts, 32 Chapters → mapped to 11 summary files + 1 overview

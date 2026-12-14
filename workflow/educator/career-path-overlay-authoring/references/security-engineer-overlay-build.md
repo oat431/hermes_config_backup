@@ -4,7 +4,7 @@
 
 Role path:
 
-`F:\obsidian_note\swe-knowledge\career-path\08_Security_Engineer\`
+`~/knowledge_base/swe-knowledge/career-path/08_Security_Engineer/`
 
 The completed manifest used seven capability areas. Each area contained `00_overview.md` plus six numbered topic notes: 50 Markdown files total including the role overview.
 
@@ -90,7 +90,7 @@ The completed path was checked with programmatic filesystem scans:
 When the user explicitly requests a commit:
 
 ```bash
-cd 'F:/obsidian_note/swe-knowledge'
+cd "$HOME/knowledge_base/swe-knowledge"
 git add -- 'career-path/08_Security_Engineer'
 git commit -m 'Complete 08_Security_Engineer career path'
 git show --stat --oneline --summary HEAD

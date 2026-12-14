@@ -1,11 +1,11 @@
 # SWEBOK v4 Gap Analysis — Chapters 01-05 (2026-07-21)
 
-> Session reference for the gap analysis performed against the `software-engineering-note` vault on `F:\obsidian_note\swe-knowledge\`. Future sessions can use this to prioritize gap-filling work without re-running the analysis.
+> Session reference for the gap analysis performed against the `software-engineering-note` vault on `~/knowledge_base/swe-knowledge/`. Future sessions can use this to prioritize gap-filling work without re-running the analysis.
 
 ## Vault Locations
 
-- **SWEBOK reference files:** `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\01_Software_Requirements.md` … `05_Software_Testing.md`
-- **Vault note folders:** `F:\obsidian_note\swe-knowledge\software-engineering-note\01_Software_Requirements\` … `05_Software_Testing\`
+- **SWEBOK reference files:** `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/01_Software_Requirements.md` … `05_Software_Testing.md`
+- **Vault note folders:** `~/knowledge_base/swe-knowledge/software-engineering-note/01_Software_Requirements/` … `05_Software_Testing\`
 - **Full report saved to:** `C:\Users\Admin\swebok_gap_analysis_ch01_05.md`
 
 ## Coverage Summary

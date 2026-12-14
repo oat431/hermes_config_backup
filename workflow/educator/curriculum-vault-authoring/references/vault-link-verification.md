@@ -18,7 +18,7 @@ sibling roots and `body-of-knowledge/`).
 import os, re, glob
 from collections import defaultdict
 
-BASE = r"F:/obsidian_note/general-knowledge"   # vault root
+BASE = os.path.expanduser("~/knowledge_base/general-knowledge")   # vault root
 SCAN_ROOTS = [os.path.join(BASE, "English Curriculum"),
               os.path.join(BASE, "body-of-knowledge", "English", "English - Overview.md")]
 

@@ -287,11 +287,11 @@ No port mapping needed between containers. Port mapping (127.0.0.1:5432:5432) is
 ## Documentation Convention
 
 The user documents all homelab setup steps in individual Obsidian files:
-- Directory: `F:\obsidian_note\oralita_md\home-lab-installation\`
+- Directory: `~/knowledge_base/oralita_md/home-lab-installation/`
 - Naming: `NN-Step-Title.md` (e.g., `01-SSH-Key-Setup.md`, `08.1-Add-Subdomain.md`)
 - Index file: `home-lab-installation.md` with `[[wikilinks]]`
 - Each file: command + flag breakdown + "why" explanation
-- Audit files: `F:\obsidian_note\oralita_md\home-lab-audit\`
+- Audit files: `~/knowledge_base/oralita_md/home-lab-audit/`
 
 ## Reference Files
 

@@ -99,7 +99,7 @@ $$\begin{aligned}
 When files have `\\frac`, `\\sqrt`, etc. (double backslash), fix with:
 
 ```bash
-cd "F:/obsidian_note/general-knowledge/Mathematics"
+cd "$HOME/knowledge_base/general-knowledge/Mathematics"
 for f in *.md; do
   sed -i 's/\\\\frac/\\frac/g; s/\\\\times/\\times/g; s/\\\\div/\\div/g; 
            s/\\\\text/\\text/g; s/\\\\sqrt/\\sqrt/g; s/\\\\boxed/\\boxed/g;

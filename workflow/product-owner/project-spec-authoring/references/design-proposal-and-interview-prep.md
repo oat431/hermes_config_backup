@@ -33,7 +33,7 @@ Place **before the Features section**:
 
 ## 3. Cross-profile handoff note (to another Hermes persona profile)
 
-When handing work to a DIFFERENT profile (e.g. a coach-career profile created for interview prep, in a separate vault like `F:\obsidian_note\interview-preparation\7_solution`):
+When handing work to a DIFFERENT profile (e.g. a coach-career profile created for interview prep, in a separate vault like `~/knowledge_base/interview-preparation/7_solution`):
 
 - **Self-contained, like a cron prompt** — the receiving profile has zero conversation context. No "as we discussed".
 - **Absolute paths everywhere** (repo, spec packages, prep vault).

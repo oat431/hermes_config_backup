@@ -12,7 +12,7 @@ IMPORTANT: the "missing" list is a HYPOTHESIS, not a finding. Confirm each
 candidate against the real folder contents (taxonomy drift produces false gaps).
 
 Usage:
-  python traceability_audit.py --root "F:/obsidian_note/general-knowledge" \
+  python traceability_audit.py --root ~/knowledge_base/general-knowledge \
                                --baseline "body-of-knowledge"
 """
 

@@ -34,7 +34,7 @@ Multi-language, **source-verified** "wish snippets" for copy-paste messages — 
 
 ## Vault Layout
 
-- Location: `F:\obsidian_note\oralita_md\wishes\`
+- Location: `~/knowledge_base/oralita_md/wishes/`
 - `00_overview.md` — taxonomy (10 wish types), two-kinds-of-wishing, delivery mechanisms, **roadmap checkboxes** (tick when a topic file ships)
 - `NN-Topic-Wishes.md` — e.g. `01-Luck-Wishes`, `02-Love-Wishes`, `03-Health-Wishes`; shipped: 00–11 complete (ten type files + Format Library, 2026-11-05)
 - Wikilinks hyphenated, never spaces: `[[01-Luck-Wishes]]`

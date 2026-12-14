@@ -1,6 +1,6 @@
 # English Skill Vault — Structure Reference
 
-**Path:** `F:\obsidian_note\general-knowledge\English Skill`
+**Path:** `~/knowledge_base/general-knowledge/English Skill`
 **Audience:** Thai speakers learning English (adults who rarely speak English)
 **Goal:** Grammar foundation + TOEFL/IELTS preparation
 

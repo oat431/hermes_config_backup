@@ -5,7 +5,7 @@
 - **Source:** `sqa-Reviews_and_Infrastructure.txt` (7,156 lines, 384 KB) — pre-extracted OCR text from Galin's SQA textbook
 - **Chapters:** 8 (Reviews) + 14 (Procedures) + 15–19 (Infrastructure — from cross-references only)
 - **Output:** `03_Reviews_and_Infrastructure.md` (588 lines, 27 KB) in `12_Software_Quality/`
-- **Target vault:** `F:\obsidian_note\swe-knowledge\software-engineering-note\12_Software_Quality\`
+- **Target vault:** `~/knowledge_base/swe-knowledge/software-engineering-note/12_Software_Quality/`
 
 ## Workflow
 

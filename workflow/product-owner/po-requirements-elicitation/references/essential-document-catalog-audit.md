@@ -60,7 +60,7 @@ Keep (method content): ID-format specifications (`Format: TC-NNN`), scoring-matr
 
 Mechanics: quote every Mermaid label containing brackets (`["FR-[XXX]"]`) — unquoted brackets break the parser; preserve per-file CRLF/LF; after bulk edits run a structural integrity sweep (frontmatter present, code fences balanced, 0 mindmaps) across the whole library.
 
-## Standing rebuild decisions (document_template library, F:\obsidian_note\swe-knowledge)
+## Standing rebuild decisions (document_template library, ~/knowledge_base/swe-knowledge)
 
 Decided by the Founder 2026-09; recorded in `Template Restructure Plan - 2026-09-23.md` §3.1:
 

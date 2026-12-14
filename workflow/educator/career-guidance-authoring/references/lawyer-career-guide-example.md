@@ -6,7 +6,7 @@
 ## Target Vault
 
 ```
-F:\obsidian_note\general-knowledge\career\lawyer\
+~/knowledge_base/general-knowledge/career/lawyer/
 ```
 
 ## Files Created (8 files, ~79 KB total)

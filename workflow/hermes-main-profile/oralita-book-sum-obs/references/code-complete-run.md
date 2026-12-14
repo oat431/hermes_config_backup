@@ -3,7 +3,7 @@
 **Book:** Code Complete 2nd Edition by Steve McConnell (Microsoft Press, 2004)
 **Pages:** 952
 **Size:** 8.9 MB
-**Target:** `F:\obsidian_note\swe-knowledge\software-engineering-note\04_Software_Construction\`
+**Target:** `~/knowledge_base/swe-knowledge/software-engineering-note/04_Software_Construction/`
 
 **Duration:** ~6 min extraction + ~10 min sub-agents
 **Batches:** 4 (11 sub-agents total)

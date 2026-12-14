@@ -63,27 +63,28 @@ Before writing the soul, verify the template folders that will be referenced:
 # Check folder existence + list contents
 for d in 13_Testing_and_Verification 18_Quality_Assurance 15_Data_Management 14_Security; do
   echo "=== $d ==="
-  ls "F:/obsidian_note/document_template/$d"
+  ls "$HOME/knowledge_base/document_template/$d"
 done
 
 # Check BOK chapter existence
-ls "F:/obsidian_note/swe-knowledge/body-of-knowledge/DMBOK"
-ls "F:/obsidian_note/swe-knowledge/body-of-knowledge/CyBOK"
+ls "$HOME/knowledge_base/swe-knowledge/body-of-knowledge/DMBOK"
+ls "$HOME/knowledge_base/swe-knowledge/body-of-knowledge/CyBOK"
 ```
 
 After writing, run the verifier:
 ```bash
 python "C:/Users/Admin/AppData/Local/hermes/skills/hermes-profile-setup/scripts/verify_soul_refs.py" \
-  "F:/obsidian_note/oralita_md/soul-collection/AI-SDLC"
+  "$HOME/knowledge_base/oralita_md/soul-collection/AI-SDLC"
 ```
 
 Then spot-check templates that are unique to the specialist role (not covered by the verifier's regex):
 ```bash
 python -c "
+import os
 from pathlib import Path
 checks = [
-    r'F:/obsidian_note/document_template/15_Data_Management/ETL-ELT-Specification.md',
-    r'F:/obsidian_note/document_template/15_Data_Management/API-Data-Contract.md',
+    os.path.expanduser('~/knowledge_base/document_template/15_Data_Management/ETL-ELT-Specification.md'),
+    os.path.expanduser('~/knowledge_base/document_template/15_Data_Management/API-Data-Contract.md'),
     # ... etc
 ]
 missing = [x for x in checks if not Path(x).exists()]

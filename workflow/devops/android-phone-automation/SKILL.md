@@ -25,7 +25,7 @@ Not for: phone-side credential entry (user does it), banking/payment apps (refus
 
 - **Review-then-execute for every settings change.** Audit current state first, present a diff vs the documented target, apply only after explicit approval, verify each changed value afterward.
 - **Never automate into banking, authenticator, payment, or password-manager apps.** Credentials, PINs, and passwords are typed by the user on the phone screen — never via `input text`. A phone is a single blast-radius surface (2FA + banking + email on one device): scope each session to one app/task, then disconnect.
-- **For "config the settings for me" tasks, the target values come from the user's vault notes, not from me.** Find the documented baseline (e.g. `F:\obsidian_note\oralita_md\audio\setup\` for UAPP/audio chains), diff current state against it, and change only what the notes or the user's explicit instruction specifies.
+- **For "config the settings for me" tasks, the target values come from the user's vault notes, not from me.** Find the documented baseline (e.g. `~/knowledge_base/oralita_md/audio/setup/` for UAPP/audio chains), diff current state against it, and change only what the notes or the user's explicit instruction specifies.
 - **When the user must do phone-side actions** (enable USB debugging, approve RSA prompt, plug a peripheral), give numbered steps with expected outcomes plus a troubleshooting table keyed on what they see — they ask for copy-pasteable step-by-step, not prose.
 - Steer away from sensitive apps visible on screen; say so when a screenshot shows them.
 

@@ -5,7 +5,7 @@ description: Use when Panomete requests a writing audit or critique.
 
 # Writing Practice Audits (journey-writer ✒️)
 
-Class-level workflow for Panomete's writing-practice vault (`F:\obsidian_note\oralita_md\writing\`) and the LLM-as-auditor role agreed 2026-08-23 (POC validated by user; he returns for repeat audits).
+Class-level workflow for Panomete's writing-practice vault (`~/knowledge_base/oralita_md/writing/`) and the LLM-as-auditor role agreed 2026-08-23 (POC validated by user; he returns for repeat audits).
 
 ## Vault layout — three-layer system
 
@@ -15,7 +15,7 @@ Class-level workflow for Panomete's writing-practice vault (`F:\obsidian_note\or
 | Audit | `01_audit/` | One audit file per practice piece |
 | Practice | `review/` `short_story/` `wishing/` | His drafts; live-file naming `YYYYMMDD-<title>.md` |
 
-Fill-in templates live separately at `F:\obsidian_note\oralita_md\templates\writing\` (quick-note, review, short-story, media, wishing-template). Mirrors the fitness vault pattern (knowledge → audit → practice areas).
+Fill-in templates live separately at `~/knowledge_base/oralita_md/templates/writing/` (quick-note, review, short-story, media, wishing-template). Mirrors the fitness vault pattern (knowledge → audit → practice areas).
 
 ## The Auditor Contract (agreed, non-negotiable)
 

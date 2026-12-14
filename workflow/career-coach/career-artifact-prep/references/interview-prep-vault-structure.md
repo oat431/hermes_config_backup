@@ -61,7 +61,7 @@ interview-preparation/
 - All moves via `git mv` → git tracked them as renames (history preserved)
 - Wikilinks by filename survived the folder moves untouched (Obsidian resolves vault-wide)
 - Renames (Scripts_A_to_F → Sahachan-Interview-Scripts etc.) broke 19 references; first grep missed 9 stragglers in `career/study/note/` and drills — final sweep used `grep -rn --include='*.md' -E '\[\[(Old_Name)\]\]'` across the WHOLE vault
-- Absolute path references (`F:\obsidian_note\interview-preparation\context\misumi.md`) also needed updating in indexes
+- Absolute path references (`~/knowledge_base/interview-preparation/context/misumi.md`) also needed updating in indexes
 - One patch accidentally deleted a JD-mapping table row (partial-row old_string/new_string) — caught immediately and restored; lesson: include full rows in table patches
 
 ## Payoff

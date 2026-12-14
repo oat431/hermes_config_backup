@@ -1,6 +1,6 @@
 # SWEBOK Chapter Format
 
-When filling the `swe-knowledge` Obsidian vault (`F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\`), all SWEBOK chapters follow this exact structure.
+When filling the `swe-knowledge` Obsidian vault (`~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/`), all SWEBOK chapters follow this exact structure.
 
 ## File Naming
 
@@ -59,9 +59,9 @@ Top-level `## Knowledge Areas` heading, then `### N. Topic Name` sub-headings. E
 ## Source Material
 
 - Primary source: `F:\books\Body_Of_Knowledge\swebok-v4.pdf`
-- Overview file: `F:\obsidian_note\swe-knowledge\body-of-knowledge\SWEBOK\SWEBOK v4 - Overview.md`
+- Overview file: `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK/SWEBOK v4 - Overview.md`
 - Read existing chapters (especially 13_Software_Security, 14_Software_Engineering_Professional_Practice) for tone and depth reference
-- The companion software-engineering-note vault at `F:\obsidian_note\swe-knowledge\software-engineering-note\` mirrors the same chapter structure with per-topic subdirectories
+- The companion software-engineering-note vault at `~/knowledge_base/swe-knowledge/software-engineering-note/` mirrors the same chapter structure with per-topic subdirectories
 
 ## Pitfalls
 

@@ -5,7 +5,7 @@ description: Use when adding or editing career paths in swe-knowledge.
 
 # Career Path Vault Authoring
 
-How to extend `F:\obsidian_note\swe-knowledge\career-path\` — the career-path map and its capability-area notes — correctly on the first try.
+How to extend `~/knowledge_base/swe-knowledge/career-path/` — the career-path map and its capability-area notes — correctly on the first try.
 
 ## Vault layout
 

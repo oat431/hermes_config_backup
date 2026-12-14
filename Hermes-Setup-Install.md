@@ -53,7 +53,7 @@ flowchart LR
 The whole handoff is the GitHub repo. Make sure it's current:
 
 ```bash
-cd 'F:/obsidian_note/hermes_config_backup'
+cd "$HOME/knowledge_base/hermes_config_backup"
 git add -A
 git commit -m "chore: sync souls/skills/guide"
 git push
@@ -363,7 +363,7 @@ mcp_servers:
   filesystem:
     command: "npx"
     args: ["-y", "@modelcontextprotocol/server-filesystem",
-           "F:\\projects", "F:\\obsidian_note", "C:\\Users\\Admin\\.openclaw\\workspace"]
+           "F:\\projects", "~/knowledge_base", "C:\\Users\\Admin\\.openclaw\\workspace"]
 
   searxng:
     command: "npx"

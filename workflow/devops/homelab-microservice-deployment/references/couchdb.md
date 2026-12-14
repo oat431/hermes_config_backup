@@ -216,7 +216,7 @@ After device 1 works:
 
 ## User Management for Shared Vaults
 
-For multi-user vaults, each person needs their own CouchDB user (Steps 3-4 above repeated per user). Admin guide lives in Obsidian at `F:\obsidian_note\oralita_md\Quick Note\CouchDB User Management.md`. End-user connection guide at `Obsidian LiveSync Connection.md`.
+For multi-user vaults, each person needs their own CouchDB user (Steps 3-4 above repeated per user). Admin guide lives in Obsidian at `~/knowledge_base/oralita_md/Quick Note/CouchDB User Management.md`. End-user connection guide at `Obsidian LiveSync Connection.md`.
 
 When updating `_security` members via API, the PUT **replaces the entire members list** — include all existing usernames, not just the new one.
 

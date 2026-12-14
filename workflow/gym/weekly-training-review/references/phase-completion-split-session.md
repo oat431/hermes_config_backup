@@ -14,7 +14,7 @@ The completion review and the next phase's program design are often TWO separate
 
 1. **Equipment can change dramatically between phases.** Gym membership ended 2026-08-23 → Phase 3 is home-based (treadmill, 10 kg KB, 2 kg DBs, push-up/sit-up machines, mat). Barbell lifts became maintain-not-progress via a day-pass gym note with a 3-week no-gym rule. Never assume the next phase uses the same equipment.
 2. **Schedule can change.** "Still unavailable Thu/Fri, that means Sunday is available" — Sunday flipped from rest to an easy-cardio training day. Always re-confirm available days; don't inherit the old schedule.
-3. **Template-folder instruction.** The user may point at an external template folder ("create the phase 3 program by this template: F:\obsidian_note\oralita_md\templates\fitness") — read those templates and make live files conform (kcal column, run-log fields, etc.). The global Obsidian templates dir mirrors the vault's `template/` suite.
+3. **Template-folder instruction.** The user may point at an external template folder ("create the phase 3 program by this template: ~/knowledge_base/oralita_md/templates/fitness") — read those templates and make live files conform (kcal column, run-log fields, etc.). The global Obsidian templates dir mirrors the vault's `template/` suite.
 4. **Folder split requests.** User asked for `daily-workouts/gym/` and `daily-workouts/home/` — honor requested subfolder structures rather than imposing the previous layout.
 
 ## Use the clarify tool as the grill

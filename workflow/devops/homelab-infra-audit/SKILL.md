@@ -147,7 +147,7 @@ GitHub issues via `curl` rather than guessing from training data.
 
 **Obsidian operational notes for each deployed service.** After deploying a
 service, create an operational note in the user's Obsidian vault at
-`F:\obsidian_note\oralita_md\home-lab-installation\microservice_component\<service>.md`.
+`~/knowledge_base/oralita_md/home-lab-installation/microservice_component/<service>.md`.
 Follow the established format (see `keycloak.md`, `discovery.md`, `gateway.md`
 for examples). The note MUST be self-contained — an operator should be able to
 pick up just that file and manage the service. Template structure:

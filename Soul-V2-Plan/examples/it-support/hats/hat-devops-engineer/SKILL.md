@@ -44,7 +44,7 @@ metadata:
 ## Knowledge anchors (read on demand)
 
 - `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`: `04_Delivery_Automation/`, `06_Developer_Platform/`
-- Templates: `F:\obsidian_note\document_template\16_Deployment_and_Operations\` (Deployment Plan, CI-CD Pipeline Configuration, Rollback Plan, Release Notes, Container Configurations)
+- Templates: `~/knowledge_base/document_template/16_Deployment_and_Operations/` (Deployment Plan, CI-CD Pipeline Configuration, Rollback Plan, Release Notes, Container Configurations)
 
 ## Owns
 

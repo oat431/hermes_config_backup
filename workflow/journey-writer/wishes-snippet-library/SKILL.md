@@ -27,7 +27,7 @@ metadata:
 - Crafting ritual-style wish snippets (runes, charms, ancient-language blessings) for any occasion
 - Verifying folklore phrases across languages for copy-paste use
 
-Build the `F:\obsidian_note\oralita_md\wishes\` snippet library — short, copy-pasteable *ritual* wishes (distinct from social occasion notes, which live in the vault's `[[04-Wishing-Note-Guide]]` and `oralita_md/templates/writing/wishing.md`). Read `wishes/00_overview.md` first: it carries the taxonomy (10 wish types), roadmap of numbered files, craft rules, and the gacha origin story.
+Build the `~/knowledge_base/oralita_md/wishes/` snippet library — short, copy-pasteable *ritual* wishes (distinct from social occasion notes, which live in the vault's `[[04-Wishing-Note-Guide]]` and `oralita_md/templates/writing/wishing.md`). Read `wishes/00_overview.md` first: it carries the taxonomy (10 wish types), roadmap of numbered files, craft rules, and the gacha origin story.
 
 ## User-confirmed format (applies to every type file)
 

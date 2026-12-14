@@ -29,7 +29,7 @@ Create comprehensive career guidance knowledge bases for professions, structured
 
 ## Prerequisites
 
-- Target vault path confirmed (e.g., `F:\obsidian_note\general-knowledge\career\<profession>`)
+- Target vault path confirmed (e.g., `~/knowledge_base/general-knowledge/career/<profession>`)
 - Structure reference identified (SWEBOK is the default pattern)
 - Scope clarified: depth (comprehensive 8-10 files vs lighter 3-4 files), language (bilingual Thai-English vs English-only)
 
@@ -191,7 +191,7 @@ prerequisites: ["[[01_Previous_Chapter]]", "[[02_Another]]"]
 - **Don't guess university order.** Verify against known Thai universities. The top schools are well-known and consistent across sources. List all universities that offer the program without explicit tier labels.
 - **Don't forget the profession-specific regulatory framework.** Every Thai profession has a governing council (สภา) — find it and cite the act.
 - **Don't use em-dashes (—) in content.** Use colons (:) per user preference.
-- **🚨 NEVER use `graph TD/LR/BT` in Mermaid diagrams.** Obsidian's current Mermaid renderer rejects or misrenders `graph`. Always use `flowchart TD/LR/BT`. If user reports "syntax error" in a diagram, this is the first thing to check. After creating all files, run a verification sweep: `grep -rn "^graph " "F:/obsidian_note/general-knowledge/career/" --include="*.md"` — any hits must be batch-fixed with: `find . -name "*.md" -exec sed -i 's/^graph TD$/flowchart TD/g; s/^graph BT$/flowchart BT/g; s/^graph LR$/flowchart LR/g; s/^graph RL$/flowchart RL/g' {} +`
+- **🚨 NEVER use `graph TD/LR/BT` in Mermaid diagrams.** Obsidian's current Mermaid renderer rejects or misrenders `graph`. Always use `flowchart TD/LR/BT`. If user reports "syntax error" in a diagram, this is the first thing to check. After creating all files, run a verification sweep: `grep -rn "^graph " "$HOME/knowledge_base/general-knowledge/career/" --include="*.md"` — any hits must be batch-fixed with: `find . -name "*.md" -exec sed -i 's/^graph TD$/flowchart TD/g; s/^graph BT$/flowchart BT/g; s/^graph LR$/flowchart LR/g; s/^graph RL$/flowchart RL/g' {} +`
 - **🚨 NEVER put unescaped parentheses `()` inside Mermaid node labels.** Mermaid uses `()` for round-rectangle node shapes, so `[\"Label (with parens)\"]` confuses the parser and produces \"unsupported markdown: list\" errors. Replace `(` with `&#40;` and `)` with `&#41;` — these HTML entities render as `(` and `)` visually but don't break Mermaid. Batch-fix with `scripts/fix-mermaid-parens.py`.\n- **🚨 NEVER put dots after numbers in Mermaid node labels** like `[\"1. Assessment\"]`. The `.` confuses Mermaid's parser (it tries to parse as numbered list). Remove the dot: `[\"1 Assessment\"]`. Batch-fix: inside Mermaid blocks, `sed -E 's/([0-9]+)\\.\\s/\\1 /g'`.\n- **🚨 NEVER put bare ampersands `&` in Mermaid node labels** like `[\"Research & Define\"]`. Mermaid treats `&` as an HTML special character. Replace with `and`. This includes `R&D` → `R and D`. Batch-fix: inside Mermaid blocks, replace ` & ` → ` and `.
 
 ### Table Merge Pattern (University Tables)
@@ -206,7 +206,7 @@ When university listings exist as multiple separate tables (e.g., from removed t
 
 **Batch-fix script:** `scripts/merge-university-tables.py` handles this automatically:
 ```bash
-python3 scripts/merge-university-tables.py F:/obsidian_note/general-knowledge/career/nurse
+python3 scripts/merge-university-tables.py ~/knowledge_base/general-knowledge/career/nurse
 ```
 
 ## Step 8 — Fill Missing Faculty Names
@@ -215,10 +215,10 @@ After merging tables, many universities will have "-" for faculty. Fill these sy
 
 ```bash
 # Fill all careers at once
-python3 scripts/fill-faculty-names.py --all F:/obsidian_note/general-knowledge/career
+python3 scripts/fill-faculty-names.py --all ~/knowledge_base/general-knowledge/career
 
 # Or fill a single career
-python3 scripts/fill-faculty-names.py F:/obsidian_note/general-knowledge/career/nurse
+python3 scripts/fill-faculty-names.py ~/knowledge_base/general-knowledge/career/nurse
 ```
 
 The script uses:
@@ -398,16 +398,16 @@ Before reporting "done", run this sweep across ALL career files:
 
 ```bash
 # Check for deprecated graph syntax
-grep -rn "^graph " "F:/obsidian_note/general-knowledge/career/" --include="*.md"
+grep -rn "^graph " "$HOME/knowledge_base/general-knowledge/career/" --include="*.md"
 
 # If ANY results, batch-fix immediately:
-cd "F:/obsidian_note/general-knowledge/career" && \
+cd "$HOME/knowledge_base/general-knowledge/career" && \
   find . -name "*.md" -exec sed -i \
     's/^graph TD$/flowchart TD/g; s/^graph BT$/flowchart BT/g; \
      s/^graph LR$/flowchart LR/g; s/^graph RL$/flowchart RL/g' {} +
 
 # Verify zero remaining
-grep -rn "^graph " "F:/obsidian_note/general-knowledge/career/" --include="*.md" | wc -l  # must be 0
+grep -rn "^graph " "$HOME/knowledge_base/general-knowledge/career/" --include="*.md" | wc -l  # must be 0
 ```
 
 ### Final Report
@@ -512,9 +512,9 @@ Four distinct education pathway patterns emerged:
 - See `references/accountant-career-guide-example.md` for the accountant guide — demonstrates Pattern F (hard CPA exam, Big 4 pipeline, TFRS = IFRS, multiple credential paths).
 - **Fix scripts:** `scripts/fix-mermaid-parens.py` (parentheses → HTML entities), `scripts/fix-mermaid-dots.py` (remove dots after numbers), `scripts/fix-mermaid-ampersands.py` (bare & → and) — run all three as a post-creation sweep.
 - **Table merge script:** `scripts/merge-university-tables.py` — merges multiple university tables with different column structures into one unified table. Usage: `python3 scripts/merge-university-tables.py <career_folder>`
-- SWEBOK vault at `F:\\obsidian_note\\swe-knowledge\\body-of-knowledge\\SWEBOK` — the reference structure pattern
-- General-knowledge BOK at `F:\\obsidian_note\\general-knowledge\\body-of-knowledge` — the formatting pattern for Thai-education notes
-- Completed career guides at `F:\\obsidian_note\\general-knowledge\\career\\` — nurse, psychologist, teacher, engineer, lawyer, agriculture, accountant
+- SWEBOK vault at `~/knowledge_base/swe-knowledge/body-of-knowledge/SWEBOK` — the reference structure pattern
+- General-knowledge BOK at `~/knowledge_base/general-knowledge/body-of-knowledge` — the formatting pattern for Thai-education notes
+- Completed career guides at `~/knowledge_base/general-knowledge/career/` — nurse, psychologist, teacher, engineer, lawyer, agriculture, accountant
 
 ## Mermaid Best Practices (CRITICAL)
 
@@ -592,7 +592,7 @@ Includes `R&D` → `R and D`.
 
 ```bash
 # Fix 1: Replace deprecated graph with flowchart
-cd "F:/obsidian_note/general-knowledge/career" && \
+cd "$HOME/knowledge_base/general-knowledge/career" && \
   find . -name "*.md" -exec sed -i \
     's/^graph TD$/flowchart TD/g; s/^graph BT$/flowchart BT/g; \
      s/^graph LR$/flowchart LR/g; s/^graph RL$/flowchart RL/g' {} +
@@ -607,10 +607,10 @@ python3 scripts/fix-mermaid-dots.py
 python3 scripts/fix-mermaid-ampersands.py
 
 # Fix 5: Merge multiple university tables into one unified table
-python3 scripts/merge-university-tables.py F:/obsidian_note/general-knowledge/career/nurse
+python3 scripts/merge-university-tables.py ~/knowledge_base/general-knowledge/career/nurse
 
 # Fix 6: Fill missing faculty names in university tables
-python3 scripts/fill-faculty-names.py --all F:/obsidian_note/general-knowledge/career
+python3 scripts/fill-faculty-names.py --all ~/knowledge_base/general-knowledge/career
 ```
 
 **Recommended workflow:** Run fixes 1-4 as a sweep, then fix 5 (merge), then fix 6 (faculty fill). The merge must happen before faculty fill because the fill script operates on the merged table.

@@ -3,7 +3,7 @@
 **Created:** Session 2026-08-05  
 **Total files:** 9  
 **Total size:** 91.2 KB  
-**Location:** `F:\obsidian_note\swe-knowledge\career-path\02_Senior_Software_Engineer\02_Problem_Framing_and_Requirements\`
+**Location:** `~/knowledge_base/swe-knowledge/career-path/02_Senior_Software_Engineer/02_Problem_Framing_and_Requirements/`
 
 ## File Structure
 

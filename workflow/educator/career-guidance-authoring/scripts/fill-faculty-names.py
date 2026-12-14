@@ -6,10 +6,10 @@ the correct Thai faculty names based on the profession.
 
 Usage:
   python3 fill-faculty-names.py <career_folder>
-  python3 fill-faculty-names.py F:/obsidian_note/general-knowledge/career/nurse
+  python3 fill-faculty-names.py ~/knowledge_base/general-knowledge/career/nurse
   
   # Or process all careers:
-  python3 fill-faculty-names.py --all F:/obsidian_note/general-knowledge/career
+  python3 fill-faculty-names.py --all ~/knowledge_base/general-knowledge/career
 """
 
 import os

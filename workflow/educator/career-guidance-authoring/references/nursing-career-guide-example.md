@@ -6,7 +6,7 @@
 ## Target Vault
 
 ```
-F:\obsidian_note\general-knowledge\career\nurse\
+~/knowledge_base/general-knowledge/career/nurse/
 ```
 
 ## Files Created (9 files, ~80 KB total)

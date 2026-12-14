@@ -24,7 +24,7 @@ exposure, and a pending kernel. Read-only first, fix in dependency order, leave 
 
 ## 1. Read the vault before touching the box
 
-Vault root: `F:\obsidian_note\oralita_md\home-lab\`
+Vault root: `~/knowledge_base/oralita_md/home-lab/`
 
 | Need | Read |
 |---|---|

@@ -2,7 +2,7 @@
 
 Built 2026-08-20/23 (data-gap audit → 8-file template suite → Phase 3 live files). Future template or phase-file work should follow these instead of re-litigating them.
 
-## The 8-file template suite (global: `F:/obsidian_note/oralita_md/templates/fitness/`)
+## The 8-file template suite (global: `~/knowledge_base/oralita_md/templates/fitness/`)
 
 | File | Role |
 | --- | --- |
@@ -15,7 +15,7 @@ Built 2026-08-20/23 (data-gap audit → 8-file template suite → Phase 3 live f
 | body-metrics.md | BIA weekly + tape monthly + photos monthly (ONE file) |
 | food-log.md | Thai anchors + dish table + weekly audit |
 
-The suite was MOVED (not copied) to the GLOBAL Obsidian templates folder `F:/obsidian_note/oralita_md/templates/fitness/` by another session — `fitness/template/` no longer exists. When the user says "create by this template", read the global copy and conform the live phase files to it.
+The suite was MOVED (not copied) to the GLOBAL Obsidian templates folder `~/knowledge_base/oralita_md/templates/fitness/` by another session — `fitness/template/` no longer exists. When the user says "create by this template", read the global copy and conform the live phase files to it.
 
 ## Measurement frequencies — user asked; answers are settled
 

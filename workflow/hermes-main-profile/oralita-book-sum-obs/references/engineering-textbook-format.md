@@ -4,7 +4,7 @@ Format conventions for converting Engineering Fundamentals textbook chapters int
 
 ## Vault Path
 
-`F:\obsidian_note\swe-knowledge\engineering-foundation-note\`
+`~/knowledge_base/swe-knowledge/engineering-foundation-note/`
 
 ## Source Files
 

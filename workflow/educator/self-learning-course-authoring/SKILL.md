@@ -30,7 +30,7 @@ Not for mapping external curricula into BOK structures (that is
 
 ## Course Conventions (this user)
 
-- **Location:** `F:\obsidian_note\interview-preparation\self-learning\<topic-slug>\` (confirm if the user names another location).
+- **Location:** `~/knowledge_base/interview-preparation/self-learning/<topic-slug>/` (confirm if the user names another location).
 - **Root files:** `00_Course_Map.md` (hub: mission, rules, protocol, phase tracker, capstone ladder, open items) · `01_Syllabus.md` (ALL lessons mapped upfront: `# | lesson | focus | resources | est | checkbox` in per-phase tables, plus dojo lists and checkpoints) · `02_Resources.md` (verified links: spine vs optional vs orientation maps; cross-vault assets).
 - **Lessons:** `phase-N-<name>/NN_Title.md`, GLOBAL numbering across phases (00, 01, 02 ... through the last phase).
 - **Style:** English, colons over em-dashes, Mermaid over ASCII, numbered prefixes. Frontmatter: `document_type: Lesson`, `lesson_type`, `course`, `lesson`, `phase`, `estimated_time`, `prerequisites`, `related`, `project`, `tags`.

@@ -66,4 +66,4 @@ resp, err := app.Test(httptest.NewRequest(method, path, body), fiber.TestConfig{
 `httptest.NewRequest` works — no real listener needed. Note: goroutine leak detector may flag recover middleware tests; `t.Cleanup(app.Shutdown)` helps.
 
 ## User's Fiber checklist
-`F:\obsidian_note\swe-knowledge\checklist\api-checklist\fiber-v3-api.md` — includes a tier matrix (POC→Mission-Critical). For prototype/interview tier: ✅ error handler, immutable, body limit, groups, 405/404 handlers, slog, app.Test, graceful shutdown. ❌ OTel, Swagger, helmet, CORS, rate limiter, Viper, cache — skip and document as out of tier.
+`~/knowledge_base/swe-knowledge/checklist/api-checklist/fiber-v3-api.md` — includes a tier matrix (POC→Mission-Critical). For prototype/interview tier: ✅ error handler, immutable, body limit, groups, 405/404 handlers, slog, app.Test, graceful shutdown. ❌ OTel, Swagger, helmet, CORS, rate limiter, Viper, cache — skip and document as out of tier.

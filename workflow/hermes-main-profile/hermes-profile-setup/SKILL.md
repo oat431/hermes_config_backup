@@ -67,7 +67,7 @@ The reply must reflect the new SOUL.md (e.g. the book-summarizer profile answers
 
 ### Review-first gate for new souls (Panomete's rule)
 Do NOT create the profile the moment a soul is drafted. When authoring a new fleet specialist:
-1. Write the soul to the canonical collection — `F:\obsidian_note\hermes_config_backup\soul-collection\<DOMAIN>\<position>-soul.md` — `AI-SDLC\` for engineering souls, `Life Styles\` for lifestyle souls. Never write souls to the collection root.
+1. Write the soul to the canonical collection — `~/knowledge_base/hermes_config_backup/soul-collection/<DOMAIN>/<position>-soul.md` — `AI-SDLC\` for engineering souls, `Life Styles\` for lifestyle souls. Never write souls to the collection root.
 2. Let Panomete review the soul file and explicitly approve it becoming a profile.
 3. Only after approval, run the full install checklist below.
 This review-first gate keeps drafts out of `$HERMES_HOME/profiles/` until they're approved — approved and live = reviewed.
@@ -154,7 +154,7 @@ Push back on vague answers; each follow-up question makes the SOUL sharper. A "s
 ### 3. Anatomy (borrows the AI-SDLC template)
 Core Principles → Identity (name/role/emoji/vibe/mission) → **Role Boundary** (for specialist/product souls: who owns what across the fleet) → Knowledge Base (vault-grounded) → Core Techniques (applied, not named) → Owned Documents (🔴/🟡/🟢 with template paths + depth) → Handoff Protocol (outgoing/incoming) → Priority Protocol → Execution Style → Collaboration Rules → Quality Gates.
 
-This anatomy is a template, not a straitjacket — lifestyle souls reorder/omit sections to match the domain (deck/educator souls have no Priority Protocol section, and that's fine). Souls that produce **visual output** (UI, decks, dashboards, diagrams) also carry a **Brand Compliance (Panomete CI)** section: brand root `F:\obsidian_note\oralita_md\personal\brand\` (locked 2026-08-25: primary `#1FB854`, secondary `#1EB88E`, accent `#1FB8AB`, Sarabun + JetBrains Mono) with Apply-when / Skip-when / ask-if-unsure rules. Text-only souls (audiophile, career-coach, journey-writer) skip it.
+This anatomy is a template, not a straitjacket — lifestyle souls reorder/omit sections to match the domain (deck/educator souls have no Priority Protocol section, and that's fine). Souls that produce **visual output** (UI, decks, dashboards, diagrams) also carry a **Brand Compliance (Panomete CI)** section: brand root `~/knowledge_base/oralita_md/personal/brand/` (locked 2026-08-25: primary `#1FB854`, secondary `#1EB88E`, accent `#1FB8AB`, Sarabun + JetBrains Mono) with Apply-when / Skip-when / ask-if-unsure rules. Text-only souls (audiophile, career-coach, journey-writer) skip it.
 
 **Role Boundary section** (added 2026-08-06 after 4 specialist upgrades): when a soul shares a fleet with other specialist profiles, include a dedicated section that states explicitly what this role owns vs. what DevOps/Full-Stack/QA/PO own. This prevents cross-profile turf confusion — without it, specialist souls tend to absorb responsibilities that belong to other profiles. Every specialist soul upgraded in batch (devops, qa, product-owner, data-engineer) needed one.
 
@@ -220,9 +220,9 @@ health-guide       ↔ Life Styles/health-guide-soul.md
 Writing a verification loop that guesses `<profile>-soul.md` will report false "MISMATCH" on every profile whose collection name has a middle token. Use an explicit `declare -A` map instead, and have the loop search BOTH `AI-SDLC/` and `Life Styles/`.
 
 ### 3. Back up before overwriting
-Old souls are not recoverable once overwritten (the collection file was already replaced). Canonical backup root (Panomete, 2026-09 — replaces the retired `profiles/_soul_backup_*` dated-dir pattern): `F:\obsidian_note\hermes_config_backup\soul-collection\`, with live souls under `AI-SDLC\` / `Life Styles\` subfolders. For pre-overwrite stashes use a dated archive subfolder:
+Old souls are not recoverable once overwritten (the collection file was already replaced). Canonical backup root (Panomete, 2026-09 — replaces the retired `profiles/_soul_backup_*` dated-dir pattern): `~/knowledge_base/hermes_config_backup/soul-collection/`, with live souls under `AI-SDLC\` / `Life Styles\` subfolders. For pre-overwrite stashes use a dated archive subfolder:
 ```bash
-BK="F:/obsidian_note/hermes_config_backup/soul-collection/_archive/$(date +%Y%m%d)" && mkdir -p "$BK"
+BK="$HOME/knowledge_base/hermes_config_backup/soul-collection/_archive/$(date +%Y%m%d)" && mkdir -p "$BK"
 for d in <stale-profiles>; do cp "$d/SOUL.md" "$BK/${d}-SOUL.md.bak"; done
 ```
 

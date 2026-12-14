@@ -113,7 +113,7 @@ def validate_song(filepath):
     return issues
 
 # Usage:
-# issues = validate_song(r"F:\obsidian_note\oralita_md\musical\Some Song.md")
+# issues = validate_song(os.path.expanduser("~/knowledge_base/oralita_md/musical/Some Song.md"))
 # for issue in issues:
 #     print(f"  ⚠️ {issue}")
 # if not issues:

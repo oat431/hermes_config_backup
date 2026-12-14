@@ -12,7 +12,7 @@ metadata:
 
 # Interview Prep Coaching
 
-Use when the user builds or reviews interview-preparation notes in their Obsidian vault (theirs is `F:\obsidian_note`, folders under `interview-preparation/<company>/`): converting study/question notes into rehearseable answer cards, auditing the prep before the interview, or proposing improvements under a time budget. This user does this repeatedly (multiple company folders), so treat it as a durable workflow, not a one-off.
+Use when the user builds or reviews interview-preparation notes in their Obsidian vault (theirs is `~/knowledge_base`, folders under `interview-preparation/<company>/`): converting study/question notes into rehearseable answer cards, auditing the prep before the interview, or proposing improvements under a time budget. This user does this repeatedly (multiple company folders), so treat it as a durable workflow, not a one-off.
 
 Vault path rule: when the user provides an absolute path in the message, use it directly — it takes precedence over any default vault location. Work with file tools (`read_file`/`write_file`/`patch`/`search_files`), never shell heredocs.
 

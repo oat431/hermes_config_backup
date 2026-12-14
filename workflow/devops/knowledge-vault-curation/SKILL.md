@@ -15,15 +15,15 @@ metadata:
 
 ## When to Use
 
-Trigger on: auditing a study-knowledge vault for thin/missing coverage, expanding curriculum notes with new topics, checking notes for staleness, or renaming vault folders and fixing wikilinks. Also applies when the user says "check the knowledge note" / "is this folder too thin" / "add more topics" for anything under `F:\obsidian_note\swe-knowledge` or `cs-knowledge`.
+Trigger on: auditing a study-knowledge vault for thin/missing coverage, expanding curriculum notes with new topics, checking notes for staleness, or renaming vault folders and fixing wikilinks. Also applies when the user says "check the knowledge note" / "is this folder too thin" / "add more topics" for anything under `~/knowledge_base/swe-knowledge` or `cs-knowledge`.
 
-Audit the user's curriculum/study vaults (`swe-knowledge`, `cs-knowledge` under `F:\obsidian_note`) for coverage gaps and thin notes, then expand them in the vault's house style. The user's standing preference: **audit and report FIRST, write only after explicit approval** — present findings as a prioritized tier plan and use `clarify` to get the go-ahead.
+Audit the user's curriculum/study vaults (`swe-knowledge`, `cs-knowledge` under `~/knowledge_base`) for coverage gaps and thin notes, then expand them in the vault's house style. The user's standing preference: **audit and report FIRST, write only after explicit approval** — present findings as a prioritized tier plan and use `clarify` to get the go-ahead.
 
 ## Vault map
 
-- `F:\obsidian_note\swe-knowledge\` — SE curriculum (career-path, body-of-knowledge, software-engineering-note, computing-foundation-note). `computing-foundation-note\Computing Foundation Overview.md` is the master index with a coverage-status table — update it whenever notes are added.
-- `F:\obsidian_note\cs-knowledge\` — CS curriculum; its `CLAUDE.md` and `00_Roadmap.md` reference computing-foundation folder paths — check both when renaming folders.
-- `F:\obsidian_note\hermes_config_backup\workflow\...\references\` — HISTORICAL gap-analysis artifacts. Never edit these; they document past state as-is.
+- `~/knowledge_base/swe-knowledge/` — SE curriculum (career-path, body-of-knowledge, software-engineering-note, computing-foundation-note). `computing-foundation-note\Computing Foundation Overview.md` is the master index with a coverage-status table — update it whenever notes are added.
+- `~/knowledge_base/cs-knowledge/` — CS curriculum; its `CLAUDE.md` and `00_Roadmap.md` reference computing-foundation folder paths — check both when renaming folders.
+- `~/knowledge_base/hermes_config_backup/workflow/.../references/` — HISTORICAL gap-analysis artifacts. Never edit these; they document past state as-is.
 
 ## Audit procedure
 
@@ -50,7 +50,7 @@ After any expansion, sync the indexes: add new entries to the folder Overview's 
 
 ## Renaming folders or notes / fixing links
 
-1. Before renaming, find ALL references vault-wide (`search_files` content-search over the ENTIRE `F:\obsidian_note` tree) — references live in other vaults, the master overview, sibling topic folders, and `checklist\` notes, not just the folder itself. Skip `hermes_config_backup\` — historical artifacts stay as-is.
+1. Before renaming, find ALL references vault-wide (`search_files` content-search over the ENTIRE `~/knowledge_base` tree) — references live in other vaults, the master overview, sibling topic folders, and `checklist\` notes, not just the folder itself. Skip `hermes_config_backup\` — historical artifacts stay as-is.
 2. For note renames, search every wikilink form: `[[old]]`, `[[old|`, `[[old#`, and path-style `folder/old|`, `folder/old]]`, `folder/old#`.
 3. Do renames + link rewrites in one scripted Python pass (walk + read + str.replace + write) — replace the LONGEST old name first so a shorter name can't collide inside a longer one; rewrite each renamed note's H1 to match its new filename. `sed -i` via git-bash is fine only for a single simple global token (folder typo fix).
 4. Verify: zero stale references (re-run the same scan), every file exists at the new path, and print a filename↔H1 agreement table for eyeballing. The filesystem is the source of truth — verify with file tools, not Obsidian's app view (it can hold stale caches).

@@ -1,6 +1,6 @@
 # Backup Repo Layout — hermes_config_backup
 
-Canonical handoff source: `F:\obsidian_note\hermes_config_backup` → GitHub `oat431/hermes_config_backup` (public). `oralita_md` local folder is STALE legacy — no longer the backup home.
+Canonical handoff source: `~/knowledge_base/hermes_config_backup` → GitHub `oat431/hermes_config_backup` (public). `oralita_md` local folder is STALE legacy — no longer the backup home.
 
 ## Top-level structure
 
@@ -60,9 +60,9 @@ hermes_config_backup/
 
 ```bash
 # Main skills
-cp -r F:/obsidian_note/hermes_config_backup/workflow/hermes-main-profile/* ~/AppData/Local/hermes/skills/
+cp -r ~/knowledge_base/hermes_config_backup/workflow/hermes-main-profile/* ~/AppData/Local/hermes/skills/
 # Per-profile skills (for each profile <name>)
-cp -r F:/obsidian_note/hermes_config_backup/workflow/<name>/* ~/AppData/Local/hermes/profiles/<name>/skills/
+cp -r ~/knowledge_base/hermes_config_backup/workflow/<name>/* ~/AppData/Local/hermes/profiles/<name>/skills/
 # Souls
 # hermes-main-soul.md → $HERMES_HOME/SOUL.md ; <name>-soul.md → profiles/<name>/SOUL.md
 # Config: each profile needs own mcp_servers block + _config_version (see runbook)
@@ -76,7 +76,7 @@ Standard set on all profiles + main:
 - `github` — `@modelcontextprotocol/server-github`
 - `postgres` — `@modelcontextprotocol/server-postgres`
 - `drawio` — `@drawio/mcp`
-- `filesystem` — `@modelcontextprotocol/server-filesystem` (F:\projects, F:\obsidian_note, ...)
+- `filesystem` — `@modelcontextprotocol/server-filesystem` (F:\projects, ~/knowledge_base, ...)
 - `searxng` — `mcp-searxng` (homelab `http://100.73.143.25:7004`)
 - `everyfile` — custom Python bridge to VoidTools Everything (see `mcp-server-patterns` skill)
 

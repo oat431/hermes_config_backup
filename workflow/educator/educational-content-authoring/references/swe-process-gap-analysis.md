@@ -6,7 +6,7 @@
 User had a `Profile-Small-Startup-Checklist.md` (17 🔴 Must Have docs) and wanted to know if it was enough to build a small project (1–5 devs, Agile/Lean, weeks to months).
 
 ### Theory Source
-`F:\obsidian_note\swe-knowledge\engineering-foundation-note\02 SWE Process\` — 16 files covering:
+`~/knowledge_base/swe-knowledge/engineering-foundation-note/02 SWE Process/` — 16 files covering:
 - 10_SE_Fundamentals_and_Process (lifecycle, process models)
 - 12_Requirements_Engineering (SRS, elicitation, validation)
 - 13_Software_Architecture (styles, views, quality attributes)
@@ -33,7 +33,7 @@ User had a `Profile-Small-Startup-Checklist.md` (17 🔴 Must Have docs) and wan
 
 ### Template Sync Pattern
 
-Source: `F:\obsidian_note\document_template\`
+Source: `~/knowledge_base/document_template/`
 Target: `F:\projects\project_spec\template\`
 
 Target structure (numbered subdirectories):

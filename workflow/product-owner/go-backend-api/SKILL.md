@@ -51,7 +51,7 @@ Dependency-ordered build (each step compiles before the next):
 - **Module name must match repo name** — the user WILL ask for a rename if it doesn't. Include proto `go_package` and Makefile `--go_opt=module=` in the rename.
 - **Docs-first spec**: spec docs live in `.agents/spec/` using templates from `F:\projects\project_spec\template` (numbered: 011 business objectives, 012 user stories, 013 acceptance criteria, 015 DoD, 022 API spec, 023 DB schema, 025 architecture, 031 README guide, 041 test plan). Self-contained per-service folders.
 - **Comments policy**: one-line docs on exported symbols + rationale comments ONLY (security, race conditions, design decisions). Remove section markers (`// ---- x ----`), restatements, verbose prose. User asked to trim comments — do it preemptively.
-- **Clean-code audit**: user keeps checklists at `F:\obsidian_note\swe-knowledge\computing-foundation-note\Clean Code Simplify` (naming/functions, smells/refactoring, comments). When asked "is the code clean?", audit against THOSE notes (see references/clean-code-audit.md).
+- **Clean-code audit**: user keeps checklists at `~/knowledge_base/swe-knowledge/computing-foundation-note/Clean Code Simplify` (naming/functions, smells/refactoring, comments). When asked "is the code clean?", audit against THOSE notes (see references/clean-code-audit.md).
 - **Commit discipline**: conventional messages (`feat:` / `refactor:` / `style:` / `docs:`), refactoring in its own commit, never mixed with features.
 - **Evidence over claims**: never report done without real tool output — tests, smoke results, grpcurl output, docker logs, exit codes. Rebuild the container after ANY code change so the running stack matches the repo.
 

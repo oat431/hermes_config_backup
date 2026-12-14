@@ -41,7 +41,7 @@ After all subagents report completion, run a single Python sweep over the entire
 
 ```python
 import os, re, json
-root = r"F:\obsidian_note\swe-knowledge\career-path\<NN_Path>"
+root = os.path.expanduser("~/knowledge_base/swe-knowledge/career-path/<NN_Path>")
 files = []
 for dp, _, fn in os.walk(root):
     for f in fn:
