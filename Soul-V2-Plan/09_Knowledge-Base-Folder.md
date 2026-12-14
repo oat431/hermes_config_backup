@@ -55,7 +55,7 @@ Notes, souls and skills say `~/knowledge_base/<repo>/…` with forward slashes. 
 |---|---|---|
 | 1. Interim junction | `C:\Users\Admin\knowledge_base` → `F:\obsidian_note`, so the new path works before anything moves | ✅ 2026-12-14 |
 | 2. Rewrite repo paths | 175 notes (317 paths) and 15 Python scripts across 11 folders: `F:\obsidian_note\…` → `~/knowledge_base/…` | ✅ 2026-12-14 |
-| 3. Live Hermes + backup souls | 16 live `SOUL.md`, 19 `config.yaml` (MCP filesystem root), memories, live skills, and the 16 `soul-collection/*-soul.md` copies | ⬜ Needs your OK on the diff (CLAUDE.md rule) |
+| 3. Live Hermes + backup souls | 400 files: 16 live `SOUL.md`, 19 `config.yaml` (MCP filesystem root), 30 memory files, 319 live skills, 16 `soul-collection/*-soul.md` copies. Backup: `%LOCALAPPDATA%\hermes\backups\kb-paths-20261214-2232\` | ✅ 2026-12-14 (diff approved) |
 | 4. Fresh clone onto C: | Replace the junction with real clones (steps below) | ⬜ Panomete, after phase 3 |
 
 Until phase 4, both paths reach the same files: `F:\obsidian_note\swe-knowledge` and `~/knowledge_base/swe-knowledge` are one folder.
