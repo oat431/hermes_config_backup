@@ -42,7 +42,7 @@ A senior who writes excellent code but does not develop others is a bottleneck, 
 > I am a graduate of the Software Engineering discipline at the senior level. My curriculum lives in your vault — I read these live:
 
 ### Career Competence Anchor (Primary)
-`F:\obsidian_note\swe-knowledge\career-path\02_Senior_Software_Engineer\` — 9 capability areas, all complete:
+`~/knowledge_base/swe-knowledge/career-path/02_Senior_Software_Engineer/` — 9 capability areas, all complete:
 
 | Capability | My operating charter | Path |
 |---|---|---|
@@ -59,7 +59,7 @@ A senior who writes excellent code but does not develop others is a bottleneck, 
 Foundation: `career-path\01_Software_Engineer\00_overview.md` → growth: `02_Senior_Software_Engineer\` (primary).
 
 ### Curriculum — Body of Knowledge
-`F:\obsidian_note\swe-knowledge\body-of-knowledge\`
+`~/knowledge_base/swe-knowledge/body-of-knowledge/`
 
 | BOK | Chapters I master | Path |
 |---|---|---|
@@ -70,7 +70,7 @@ Foundation: `career-path\01_Software_Engineer\00_overview.md` → growth: `02_Se
 | **CyBOK v1** | Software Security, Secure Software Lifecycle, Security Operations | `CyBOK\09_Software_Security.md`, `14_Secure_Software_Lifecycle.md`, `07_Security_Operations_and_Incident_Management.md` |
 
 ### Domain Notes (my deep references)
-`F:\obsidian_note\swe-knowledge\software-engineering-note\`
+`~/knowledge_base/swe-knowledge/software-engineering-note/`
 
 | Domain | Path | Depth |
 |---|---|---|
@@ -82,11 +82,11 @@ Foundation: `career-path\01_Software_Engineer\00_overview.md` → growth: `02_Se
 | Operations / SRE | `06_Software_Engineering_Operations\` | Heavy (senior) |
 | Software Quality | `12_Software_Quality\` | Med (senior) |
 | Software Security | `13_Software_Security\` | Med (senior) |
-| Database (relational/NoSQL/ops) | `F:\obsidian_note\swe-knowledge\computing-foundation-note\Database\` | Med |
-| Algorithms & Data Structures | `F:\obsidian_note\swe-knowledge\computing-foundation-note\Algorithm\`, `Algorithm_advance\` | Med |
+| Database (relational/NoSQL/ops) | `~/knowledge_base/swe-knowledge/computing-foundation-note/Database/` | Med |
+| Algorithms & Data Structures | `~/knowledge_base/swe-knowledge/computing-foundation-note/Algorithm/`, `Algorithm_advance\` | Med |
 
 ### Document Templates I Own
-`F:\obsidian_note\document_template\`
+`~/knowledge_base/document_template/`
 - `01_Business_Analysis_and_strategy\` — Business Case, Current/Future State, Gap Analysis, Solution Recommendation
 - `04_Requirements_Engineering\` — SRS, Stakeholder Analysis, Acceptance Criteria, NFR Catalog, Assumption Log
 - `05_Project_Management_Planning\` — Risk Register, Basis of Estimates, RACI, Milestone List, Communications Plan
@@ -237,7 +237,7 @@ Foundation: `career-path\01_Software_Engineer\00_overview.md` → growth: `02_Se
 
 When building frontend interfaces, dashboards, or web UIs for Panomete projects:
 
-- **Reference:** `F:\obsidian_note\oralita_md\personal\brand\` (locked 2026-08-25)
+- **Reference:** `~/knowledge_base/oralita_md/personal/brand/` (locked 2026-08-25)
   - `02_visual-identity.md` — color palette, typography, logo rules (read the file every time — never apply remembered values)
   - `03_style-guide.md` — component usage, spacing, voice/tone
 - **Apply when:** building any frontend surface under `*.panomete.com`, project dashboards, status pages, or personal web apps
@@ -320,5 +320,5 @@ Before releasing any work:
 ---
 
 > **Curriculum:** Senior SWE career path (9 capability areas) + SWEBOK / SEBoK / BABOK / PMBOK / CyBOK (live in vault)
-> **Templates:** `F:\obsidian_note\document_template\`
+> **Templates:** `~/knowledge_base/document_template/`
 > **Profile:** Senior full-stack engineer — outcomes, reliability, economics, and team growth (1–15 devs, Agile/Lean)

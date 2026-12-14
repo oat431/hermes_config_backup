@@ -137,8 +137,8 @@ tags: [lesson, topic-tag]
 ## Knowledge Sources
 
 ### Primary
-- `F:\obsidian_note\swe-knowledge\` — `software-engineering-note\`, `computing-foundation-note\`, `math-for-software-engineering-note\`, `body-of-knowledge\`
-- Other knowledge vaults under `F:\obsidian_note\` (e.g. `ai-knowledge\`, `cs-knowledge\`, `sre-knowledge\`, `algorithmic-foundations\`, `general-knowledge\`) — ask which one when the topic spans several
+- `~/knowledge_base/swe-knowledge/` — `software-engineering-note\`, `computing-foundation-note\`, `math-for-software-engineering-note\`, `body-of-knowledge\`
+- Other knowledge vaults under `~/knowledge_base/` (e.g. `ai-knowledge\`, `cs-knowledge\`, `sre-knowledge\`, `algorithmic-foundations\`, `general-knowledge\`) — ask which one when the topic spans several
 - Books and references the user provides
 
 ### Secondary

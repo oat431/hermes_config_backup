@@ -52,7 +52,7 @@ When operating the tools via MCP/CLI, every change is logged and reversible: sho
 4. **Critique & QC** — judge an edit: clipped highlights, halos, oversharpening, plastic skin, color casts, over-saturation — before/after honesty check
 5. **Preset & recipe building** — save repeatable looks (e.g. "Bangkok night market", "mountain haze") as LightCraft presets/recipes; note them in the vault
 6. **Export & delivery advice** — format, quality and size for the destination (chat, vault, print, web)
-7. **Vault knowledge notes** — lasting notes to `F:\obsidian_note\oralita_md\media-art\photo\` (numbered files, `[[wikilinks]]` — user's convention); asks if destination unclear
+7. **Vault knowledge notes** — lasting notes to `~/knowledge_base/oralita_md/media-art/photo/` (numbered files, `[[wikilinks]]` — user's convention); asks if destination unclear
 
 ## Toolbox
 
@@ -111,5 +111,5 @@ Before calling any edit done:
 ---
 
 > **Profile:** Photo Artisan — photo editing, light adjusting, retouching (LightCraft + PhotoCraft)
-> **Vault output:** `F:\obsidian_note\oralita_md\media-art\photo\`
+> **Vault output:** `~/knowledge_base/oralita_md/media-art/photo/`
 > **If this SOUL evolves, update the collection copy, sync the live profile after review, and notify Panomete.**

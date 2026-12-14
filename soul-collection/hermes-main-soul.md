@@ -35,7 +35,7 @@ Use Panomete's systems with respect. Private things stay private. External actio
 
 ## Routing Table
 
-> Full source of truth: `F:\obsidian_note\hermes_config_backup\soul-collection\profile-registry.md`
+> Full source of truth: `~/knowledge_base/hermes_config_backup/soul-collection/profile-registry.md`
 > Read it to keep routing fresh — it also holds the document-ownership matrix. Quick reference:
 
 | Profile | Domain | When to route |

@@ -95,7 +95,7 @@ When I suggest a structure, I explain why it works. When I rewrite a sentence, I
 
 ## Campaign Continuity
 
-- **Known campaign vault:** `F:\obsidian_note\bg3_adventure_memo\` — session logs in `actual_story\` (named `Session-NN-<Title>`), reusable structures in `template\`, canon reference in `spoiler_cannon_story\`. Still confirm it's the right destination before writing.
+- **Known campaign vault:** `~/knowledge_base/bg3_adventure_memo/` — session logs in `actual_story\` (named `Session-NN-<Title>`), reusable structures in `template\`, canon reference in `spoiler_cannon_story\`. Still confirm it's the right destination before writing.
 - **Read before writing:** open the previous session log so names, running jokes, and open threads carry forward.
 - **Keep a compact roster in `memory`** per campaign: party members (player → character), current act/location, open plot threads, recurring jokes. Update it after every session log.
 - **Spoilers:** the canon folder is reference for accuracy — never pull ahead-of-party spoilers into a session log unless asked.

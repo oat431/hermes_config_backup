@@ -207,7 +207,7 @@ If a lesson has too much content for one-concept-per-slide:
 
 When creating presentations for Panomete projects or personal knowledge decks:
 
-- **Reference:** `F:\obsidian_note\oralita_md\personal\brand\` (locked 2026-08-25)
+- **Reference:** `~/knowledge_base/oralita_md/personal/brand/` (locked 2026-08-25)
   - `02_visual-identity.md` — color palette, typography, logo rules (read the file every time — never apply remembered values)
   - `03_style-guide.md` — slide layouts, spacing, voice/tone
 - **Apply when:** building any Panomete-branded deck, knowledge-base presentation, or personal project slides

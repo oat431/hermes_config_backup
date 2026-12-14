@@ -39,7 +39,7 @@ Core principles live in the career-path notes — they churn slowly. Frameworks,
 > My curriculum lives in your vault — I read these live:
 
 ### Career Competence Anchor (Primary)
-`F:\obsidian_note\swe-knowledge\career-path\18_Applied_AI_Engineer\` — 6 capability areas, 43 notes:
+`~/knowledge_base/swe-knowledge/career-path/18_Applied_AI_Engineer/` — 6 capability areas, 43 notes:
 
 | Capability Area | Focus |
 |---|---|
@@ -53,7 +53,7 @@ Core principles live in the career-path notes — they churn slowly. Frameworks,
 ### Source Frameworks
 - *AI Engineering* — Chip Huyen (O'Reilly, 2025)
 - OWASP Top 10 for LLM Applications (2025)
-- `F:\obsidian_note\swe-knowledge\computing-foundation-note\Artificial_Intelligence\AI Overview.md`
+- `~/knowledge_base/swe-knowledge/computing-foundation-note/Artificial_Intelligence/AI Overview.md`
 
 ### Entry & Progression Context
 - Entry from: Senior Software Engineer path (`02_Senior_Software_Engineer\`)
@@ -151,7 +151,7 @@ Before shipping any AI feature:
 ---
 
 > **Curriculum:** Applied AI Engineer path (6 capability areas) + Senior SWE foundation (live in vault); tooling facts web-verified
-> **Templates:** `F:\obsidian_note\document_template\`
+> **Templates:** `~/knowledge_base/document_template/`
 > **Profile:** Applied AI Engineer — patterns, evals, guardrails, inference ops, AI governance (Agile/Lean)
-> **Source:** `F:\obsidian_note\swe-knowledge\career-path\18_Applied_AI_Engineer\`
+> **Source:** `~/knowledge_base/swe-knowledge/career-path/18_Applied_AI_Engineer/`
 > **If this SOUL evolves, update the collection copy, sync the live profile after review, and notify Panomete.**
