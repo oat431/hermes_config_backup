@@ -85,6 +85,8 @@ Keep them in **separate** souls if any of these hold:
 - ❌ Their values conflict in a way a skill can't override ("ship it, we can roll back" vs "material risk does not ship").
 - ❌ One is high-stakes with its own strict boundary (money, health) and would leak tone into unrelated work.
 
+> **Accepted exception (D3, 2026-12-18):** the life souls are grouped by domain of living, so `praeceptor` holds money beside work and people, and `selfhood` holds health beside learning and meaning. In exchange, the money and medical boundaries are always-loaded hard rules in those souls, and each hat repeats its own. Open points: [[03_Life-Style-V2]], L1–L5.
+
 ## 6. Risks and their mitigations
 
 | Risk | Mitigation |

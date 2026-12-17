@@ -26,9 +26,9 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | Collection | v1 profiles | v2 profiles |
 |---|---|---|
 | AI-SDLC | 8 | 5 (one per fleet: manager, designer, worker, auditor, it-support) |
-| Life Style | 10 | 6 (wellbeing, learning, studio, writer, career, money) |
+| Life Style | 10 | 4 (selfhood, sanctuarium, praeceptor, artificium) |
 | Main | 1 | 1 (unchanged soul; new registry) |
-| **Total** | **19** | **12** |
+| **Total** | **19** | **10** |
 
 > **Step zero (before anything else):** every repo under one root, `~/knowledge_base`, see [[09_Knowledge-Base-Folder]]. Paths are rewritten; the fresh clone onto C: is still to do.
 
@@ -38,13 +38,14 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 |---|---|---|
 | 01 | [[01_Design-Principles]] | The role soul + skill model, soul anatomy and size budget, hat vs pack skills, when to merge and when not |
 | 02 | [[02_AI-SDLC-V2]] | Five fleet souls, the hats each wears, v1 → v2 mapping |
-| 03 | [[03_Life-Style-V2]] | Six life souls, groupings and boundaries, v1 → v2 mapping |
+| 03 | [[03_Life-Style-V2]] | Four life souls over ten domains of living, boundaries, open points, v1 → v2 mapping |
 | 04 | [[04_Skill-Library-Reorg]] | `workflow-v2/` layout, duplicates to merge, misplaced skills to move, skills to extract from v1 souls |
 | 05 | [[05_Rollout-and-Validation]] | Phases, pilot, test prompts, success criteria, rollback |
 | 06 | [[06_Example-IT-Support]] | Worked example: the `it-support` soul, 4 hats, 2 new packs (`examples/it-support/`), sample sessions, and the same parts as a graph node |
 | 07 | [[07_Hermes-Fit]] | Checked against the Hermes source: v2 runs natively (souls, skill index, bundles, shared dirs, auto_load), the self-evolving skill loop keeps working, and 3 settings to get right |
 | 08 | [[08_Agent-Knowledge-Base]] | Idea to settle before v2: a private central knowledge layer for agents (agent-first folders, one owner per item, others link; `_common/` for ownerless rules and styles), link and staleness checks, RAG only on evidence |
 | 09 | [[09_Knowledge-Base-Folder]] | Step zero: every repo under `~/knowledge_base` (one root, any OS); how to write the path per tool; status; fresh-clone steps and what a clone would lose |
+| 10 | [[10_Todo]] | What is left to do: this weekend, next, later, and housekeeping |
 
 ## Open decisions (yours)
 
@@ -52,8 +53,8 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 |---|---|---|
 | D1 | Profile slugs for the five fleet souls | `manager`, `designer`, `worker`, `auditor`, `it-support` |
 | D2 | Does `ui-ux` join the Designer soul, or stay its own profile? | Joins Designer as the `ux-designer` hat |
-| D3 | Life-Style grouping: six souls, or fold `writer` into `studio` (five)? | Six |
-| D4 | Where does `audiophile` live: `studio` (media craft + gear) or its own profile? | `studio` |
+| D3 | Life-Style grouping | ✅ **Decided 2026-12-18:** four souls by domain of living: `selfhood`, `sanctuarium`, `praeceptor`, `artificium` ([[03_Life-Style-V2]]) |
+| D4 | Where does `audiophile` live? | ✅ Settled by D3: `artificium` (play and making) |
 | D5 | Pilot soul | `it-support` (your own example: devops + network) |
 | D6 | How long v1 and v2 run side by side before a v1 profile is retired | 2 weeks of real use per pair |
 | D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `profile-registry-v2.md` first; main soul edit only with your OK |

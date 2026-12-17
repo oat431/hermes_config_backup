@@ -8,7 +8,7 @@ status: agreed
 # 08 · `oralita-agent-knowledge-base`: a central knowledge layer for agents
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Related:** [[01_Design-Principles]], [[07_Hermes-Fit]]
-> **Status:** design agreed (K1–K4, K6 decided; K5 deferred). No repo exists yet.
+> **Status:** design agreed (K1–K4, K6 decided; K5 partly: souls decided, knowledge sources deferred). No repo exists yet.
 
 ## Why
 
@@ -68,7 +68,7 @@ oralita-agent-knowledge-base/          (PRIVATE repo)
 │   ├── 00_map.md                 # links → it-support/topics/delivery, auditor/topics/security
 │   └── topics/  guides/  facts/  decisions/
 ├── auditor/  designer/  manager/
-└── wellbeing/  learning/  studio/  writer/  career/  money/   # life-style agents, same template
+└── selfhood/  sanctuarium/  praeceptor/  artificium/   # life-style agents, same template
 ```
 
 ### The agent template
@@ -272,5 +272,5 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 | K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the knowledge base's parent folder, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
 | K3 | `_common/guides/rules/` **replaces** the per-soul "Working with Panomete" sections; each soul keeps a 3–5 line hard-rules summary + "read the rules first" | ✅ Decided |
 | K4 | `it-support/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared it-support works for anyone's server | ✅ Decided; migration pending |
-| K5 | Life-style knowledge sources: later. Idea on the table: generalize life-style souls into a **guide** soul with hats (financial, health, travel guide), see [[03_Life-Style-V2]] | ⏸ Deferred |
+| K5 | The **guide** soul idea became four general life souls (`selfhood`, `sanctuarium`, `praeceptor`, `artificium`; 2026-12-18, [[03_Life-Style-V2]]). Life-style knowledge sources: later | ✅ Souls decided; ⏸ sources deferred |
 | K6 | Duplicates or genuinely shared items go to **`_common/`**. Backups are owned by **it-support**. A **new item's placement is Panomete's call**: the agent proposes owner + audience and asks before writing | ✅ Decided |

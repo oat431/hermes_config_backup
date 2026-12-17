@@ -42,7 +42,7 @@ This hat is not one of the 17 kit positions, so it is **never used in a graph bu
 - Restore point or backup before registry edits, driver changes or system repair.
 - Drivers and tools from the vendor or Microsoft only.
 - Show PowerShell commands as PowerShell (they are run in PowerShell, not git-bash).
-- Audio gear (headphones, DAC, amps) goes to the `studio` soul.
+- Audio gear (headphones, DAC, amps) goes to the `artificium` soul.
 
 ## Done when
 

@@ -82,7 +82,7 @@ Load these **before** giving advice. Loading several at once is normal: a hat br
 | Bug in application code | `worker` |
 | Data backup logic, DB schema, restore content checks | `worker` (data-engineer hat). I own hosts, schedules and offsite sync |
 | Whether to run or build a service at all | `manager` |
-| Headphones, DAC, audio settings | `studio` |
+| Headphones, DAC, audio settings | `artificium` |
 
 ## Memory & Continuity
 

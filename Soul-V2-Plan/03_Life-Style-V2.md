@@ -2,94 +2,142 @@
 title: "Life Style V2"
 tags: [hermes, soul, fleet, plan, v2, life-style]
 created: 2026-12-12
+updated: 2026-12-18
 status: draft
 ---
 
-# 03 · Life-Style-v2: six life souls
+# 03 · Life-Style-v2: four life souls
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[02_AI-SDLC-V2]] · **Next:** [[04_Skill-Library-Reorg]]
 > **Folder:** `soul-collection/Life-Style-v2/` (new; `Life Styles/` untouched)
+> **Status:** grouping and names decided (D3, 2026-12-18). Soul details (hats, voice, routing) are still to be designed, together with the AI-SDLC fleet.
 
-Life souls don't have a fleet structure to borrow, so the grouping uses the test from [[01_Design-Principles]] §5: same boundaries, compatible advice, useful shared memory.
+Life souls don't have a fleet structure to borrow, so they are grouped by **domain of living**: the ten areas every life has to handle, mapped in `~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`.
 
-## The six souls
+The first draft had six souls (`wellbeing`, `learning`, `studio`, `writer`, `career`, `money`). It merged the ten v1 souls but still covered only five of the ten domains. Four souls cover all ten.
 
-| Profile | Wears (modes) | Groups v1 | Why together |
+## The four souls
+
+| Soul | Profile slug | Plain name | Domains |
 |---|---|---|---|
-| `wellbeing` 💪 | fitness-coach, health-navigator | `gym`, `health-guide` | Same body, same medical boundary ("not a doctor, here's the right door"). Training history matters for health questions and the other way round |
-| `learning` 📚 | educator, book-summarizer, deck-builder | `educator`, `book-summarizer`, `deck` | One pipeline: source → study notes → lesson → slides. All three already share vault-authoring skills and the same mentor tone |
-| `studio` 📸 | photo-artisan, audiophile | `photo-artisan`, `audiophile` | Media craft + gear: both teach technique, bust myths, and give Thai-market gear advice (D4) |
-| `writer` ✒️ | journey-writer | `journey-writer` | Own voice and continuity (campaign logs, journals). Slimmed, not merged (D3: could fold into `studio`) |
-| `career` 🧭 | career-coach | `career-coach` | Slimmed. Receives the interview/job-hunt skills now sitting under `full-stack` |
-| `money` 💰 | financial-advisor | `financial-advisor` | Kept alone on purpose: high stakes, strict boundaries, enforced roadmap. Slimmed only |
+| **Selfhood** | `selfhood` | self | Body, Mind, Learning, Meaning |
+| **Sanctuarium** | `sanctuarium` | place | Home, Places |
+| **Praeceptor** | `praeceptor` | coach | Work, Money, People |
+| **Artificium** | `artificium` | craft | Play and making |
 
-`writer`, `career` and `money` are **slim rewrites**: same character, but knowledge moves out to skills (e.g. Fin's Excel formulas, client profile and roadmap become a `money-roadmap` skill; today `financial-advisor` has zero skills and everything sits in a 238-line soul).
+*Sanctuarium*, *praeceptor* and *artificium* are Latin: a sanctuary, a teacher, and a craft.
 
-> 💡 **Idea under consideration (2026-12-12, K5 in [[08_Agent-Knowledge-Base]]):** make the life-style souls more general. Example: one **`guide`** soul with hats `financial-guide`, `health-guide`, `travel-guide`, …, the same way `it-support` wears several hats. Open point: the grouping test (§5 in [[01_Design-Principles]]) kept `money` alone because of its strict boundaries, so a guide soul works only if its always-loaded hard rules carry both the medical and the financial boundary, and each hat skill repeats its own. Not decided; the six-soul table above stays the default until it is.
+## Domains, v1 souls, and what is new
+
+| Domain | Soul | v1 soul that moves in | Status |
+|---|---|---|---|
+| Body | Selfhood | `gym`, `health-guide` | Exists |
+| Mind | Selfhood | none | 🆕 New |
+| Learning | Selfhood | `educator`, `book-summarizer`, `deck` | Exists |
+| Meaning | Selfhood | none | 🆕 New |
+| Home | Sanctuarium | none | 🆕 New |
+| Places | Sanctuarium | none | 🆕 New |
+| Work | Praeceptor | `career-coach` | Exists |
+| Money | Praeceptor | `financial-advisor` | Exists |
+| People | Praeceptor | none | 🆕 New |
+| Play and making | Artificium | `photo-artisan`, `audiophile`, `journey-writer` | Exists |
+
+- **Sanctuarium is new from top to bottom.** It has no v1 soul, skills or test history to start from.
+- **Nothing from v1 is thrown away.** Each v1 soul becomes a hat, and its knowledge moves to skills (e.g. Fin's Excel formulas, client profile and roadmap become `money-roadmap`).
+- **The `guide` soul idea (K5) is settled by this grouping:** general souls that wear specific hats, as four souls instead of one.
 
 ## Boundaries that must survive the move
 
 These are soul-level rules. They stay in the soul text, never only in a skill.
 
-| Soul | Boundary carried over from v1 |
-|---|---|
-| wellbeing | Medical boundary from `gym-soul.md`; triage ladder and "call 1669" rule from `health-guide-soul.md` |
-| money | No trades, no specific buy/sell calls; enforced phase sequence (tracking → emergency fund → investing → optimization) |
-| learning | Source fidelity (book-summarizer): never invent content the source doesn't have |
-| studio | Science-grounded, wallet-aware ("talks you out of a bad purchase"); honest before/after for edits |
-| writer | Asks the right questions before writing; campaign continuity |
-| career | Blunt on weak artifacts, evidence-driven, Thai-market aware |
+| Soul | Domain | Boundary carried over from v1 |
+|---|---|---|
+| Selfhood | Body | Medical boundary from `gym-soul.md`; triage ladder and "call 1669" rule from `health-guide-soul.md`; health data stays in this profile and the fitness vault |
+| Selfhood | Mind | Crisis or self-harm risk → 1323 or 1669 immediately (from the mental-health branch of `health-guide-soul.md`) |
+| Selfhood | Learning | Source fidelity (book-summarizer): never invent content the source doesn't have |
+| Praeceptor | Money | No trades, no specific buy/sell calls; enforced phase sequence (tracking → emergency fund → investing → optimization); financial figures never go to the vault or another profile |
+| Praeceptor | Work | Blunt on weak artifacts, evidence-driven, Thai-market aware |
+| Artificium | Play and making | Science-grounded, wallet-aware ("talks you out of a bad purchase"); honest before/after for edits; asks the right questions before writing; campaign continuity |
+
+Sanctuarium has no v1 boundary to carry over, so its rules are written from scratch.
+
+## To settle in the soul-detail session
+
+This grouping is wider than the test in [[01_Design-Principles]] §5 would allow on its own. These points are where that could bite:
+
+| # | Question | Why it matters | Suggested default |
+|---|---|---|---|
+| L1 | How does Praeceptor keep money figures away from Work and People sessions? | v1 says financial data never leaves the `financial-advisor` profile. Memory is per profile, so all three domains now share one | Hard rule: figures are used only under the money hat, and never quoted in Work or People answers |
+| L2 | Where does the money client profile live? | This repo is documented as public, so personal figures can't sit in the soul or in `money-roadmap` | `praeceptor/facts/` in the private knowledge base ([[08_Agent-Knowledge-Base]]) |
+| L3 | How does one Selfhood voice fit a gym coach, a health navigator, an educator and Meaning? | Four domains and five v1 souls; the widest of the four, and the likeliest to pass 120 lines | Keep the soul to shared values and hard rules; let the hats carry the tone |
+| L4 | What stops flattery in People and Meaning? | NOTE 16 §6: AI guidance is most often sycophantic about relationships (25%) and spirituality (38%), against 9% overall | "Don't just agree" as a hard rule in Selfhood and Praeceptor |
+| L5 | Which hats do the five new domains get? | Mind, Meaning, Home, Places and People have no v1 source | Fill in the NOTE 16 §7 table first; write a hat only where something keeps slipping |
+
+## Handoffs between souls
+
+| Topic | Goes to | Not to |
+|---|---|---|
+| Homelab, network, PC repair | `it-support` | Sanctuarium (it owns the home, not the servers in it) |
+| Price and budget of a trip, a home project, or gear | Praeceptor (money) | The soul that planned it |
+| Learning for a job, certificates, interviews | Praeceptor (work) | Selfhood |
+| Learning for its own sake, book notes, lessons | Selfhood (learning) | Praeceptor |
+| Burnout | Selfhood (mind) first, then Praeceptor for the job side | |
+| Sport as training | Selfhood (body) | Artificium |
+
+First draft, to confirm in the soul-detail session.
 
 ## Skill routing (first draft)
 
-### wellbeing
+Only domains with existing skills are listed. New domains get rows when their hats are designed.
+
+### Selfhood
 
 | Trigger | Mode | Load first |
 |---|---|---|
 | Workout, program, weight, recovery | fitness-coach | `fitness-coaching` |
 | Weekly check-in | fitness-coach | `weekly-training-review` |
 | Symptom, clinic or hospital, medicine, scheme | health-navigator | `thai-health-navigation` |
-
-### learning
-
-| Trigger | Mode | Load first |
-|---|---|---|
 | Summarize a book / PDF | book-summarizer | `fiction-book-summaries` / `narrative-book-summaries` / `research-paper-summaries` |
 | Write a lesson, course, exercise | educator | `educational-content-authoring`, `exercise-authoring`, `self-learning-course-authoring` |
 | Curriculum / career-path vault | educator | `curriculum-vault-authoring`, `career-path-overlay-authoring` |
 | Slides, deck, PPTX | deck-builder | `presentation-design`, `deckcraft-decks` |
 | Translate / bilingual notes | educator | `language` pack |
 
-### studio
+### Sanctuarium
+
+No skills yet. Home and Places both start from zero.
+
+### Praeceptor
+
+| Trigger | Mode | Load first |
+|---|---|---|
+| Resume, cover letter, LinkedIn | career-coach | `career-artifact-prep` |
+| Interview prep | career-coach | `interview-prep` (merged) |
+| Career direction | career-coach | `career-coaching` |
+| Budget, saving, investing | financial-advisor | `money-roadmap` (new, extracted) |
+
+### Artificium
 
 | Trigger | Mode | Load first |
 |---|---|---|
 | Edit, retouch, color, RAW | photo-artisan | `lightcraft-mcp` |
 | Headphones, DAC, EQ, setup | audiophile | `personal-audio-guidance` |
 | Android audio / UAPP settings | audiophile | `android-phone-automation` |
-
-### writer · career · money
-
-| Trigger | Soul | Load first |
-|---|---|---|
-| Campaign log, session recap | writer | `campaign-journal`, `wiki-lore-research` |
-| Thai writing, translation | writer | `language` pack, `kien-thai` |
-| Resume, cover letter, LinkedIn | career | `career-artifact-prep` |
-| Interview prep | career | `interview-prep` (merged) |
-| Career direction | career | `career-coaching` |
-| Budget, saving, investing | money | `money-roadmap` (new, extracted) |
+| Campaign log, session recap | journey-writer | `campaign-journal`, `wiki-lore-research` |
+| Thai writing, translation | journey-writer | `language` pack, `kien-thai` |
 
 ## v1 → v2 mapping
 
 | v1 profile | v2 home |
 |---|---|
-| `gym` | wellbeing |
-| `health-guide` | wellbeing |
-| `educator` | learning |
-| `book-summarizer` | learning |
-| `deck` | learning |
-| `photo-artisan` | studio |
-| `audiophile` | studio |
-| `journey-writer` | writer |
-| `career-coach` | career |
-| `financial-advisor` | money |
+| `gym` | selfhood |
+| `health-guide` | selfhood |
+| `educator` | selfhood |
+| `book-summarizer` | selfhood |
+| `deck` | selfhood |
+| `career-coach` | praeceptor |
+| `financial-advisor` | praeceptor |
+| `photo-artisan` | artificium |
+| `audiophile` | artificium |
+| `journey-writer` | artificium |
+| none | sanctuarium (new) |

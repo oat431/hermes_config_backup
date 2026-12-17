@@ -47,6 +47,15 @@ workflow-v2/
 
 > Hermes indexes every `SKILL.md` under a profile's `skills\` folder; the category folder is cosmetic (`Hermes-Setup-Install.md` Step 5). So each v2 profile installs **only the packs its routing table names**. That keeps trigger collisions low.
 
+**Life-style packs per soul.** Pack folders are named after a topic, not a soul, so they keep their names after the move to four souls:
+
+| Soul | Installs packs |
+|---|---|
+| `selfhood` | `wellbeing`, `learning`, `presentation`, `language` |
+| `sanctuarium` | none yet (Home and Places are new domains) |
+| `praeceptor` | `career`, `money` |
+| `artificium` | `studio`, `writing`, `language` |
+
 ## 2. Duplicates to merge (candidates)
 
 Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold the other's unique `references/` in, archive the loser under `workflow/archived/`.
@@ -65,16 +74,16 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | `presentation-design`, `deckcraft-decks`, `slidev`; fold the two main skills in |
 | Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | `interview-prep` |
 | Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | `wishes-snippet-library` |
-| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between `career` and `learning` |
+| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between the `career` (praeceptor) and `learning` (selfhood) packs |
 
 ## 3. Misplaced skills to move
 
 | Skill | Sits under | Moves to |
 |---|---|---|
 | `go-*` (4) | product-owner | `dev-go` (worker) |
-| `interview-answer-cards`, `interview-prep-coaching`, `job-hunting-loop-repo` | full-stack | `career` |
+| `interview-answer-cards`, `interview-prep-coaching`, `job-hunting-loop-repo` | full-stack | `career` (praeceptor) |
 | `nginx-streaming-proxy` | ui-ux | `ops-network` (it-support) |
-| `android-phone-automation` | devops | `studio` (its references are UAPP / audio settings) |
+| `android-phone-automation` | devops | `studio` (artificium; its references are UAPP / audio settings) |
 | `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` | devops | `hermes-admin` (main) |
 | `hermes-soul-maintenance` | career-coach | `hermes-admin` (main) |
 | `knowledge-vault-curation` | devops | `vault` |
@@ -84,7 +93,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | `mermaid-render-validation` | journey-writer | `vault` (diagram checks for any note) |
 | `drawio-diagrams` | full-stack | `design` |
 | `web-research` | full-stack | `shared` |
-| `online-profile-cards` | journey-writer | `career` (GitHub profile READMEs) |
+| `online-profile-cards` | journey-writer | `career` (praeceptor; GitHub profile READMEs) |
 | `publish-personal-project` | data-engineer | `dev-web` (GitHub publishing, not data) |
 | `construction-docs` | full-stack | `spec-and-docs` |
 | `tor-darkweb-exploration` | security-engineer | Review: keep under auditor or archive |
@@ -96,7 +105,8 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | `network-ops` | Your IT-Support example needs it and it doesn't exist; DNS is the homelab's recurring failure mode | `homelab-server-recovery/references/dns-resolver-chain.md`, `homelab-microservice-deployment/references/adguard-dns-filtering.md` + `tailscale-cicd-bridge.md`, `archived/homelab-server-setup/references/tailscale-setup.md` + `cloudflare-tunnel-setup.md` + `nginx-proxy-patterns.md`, the DNS rules in `devops-engineer-soul.md` |
 | `money-roadmap` | `financial-advisor` has no skills; roadmap, client profile and Excel formulas sit in the soul | `financial-advisor-soul.md` |
 | 17 SDLC hat skills | See [[02_AI-SDLC-V2]] | v1 souls + `R0x-*.md` |
-| Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
+| Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`, `hat-journey-writer`, `hat-career-coach`, `hat-financial-advisor`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
+| Hats for Mind, Meaning, Home, Places, People | No v1 soul covers these domains | To design; see [[03_Life-Style-V2]], L5 |
 
 ## 5. Skill quality bar (every v2 skill)
 

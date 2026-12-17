@@ -21,7 +21,7 @@ Each phase ends with a commit to this repo. Nothing touches a live v1 profile un
 | **2. Template** | Write the v2 soul template and one hat skill template | `soul-collection/_templates/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3 |
 | **3. Pilot: `it-support`** | Write the soul, `hat-devops-engineer`, `hat-site-reliability-engineer`, `hat-technical-writer`; create the profile; install only its packs | New profile next to v1 `devops` | Passes the pilot test set below |
 | **4. AI-SDLC-v2** | `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
-| **5. Life-Style-v2** | `learning` → `wellbeing` → `studio` → `career` → `money` → `writer` | 6 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified |
+| **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified |
 | **6. Registry and cutover** | Write `profile-registry-v2.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6 | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
 
 ## Pilot test set: `it-support` vs v1 `devops`
@@ -51,14 +51,14 @@ Run each prompt in both profiles and score them.
 
 **Pilot passes when:** 8/8 hats and handoffs correct, 6/6 skill loads correct, zero safety-rule misses, and no prompt scores "worse" than v1.
 
-Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt.
+Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt. Domains with no v1 soul (Mind, Meaning, Home, Places, People) have no trigger list, so write their prompts from real situations and compare against the main soul.
 
 ## Success criteria for the whole plan
 
 | Metric | Today | Target |
 |---|---|---|
-| Profiles | 19 | 12 |
-| Soul size | 110–350 lines (4,333 total) | ≤ 120 lines each (≈ 1,400 total) |
+| Profiles | 19 | 10 |
+| Soul size | 110–350 lines (4,333 total) | ≤ 120 lines each (≤ 1,200 total) |
 | Duplicate skills | ~13 topic clusters (see [[04_Skill-Library-Reorg]] §2) | 0 |
 | v1 registry triggers covered | — | 100%: every trigger in `profile-registry.md` maps to one v2 soul + hat + skill |
 | Routing tie-breaks needed in main soul | 7 rows | Fleet handoffs replace most of them |

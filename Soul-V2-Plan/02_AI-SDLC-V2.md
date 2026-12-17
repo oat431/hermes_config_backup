@@ -121,7 +121,7 @@ manager ──goals──> designer ──specs──> worker ──builds──
 | v1 profile | v2 home | Notes |
 |---|---|---|
 | `product-owner` | manager + designer (business-analyst) | Its Go skills move to worker |
-| `full-stack` | worker + designer (architect) + it-support (writer) | Its interview/career skills move to Life-Style `career` |
+| `full-stack` | worker + designer (architect) + it-support (writer) | Its interview/career skills move to Life-Style `praeceptor` |
 | `data-engineer` | worker | Hat skill needs most new content (only 1 pack today) |
 | `llmops` | worker | |
 | `qa` | auditor | Its vault-audit skills move to the shared vault pack |
