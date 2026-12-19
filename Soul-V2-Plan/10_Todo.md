@@ -29,6 +29,11 @@ Each has a default, so "use the default" is a valid answer.
 
 ### 2. Write the shared template
 
+- [x] Research: is there a SOUL.md standard? ([[11_Soul-Standard-Research]])
+- [ ] Decide S1–S6 in [[11_Soul-Standard-Research]]
+- [ ] Review the main soul against the research (S6)
+- [ ] Build the `soul-creator` skill (new / audit / v1→v2 / adapt / lint)
+
 - [ ] Soul template, under 120 lines, with every section from [[01_Design-Principles]] §3
 - [ ] Hat skill template
 

@@ -46,6 +46,7 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | 08 | [[08_Agent-Knowledge-Base]] | Idea to settle before v2: a private central knowledge layer for agents (agent-first folders, one owner per item, others link; `_common/` for ownerless rules and styles), link and staleness checks, RAG only on evidence |
 | 09 | [[09_Knowledge-Base-Folder]] | Step zero: every repo under `~/knowledge_base` (one root, any OS); how to write the path per tool; status; fresh-clone steps and what a clone would lose |
 | 10 | [[10_Todo]] | What is left to do: this weekend, next, later, and housekeeping |
+| 11 | [[11_Soul-Standard-Research]] | Is there a SOUL.md standard? Hermes official rules (identity slot, size cap, what stays out), outside prior art (Soul Finder, OpenClaw, Soul Spec), a merged template, and what a new `soul-creator` skill should do |
 
 ## Open decisions (yours)
 
