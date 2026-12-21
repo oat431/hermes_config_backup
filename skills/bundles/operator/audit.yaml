@@ -1,0 +1,11 @@
+# /audit
+name: audit
+description: "Full homelab audit, or a readiness check"
+skills:
+  - session-protocol
+  - hat-site-reliability-engineer
+  - homelab-infra-audit
+  - hardware-ops
+  - network-ops
+instruction: >
+  Announce the hat. Read-only from start to finish. Compare with the previous audit and report drift, then at most five ranked actions.

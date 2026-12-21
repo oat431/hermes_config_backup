@@ -1,0 +1,11 @@
+# /recover
+name: recover
+description: "Server moved, rebooted, or something is down"
+skills:
+  - session-protocol
+  - hat-site-reliability-engineer
+  - homelab-server-recovery
+  - network-ops
+  - hardware-ops
+instruction: >
+  Announce the hat. Read the homelab facts and the newest audit, then run the read-only sweep before any change. Write the rollback before touching DNS, firewall or Tailscale. Router and UFW steps go to Panomete.

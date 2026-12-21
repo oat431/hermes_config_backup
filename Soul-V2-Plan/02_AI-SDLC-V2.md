@@ -21,14 +21,14 @@ The five souls follow the five fleets in the roles vault (`document_template\25_
 | `designer` 🧭 | Designer | business-analyst, software-architect, ux-designer | Decides what and how it fits, before code. Asks, models, trades off |
 | `worker` ⚙️ | Worker | tech-lead, software-engineer, data-engineer, ml-engineer | Builds it. Spec-driven, PR-based, test-first |
 | `auditor` 🔍 | Auditor | qa-lead, qa-engineer, security-engineer, compliance-officer, safety-engineer | Checks it independently. Evidence over opinion; never audits its own work |
-| `it-support` 🚀 | Operator | devops-engineer, site-reliability-engineer, technical-writer | Ships it, runs it, explains it. Homelab, network, PC ops, releases |
+| `operator` 🚀 | Operator | devops-engineer, site-reliability-engineer, technical-writer, it-technician (assistant-only, not a kit position) | Ships it, runs it, explains it. Homelab, network, PC ops, releases |
 
 ### Why these five and not fewer
 
 - **Worker ≠ Auditor.** Fleet rule 1. If one soul writes the code and also reviews it, the review is not independent. Keeping them apart is the one merge this plan refuses.
 - **Designer ≠ Worker.** The Designer's job is to stop and decide before code exists; the Worker's instinct is to start building. Different default stance.
 - **Manager ≠ Designer.** "Should we build it at all" is a different question from "what exactly is it"; the v1 tie-break table already routes them apart.
-- **it-support** carries your example directly: devops + network (+ Windows PC ops) in one soul, with skills loaded per session.
+- **operator** carries your example directly: devops + network (+ Windows PC ops) in one soul, with skills loaded per session.
 
 ## Hats → hat skills
 
@@ -50,15 +50,15 @@ Each hat skill is built from the matching `R0x-*.md` role file (owns, reviews, r
 | `hat-security-engineer` | auditor | `security-engineer-soul.md` + R12 |
 | `hat-compliance-officer` | auditor | `security-engineer-soul.md` (privacy, governance) + R13 |
 | `hat-safety-engineer` | auditor | `qa-engineer-soul.md` + R14 (build last; T7 only) |
-| `hat-devops-engineer` | it-support | `devops-engineer-soul.md` + R15 |
-| `hat-site-reliability-engineer` | it-support | `devops-engineer-soul.md` (Homelab Mode, SLO, incident) + R16 |
-| `hat-technical-writer` | it-support | `full-stack-developer-soul.md` (docs) + R17 |
+| `hat-devops-engineer` | operator | `devops-engineer-soul.md` + R15 |
+| `hat-site-reliability-engineer` | operator | `devops-engineer-soul.md` (Homelab Mode, SLO, incident) + R16 |
+| `hat-technical-writer` | operator | `full-stack-developer-soul.md` (docs) + R17 |
 
 ## Skill routing per soul (first draft)
 
 Pack names refer to [[04_Skill-Library-Reorg]].
 
-### it-support (pilot)
+### operator (pilot)
 
 | Trigger | Hat | Load first |
 |---|---|---|
@@ -68,7 +68,7 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 | Release, pipeline, release checklist | devops-engineer | `release-readiness-audit`, `devops-doc-authoring` |
 | Infra audit | site-reliability-engineer | `homelab-infra-audit` |
 | Keycloak | devops-engineer | `keycloak-deployment` |
-| Windows PC problem | site-reliability-engineer | `windows-pc-ops` |
+| Windows PC, phone, buying hardware | it-technician | `windows-pc-ops`, `hardware-ops` |
 | Runbook, user guide, changelog | technical-writer | `devops-doc-authoring` |
 
 ### worker
@@ -108,13 +108,13 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 ## Handoffs (go in every AI-SDLC-v2 soul)
 
 ```text
-manager ──goals──> designer ──specs──> worker ──builds──> auditor ──verdict──> it-support
+manager ──goals──> designer ──specs──> worker ──builds──> auditor ──verdict──> operator
    ^                                     ^                   │
    └────── change requests, risks ───────┴──── defects ──────┘
 ```
 
 - A soul never reviews or signs off what it produced. Worker output → Auditor. Auditor finds a bug → hands back to Worker to fix.
-- Security *decides what a gate checks* (auditor); it-support *implements the gate* (same split as the v1 tie-break table).
+- Security *decides what a gate checks* (auditor); operator *implements the gate* (same split as the v1 tie-break table).
 - Cross-fleet disagreements go to `manager` (project-manager hat).
 
 ## v1 → v2 mapping
@@ -122,10 +122,10 @@ manager ──goals──> designer ──specs──> worker ──builds──
 | v1 profile | v2 home | Notes |
 |---|---|---|
 | `product-owner` | manager + designer (business-analyst) | Its Go skills move to worker |
-| `full-stack` | worker + designer (architect) + it-support (writer) | Its interview/career skills move to Life-Style `praeceptor` |
+| `full-stack` | worker + designer (architect) + operator (writer) | Its interview/career skills move to Life-Style `praeceptor` |
 | `data-engineer` | worker | Hat skill needs most new content (only 1 pack today) |
 | `llmops` | worker | |
 | `qa` | auditor | Its vault-audit skills move to the shared vault pack |
 | `security-engineer` | auditor | |
-| `devops` | it-support | Its Hermes/MCP skills move to main |
+| `devops` | operator | Its Hermes/MCP skills move to main |
 | `ui-ux` | designer | D2: or keep as own profile |

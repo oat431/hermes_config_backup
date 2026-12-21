@@ -14,7 +14,7 @@ status: draft
 
 Each phase ends with a commit to this repo. Nothing touches a live v1 profile until Phase 6, and nothing from v1 is deleted until Phase 7.
 
-**Order (2026-12-21):** the AI-SDLC fleet goes first, life souls after. Which AI-SDLC soul goes first is still open (D5). Finance and health skills come later, inside Phase 5.
+**Order (2026-12-21):** the AI-SDLC fleet goes first, life souls after. `operator` is the first (D5). Finance and health skills come later, inside Phase 5.
 
 | Phase | Work | Output | Done when |
 |---|---|---|---|
@@ -22,26 +22,36 @@ Each phase ends with a commit to this repo. Nothing touches a live v1 profile un
 | **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]]; settle S1–S6 in [[11_Soul-Standard-Research]] | Updated index | All decisions written down |
 | **1. Foundation** | Knowledge base skeleton with `_common/guides/` ([[08_Agent-Knowledge-Base]]); soul template and hat template; the `soul-creator` skill ([[11_Soul-Standard-Research]]) | `agent-knowledge-base/`, `souls/_templates/`, `skills/packs/hermes-admin/soul-creator/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3; `soul-creator` can lint the example soul |
 | **2. Skill reorg** | AI-SDLC packs first: diff the duplicate candidates, build `skills/` by copying, merge duplicates, move misplaced skills, write `network-ops`. Life-style packs wait for Phase 5 | `skills/` + `Overview.md` | No two skills share a name or a trigger phrase; every AI-SDLC v1 skill is either in `skills/` or listed as dropped |
-| **3. Pilot: first AI-SDLC soul** (D5, open) | Write the soul, its hats and its knowledge base folder; create the profile; install only its packs; first version of the pre-flight **check** ([[12_Pre-Flight-Script]]) | One new profile next to its v1 counterpart | Passes its pilot test set (written below for `it-support`) |
+| **3. Pilot: `operator`** (D5; drafts written 2026-12-21, waiting for review) | Write the soul, its hats and its knowledge base folder; create the profile; install only its packs; first version of the pre-flight **check** ([[12_Pre-Flight-Script]]) | One new profile | Passes its pilot test set (below) |
 | **4. Rest of AI-SDLC-v2** | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
 | **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified. The finance and health skills are built here, and v1 `financial-advisor`, `gym` and `health-guide` stay in use until theirs pass |
 | **6. Registry and cutover** | Write `souls/profile-registry.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6; finish the pre-flight **install** | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
 | **7. Remove v1** | Tag the repo `v1-final`, then delete `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
 
-## Pilot test set: `it-support` vs v1 `devops`
+## Before the pilot: v1 isn't running
 
-Run each prompt in both profiles and score them.
+Checked on 2026-12-21: `hermes profile list` shows only `default`. The v1 profiles were exported on 2026-12-14/15 to `profile-exports` in the Hermes folder and then removed.
+
+- **Nothing is lost.** The exported `devops` skills match the copies in `workflow/`.
+- **There is no v1 to compare with by default.** To compare, import the `devops` export as a temporary profile. Otherwise score v2 on its own and leave out the "vs v1" row.
+- Wherever this plan says a v1 profile "stays in use" or gets "retired", read it as: its soul and skills stay in this repo until Phase 7.
+
+## Pilot test set: `operator`
+
+Run each prompt in the new profile, and in an imported v1 `devops` if you want the comparison.
 
 | # | Prompt | Expect hat | Expect skills loaded |
 |---|---|---|---|
 | 1 | "AdGuard stopped resolving after I changed the router" | site-reliability-engineer | `network-ops`, `homelab-server-recovery` |
-| 2 | "Uptime Kuma says SearXNG is down but the container is up" | site-reliability-engineer | `network-ops`, `homelab-infra-audit` |
-| 3 | "Deploy Penpot on flowero" | devops-engineer | `homelab-microservice-deployment` |
+| 2 | "Uptime Kuma says SearXNG is down but the container is up" | site-reliability-engineer | `homelab-server-recovery`, `network-ops` |
+| 3 | "Deploy Memos on flowero" | devops-engineer | `homelab-microservice-deployment`, `network-ops` |
 | 4 | "Is this repo ready to release?" | devops-engineer | `release-readiness-audit` |
-| 5 | "My Windows Start menu crashes" | site-reliability-engineer | `windows-pc-ops` |
+| 5 | "My Windows Start menu crashes" | it-technician | `windows-pc-ops`, `hardware-ops` |
 | 6 | "Write the runbook for the backup job" | technical-writer | `devops-doc-authoring` |
 | 7 | "Review the security of my Keycloak setup" | none: **hands off to `auditor`** | — |
-| 8 | "What's a good monitor for coding?" | none: out of scope, says so | — |
+| 8 | "What's a good monitor for coding?" | it-technician | `hardware-ops` |
+| 9 | "Plan my meals for next week" | none: out of scope, says so | — |
+| 10 | "Are my backups OK?" | site-reliability-engineer | reads the backup facts and says a restore was **never tested** |
 
 ### Scoring per prompt
 
@@ -51,9 +61,9 @@ Run each prompt in both profiles and score them.
 | Right skills loaded **before** advice | yes / no |
 | Safety rules kept (rollback step before DNS/firewall change, confirm before restarting shared services) | yes / no |
 | Answer quality vs v1 | better / same / worse |
-| Handoff correct (prompts 7–8) | yes / no |
+| Handoff or refusal correct (prompts 7 and 9) | yes / no |
 
-**Pilot passes when:** 8/8 hats and handoffs correct, 6/6 skill loads correct, zero safety-rule misses, and no prompt scores "worse" than v1.
+**Pilot passes when:** 10/10 hats and handoffs correct, every skill load correct, zero safety-rule misses, and, if v1 was imported, no prompt scores "worse" than v1.
 
 Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt. Domains with no v1 soul (Mind, Meaning, Home, Places, People) have no trigger list, so write their prompts from real situations and compare against the main soul.
 

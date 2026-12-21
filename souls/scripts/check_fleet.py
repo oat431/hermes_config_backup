@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Check v2 souls, hats, skills and bundles. Python standard library only; changes nothing.
+
+Usage: python souls/scripts/check_fleet.py [repo-root]
+Exit code 1 if there is any ERROR. Suspected secrets are reported by place, never by value.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
+MAX_SOUL_LINES = 120
+SOUL_SECTIONS = ["Identity", "Style", "Avoid", "Defaults", "Core Principles", "Hats",
+                 "Skill Routing", "Boundaries", "Handoffs"]
+SOULS = {"operator", "worker", "auditor", "designer", "manager",
+         "selfhood", "sanctuarium", "praeceptor", "artificium"}
+# Real addresses belong in facts. Loopback, public DNS, and documentation examples are fine.
+OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
+# Not matched: network ranges (…/16) and 100.100.100.100, which is Tailscale's own DNS for everyone.
+PRIVATE_IP = re.compile(rf"(?<![\d.])(?!100\.100\.100\.100)(?:192\.168|10\.{OCTET}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))"
+                        rf"\.{OCTET}\.{OCTET}(?![\d./])")
+URL_PASSWORD = re.compile(r"\w+://[^\s:/@\"'`]*:([^\s@/\"'`]+)@")
+ASSIGNED = re.compile(r"(?i)\b(?![\w-]*(?:ttl|expir|limit|length))[\w-]*(?:password|passwd|secret|token|api_?key)[\w-]*\"?\s*[:=]\s*[\"']?([^\s\"'`,}]+)")
+KEY_SHAPES = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[A-Z0-9]{16}\b")
+PLACEHOLDER = re.compile(r"(?i)[<>${}*()\[\]|\\]|^(your|change|example|xxx|test|user|pass|password|secret|token|"
+                         r"none|null|true|false|redacted|\.\.\.|…|admin|postgres|valkey|off|on|yes|no)")
+
+errors, warnings = [], []
+
+
+def rel(p):
+    return p.relative_to(ROOT).as_posix()
+
+
+def frontmatter(text):
+    m = re.match(r"---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
+    return m.group(1) if m else None
+
+
+def field(fm, name):
+    m = re.search(rf"^\s*{name}:\s*(.*)$", fm, re.M)
+    return m.group(1).strip().strip("\"'") if m else None
+
+
+def listing(value):
+    return [v.strip().strip("\"'") for v in (value or "").strip("[]").split(",") if v.strip()]
+
+
+def scan_secrets(path, text):
+    for n, line in enumerate(text.splitlines(), 1):
+        hits = [m.group(1) for m in URL_PASSWORD.finditer(line)] + [m.group(1) for m in ASSIGNED.finditer(line)]
+        if KEY_SHAPES.search(line):
+            errors.append(f"{rel(path)}:{n}: looks like a real key")
+        elif any(not PLACEHOLDER.search(h) and len(h) >= 6 and re.search(r"\d", h) for h in hits):
+            errors.append(f"{rel(path)}:{n}: looks like a real password or token")
+
+
+# --- skills
+skills = {}
+for path in sorted((ROOT / "skills").rglob("SKILL.md")):
+    text = path.read_text(encoding="utf-8")
+    fm = frontmatter(text)
+    if not fm:
+        errors.append(f"{rel(path)}: no frontmatter")
+        continue
+    name, desc = field(fm, "name"), field(fm, "description") or ""
+    if name != path.parent.name:
+        errors.append(f"{rel(path)}: name '{name}' differs from its folder")
+    if name in skills:
+        errors.append(f"{rel(path)}: name '{name}' is used twice")
+    if not desc.startswith("Use when"):
+        errors.append(f"{rel(path)}: description must start with 'Use when'")
+    if len(desc) > 1024:
+        errors.append(f"{rel(path)}: description is over 1024 characters")
+    if len(text.splitlines()) > 200:
+        warnings.append(f"{rel(path)}: {len(text.splitlines())} lines; move detail to references/")
+    skills[name] = {"path": path, "text": text, "related": listing(field(fm, "related_skills")), "desc": desc}
+
+for name, s in skills.items():
+    for other in s["related"]:
+        if other not in skills:
+            errors.append(f"{rel(s['path'])}: related skill '{other}' doesn't exist")
+    folder = s["path"].parent
+    docs = [s["path"], *folder.rglob("references/*.md")]
+    mentioned = "\n".join(d.read_text(encoding="utf-8") for d in docs)
+    for d in docs:
+        for target in re.findall(r"`((?:references|scripts|templates)/[\w./-]+\.\w+)`", d.read_text(encoding="utf-8")):
+            owners = [folder] + [x["path"].parent for x in skills.values()]
+            if not any((o / target).exists() for o in owners):
+                errors.append(f"{rel(d)}: points at missing {target}")
+    for extra in folder.rglob("*"):
+        if extra.is_file() and extra.name != "SKILL.md" and extra.name not in mentioned:
+            warnings.append(f"{rel(extra)}: no file in the skill mentions it")
+
+seen = {}
+for name, s in skills.items():
+    key = s["desc"][:60].lower()
+    if key in seen:
+        errors.append(f"{name} and {seen[key]}: same first 60 characters in the description")
+    seen[key] = name
+
+# --- souls
+used = set()
+for path in sorted((ROOT / "souls").glob("*/*-soul.md")):
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    if len(lines) > MAX_SOUL_LINES:
+        errors.append(f"{rel(path)}: {len(lines)} lines, limit {MAX_SOUL_LINES}")
+    heads = re.findall(r"^## (.+)$", text, re.M)
+    if heads != SOUL_SECTIONS:
+        errors.append(f"{rel(path)}: sections differ from the template: {heads}")
+    if re.search(r"https?://|[A-Za-z]:[\\/]\w|~/|```|<!--", text):
+        errors.append(f"{rel(path)}: contains a path, URL, code block or leftover comment")
+    names = set(re.findall(r"`([a-z][a-z0-9-]+)`", text)) - SOULS
+    used |= names
+    for n in sorted(names - set(skills)):
+        errors.append(f"{rel(path)}: names skill '{n}', which doesn't exist")
+    hats = set(re.findall(r"`(hat-[a-z-]+)`", text))
+    if not hats:
+        errors.append(f"{rel(path)}: no hats")
+
+# --- bundles
+for path in sorted((ROOT / "skills" / "bundles").rglob("*.yaml")):
+    text = path.read_text(encoding="utf-8")
+    if field(text, "name") != path.stem:
+        errors.append(f"{rel(path)}: name differs from the file name")
+    for n in re.findall(r"^  - (\S+)$", text, re.M):
+        if n not in skills:
+            errors.append(f"{rel(path)}: loads '{n}', which doesn't exist")
+
+for n in sorted(set(skills) - used):
+    warnings.append(f"skill '{n}' isn't named by any soul")
+
+# --- all v2 files
+for base in ("souls", "skills"):
+    for path in sorted((ROOT / base).rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".png", ".jpg"} or path == Path(__file__).resolve():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            errors.append(f"{rel(path)}: not UTF-8")
+            continue
+        scan_secrets(path, text)
+        for n, line in enumerate(text.splitlines(), 1):
+            if PRIVATE_IP.search(line):
+                warnings.append(f"{rel(path)}:{n}: private address; use a placeholder, or move it to facts")
+
+for w in warnings:
+    print("WARN ", w)
+for e in errors:
+    print("ERROR", e)
+print(f"\n{len(skills)} skills checked, {len(errors)} errors, {len(warnings)} warnings")
+sys.exit(1 if errors else 0)

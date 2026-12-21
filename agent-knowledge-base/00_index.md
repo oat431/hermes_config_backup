@@ -1,0 +1,34 @@
+---
+title: "Agent Knowledge Base Index"
+tags: [agent-kb, index, moc]
+created: 2026-12-21
+---
+
+# Agent knowledge base: index
+
+## For every agent (`_common/`)
+
+| Read | For |
+|---|---|
+| [[safety-rules]] | Secrets, destructive commands, shared services. **Every session** |
+| [[working-rules]] | How Panomete likes to work. **Every session** |
+| [[vault-conventions]] | Before writing any note |
+| [[writing-style]] | Before writing anything longer than a reply |
+| [[environment]] | Machines, shell, time zone |
+| [[paths]] | Where the vaults are |
+
+## Per agent
+
+| Agent | Map | State |
+|---|---|---|
+| `operator` | [[00_map]] | Draft, 2026-12-21 |
+| `worker`, `auditor`, `designer`, `manager` | none yet | Come with their souls |
+| `selfhood`, `sanctuarium`, `praeceptor`, `artificium` | none yet | After the AI-SDLC fleet |
+
+## Rules of this folder
+
+1. Every item has **one owner** and lives in that agent's folder. Others link to it.
+2. No natural owner? It goes in `_common/`.
+3. File names are unique across the whole folder, apart from each agent's `00_map.md`.
+4. A card fits on one screen. If it grows into a lesson, it belongs in a learning vault.
+5. New item: propose owner and audience, and ask Panomete first.

@@ -77,7 +77,7 @@ This grouping is wider than the test in [[01_Design-Principles]] §5 would allow
 
 | Topic | Goes to | Not to |
 |---|---|---|
-| Homelab, network, PC repair | `it-support` | Sanctuarium (it owns the home, not the servers in it) |
+| Homelab, network, PC repair | `operator` | Sanctuarium (it owns the home, not the servers in it) |
 | Price and budget of a trip, a home project, or gear | Praeceptor (money) | The soul that planned it |
 | Learning for a job, certificates, interviews | Praeceptor (work) | Selfhood |
 | Learning for its own sake, book notes, lessons | Selfhood (learning) | Praeceptor |

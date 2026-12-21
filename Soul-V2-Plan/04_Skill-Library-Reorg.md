@@ -82,7 +82,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 |---|---|---|
 | `go-*` (4) | product-owner | `dev-go` (worker) |
 | `interview-answer-cards`, `interview-prep-coaching`, `job-hunting-loop-repo` | full-stack | `career` (praeceptor) |
-| `nginx-streaming-proxy` | ui-ux | `ops-network` (it-support) |
+| `nginx-streaming-proxy` | ui-ux | `ops-network` (operator) |
 | `android-phone-automation` | devops | `studio` (artificium; its references are UAPP / audio settings) |
 | `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` | devops | `hermes-admin` (main) |
 | `hermes-soul-maintenance` | career-coach | `hermes-admin` (main) |
@@ -102,13 +102,23 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 
 | Skill | Why | Source |
 |---|---|---|
-| `network-ops` | Your IT-Support example needs it and it doesn't exist; DNS is the homelab's recurring failure mode | `homelab-server-recovery/references/dns-resolver-chain.md`, `homelab-microservice-deployment/references/adguard-dns-filtering.md` + `tailscale-cicd-bridge.md`, `archived/homelab-server-setup/references/tailscale-setup.md` + `cloudflare-tunnel-setup.md` + `nginx-proxy-patterns.md`, the DNS rules in `devops-engineer-soul.md` |
+| `network-ops` | The operator needs it and it didn't exist; DNS is the homelab's recurring failure mode | `homelab-server-recovery/references/dns-resolver-chain.md`, `homelab-microservice-deployment/references/adguard-dns-filtering.md` + `tailscale-cicd-bridge.md`, `archived/homelab-server-setup/references/tailscale-setup.md` + `cloudflare-tunnel-setup.md` + `nginx-proxy-patterns.md`, the DNS rules in `devops-engineer-soul.md` |
 | `money-roadmap` | `financial-advisor` has no skills; roadmap, client profile and Excel formulas sit in the soul | `financial-advisor-soul.md` |
 | 17 SDLC hat skills | See [[02_AI-SDLC-V2]] | v1 souls + `R0x-*.md` |
 | Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`, `hat-journey-writer`, `hat-career-coach`, `hat-financial-advisor`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
 | Hats for Mind, Meaning, Home, Places, People | No v1 soul covers these domains | To design; see [[03_Life-Style-V2]], L5 |
 
-## 5. Skill quality bar (every v2 skill)
+## 5. Built so far: the operator's skills (2026-12-21)
+
+Drafts for review; the full list with sources is in `skills/Overview.md`. Three things differ from the plan above:
+
+- **`homelab-server-setup` is its own skill.** Section 2 said to fold the main profile's three setup skills into the three devops ones. Building a server from nothing is a separate job with its own order, and none of the three covers it.
+- **`hardware-ops` is in `ops-homelab`** and serves both the server and the PC. It is new.
+- **`penpot.md` wasn't copied.** Penpot was removed on 2026-12-10.
+
+## 6. Skill quality bar (every v2 skill)
+
+`souls/scripts/check_fleet.py` checks the parts of this list a script can judge.
 
 - `description:` starts with **"Use when …"** and names concrete triggers; no two skills in one profile share a trigger phrase.
 - `metadata.hermes.related_skills` lists siblings in the same pack.

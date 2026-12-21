@@ -85,7 +85,7 @@ hermes curator lock hat-technical-writer
 hermes curator lock hat-it-technician
 ```
 
-And bundles per profile: see `examples/it-support/skill-bundles/`.
+And bundles per profile: see `skills/bundles/operator/`.
 
 ## Assistant build vs. node build on Hermes
 

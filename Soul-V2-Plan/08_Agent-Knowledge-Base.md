@@ -57,17 +57,17 @@ hermes_config_backup/agent-knowledge-base/
 │   │   ├── rules/                # Panomete's working rules, vault conventions
 │   │   └── styles/               # writing style, Thai writing, note formats
 │   └── facts/                    # about Panomete: devices, environment, preferences
-├── it-support/
+├── operator/
 │   ├── 00_map.md                 # entry point: per hat → read these (own items + links)
 │   ├── topics/
 │   │   ├── delivery/             # owned here: CI/CD belongs to the devops-engineer hat
 │   │   ├── network/
 │   │   └── hardware/
-│   ├── guides/                   # it-support-only standards (audit note format, runbook shape)
+│   ├── guides/                   # operator-only standards (audit note format, runbook shape)
 │   ├── facts/                    # homelab inventory, service registry pointers
 │   └── decisions/                # why no Kubernetes, why AdGuard, why Tailscale for CI
 ├── worker/
-│   ├── 00_map.md                 # links → it-support/topics/delivery, auditor/topics/security
+│   ├── 00_map.md                 # links → operator/topics/delivery, auditor/topics/security
 │   └── topics/  guides/  facts/  decisions/
 ├── auditor/  designer/  manager/
 └── selfhood/  sanctuarium/  praeceptor/  artificium/   # life-style agents, same template
@@ -75,7 +75,7 @@ hermes_config_backup/agent-knowledge-base/
 
 ### The agent template
 
-| Folder | Holds | Example (it-support) |
+| Folder | Holds | Example (operator) |
 |---|---|---|
 | `00_map.md` | Entry point, organized by hat: own items, links to other agents' items, pointers to learning vaults | "SRE hat → read network ladder card, homelab facts, incident-response source" |
 | `topics/` | Distilled cards about a domain this agent owns | `topics/network/dns-ownership.md` |
@@ -87,19 +87,19 @@ hermes_config_backup/agent-knowledge-base/
 
 | Item | Goes to | Why |
 |---|---|---|
-| Delivery / CI-CD | `it-support/topics/delivery/` | Devops-engineer owns pipelines (R15); `worker` links |
-| Network, hardware | `it-support/topics/` | Only it-support owns them |
-| Security | `auditor/topics/security/` | Security-engineer owns it (R12); `worker` and `it-support` link |
+| Delivery / CI-CD | `operator/topics/delivery/` | Devops-engineer owns pipelines (R15); `worker` links |
+| Network, hardware | `operator/topics/` | Only operator owns them |
+| Security | `auditor/topics/security/` | Security-engineer owns it (R12); `worker` and `operator` link |
 | Working rules, writing style | `_common/guides/` | Apply to every agent; no owner |
-| Homelab facts | `it-support/facts/` | it-support owns; `auditor` and `worker` link |
-| Backups (hosts, schedules, offsite sync) | `it-support/` | K6: it-support owns; `worker` links for data-specific restore checks |
+| Homelab facts | `operator/facts/` | operator owns; `auditor` and `worker` link |
+| Backups (hosts, schedules, offsite sync) | `operator/` | K6: operator owns; `worker` links for data-specific restore checks |
 | Facts about Panomete | `_common/facts/` | No owner |
 | Decisions | `<owner>/decisions/` | The deciding agent owns it; others link |
 
-### Map shape (`it-support/00_map.md`)
+### Map shape (`operator/00_map.md`)
 
 ```markdown
-# it-support: knowledge map
+# operator: knowledge map
 
 ## Hat: site-reliability-engineer
 Own:
@@ -121,8 +121,8 @@ Learning vault (source):
 title: "DNS Ownership"
 tags: [network, card]
 created: 2026-12-12
-owner: it-support                    # the one folder this item lives in
-audience: [it-support, auditor]      # every agent expected to link it from its map
+owner: operator                    # the one folder this item lives in
+audience: [operator, auditor]      # every agent expected to link it from its map
 sources:                             # where the card was distilled from
   - VAULTS_ROOT/oralita_md/home-lab/essential_component/adguard.md
 source_checked: 2026-12-12           # last time the card was compared with its sources
@@ -167,7 +167,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 ## Start small
 
 1. Create `agent-knowledge-base/` in this repo with `00_index.md`, `01_glossary.md`, `README.md`, `_common/facts/paths.md` and `_common/guides/rules/` + `styles/` (house rules and styles, which already exist scattered across v1 souls and `CLAUDE.md`).
-2. Create the pilot soul's folder first. If the pilot is `it-support` (D5, open; worked example in [[06_Example-IT-Support]]), that means `it-support/`: `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
+2. Create the pilot soul's folder first. The pilot is `operator` (D5), so that means `operator/`: `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
 3. Add the link-check script. The pre-flight script reuses it ([[12_Pre-Flight-Script]]).
 4. Write cards only where the pilot visibly struggles.
 5. Other agent folders follow the v2 rollout order in [[05_Rollout-and-Validation]]; each starts as just a `00_map.md`.
@@ -220,9 +220,9 @@ Panomete's working rules move out of every soul's "Working with Panomete" sectio
 | `<agent>/decisions/` | Partly (the *reasoning* is reusable) | Share, or strip per decision |
 | `<agent>/facts/`, `_common/facts/` | **Yes** | Replace with the recipient's own facts |
 
-So the `it-support` soul is universal: give someone the soul, the skills and `it-support/` without `facts/`, and they write their own `facts/` about their server. Each facts folder keeps a **`_template-*.md`** (e.g. `_template-homelab.md`: host, addresses, services, DNS setup, backups) so a new owner knows what to fill in.
+So the `operator` soul is universal: give someone the soul, the skills and `operator/` without `facts/`, and they write their own `facts/` about their server. Each facts folder keeps a **`_template-*.md`** (e.g. `_template-homelab.md`: host, addresses, services, DNS setup, backups) so a new owner knows what to fill in.
 
-> **Homelab move (K4):** `oralita_md` is a temporary notebook. The home-lab notes (`oralita_md/home-lab/`) move into `it-support/facts/` and become the source of truth there. Until then, `it-support/facts/` points to them.
+> **Homelab move (K4):** `oralita_md` is a temporary notebook. The home-lab notes (`oralita_md/home-lab/`) move into `operator/facts/` and become the source of truth there. Until then, `operator/facts/` points to them.
 
 ## Setup runbook: install the knowledge base on a new machine
 
@@ -248,7 +248,7 @@ For Panomete on a new machine, and for anyone else who wants this setup. It assu
    ```
 3. **Clone the learning vaults you want** into the same folder, under their original names (`swe-knowledge`, `occupation-knowledge`, …). Skip any you don't need.
 4. **Override paths only if needed.** If your vaults are **not** in the same folder as this repo, set `VAULTS_ROOT` in `_common/facts/paths.md`. Otherwise leave it alone.
-5. **Write your facts.** Not Panomete? Remove the existing `facts/*.md` except the templates first. For each agent you use, copy its `facts/_template-*.md` to a real file and fill it in (e.g. `it-support/facts/_template-homelab.md` → `it-support/facts/homelab.md`: your host, services, DNS setup, backups). Do the same for `_common/facts/`.
+5. **Write your facts.** Not Panomete? Remove the existing `facts/*.md` except the templates first. For each agent you use, copy its `facts/_template-*.md` to a real file and fill it in (e.g. `operator/facts/_template-homelab.md` → `operator/facts/homelab.md`: your host, services, DNS setup, backups). Do the same for `_common/facts/`.
 6. **Connect Hermes.** Install the v2 souls and skills (see `Hermes-Setup-Install.md`). Each hat skill points to `AGENT_KB_ROOT/<agent>/00_map.md`.
 7. **Run the link check** from `agent-knowledge-base/scripts/`. Read the result
 
@@ -260,7 +260,7 @@ For Panomete on a new machine, and for anyone else who wants this setup. It assu
    | ❌ missing path | The vault exists but the note moved or was renamed | Fix the pointer, or report it to the owner |
    | ⚠️ facts template only | An agent has `_template-*.md` but no filled facts | Do step 5 for that agent |
 
-8. **Smoke test.** Open a session with the pilot soul (`it-support`) and ask a question that needs the map, e.g. *"what do you know about my server?"*. It should read `it-support/00_map.md`, then your `facts/homelab.md`, and answer from **your** facts.
+8. **Smoke test.** Open a session with the pilot soul (`operator`) and ask a question that needs the map, e.g. *"what do you know about my server?"*. It should read `operator/00_map.md`, then your `facts/homelab.md`, and answer from **your** facts.
 
 ### Updating
 
@@ -274,6 +274,6 @@ For Panomete on a new machine, and for anyone else who wants this setup. It assu
 | K1 | Lives **inside this repo** at `hermes_config_backup/agent-knowledge-base/`, public. Replaces the separate private repo `oralita-agent-knowledge-base` | ✅ Decided 2026-12-21 |
 | K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the folder that contains this repo, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
 | K3 | `_common/guides/rules/` **replaces** the per-soul "Working with Panomete" sections; each soul keeps a 3–5 line hard-rules summary + "read the rules first" | ✅ Decided |
-| K4 | `it-support/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared it-support works for anyone's server | ✅ Decided; migration pending |
+| K4 | `operator/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared operator works for anyone's server | ✅ Decided; migration pending |
 | K5 | The **guide** soul idea became four general life souls (`selfhood`, `sanctuarium`, `praeceptor`, `artificium`; 2026-12-18, [[03_Life-Style-V2]]). Life-style knowledge sources: later | ✅ Souls decided; ⏸ sources deferred |
-| K6 | Duplicates or genuinely shared items go to **`_common/`**. Backups are owned by **it-support**. A **new item's placement is Panomete's call**: the agent proposes owner + audience and asks before writing | ✅ Decided |
+| K6 | Duplicates or genuinely shared items go to **`_common/`**. Backups are owned by **operator**. A **new item's placement is Panomete's call**: the agent proposes owner + audience and asks before writing | ✅ Decided |

@@ -1,0 +1,9 @@
+# /write-up
+name: write-up
+description: "Write up what we just did"
+skills:
+  - session-protocol
+  - hat-technical-writer
+  - devops-doc-authoring
+instruction: >
+  Announce the hat. Commands exactly as run, evidence copied. Ask where the note goes. No credentials anywhere.

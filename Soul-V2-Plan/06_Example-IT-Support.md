@@ -7,6 +7,8 @@ status: draft
 
 # 06 · Example: `it-support` (Operator Fleet)
 
+> ⚠️ **Example only.** It shows how the parts fit together. The real soul is `operator`: `souls/ai-sdlc/operator-soul.md`, with its skills in `skills/` and its knowledge base in `agent-knowledge-base/operator/`. IT support is one of its hats.
+
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Design:** [[01_Design-Principles]] · **Fleet:** [[02_AI-SDLC-V2]]
 > A worked v2 example built from the v1 `devops` soul and the 2026-12-10 move-back session. Nothing here is installed; it's a draft to read and react to.
 

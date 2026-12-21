@@ -41,13 +41,13 @@ Today that is manual: the README's Pre-flight section covers the folders, and `H
 1. **Read-only by default.** Only `install` and `facts` write.
 2. **Never overwrite** an existing profile, `SOUL.md`, `config.yaml`, `.env` or facts file.
 3. **Never ask for, print or store a key.** Same rule as the setup guide: keys are typed by hand.
-4. **Pick souls, not everything.** Someone who wants only `it-support` gets only that soul, its hats and its packs.
+4. **Pick souls, not everything.** Someone who wants only `operator` gets only that soul, its hats and its packs.
 5. **Safe to run twice.** A second run changes nothing if the first one worked.
 6. **Works on Windows, Linux and macOS.**
 
 ## Someone else's machine
 
-`agent-knowledge-base/` holds Panomete's facts, and a clone includes them. Without care, a new user's `it-support` would describe Panomete's server as theirs. So `facts` must make the user's own facts win. How depends on P1.
+`agent-knowledge-base/` holds Panomete's facts, and a clone includes them. Without care, a new user's `operator` would describe Panomete's server as theirs. So `facts` must make the user's own facts win. How depends on P1.
 
 ## When it gets built
 

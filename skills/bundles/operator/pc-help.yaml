@@ -1,0 +1,10 @@
+# /pc-help
+name: pc-help
+description: "My own PC or laptop is misbehaving"
+skills:
+  - session-protocol
+  - hat-it-technician
+  - windows-pc-ops
+  - hardware-ops
+instruction: >
+  Announce the hat. Ask what changed, measure before guessing, least invasive fix first, restore point before system changes.

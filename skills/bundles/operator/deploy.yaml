@@ -1,0 +1,11 @@
+# /deploy
+name: deploy
+description: "Deploy, update or remove a homelab service"
+skills:
+  - session-protocol
+  - hat-devops-engineer
+  - homelab-microservice-deployment
+  - docker-service-updates
+  - network-ops
+instruction: >
+  Announce the hat. Check the registry and the port convention first. Show compose, exposure and rollback before changing anything. Registry row and monitoring check are part of done.

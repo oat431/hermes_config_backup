@@ -20,8 +20,8 @@ Design on paper only. Nothing gets installed, and no v1 soul is touched.
 
 Each has a default, so "use the default" is a valid answer.
 
-- [ ] **D5** Which AI-SDLC soul goes first. Suggested: `it-support`, because its draft and test prompts exist
-- [ ] **D1** Names for the five AI-SDLC souls: keep `manager`, `designer`, `worker`, `auditor`, `it-support`, or rename them to match the life souls? ([[00_Soul-V2-Plan-Index]])
+- [x] **D5** First soul: `operator`
+- [x] **D1** Names: `manager`, `designer`, `worker`, `auditor`, `operator`. IT support is a hat of `operator`
 - [ ] **D2** `ui-ux`: a hat under Designer, or its own soul?
 
 ### 2. Write the shared template
@@ -30,14 +30,19 @@ Each has a default, so "use the default" is a valid answer.
 - [ ] Decide S1–S6 in [[11_Soul-Standard-Research]]
 - [ ] Review the main soul against the research (S6)
 - [ ] Build the `soul-creator` skill (new / audit / v1→v2 / adapt / lint)
-- [ ] Soul template, under 120 lines, with every section from [[01_Design-Principles]] §3
-- [ ] Hat skill template
+- [x] Soul template and hat template: `souls/_templates/`
+- [x] Checkers: `souls/scripts/check_fleet.py`, `agent-knowledge-base/scripts/check_kb.py`
 
 ### 3. Detail the AI-SDLC souls
 
 For each: principles, voice, hats, skill routing, hard rules, handoffs.
 
-- [ ] `it-support`: review the existing draft in `examples/it-support/` ([[06_Example-IT-Support]])
+- [ ] `operator`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/ai-sdlc/operator-soul.md`
+  - [ ] Hats: `skills/hats/` (4)
+  - [ ] House rules: `agent-knowledge-base/_common/guides/rules/` (every soul will use them)
+  - [ ] Facts and decisions: `agent-knowledge-base/operator/`. The owner and audience of each item are proposals (K6), and some reasons in `decisions/` are reconstructed
+  - [ ] Skill packs: `skills/Overview.md` first
 - [ ] `worker`
 - [ ] `auditor`
 - [ ] `designer`
@@ -49,12 +54,13 @@ Only the soul chosen in D5 blocks the pilot. The other four can be detailed afte
 
 Full detail in [[05_Rollout-and-Validation]].
 
-- [ ] **Phase 0** Confirm D6 (two weeks side by side) and D7 (separate v2 registry)
+- [ ] **Phase 0** Confirm D6 (needs a new answer: no v1 profile is live, see [[05_Rollout-and-Validation]]) and D7 (separate v2 registry)
 - [ ] **Phase 0** Run the Hermes setup tests ([[07_Hermes-Fit]], "Add to the rollout")
-- [ ] **Phase 1** Create `agent-knowledge-base/` in this repo ([[08_Agent-Knowledge-Base]], "Start small")
-- [ ] **Phase 1** Save both templates in `souls/_templates/`
-- [ ] **Phase 2** Build `skills/`, AI-SDLC packs first: merge duplicates, move misplaced skills, write `network-ops` ([[04_Skill-Library-Reorg]])
-- [ ] **Phase 3** Pilot the first AI-SDLC soul (D5) against its v1 profile
+- [x] **Phase 1** Create `agent-knowledge-base/` with `_common/` and `operator/`
+- [x] **Phase 1** Save both templates in `souls/_templates/`
+- [x] **Phase 2** Operator packs, `network-ops` included
+- [ ] **Phase 2** Packs for the other four AI-SDLC souls ([[04_Skill-Library-Reorg]])
+- [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
 ## Later
@@ -65,8 +71,8 @@ Full detail in [[05_Rollout-and-Validation]].
 - [ ] **Phase 6** Write `souls/profile-registry.md`, update the main soul, retire v1 pair by pair
 - [ ] **Phase 6** Pre-flight script, `install` ([[12_Pre-Flight-Script]])
 - [ ] **Phase 7** Tag `v1-final`, then delete `soul-collection/` and `workflow/` (checklist in [[05_Rollout-and-Validation]])
-- [ ] Move the home-lab notes into `it-support/facts/` (K4)
-- [ ] Write the link-check and staleness scripts (K2)
+- [ ] Move the home-lab notes into `operator/facts/` (K4)
+- [ ] Write the staleness script (K2). The link check exists: `check_kb.py`
 - [ ] Choose the knowledge sources for the life souls (K5)
 
 ### Life souls (after the AI-SDLC fleet)
@@ -97,10 +103,12 @@ Found while writing this list, 2026-12-18.
 - [ ] **`psychology_book` and `sre-knowledge`** turned up only in the 2026-09-17 backup. Restore them, or let them go.
 - [ ] **Finish moving out of F:.** `bg3_adventure_memo`, `oralita_plan_overview`, and `panomete_platform` are still in `F:\obsidian_note`.
 - [ ] **`Sahachan_Document`** (50 files) has no git repo, so it has no backup on GitHub.
-- [ ] **`oralita_md` is public too.** The `it-support` example calls it the "private vault" (`hat-technical-writer`, `hardware-ops`, `network-ops`). Fix the wording when that soul is built.
+- [x] **`oralita_md` is public too.** The operator's files say so. Only the old example still calls it private.
+- [ ] **Backup schedule: the notes disagree.** `backup-automation.md` says it was installed in July; later audits found no cron job. The commands that settle it are in `agent-knowledge-base/operator/facts/backups.md`.
 
 ## Done
 
+- [x] 2026-12-21: operator fleet drafted (soul, 4 hats, 13 pack skills, the shared session skill, 5 bundles, knowledge base), both checkers pass
 - [x] 2026-12-21: AI-SDLC first (D8), knowledge base inside this repo (K1), v1 folders deleted at the end (D9)
 - [x] 2026-12-18: four life souls decided and named (D3, D4), plan docs updated
 - [x] 2026-12-16: domains of living mapped (NOTE 16)
