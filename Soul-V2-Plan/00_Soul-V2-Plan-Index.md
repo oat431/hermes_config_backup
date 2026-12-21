@@ -2,6 +2,7 @@
 title: "Soul V2 Plan Index"
 tags: [hermes, soul, fleet, plan, v2]
 created: 2026-12-12
+updated: 2026-12-21
 status: draft
 ---
 
@@ -32,6 +33,20 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 
 > **Step zero (before anything else):** every repo under one root, `~/knowledge_base`, see [[09_Knowledge-Base-Folder]]. Paths are rewritten; the fresh clone onto C: is still to do.
 
+## Where v2 lives (2026-12-21)
+
+New folders get their final names now, without `-v2`, so nothing is renamed when v1 goes.
+
+```text
+hermes_config_backup/
+├── agent-knowledge-base/   # doc 08: _common/ + one folder per soul
+├── souls/                  # ai-sdlc/, life-style/, _templates/, profile-registry.md
+├── skills/                 # hats/, packs/, shared/ (doc 04)
+├── Soul-V2-Plan/
+├── soul-collection/        # v1, deleted in Phase 7
+└── workflow/               # v1, deleted in Phase 7
+```
+
 ## Documents
 
 | # | Document | Covers |
@@ -39,14 +54,15 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | 01 | [[01_Design-Principles]] | The role soul + skill model, soul anatomy and size budget, hat vs pack skills, when to merge and when not |
 | 02 | [[02_AI-SDLC-V2]] | Five fleet souls, the hats each wears, v1 → v2 mapping |
 | 03 | [[03_Life-Style-V2]] | Four life souls over ten domains of living, boundaries, open points, v1 → v2 mapping |
-| 04 | [[04_Skill-Library-Reorg]] | `workflow-v2/` layout, duplicates to merge, misplaced skills to move, skills to extract from v1 souls |
+| 04 | [[04_Skill-Library-Reorg]] | `skills/` layout, duplicates to merge, misplaced skills to move, skills to extract from v1 souls |
 | 05 | [[05_Rollout-and-Validation]] | Phases, pilot, test prompts, success criteria, rollback |
 | 06 | [[06_Example-IT-Support]] | Worked example: the `it-support` soul, 4 hats, 2 new packs (`examples/it-support/`), sample sessions, and the same parts as a graph node |
 | 07 | [[07_Hermes-Fit]] | Checked against the Hermes source: v2 runs natively (souls, skill index, bundles, shared dirs, auto_load), the self-evolving skill loop keeps working, and 3 settings to get right |
-| 08 | [[08_Agent-Knowledge-Base]] | Idea to settle before v2: a private central knowledge layer for agents (agent-first folders, one owner per item, others link; `_common/` for ownerless rules and styles), link and staleness checks, RAG only on evidence |
+| 08 | [[08_Agent-Knowledge-Base]] | A central knowledge layer for agents, in this repo at `agent-knowledge-base/` (agent-first folders, one owner per item, others link; `_common/` for ownerless rules and styles), link and staleness checks, RAG only on evidence |
 | 09 | [[09_Knowledge-Base-Folder]] | Step zero: every repo under `~/knowledge_base` (one root, any OS); how to write the path per tool; status; fresh-clone steps and what a clone would lose |
 | 10 | [[10_Todo]] | What is left to do: this weekend, next, later, and housekeeping |
 | 11 | [[11_Soul-Standard-Research]] | Is there a SOUL.md standard? Hermes official rules (identity slot, size cap, what stays out), outside prior art (Soul Finder, OpenClaw, Soul Spec), a merged template, and what a new `soul-creator` skill should do |
+| 12 | [[12_Pre-Flight-Script]] | Spec for one script that lets anyone check and install this setup: `check`, `facts`, `install` |
 
 ## Open decisions (yours)
 
@@ -56,9 +72,11 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 | D2 | Does `ui-ux` join the Designer soul, or stay its own profile? | Joins Designer as the `ux-designer` hat |
 | D3 | Life-Style grouping | ✅ **Decided 2026-12-18:** four souls by domain of living: `selfhood`, `sanctuarium`, `praeceptor`, `artificium` ([[03_Life-Style-V2]]) |
 | D4 | Where does `audiophile` live? | ✅ Settled by D3: `artificium` (play and making) |
-| D5 | Pilot soul | `it-support` (your own example: devops + network) |
+| D5 | Which AI-SDLC soul goes first (the pilot) | ⏳ **Open** (2026-12-21). Suggested: `it-support`, because its draft soul, hats and test prompts already exist |
 | D6 | How long v1 and v2 run side by side before a v1 profile is retired | 2 weeks of real use per pair |
-| D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `profile-registry-v2.md` first; main soul edit only with your OK |
+| D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `souls/profile-registry.md` first; main soul edit only with your OK |
+| D8 | Which collection goes first | ✅ **Decided 2026-12-21:** AI-SDLC first, life souls after; finance and health skills later |
+| D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** they stay until v2 is complete, then get deleted. Timing in [[05_Rollout-and-Validation]], Phase 7 |
 
 ## Guardrails
 

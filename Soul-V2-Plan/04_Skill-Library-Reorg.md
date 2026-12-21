@@ -11,12 +11,12 @@ status: draft
 
 V2 souls share skills across what used to be separate profiles, so skills must be organized **by domain, not by the profile that wrote them**. This is the biggest piece of work in the plan, and it pays off for v1 too.
 
-## 1. New layout: `workflow-v2/`
+## 1. New layout: `skills/`
 
-`workflow/` stays untouched as the v1 backup. `workflow-v2/` is built by copying (not moving) skills into domain packs.
+`workflow/` stays untouched as the v1 backup until Phase 7. `skills/` is built by copying (not moving) skills into domain packs.
 
 ```text
-workflow-v2/
+skills/
 ├── hats/                      # 17 SDLC positions + life modes (new; extracted from v1 souls)
 │   ├── hat-site-reliability-engineer/
 │   └── hat-fitness-coach/ ...
@@ -113,4 +113,4 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 - `description:` starts with **"Use when …"** and names concrete triggers; no two skills in one profile share a trigger phrase.
 - `metadata.hermes.related_skills` lists siblings in the same pack.
 - One skill per folder; long material goes to `references/`, runnable code to `scripts/`.
-- Update `workflow/Overview.md` → write `workflow-v2/Overview.md` with the pack map.
+- Update `workflow/Overview.md` → write `skills/Overview.md` with the pack map.

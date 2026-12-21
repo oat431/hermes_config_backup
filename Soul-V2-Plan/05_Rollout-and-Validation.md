@@ -2,6 +2,7 @@
 title: "Rollout and Validation"
 tags: [hermes, soul, plan, v2, rollout, testing]
 created: 2026-12-12
+updated: 2026-12-21
 status: draft
 ---
 
@@ -11,18 +12,21 @@ status: draft
 
 ## Phases
 
-Each phase ends with a commit to this repo. Nothing touches a live v1 profile until Phase 6.
+Each phase ends with a commit to this repo. Nothing touches a live v1 profile until Phase 6, and nothing from v1 is deleted until Phase 7.
+
+**Order (2026-12-21):** the AI-SDLC fleet goes first, life souls after. Which AI-SDLC soul goes first is still open (D5). Finance and health skills come later, inside Phase 5.
 
 | Phase | Work | Output | Done when |
 |---|---|---|---|
 | **−1. One root** | Every repo under `~/knowledge_base`: paths rewritten, then a fresh clone onto C: ([[09_Knowledge-Base-Folder]]) | `~/knowledge_base/` | Every repo cloned and clean; a v1 profile reads a vault through the new path |
-| **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]]; settle K1–K6 and start the agents knowledge base ([[08_Agent-Knowledge-Base]]) | Updated index; private KB repo with `_common/guides/` and the `it-support/` agent folder | All decisions written down |
-| **1. Skill reorg** | Diff the duplicate candidates, build `workflow-v2/` by copying, merge duplicates, move misplaced skills, write `network-ops` | `workflow-v2/` + `Overview.md` | No two skills share a name or a trigger phrase; every v1 skill is either in `workflow-v2/` or listed as archived |
-| **2. Template** | Write the v2 soul template and one hat skill template | `soul-collection/_templates/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3 |
-| **3. Pilot: `it-support`** | Write the soul, `hat-devops-engineer`, `hat-site-reliability-engineer`, `hat-technical-writer`; create the profile; install only its packs | New profile next to v1 `devops` | Passes the pilot test set below |
-| **4. AI-SDLC-v2** | `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
-| **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified |
-| **6. Registry and cutover** | Write `profile-registry-v2.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6 | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
+| **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]]; settle S1–S6 in [[11_Soul-Standard-Research]] | Updated index | All decisions written down |
+| **1. Foundation** | Knowledge base skeleton with `_common/guides/` ([[08_Agent-Knowledge-Base]]); soul template and hat template; the `soul-creator` skill ([[11_Soul-Standard-Research]]) | `agent-knowledge-base/`, `souls/_templates/`, `skills/packs/hermes-admin/soul-creator/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3; `soul-creator` can lint the example soul |
+| **2. Skill reorg** | AI-SDLC packs first: diff the duplicate candidates, build `skills/` by copying, merge duplicates, move misplaced skills, write `network-ops`. Life-style packs wait for Phase 5 | `skills/` + `Overview.md` | No two skills share a name or a trigger phrase; every AI-SDLC v1 skill is either in `skills/` or listed as dropped |
+| **3. Pilot: first AI-SDLC soul** (D5, open) | Write the soul, its hats and its knowledge base folder; create the profile; install only its packs; first version of the pre-flight **check** ([[12_Pre-Flight-Script]]) | One new profile next to its v1 counterpart | Passes its pilot test set (written below for `it-support`) |
+| **4. Rest of AI-SDLC-v2** | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
+| **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified. The finance and health skills are built here, and v1 `financial-advisor`, `gym` and `health-guide` stay in use until theirs pass |
+| **6. Registry and cutover** | Write `souls/profile-registry.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6; finish the pre-flight **install** | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
+| **7. Remove v1** | Tag the repo `v1-final`, then delete `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
 
 ## Pilot test set: `it-support` vs v1 `devops`
 
@@ -65,11 +69,25 @@ Every later soul gets its own 6–10 prompts, built from that v1 profile's trigg
 
 ## Rollback
 
-- v1 souls, v1 profiles and `workflow/` are never edited, so rollback means **stop using the v2 profile**. Nothing to restore.
+- Until Phase 7, v1 souls, v1 profiles and `workflow/` are never edited, so rollback means **stop using the v2 profile**. Nothing to restore.
 - If a v2 soul fails its test set, fix the routing table or the hat skill first. Regroup roles (split the soul) only if the failure is a §5 conflict from [[01_Design-Principles]].
 - Retired v1 profiles are exported first (`hermes profile export`, if available; otherwise copy the profile folder to the existing `_soul_backup_*` pattern) before removal.
 
 ## After cutover
 
-- Update `README.md` and `Hermes-Setup-Install.md` Step 5 and Step 7 to install from `workflow-v2/` and `AI-SDLC-v2/` / `Life-Style-v2/`.
-- Move `AI-SDLC/` and `Life Styles/` under `soul-collection/archived-v1/`.
+- Update `README.md` and `Hermes-Setup-Install.md` Step 5 and Step 7 to install from `skills/` and `souls/`.
+
+### Before deleting v1 (Phase 7)
+
+The old folders are deleted, not archived in place: copies would keep turning up in searches, and the tag already keeps them.
+
+- [ ] All nine v2 souls are live and past their two weeks (D6)
+- [ ] The live main soul no longer reads `soul-collection/profile-registry.md`
+- [ ] The live `hermes-profile-setup` skill and its `references/` no longer point at `soul-collection/`
+- [ ] `Hermes-Setup-Install.md` and `README.md` no longer point at `soul-collection/` or `workflow/`
+- [ ] The main soul has its new home, `souls/hermes-main-soul.md`
+- [ ] Every v1 skill is either in `skills/` or on the dropped list
+- [ ] A search for `soul-collection` and `workflow/` across the repo and the live Hermes folder finds only history notes
+- [ ] Tag pushed: `git tag v1-final` and `git push origin v1-final`
+
+To get something back later: `git checkout v1-final -- soul-collection workflow`.

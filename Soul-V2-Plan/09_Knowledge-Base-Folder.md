@@ -23,17 +23,17 @@ This replaces the earlier idea of a `knowledge_base/` subfolder inside `F:\obsid
 
 ```text
 ~/knowledge_base/                          ← VAULTS_ROOT
-├── oralita-agent-knowledge-base/          ← AGENT_KB_ROOT (new, private)
 ├── swe-knowledge/
 ├── occupation-knowledge/
 ├── general-knowledge/
 ├── cs-knowledge/  ai-knowledge/  document_template/  interview-preparation/
-├── hermes_config_backup/                  ← config
+├── hermes_config_backup/                  ← config, souls, skills
+│   └── agent-knowledge-base/              ← AGENT_KB_ROOT (new; inside this repo since 2026-12-21)
 ├── oralita_md/                            ← temporary notebook (K4: home-lab moves into the agent KB)
 └── … personal and project folders
 ```
 
-This fits [[08_Agent-Knowledge-Base]]: `VAULTS_ROOT` is the parent of the agent knowledge base, which is `~/knowledge_base`.
+This fits [[08_Agent-Knowledge-Base]]: `VAULTS_ROOT` is the folder that contains this repo, which is `~/knowledge_base`.
 
 ## How to write the path
 

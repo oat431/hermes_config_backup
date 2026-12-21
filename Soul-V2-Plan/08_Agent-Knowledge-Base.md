@@ -2,19 +2,21 @@
 title: "Agent Knowledge Base"
 tags: [hermes, plan, v2, knowledge-base, rag]
 created: 2026-12-12
+updated: 2026-12-21
 status: agreed
 ---
 
-# 08 · `oralita-agent-knowledge-base`: a central knowledge layer for agents
+# 08 · `agent-knowledge-base/`: a central knowledge layer for agents
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Related:** [[01_Design-Principles]], [[07_Hermes-Fit]]
-> **Status:** design agreed (K1–K4, K6 decided; K5 partly: souls decided, knowledge sources deferred). No repo exists yet.
+> **Status:** design agreed (K1–K4, K6 decided; K5 partly: souls decided, knowledge sources deferred). 
+> **Changed 2026-12-21:** it is a folder in this repo (`hermes_config_backup/agent-knowledge-base/`), not a separate private repo. This repo is public, and Panomete accepts that personal facts here are public too. Credentials never go in. Not built yet.
 
 ## Why
 
 - The learning vaults (`swe-knowledge`, `occupation-knowledge`, `general-knowledge`, …, about 5,000 notes) are written for **humans re-learning a skill**: long and teaching-shaped. They stay that way.
 - Agents need something else: *"for this hat, read these notes first, and here are the rules that matter."*
-- v1 souls embed that guidance as long vault-path tables. v2 moves it out of the souls, and this repo is where it goes.
+- v1 souls embed that guidance as long vault-path tables. v2 moves it out of the souls, and this folder is where it goes.
 
 ## Decision: map + cards, not a copy
 
@@ -30,12 +32,12 @@ status: agreed
 | Layer | Holds | Written by | Lives in |
 |---|---|---|---|
 | Soul | Who I am, values, boundaries | Panomete | Hermes profile `SOUL.md` |
-| Skills (hats + packs) | How to do a task | Panomete + Hermes self-learning loop | Hermes skills / `workflow-v2/` |
-| **Agent knowledge base** | What to read, what is true, house rules | **Panomete only (curated)** | `oralita-agent-knowledge-base` |
+| Skills (hats + packs) | How to do a task | Panomete + Hermes self-learning loop | Hermes skills / `skills/` |
+| **Agent knowledge base** | What to read, what is true, house rules | **Panomete only (curated)** | `agent-knowledge-base/` in this repo |
 | Learning vaults | Full teaching material | Panomete | `swe-knowledge`, `occupation-knowledge`, … |
 | Memory | Current state, open items | Hermes | Hermes memory |
 
-Rule: agents **read** this repo and never write it. Hermes' background reviewer only has skill tools and read-only file tools, so this holds by default.
+Rule: agents **read** this folder and never write it on their own. Hermes' background reviewer only has skill tools and read-only file tools, so this holds by default.
 
 ## Structure (agent-first, one owner per item)
 
@@ -46,7 +48,7 @@ Each agent (v2 soul) has its own folder, a self-contained package that reads nat
 - Only knowledge **with no natural owner** (Panomete's rules, writing style, facts about Panomete) lives in `_common/`.
 
 ```text
-oralita-agent-knowledge-base/          (PRIVATE repo)
+hermes_config_backup/agent-knowledge-base/
 ├── 00_index.md
 ├── 01_glossary.md
 ├── scripts/                      # link check, staleness check, audience check
@@ -130,7 +132,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 ### Structure rules
 
 1. **Same four subfolders** (`topics/ guides/ facts/ decisions/`) in every agent folder, plural names. Create a folder only when it gets its first item.
-2. **Filenames unique across the whole repo.** Obsidian resolves `[[wikilinks]]` by name, so two `delivery.md` files make links ambiguous.
+2. **Filenames unique inside `agent-knowledge-base/`.** (The rest of the repo already reuses names like `SKILL.md`.) Obsidian resolves `[[wikilinks]]` by name, so two `delivery.md` files make links ambiguous.
 3. **No copies between agents.** If a second agent needs an item, it links to the owner's copy. If an item has no clear owner, or a duplicate turns up, it moves to `_common/` (K6).
 4. **Don't repeat the soul.** A rule already in `SOUL.md` is not restated in `guides/`; guides hold standards too long for a soul.
 5. **`owner` matches the folder** and **`audience` matches the maps.** `scripts/` checks both: an item outside its owner's folder, or an audience agent whose map doesn't link it, is flagged.
@@ -150,21 +152,23 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 - This **is** retrieval, just without a vector index: the agent reads its `00_map.md` and follows links and pointers with `read_file` / `search_files`.
 - At ~5,000 structured notes, that is the right rung ("simplest rung first" from `swe-knowledge/checklist/ai-checklist/graph-engineering.md`).
-- Add a vector index **only on evidence**: the agent repeatedly misses notes that exist, or Thai questions miss English notes. Build it **on top of this repo** (short, audience-tagged cards embed well). `pgvector` on the existing homelab Postgres is the cheap path.
+- Add a vector index **only on evidence**: the agent repeatedly misses notes that exist, or Thai questions miss English notes. Build it **on top of this folder** (short, audience-tagged cards embed well). `pgvector` on the existing homelab Postgres is the cheap path.
 - Hermes memory providers (mem0, honcho, …) are for memory, not document search. They don't replace this.
 
 ## Rules
 
-- **Private repo.** `facts/` holds homelab and personal details; `hermes_config_backup` is public. To share, follow "Personal vs. shareable" below.
+- **Public repo.** Anything committed here is public, and git history keeps it after a delete. Personal facts are fine (decided 2026-12-21); passwords, keys and tokens never are.
+- **Other people's details stay out.** No names or private details of family, friends or coworkers: that isn't only Panomete's data.
+- **Money and health facts wait.** They come with the finance and health skills, later. How they are stored is still open: see L2 in [[03_Life-Style-V2]] and P1 in [[12_Pre-Flight-Script]].
 - **No copies.** If a card grows into a full lesson, it belongs in a learning vault, and the card points to it.
 - **Cards stay short** (one screen). The source is one hop away.
 - **Vault conventions:** YAML frontmatter (`title`, `tags`, `created`), Hyphenated wikilinks, numbered split docs where it makes sense.
 
 ## Start small
 
-1. Create the private repo `oralita-agent-knowledge-base` with `00_index.md`, `01_glossary.md`, `README.md`, `_common/facts/paths.md` and `_common/guides/rules/` + `styles/` (house rules and styles, which already exist scattered across v1 souls and `CLAUDE.md`).
-2. Create `it-support/` first (the pilot soul in [[06_Example-IT-Support]]): `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
-3. Add the link-check script before the fresh clone into `~/knowledge_base` (doc 09, phase 4).
+1. Create `agent-knowledge-base/` in this repo with `00_index.md`, `01_glossary.md`, `README.md`, `_common/facts/paths.md` and `_common/guides/rules/` + `styles/` (house rules and styles, which already exist scattered across v1 souls and `CLAUDE.md`).
+2. Create the pilot soul's folder first. If the pilot is `it-support` (D5, open; worked example in [[06_Example-IT-Support]]), that means `it-support/`: `00_map.md`, `facts/` (start with `_template-homelab.md`, then migrate `oralita_md/home-lab/`), and the `network` / `hardware` / `delivery` topics. Point its hat skills at the map.
+3. Add the link-check script. The pre-flight script reuses it ([[12_Pre-Flight-Script]]).
 4. Write cards only where the pilot visibly struggles.
 5. Other agent folders follow the v2 rollout order in [[05_Rollout-and-Validation]]; each starts as just a `00_map.md`.
 
@@ -172,13 +176,14 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 Pointers must survive a move to Linux, and someone who clones the repo should normally change **nothing**.
 
-- Write every pointer outside this repo as **`VAULTS_ROOT/<vault>/<path>`** with forward slashes, e.g. `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`.
-- Links inside this repo are plain `[[wikilinks]]`; they are already portable.
-- **`VAULTS_ROOT` defaults to the parent folder of the knowledge base.** Clone it beside your other vaults and every pointer resolves with no edits:
+- Write every pointer outside this folder as **`VAULTS_ROOT/<vault>/<path>`** with forward slashes, e.g. `VAULTS_ROOT/occupation-knowledge/13_SCRIBE_AND_RECORD_KEEPER/software_engineer/07_SRE_and_Platform_Engineer/`.
+- Links inside this folder are plain `[[wikilinks]]`; they are already portable.
+- **`VAULTS_ROOT` defaults to the folder that contains this repo**, two levels above the knowledge base. Clone the repo beside your other vaults and every pointer resolves with no edits:
 
   ```text
-  ~/knowledge_base/                          ← VAULTS_ROOT (parent of the KB; see doc 09)
-  ├── oralita-agent-knowledge-base/          ← AGENT_KB_ROOT
+  ~/knowledge_base/                          ← VAULTS_ROOT (holds every repo; see doc 09)
+  ├── hermes_config_backup/
+  │   └── agent-knowledge-base/              ← AGENT_KB_ROOT
   ├── swe-knowledge/
   └── occupation-knowledge/
   ```
@@ -187,8 +192,8 @@ Pointers must survive a move to Linux, and someone who clones the repo should no
 
   | Name | Default | Override example |
   |---|---|---|
-  | `VAULTS_ROOT` | parent of `AGENT_KB_ROOT` | `D:/notes`, `~/vaults` |
-  | `AGENT_KB_ROOT` | wherever the repo was cloned | — (never overridden) |
+  | `VAULTS_ROOT` | two levels above `AGENT_KB_ROOT` | `D:/notes`, `~/vaults` |
+  | `AGENT_KB_ROOT` | `<this repo>/agent-knowledge-base` | — (never overridden) |
 
 - Agents resolve pointers from the default, or from `paths.md` when it sets an override. Windows tools accept forward slashes, so the same pointer works on both systems.
 - The link-check script uses the same rule, so it runs correctly on any machine without setup.
@@ -221,33 +226,31 @@ So the `it-support` soul is universal: give someone the soul, the skills and `it
 
 ## Setup runbook: install the knowledge base on a new machine
 
-For Panomete on a new machine, and for anyone Panomete gives a copy to. It assumes the default layout from "Paths": the knowledge base sits inside the vaults folder.
+For Panomete on a new machine, and for anyone else who wants this setup. It assumes the default layout from "Paths". [[12_Pre-Flight-Script]] is meant to automate these steps.
 
 ### What you need
 
 | Piece | Required? | Why |
 |---|---|---|
-| `oralita-agent-knowledge-base` | ✅ | Maps, cards, guides, decisions |
+| `hermes_config_backup` (this repo) | ✅ | Souls, skills, and the knowledge base: maps, cards, guides, decisions |
 | Learning vaults (`swe-knowledge`, `occupation-knowledge`, …) | Optional | Pointers marked "learning vault" go deeper into them. Without them, cards still carry the essentials |
 | v2 souls + skills (Hermes) | ✅ to use it with Hermes | The knowledge base is notes; the souls and skills are what read them |
-| Your own `facts/` | ✅ | Recipients never get Panomete's facts (see "Personal vs. shareable") |
+| Your own `facts/` | ✅ | The clone includes Panomete's facts, which describe Panomete's server, not yours. Replace them (see "Personal vs. shareable") |
 
 ### Steps
 
 1. **Create your knowledge folder.** The default is `~/knowledge_base` (Windows: `C:\Users\<you>\knowledge_base`). This becomes `VAULTS_ROOT`.
-2. **Clone the knowledge base into it:**
+2. **Clone this repo into it:**
 
    ```bash
    cd <your-vaults-folder>
-   git clone <repo-url> oralita-agent-knowledge-base
+   git clone https://github.com/oat431/hermes_config_backup.git
    ```
-
-   Panomete's copy is private; a recipient gets a shared copy with `facts/` stripped instead.
 3. **Clone the learning vaults you want** into the same folder, under their original names (`swe-knowledge`, `occupation-knowledge`, …). Skip any you don't need.
-4. **Override paths only if needed.** If your vaults are **not** the knowledge base's parent folder, set `VAULTS_ROOT` in `_common/facts/paths.md`. Otherwise leave it alone.
-5. **Write your facts.** For each agent you use, copy its `facts/_template-*.md` to a real file and fill it in (e.g. `it-support/facts/_template-homelab.md` → `it-support/facts/homelab.md`: your host, services, DNS setup, backups). Do the same for `_common/facts/`.
-6. **Connect Hermes.** Install the v2 souls and skills (see `Hermes-Setup-Install.md` in `hermes_config_backup`). Each hat skill points to `AGENT_KB_ROOT/<agent>/00_map.md`.
-7. **Run the link check** from the repo's `scripts/` folder. Read the result
+4. **Override paths only if needed.** If your vaults are **not** in the same folder as this repo, set `VAULTS_ROOT` in `_common/facts/paths.md`. Otherwise leave it alone.
+5. **Write your facts.** Not Panomete? Remove the existing `facts/*.md` except the templates first. For each agent you use, copy its `facts/_template-*.md` to a real file and fill it in (e.g. `it-support/facts/_template-homelab.md` → `it-support/facts/homelab.md`: your host, services, DNS setup, backups). Do the same for `_common/facts/`.
+6. **Connect Hermes.** Install the v2 souls and skills (see `Hermes-Setup-Install.md`). Each hat skill points to `AGENT_KB_ROOT/<agent>/00_map.md`.
+7. **Run the link check** from `agent-knowledge-base/scripts/`. Read the result
 
 
    | Result | Meaning | Action |
@@ -261,15 +264,15 @@ For Panomete on a new machine, and for anyone Panomete gives a copy to. It assum
 
 ### Updating
 
-- `git pull` in the knowledge base, then re-run the link check.
+- `git pull` in this repo, then re-run the link check.
 - After a learning vault is restructured (e.g. the `career-path` removal or the move to `~/knowledge_base`), the link check lists every pointer to fix.
 
-## Decisions (2026-12-12)
+## Decisions (2026-12-12, K1 and K2 changed 2026-12-21)
 
 | # | Decision | Status |
 |---|---|---|
-| K1 | Repo name **`oralita-agent-knowledge-base`**, at `VAULTS_ROOT/oralita-agent-knowledge-base`, where `VAULTS_ROOT` = `~/knowledge_base` (beside the other knowledge repos; [[09_Knowledge-Base-Folder]]) | ✅ Decided |
-| K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the knowledge base's parent folder, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
+| K1 | Lives **inside this repo** at `hermes_config_backup/agent-knowledge-base/`, public. Replaces the separate private repo `oralita-agent-knowledge-base` | ✅ Decided 2026-12-21 |
+| K2 | Pointers use `VAULTS_ROOT/...` with forward slashes. `VAULTS_ROOT` defaults to the folder that contains this repo, so a clone beside the other vaults needs no edits; `paths.md` only overrides. Install steps in "Setup runbook". Link-check script still to write | ✅ Decided; script pending |
 | K3 | `_common/guides/rules/` **replaces** the per-soul "Working with Panomete" sections; each soul keeps a 3–5 line hard-rules summary + "read the rules first" | ✅ Decided |
 | K4 | `it-support/facts/` **is** the home-lab knowledge; `oralita_md/home-lab/` migrates into it. Facts are the personal part, so a shared it-support works for anyone's server | ✅ Decided; migration pending |
 | K5 | The **guide** soul idea became four general life souls (`selfhood`, `sanctuarium`, `praeceptor`, `artificium`; 2026-12-18, [[03_Life-Style-V2]]). Life-style knowledge sources: later | ✅ Souls decided; ⏸ sources deferred |

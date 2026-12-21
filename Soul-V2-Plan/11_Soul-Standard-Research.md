@@ -140,7 +140,7 @@ Keep from today's creator: grill-first, the review-first gate, the install check
 | S2 | Adopt the merged template (Identity/Style/Avoid/Defaults + v2 sections)? | Yes |
 | S3 | Keep the Voice / Persona / Node classes? | Yes |
 | S4 | Session Protocol + Memory & Continuity: in every soul, or one shared skill? | One shared skill (fewer lines per soul) |
-| S5 | Ship each v2 soul as an agent distribution (private repo)? | Later, after the pilot |
+| S5 | Ship each v2 soul as an agent distribution? | Later, after the pilot. Decide it together with P2 in [[12_Pre-Flight-Script]] |
 | S6 | Review the main soul against this before building the creator? | Yes, it is the creator's home |
 
 ## Sources

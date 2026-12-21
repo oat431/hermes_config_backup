@@ -57,7 +57,7 @@ What the source says about shared roots (`tools/skill_manager_guards.py`): the r
 
 ### ⚠️ Repo safety
 
-Do **not** point `external_dirs` or `create_dir` at this repo's working tree. The repo is public, Obsidian Git auto-commits ("vault backup: …"), and agent-written lessons can contain IPs, hostnames or paths. Keep the live shared roots under `%LOCALAPPDATA%\hermes\`, and copy them into `workflow-v2/` with a reviewed diff, the same sync pattern `Hermes-Setup-Install.md` already uses.
+Do **not** point `external_dirs` or `create_dir` at this repo's working tree. The repo is public, Obsidian Git auto-commits ("vault backup: …"), and agent-written lessons can contain IPs, hostnames or paths. Keep the live shared roots under `%LOCALAPPDATA%\hermes\`, and copy them into `skills/` with a reviewed diff, the same sync pattern `Hermes-Setup-Install.md` already uses.
 
 ## Profile settings for v2 (sketch)
 

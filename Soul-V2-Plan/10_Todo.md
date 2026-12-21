@@ -2,6 +2,7 @@
 title: "Soul V2 Todo"
 tags: [hermes, soul, plan, v2, todo]
 created: 2026-12-18
+updated: 2026-12-21
 status: active
 ---
 
@@ -9,9 +10,9 @@ status: active
 
 > **Index:** [[00_Soul-V2-Plan-Index]]
 > **What this is:** the one place to see what is left. The reasoning stays in the linked docs; tick things off here.
-> ⚠️ This repo is public. No income, health, or other personal figures in this note.
+> ⚠️ This repo is public. Personal facts are fine since 2026-12-21; credentials and other people's details are not. Money and health figures wait until L2 is settled.
 
-## 🎯 This weekend (19–20 December): soul details
+## 🎯 Now: AI-SDLC soul details
 
 Design on paper only. Nothing gets installed, and no v1 soul is touched.
 
@@ -19,11 +20,7 @@ Design on paper only. Nothing gets installed, and no v1 soul is touched.
 
 Each has a default, so "use the default" is a valid answer.
 
-- [ ] **L1** How Praeceptor keeps money figures out of Work and People sessions ([[03_Life-Style-V2]])
-- [ ] **L2** Where the money client profile lives; it can't be in this repo
-- [ ] **L3** How one Selfhood voice covers four domains in under 120 lines
-- [ ] **L4** "Don't just agree" as a hard rule in Selfhood and Praeceptor
-- [ ] **L5** Which new hats are needed: fill in the table in NOTE 16 §7 first (`~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`)
+- [ ] **D5** Which AI-SDLC soul goes first. Suggested: `it-support`, because its draft and test prompts exist
 - [ ] **D1** Names for the five AI-SDLC souls: keep `manager`, `designer`, `worker`, `auditor`, `it-support`, or rename them to match the life souls? ([[00_Soul-V2-Plan-Index]])
 - [ ] **D2** `ui-ux`: a hat under Designer, or its own soul?
 
@@ -33,21 +30,12 @@ Each has a default, so "use the default" is a valid answer.
 - [ ] Decide S1–S6 in [[11_Soul-Standard-Research]]
 - [ ] Review the main soul against the research (S6)
 - [ ] Build the `soul-creator` skill (new / audit / v1→v2 / adapt / lint)
-
 - [ ] Soul template, under 120 lines, with every section from [[01_Design-Principles]] §3
 - [ ] Hat skill template
 
-### 3. Detail the life souls
+### 3. Detail the AI-SDLC souls
 
 For each: principles, voice, hats, skill routing, hard rules, handoffs.
-
-- [ ] Selfhood: Body, Mind, Learning, Meaning
-- [ ] Praeceptor: Work, Money, People
-- [ ] Artificium: Play and making
-- [ ] Sanctuarium: Home, Places (no v1 soul to start from)
-- [ ] Confirm the handoff table in [[03_Life-Style-V2]]
-
-### 4. Detail the AI-SDLC souls
 
 - [ ] `it-support`: review the existing draft in `examples/it-support/` ([[06_Example-IT-Support]])
 - [ ] `worker`
@@ -55,27 +43,49 @@ For each: principles, voice, hats, skill routing, hard rules, handoffs.
 - [ ] `designer`
 - [ ] `manager`
 
-If time runs out, finish steps 1 and 2 and review `it-support`. It is the pilot, so it is the only soul that blocks the next stage.
+Only the soul chosen in D5 blocks the pilot. The other four can be detailed afterwards.
 
 ## Next: build and pilot
 
 Full detail in [[05_Rollout-and-Validation]].
 
-- [ ] **Phase 0** Confirm D5 (pilot), D6 (two weeks side by side), and D7 (separate v2 registry)
-- [ ] **Phase 0** Create the private `oralita-agent-knowledge-base` repo ([[08_Agent-Knowledge-Base]], "Start small")
+- [ ] **Phase 0** Confirm D6 (two weeks side by side) and D7 (separate v2 registry)
 - [ ] **Phase 0** Run the Hermes setup tests ([[07_Hermes-Fit]], "Add to the rollout")
-- [ ] **Phase 1** Build `workflow-v2/`: merge duplicates, move misplaced skills, write `network-ops` ([[04_Skill-Library-Reorg]])
-- [ ] **Phase 2** Save both templates in `soul-collection/_templates/`
-- [ ] **Phase 3** Pilot `it-support` against v1 `devops`
+- [ ] **Phase 1** Create `agent-knowledge-base/` in this repo ([[08_Agent-Knowledge-Base]], "Start small")
+- [ ] **Phase 1** Save both templates in `souls/_templates/`
+- [ ] **Phase 2** Build `skills/`, AI-SDLC packs first: merge duplicates, move misplaced skills, write `network-ops` ([[04_Skill-Library-Reorg]])
+- [ ] **Phase 3** Pilot the first AI-SDLC soul (D5) against its v1 profile
+- [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
 ## Later
 
-- [ ] **Phase 4** `worker` → `auditor` → `designer` → `manager`
+- [ ] **Phase 4** The other four AI-SDLC souls, one at a time (suggested order in [[05_Rollout-and-Validation]])
 - [ ] **Phase 5** `selfhood` → `artificium` → `praeceptor` → `sanctuarium`
-- [ ] **Phase 6** Write `profile-registry-v2.md`, update the main soul, retire v1 pair by pair
+- [ ] **Phase 5** Finance skill (`money-roadmap`) and health skills; settle L1 and L2 first
+- [ ] **Phase 6** Write `souls/profile-registry.md`, update the main soul, retire v1 pair by pair
+- [ ] **Phase 6** Pre-flight script, `install` ([[12_Pre-Flight-Script]])
+- [ ] **Phase 7** Tag `v1-final`, then delete `soul-collection/` and `workflow/` (checklist in [[05_Rollout-and-Validation]])
 - [ ] Move the home-lab notes into `it-support/facts/` (K4)
 - [ ] Write the link-check and staleness scripts (K2)
 - [ ] Choose the knowledge sources for the life souls (K5)
+
+### Life souls (after the AI-SDLC fleet)
+
+Decide first:
+
+- [ ] **L1** How Praeceptor keeps money figures out of Work and People sessions ([[03_Life-Style-V2]])
+- [ ] **L2** Where the money and health profiles live, now that the knowledge base is public (P1 in [[12_Pre-Flight-Script]])
+- [ ] **L3** How one Selfhood voice covers four domains in under 120 lines
+- [ ] **L4** "Don't just agree" as a hard rule in Selfhood and Praeceptor
+- [ ] **L5** Which new hats are needed: fill in the table in NOTE 16 §7 first (`~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`)
+
+Then detail each one:
+
+- [ ] Selfhood: Body, Mind, Learning, Meaning
+- [ ] Praeceptor: Work, Money, People
+- [ ] Artificium: Play and making
+- [ ] Sanctuarium: Home, Places (no v1 soul to start from)
+- [ ] Confirm the handoff table in [[03_Life-Style-V2]]
 
 ## Housekeeping
 
@@ -87,9 +97,11 @@ Found while writing this list, 2026-12-18.
 - [ ] **`psychology_book` and `sre-knowledge`** turned up only in the 2026-09-17 backup. Restore them, or let them go.
 - [ ] **Finish moving out of F:.** `bg3_adventure_memo`, `oralita_plan_overview`, and `panomete_platform` are still in `F:\obsidian_note`.
 - [ ] **`Sahachan_Document`** (50 files) has no git repo, so it has no backup on GitHub.
+- [ ] **`oralita_md` is public too.** The `it-support` example calls it the "private vault" (`hat-technical-writer`, `hardware-ops`, `network-ops`). Fix the wording when that soul is built.
 
 ## Done
 
+- [x] 2026-12-21: AI-SDLC first (D8), knowledge base inside this repo (K1), v1 folders deleted at the end (D9)
 - [x] 2026-12-18: four life souls decided and named (D3, D4), plan docs updated
 - [x] 2026-12-16: domains of living mapped (NOTE 16)
 - [x] 2026-12-14: every path rewritten to `~/knowledge_base`, repos cloned onto C:
