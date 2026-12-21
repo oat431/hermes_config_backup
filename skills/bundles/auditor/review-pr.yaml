@@ -1,0 +1,9 @@
+# /review-pr
+name: review-pr
+description: "Review a pull request or branch against its spec, read only"
+skills:
+  - session-protocol
+  - hat-qa-engineer
+  - spec-driven-code-review
+instruction: >
+  Announce the hat. Fix the base and head commits, read what was agreed, run the checks yourself, and give findings with proof, blockers first. Change nothing, and post only after my yes.

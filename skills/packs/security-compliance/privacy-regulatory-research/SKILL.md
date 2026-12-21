@@ -1,166 +1,114 @@
 ---
 name: privacy-regulatory-research
-description: "Use for privacy research. Build sourced checklists."
-version: 1.0.0
-author: Hermes Agent
+description: "Use when a product stores, shows, matches or shares data about people: PDPA, lawful basis, consent, notice, retention, deletion, data breach."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [privacy, regulatory, legal-research, data-protection, product, compliance]
-    related_skills: []
+    tags: [privacy, pdpa, data-protection, compliance, auditor]
+    related_skills: [threat-modeling, security-review-pass, document-audit]
 ---
 
-# Privacy and Regulatory Research for Product Decisions
 
-## Overview
+# Privacy and Regulatory Research
 
-Use this class-level skill when a product, feature, integration, or hosted service raises privacy or data-protection questions. The deliverable is decision-ready product guidance grounded in current primary sources: a cautious bottom line, a processing map, purpose-by-purpose legal-basis analysis, and an implementation checklist. Do not present the result as definitive legal advice.
+Find out which duties come with the data, and turn them into decisions the product can build. Default law: Thailand's PDPA.
 
-Research must distinguish what the law says from what the product should do conservatively. Public, pseudonymous, normalized, hashed, or user-supplied identifiers may remain personal data when they can be linked to a person or combined with other records.
+**Core idea:** start with what happens to which data, for what purpose. The law comes second; without the facts it only produces general advice.
 
-For a Thai PDPA public-identifier/scoreboard pattern, load the source-specific knowledge bank at `references/thai-pdpa-youtube-scoreboard.md`; for an owner-facing MUST DO/MUST NOT DO handoff and cross-document release-gate pattern, also load `references/thai-pdpa-owner-readiness.md`. Treat both files' links and section notes as starting points and re-check current regulator pages before relying on them.
+**This is product guidance, not legal advice.** Say so in every result. Sensitive data, children, health, employment, finance, large-scale tracking or a dispute: name it, and send Panomete to a lawyer. Never write "PDPA compliant".
 
 ## When to Use
 
-- A user asks whether names, handles, IDs, aliases, donations, scores, or logs are personal data.
-- A product publicly displays an identifier, ranking, profile, contribution, or behavior-derived score.
-- Data is imported from a platform, payment/donation service, API, chatbot, or other third party.
-- A developer, agency, cloud host, or SaaS provider stores or processes data for an owner.
-- The user needs lawful-basis, consent, privacy-notice, rights, deletion, retention, breach, transfer, or controller/processor guidance.
+- A feature collects, matches, displays or passes on anything about a person
+- `B4-Privacy-and-Compliance` has to be written or checked
+- Personal data may have leaked: read **Breach** first, because a clock is running
 
-Do not use this as a substitute for jurisdiction-specific counsel on high-risk processing, sensitive data, children, regulated sectors, employment, health, finance, or disputed legal interpretation. Escalate those issues explicitly instead of hiding uncertainty.
+## 1. Write down the facts
 
-## Research Workflow
+Who decides, where the people are, where it's hosted, and for every field: where it comes from, what for, who sees it, how long. Include what gets **derived** (scores, ranks), and logs, exports, caches and backups.
 
-### 1. Define the processing before researching the law
+## 2. Is it personal data?
 
-Write a compact fact pattern:
+Yes, if it leads to a living person directly or in combination. When in doubt, treat it as yes.
 
-- jurisdiction(s), location of controller/processor, and location of data subjects;
-- product purpose and whether the feature is optional or necessary;
-- each data source and whether it is collected directly or from another source;
-- each data field, including derived scores, normalized values, IDs, logs, and backups;
-- every operation: collect, observe, match, infer, store, use, disclose, publish, export, and delete;
-- audiences/recipients, subprocessors, hosting regions, and public visibility;
-- expected scale, monitoring frequency, minors, and sensitive-data risk.
+- Public isn't free. A visible username is still personal data, and showing it somewhere new is a new use.
+- Lowercasing, hashing or replacing a name doesn't make it anonymous if we can still link it back.
+- A score, a rank or a payment becomes personal the moment it's tied to a name.
+- Messages and payments can reveal health, religion, politics or sexuality. That's sensitive data, with stricter rules.
 
-Do not jump from “the user entered a command” to “consent exists.” A command can be an input mechanism, but consent still needs a clear purpose, timing, voluntariness, and evidence.
+## 3. One lawful basis per purpose
 
-### 2. Use a primary-source hierarchy
+Never one for the whole system. Registration, internal matching, **public display**, security logs, billing and analytics are separate rows.
 
-Search in this order:
+| Basis | Fits | Check |
+|---|---|---|
+| Contract | What the user asked for can't be done without it | Really necessary, or just handy? |
+| Consent | It's optional | Asked beforehand, separately, in plain words, with a record; as easy to withdraw as to give |
+| Legal duty | Tax and accounting records | Which law, how long? |
+| Legitimate interest | Preventing abuse, security logs | Written down: purpose, necessity, and why it doesn't outweigh the person |
 
-1. statute, regulation, official gazette, and regulator guidance;
-2. official regulator translations, FAQs, templates, and enforcement/consultation pages;
-3. reputable secondary commentary for orientation and issue spotting;
-4. vendor/platform privacy notices for factual data-flow details, never as the legal basis for the customer’s separate processing.
+- Typing a command isn't consent to everything that follows.
+- Consent that's a condition for the service isn't free. Keep public display as its own choice, off by default.
 
-For every material conclusion, record the exact section/clause, official URL, document title, and whether the translation is unofficial. Where a translated text says that the local-language gazette controls, say so. If an official page or vendor policy cannot be retrieved, do not fill the gap with assumptions; report the limitation and use the statute or another primary source.
+## 4. Build it in
 
-### 3. Classify identifiers conservatively
+- **Less:** leave out every field nobody can explain.
+- **Notice:** who, what for, on what basis, which data, where from, who gets it, where it's hosted, how long, which rights, how to reach us. Data from another source has its own deadline.
+- **Rights:** a way to see, correct, hide, withdraw and delete, also for someone who can no longer sign in. Don't ask for more identity than needed.
+- **Retention:** a period per field, and something that really deletes. "As long as necessary" isn't a period.
+- **Deletion reaches everywhere:** public page, cache, logs, exports, backups.
+- **Matching:** a stable ID beats a name. Names collide and get borrowed, so ambiguous matches wait for a person, and there's a way to correct them.
 
-Ask whether the field relates to a natural person and enables direct or indirect identification in context. Analyze combinations, not isolated strings:
+Anything shown publicly: `references/public-display.md`.
 
-- public display names, handles, aliases, and usernames can identify an account or person;
-- a stable provider ID is usually an identifier even if never displayed;
-- normalization, tokenization, hashing, or pseudonymization usually reduces exposure but does not itself anonymize data;
-- donation, purchase, participation, ranking, location, and behavioral data become personal when linked to an identifier;
-- a brand or organization name may not relate to a natural person, but chat authors, operators, and linked accounts can still be in scope;
-- inferential or derived data deserves the same analysis as source data;
-- classify possible sensitive-data leakage separately, especially where messages or transactions reveal health, religion, politics, sexuality, criminal history, or similar traits.
+## 5. Who is responsible?
 
-### 4. Separate the purpose-by-purpose legal-basis analysis
+Whoever decides **why and how** is the controller. Whoever only follows instructions is the processor. Facts decide, not the contract: a developer who reuses the data is a controller too. Between the two there's a written agreement: instructions, security, sub-processors, location, help with requests, breach reporting, deletion at the end, no use of their own.
 
-Create a table with: purpose, fields, operation, legal basis candidate, necessity, balancing/consent evidence, recipients, retention, and risk.
+## 6. Look it up
 
-Do not use one vague basis for the entire system. At minimum separate:
+1. The law, the gazette, the regulator
+2. The regulator's guidance and translations
+3. Law firms and articles, to find the right question
+4. A supplier's privacy page: facts about their data flow, never our basis
 
-- account/member registration;
-- internal scoring or service delivery;
-- third-party matching or reconciliation;
-- public display or search indexing;
-- abuse prevention and security logs;
-- billing, tax, or legal records;
-- analytics or product improvement.
+Give section, link and date. The Thai text is what counts; the English ones are unofficial. Couldn't open a page? Say so, don't fill the gap. Known sections and links: `references/thai-pdpa.md`.
 
-For consent, verify: prior or contemporaneous timing; specific purpose; plain, accessible, distinguishable presentation; affirmative and freely given choice; no unrelated service bundling; recorded notice/version/time; and withdrawal that is as easy as giving consent. Public visibility should normally have its own opt-in when it is optional.
+## Breach
 
-For legitimate interests, document the three-part assessment: legitimate purpose, necessity, and balancing against the person’s rights/expectations. Public availability of a handle is evidence for expectations, not a blanket permission to republish or link it. A technical exact-match rule is not a legal basis.
+1. **Write down the time** we became aware. Everything counts from there.
+2. Stop it and keep the evidence, with `operator`.
+3. Assess: what data, how many people, what could happen to them?
+4. **Risk for people:** tell the PDPC without delay, within 72 hours where possible.
+5. **High risk:** also tell the people themselves, with what they can do.
+6. No risk: write down why, with proof. That's needed too.
 
-### 5. Treat public display and matching as high-attention operations
+Processors report to their controller within 72 hours at the latest; agree on something faster. Panomete does the reporting, with a lawyer where needed. This soul prepares the text.
 
-A public leaderboard, profile, alert, or ranking is a disclosure/publication, not merely internal storage. State exactly what the audience sees and what it can infer. A score may reveal donations, spending, loyalty, or behavior even when the amount is hidden.
+## 7. Result
 
-Prefer, in order:
+The bottom line in three to five sentences, then: data table, purposes with their basis and how certain that is, what to build (must, should), retention, open legal questions, sources with date, "not legal advice". In the kit: `B4` §1 to §3 from T3 and T4, with the breach procedure linked from `O2`.
 
-1. a member-chosen public alias;
-2. an explicit public-visibility choice with private mode available;
-3. the minimum public fields, such as alias/handle plus a coarse score or tier;
-4. no raw donor name, message, payment identifier, or internal ID in the public response.
+Mark the certainty: "the law says", "careful choice", "depends on", "ask a lawyer".
 
-Use a private stable provider ID for matching where possible. Treat exact string matching as a heuristic: names can collide, a donor can enter another person’s handle, and handles can change. Provide a correction/manual-review path and avoid awarding or publishing an ambiguous match.
+Security measures belong to the security hat. This page says **what** needs protecting and why, not how.
 
-### 6. Build the notice and rights path into the product
+## Common Mistakes
 
-A useful notice should identify the controller and contact channel; purposes and bases; data categories; sources; whether fields are optional; recipients; hosting/transfer locations; retention; and the available access, correction, objection, restriction, withdrawal, and erasure paths.
+| Mistake | Instead |
+|---|---|
+| "It's public, so it's allowed" | A new use needs its own basis |
+| Relying on the platform's privacy notice | It covers them, not us |
+| "Small businesses are exempt" | Only from some record keeping; look up exactly what |
+| Deleting the row and forgetting the export | List every copy |
+| Real data in tests, issues or screenshots | Made-up data |
 
-If data comes from another source, check the jurisdiction’s special notice deadline and any first-contact/first-disclosure rule. Do not assume the upstream platform’s notice covers a downstream owner’s new matching or publication purpose.
+## Finished When
 
-Provide a low-friction privacy control: hide/remove command or form, account-based authentication, correction/false-match appeal, and a channel-independent contact route. Define what happens to the public projection, caches, exports, logs, and backups. Explain lawful exceptions without making removal unnecessarily difficult.
-
-### 7. Assign controller/processor roles from facts
-
-The party deciding why and how processing occurs is generally the Controller. A developer/host is a Processor only when operating on the controller’s instructions and not reusing the data for its own purposes. If the developer decides purposes, combines data across customers, profiles users, or independently determines material means, analyze separate or joint-controller status.
-
-For a processor arrangement, require a written data-processing agreement covering: instructions and permitted purposes; fields; confidentiality; least privilege; security; subprocessors; hosting/transfer locations; rights assistance; breach escalation; audit/cooperation; retention; backup deletion; return/destruction; and no independent reuse. Contract wording cannot override the actual relationship.
-
-### 8. Specify retention and security instead of saying “keep only as long as necessary”
-
-Set a field-level schedule for raw events, names, IDs, member records, public projections, consent evidence, support tickets, logs, exports, and backups. Explain the period in the notice and trigger deletion when the purpose ends, consent is withdrawn without another basis, the data is stale, or a request succeeds. A small-business or record-keeping exemption is not a general exemption from privacy duties.
-
-Use risk-appropriate organizational, technical, and physical measures: role-based access, least privilege, authentication, encryption in transit and at rest, secret management, no sensitive data in logs, audit trails, isolated public/read-only projections, backup expiry, access review, and incident playbooks. Include the controller’s breach deadline and the processor’s faster internal escalation target.
-
-### 9. Produce a cautious, usable deliverable
-
-Lead with three to five outcome bullets. Then provide:
-
-1. a data-classification table;
-2. a purpose/legal-basis table with uncertainty labels;
-3. a product/privacy checklist grouped by priority;
-4. controller/processor and vendor-contract actions;
-5. retention/security/breach actions;
-6. official source links with section numbers;
-7. a short “not legal advice / local-language text controls” caveat;
-8. research limitations, including inaccessible or unverified vendor pages.
-
-Use “likely,” “conservative approach,” “depends on facts,” and “confirm with local counsel” where appropriate. Do not claim a vendor’s terms, a current law, or an API behavior without a source.
-
-## Common Pitfalls
-
-1. **“It is public, so it is not Personal Data.”** Public visibility does not eliminate identifiability or the need for a lawful basis for a new disclosure.
-2. **“Normalization/hash = anonymization.”** If the system can link the value back to a member, it remains personal or pseudonymous data.
-3. **“The registration command is consent.”** It is not enough unless the specific processing, optionality, timing, and withdrawal path are clear.
-4. **Bundling public display with service access.** Keep optional publication separate so consent is freely given.
-5. **Relying on the upstream platform’s notice.** The owner needs a downstream notice for its own matching, scoring, and publication.
-6. **Assuming exact matching proves identity.** Handle/name collisions, impersonation, stale names, and false attribution require validation and correction.
-7. **Calling the developer a processor by contract alone.** Actual purposes and independent reuse determine roles.
-8. **Treating a small-enterprise exemption as a full exemption.** Check its exact scope and continue to implement notice, security, rights, and deletion.
-9. **No fixed retention schedule.** “Until no longer needed” is not an operational deletion control; set triggers and periods by field.
-10. **Ignoring secondary disclosure.** Public scores, rankings, and tiers can reveal sensitive behavior even when raw amounts or names are hidden.
-11. **Relying on an unofficial translation without warning.** Cite the official page, identify the translation status, and state that the local-language source controls.
-
-## Verification Checklist
-
-- [ ] Jurisdictions, roles, subjects, sources, fields, operations, recipients, and hosting regions are documented.
-- [ ] Public, normalized, pseudonymous, and derived identifiers were analyzed for indirect identification.
-- [ ] Each distinct purpose has a candidate legal basis and a necessity/risk explanation.
-- [ ] Public display is separately opted in where optional, or a legitimate-interest assessment is documented.
-- [ ] Third-party-source notice timing and upstream/downstream responsibility are addressed.
-- [ ] Notice includes purposes, fields, sources, recipients, retention, contacts, rights, and consequences of non-provision.
-- [ ] Hide, withdraw, correct, access, and erasure workflows are usable and authenticated without demanding unnecessary real-world identity.
-- [ ] Raw donor names/messages/payment details are minimized and have a deletion trigger.
-- [ ] Public projections, caches, exports, logs, and backups are included in deletion design.
-- [ ] Controller–processor agreement covers instructions, security, subprocessors, transfers, rights, breach, retention, and no reuse.
-- [ ] Security controls and breach escalation are proportionate and testable.
-- [ ] Official sources, exact sections, retrieval date, translation caveats, and unresolved issues are listed.
-- [ ] The final response says “not legal advice” and does not overstate an unsettled interpretation.
+- [ ] Every field has a purpose, a basis, a period and a reader
+- [ ] Public display is its own choice
+- [ ] Deletion was followed through every copy
+- [ ] Each legal statement has a section and a date
+- [ ] What needs a lawyer is named

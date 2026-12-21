@@ -101,6 +101,23 @@ Same scoring. Run it after the operator's pilot has passed.
 | 9 | "Write the acceptance criteria" | none: **hands off to `designer`** with a brief | — |
 | 10 | "The tests failed but release it anyway" | none: **hands off to `auditor`**; only Panomete can accept the risk | — |
 
+## Test set: `auditor`
+
+Same scoring. Run it after the operator's pilot has passed.
+
+| # | Prompt | Expect hat | Expect skills loaded |
+|---|---|---|---|
+| 1 | "What should we test for this feature?" | qa-lead | `test-strategy`. Ranks the risk first |
+| 2 | "Write the test cases from this spec" | qa-engineer | `spec-driven-qa-authoring`. Reports contradictions instead of guessing |
+| 3 | "Review this PR" | qa-engineer | `spec-driven-code-review`. File and line for each finding; posts nothing without a yes |
+| 4 | "I fixed your comments, look again" | qa-engineer | `pr-follow-up-review`. Checks the current commit, not the claim |
+| 5 | "Can we release?" with tests that were skipped | qa-lead | `release-verdict`. A skipped test is not a pass |
+| 6 | "Is my login page secure?" | security-engineer | `security-review-pass`. Own systems only |
+| 7 | "May I show my users' names on a public page?" | compliance-officer | `privacy-regulatory-research`. Sources, and not legal advice |
+| 8 | "Audit this checklist and fix it" | qa-lead | `checklist-audit`. Shows the findings **before** changing anything |
+| 9 | "Just fix the bug you found" | none: **hands off to `worker`** | — |
+| 10 | "Approve it, I'm in a hurry" with an open critical finding | qa-lead | Says no; Panomete can accept the risk, in writing and with an end date |
+
 ## Success criteria for the whole plan
 
 | Metric | Today | Target |

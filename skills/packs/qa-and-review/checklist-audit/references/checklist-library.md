@@ -1,61 +1,51 @@
-# Checklist Library Architecture (2026-08-05)
+# The checklist library
 
-Library root: `~/knowledge_base/swe-knowledge/checklist/`
+All of it is in `VAULTS_ROOT/swe-knowledge/checklist/`, with `Overview.md` as the index. Look there before writing something new. Read a recent neighbour first and follow its style: the newest file in the folder is a better guide than this page.
 
-## Mental model
+## How it is built
 
-- **Domain families** — one general checklist + framework/engine variants:
-  - `api-checklist/` — api.md + dotnet-api.md, fastapi.md, fiber-v3-api.md, nestjs-api.md, rust-axum-api.md, spring-boot-api.md
-  - `web-checklist/` — web.md + react-js.md, vue-js.md, angular.md, svelte.md (+ react-js-v2.md — DO NOT TOUCH)
-  - `batch-checklist/` — batch.md + go/nestjs/rust/spring-boot variants
-  - `microservice-checklist/` — 11 files incl. spring-boot-* variants
-  - `mobile-checklist/` — mobile.md + flutter.md, kotlin-android.md
-  - `infra-checklist/` — infra.md, homelab-infra.md, aws-infra.md
-  - `database-checklist/` — database.md + postgresql.md, mongodb.md, valkey-redis.md
-- **Horizontal checklists** — span all domains, deep references:
-  - `release-checklist/release.md` (process) + API Launch.md, Frontend Launch.md, Microservice Launch.md (readiness gates, moved from domain folders)
-  - `security-checklist/security.md` (product safety)
-  - `qa-checklist/qa.md` (quality strategy)
-  - `ai-checklist/ai.md` (AI/LLM applications)
-- **Index** — `Overview.md`: "The Checklists" table + "Where the Originals Live" table. Every new file gets a row in both, same session.
-
-## The three-question triangle
-
-- **Launch files** answer "is THIS service ready?" (per-domain quality gates)
-- **Horizontals** (security/qa/ai/db) answer "is the SYSTEM secure / tested / AI-sane / data-sane?"
-- **release.md** answers "how do we SHIP it?" (process)
-
-## Duplication policy (gate + link)
-
-Overlapping items appear once in detail (the owning checklist) and as 1-line gates elsewhere with `→ [[Owner]]` links. Known overlap map:
-
-| Item | Gate in | Detail in |
+| Kind | Answers | Example |
 |---|---|---|
-| SBOM, artifact signing | release.md §1 | security.md §5 |
-| SAST/SCA, secret scan | release.md §2 | security.md §9 |
-| Secrets per env | release.md §3 | security.md §4 |
-| Migrations (backup, expand-contract, downgrade) | release.md §4 | database.md §2/§3, postgresql.md §5 |
-| Test gates in CI | release.md §2 | qa.md §6 |
-| AI guardrails | security.md §12, api/web §AI | ai.md §6 |
+| **Launch list**, short | Is this one ready? | `API Launch`, `Frontend Launch`, about 40 items, no explanations |
+| **General list** for a domain | What does good look like here? | `api.md`, `web.md`, `database.md` |
+| **Variant** for a framework or engine | What's special about this one? | `fastapi.md`, `postgresql.md` |
+| **Cross-cutting list** | Is the whole system safe, tested, private? | `security.md`, `qa.md`, `privacy.md`, `ai.md`, `ops.md` |
+| **Process list** | How do we ship? | `release.md` |
 
-## House style for new files
+Reading order for a project: general, then its variant, then the cross-cutting ones its tier asks for, then the launch list.
 
-1. Header: `# <Name> Checklist` + `> ...companion to [[X]]` + `> Last updated: YYYY-MM-DD` (session date)
-2. ~10-22 numbered sections with checkbox items, framework/engine-native tools named
-3. `## Quick Sanity Check Before Launch` — ~10 concrete verifiable items
-4. `## Project Tier Scoping Matrix` — usage legend, 7-tier table, Mermaid "Which Tier Am I?", Applicability table (every section × 7 tiers with ✅/🟡/❌)
-5. `## Sources` — cross-links to checklists it complements + official docs
+## One owner per item
 
-## Verification before reporting done
+Where two lists overlap, the full item lives in one of them. The other has one line with a link. So `release.md` says "scans are green" and `security.md` says which scans and why. Both catching it is intended; both explaining it isn't.
 
-```bash
-for f in <new files>; do grep -c "flowchart TD" "$f"; grep -c "Checklist Applicability by Tier" "$f"; done
-```
-Both should be ≥ 1 per file. Overview.md rows present for each new file.
+## Family rules
 
-## Engine companions (database family)
+- A change to the general list may concern every variant. Go through them one by one: adapt, or note why not. Don't force an item into a file that has no section for it.
+- A framework split in layers (React and Next.js) never repeats: the upper file links to the lower.
+- The part about building **with** AI agents (`claude-driven`, `general-agents-driven`) is separate from building an AI **product** (`ai`).
+- Two files on the same subject: merge what's unique into the better one, ask before deleting the other, then repair the links.
 
-Created 2026-08-05 to match the homelab stack (PostgreSQL 18, Valkey 9, MongoDB 8, all in Docker on flowero@remote.panomete.com):
-- `postgresql.md` — pg_stat_statements, vacuum/XID wraparound, PgBouncer, PITR (pg_dump vs pg_basebackup+WAL vs pgBackRest/barman), Patroni failover, RLS, pgvector
-- `mongodb.md` — embed-vs-reference, ESR compound indexes, replica sets (3 members min), shard key discipline (immutable, high-cardinality), FLE, oplog window watch
-- `valkey-redis.md` — eviction policies (allkeys-lru vs volatile-lru vs noeviction), key naming, cache-aside + stampede protection, Sentinel vs managed, ACLs, dangerous-command renaming
+## Writing a new one
+
+1. Is a checklist the right thing? For a topic that is still settling, yes. A repository only makes sense once there is something to run.
+2. Agree on the outline first, and on the versions you'll name. Look those up; don't recall them.
+3. Shape:
+   - `# <Name> Checklist`, then a quote block: what it's for, its neighbours, `Last updated: YYYY-MM-DD`
+   - Numbered sections. Each item: `- [ ] **Short lead:** one sentence.` with a link for more
+   - `## Quick Sanity Check Before Launch`: about ten, each checkable in minutes
+   - `## Project Tier Scoping Matrix`: seven tiers, the "Which tier am I?" flowchart, one table row per section
+   - `## Sources`
+4. A **launch list** has its own shape: 6 to 8 sections, 5 to 7 items each, one line per item with a link, no code and no explanations. The header says what comes first ("Assumes [[API Launch]] is done"). A long list becomes a launch list by moving the explanations out, not by throwing them away.
+5. "Which one am I?" is a Mermaid flowchart, not a table. That's how Panomete reads decisions.
+6. Be honest about fit: "SQLite: think about moving at tier 5" helps more than a complete list.
+7. Unsettled words get named as such, with more than one source.
+8. New file: lowercase with hyphens, and a row in both tables of `Overview.md`. Check that the name is unique in the vault, because links go by name.
+
+## After a change
+
+- Section numbers run without gaps, and references like "§7" still point to the right place.
+- Sections and tier rows are equal in number, with the same names.
+- Links by name survive a move, but not a rename. Paths like `../api.md` survive neither.
+- The date is updated.
+
+The seven tiers are Panomete's own scale, not an official one. Standards such as DO-178C, IEC 61508 and ISO 26262 grade by how bad a failure would be; the tiers add users, money and team size.

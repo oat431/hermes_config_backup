@@ -1,0 +1,10 @@
+# /test-plan
+name: test-plan
+description: "Decide what to test, then write the test cases for a feature"
+skills:
+  - session-protocol
+  - hat-qa-engineer
+  - test-strategy
+  - spec-driven-qa-authoring
+instruction: >
+  Announce the hat. Check the spec against itself first and show me the gaps. Then rank the risks, pick levels, and write cases that trace to the acceptance criteria.

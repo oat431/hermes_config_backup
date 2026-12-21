@@ -1,68 +1,35 @@
-# Spec-Driven PR Review Reference
+# Traps in APIs and databases
 
-## Compact requirement matrix
+Things that look finished in the code and aren't. The examples are Go, Fiber and PostgreSQL; the traps are the same elsewhere.
 
-| Area | Evidence to inspect | Typical requirement source |
+| Looks fine | Actually | How to check |
 |---|---|---|
-| Scope | Base/head SHAs, changed files, worktree status | PR metadata + Git |
-| API wiring | Route registration, dependency injection, middleware | Architecture/API spec |
-| Request contract | Required fields, type/length/time parsing, normalization | Acceptance criteria/API spec |
-| Response contract | Status, `data`/`meta`/`error` envelopes, exact messages | Acceptance criteria/API spec |
-| Persistence | Unique key, atomic upsert, update fields, timestamp rule, returned row | DB schema/API spec |
-| Security | Parameterized SQL, redaction, internal logging, rate limiting, headers/CORS | Security standard |
-| Verification | Unit, integration, boundary, concurrency, security tests; skip behavior | Test plan/test cases |
-| Operations | Build/lint/vet, module hygiene, migrations, CI checks, deployment assumptions | Construction/DevOps docs |
+| The route is registered | The rate limiter isn't attached to it, or `/health` is outside "all endpoints" | Send N and N+1 requests to that route |
+| Two tiers of rate limit | The middleware on the shorter path also runs on the longer one, so the lower limit wins | Test the higher tier alone, on a fresh process. Fix: `pr-follow-up-review` → `fiber-rate-limit-tiers` |
+| The client gets a clean 500 | The real error is never logged, so nobody can find the cause | Force a database failure. Check the answer has no details and the log does, without secrets |
+| Validation returns an error | "Missing" and "too long" share one message, but the contract has two | Leave out each field in turn, then send `{}`. Compare the whole body |
+| Success returns 200 | A promised field is missing, or not normalised | Check every field in the contract, including ID and times |
+| Handles are normalised | Only tested with a fake. In the database `@Name` and `name` are two rows | Insert variants (case, spaces, `@`) into the real engine |
+| Duplicates are handled | Tested one after the other. Two at the same moment both pass the check | Many parallel requests; count the rows. Look for one statement with `ON CONFLICT` |
+| The database tests are green | They called `t.Skip` because the connection string wasn't set | Search the output for `SKIP`. Run them with a disposable database |
+| Database tests exist | Packages run in parallel and empty each other's tables | `go test -p=2 -count=20` on those packages. One clean run proves little |
+| There is a separate integration target | CI never calls it | Read the workflow file and what `make all` runs |
+| It compiles | A direct dependency is still marked `// indirect` | `go mod tidy -diff` |
 
-## Go review commands (read-only)
+## Probing a running service
 
-```bash
-git status --short --branch
-git diff --stat <base-sha>..<head-sha>
-git diff --check <base-sha>..<head-sha>
-go test -count=1 ./...
-go test -race -count=1 ./...
-go vet ./...
-go build -trimpath ./cmd/server
-gofmt -d cmd internal
-go mod tidy -diff
-gh pr view <number> --json baseRefOid,headRefOid,baseRefName,headRefName
-gh pr checks <number>
-```
+Only on a local or disposable copy, with its own database. Never on something others use without a yes.
 
-Use `-count=1` so a cached pass does not substitute for fresh execution. `go mod tidy -diff` reports module drift without writing `go.mod` or `go.sum`. Never replace `gofmt -d` with `gofmt -w` in a read-only review.
+1. Health answers.
+2. A valid request gives the promised status and body.
+3. The same request again: same result, no second row.
+4. Empty, broken and too long: the promised errors.
+5. Limits at N and N+1, body size, CORS, sign-in missing and wrong.
 
-## Common API/DB traps
+Throw away the bodies during a volume test. Write down the status codes you saw, not the ones you expected. Remove only the rows you made.
 
-- **Rate-limit illusion:** registering a route under `/api/v1` does not apply a limiter. Confirm `app.Use`/group middleware and the required 429 envelope.
-- **Logging illusion:** returning a generic 500 protects the client but does not satisfy an internal logging requirement. Check that the original error reaches a logger with safe context.
-- **Validation illusion:** checking only the number of field errors misses exact top-level and detail messages. Test each missing field separately as well as `{}`.
-- **Normalization illusion:** unit-testing normalization with a stub does not prove two canonical forms collide in the real database. Add a DB-backed `@`, case, and whitespace duplicate test.
-- **Upsert illusion:** a sequential duplicate test does not exercise concurrent uniqueness contention. Inspect the single-statement `ON CONFLICT` path and add a concurrent test when integrity is critical.
-- **Integration race:** two Go packages can run in parallel under `go test ./...`. If both truncate the same test DSN, their setup can invalidate each other's IDs and status assertions. Serialize them or isolate schemas/databases.
-- **Opt-in test illusion:** a test that calls `t.Skip` when a DSN is absent is not evidence of integration correctness. Report the skip and whether CI supplies the DSN.
-- **Module drift:** a production import listed as `// indirect` is a `go mod tidy -diff` finding even if compilation succeeds.
+## Words for the result
 
-## Finding evidence convention
-
-Prefer a single changed line as the anchor and put cross-file evidence in the text:
-
-```json
-{
-  "severity": "high",
-  "path": "internal/server/server.go",
-  "line": 19,
-  "title": "Required operational control is absent",
-  "evidence": "The app is constructed without the middleware that the route contract requires; the route is registered at line 26.",
-  "requirement": "API specification §5 requires the control and its documented failure response."
-}
-```
-
-Do not claim an issue from a mere absence unless the requirement explicitly demands it and the relevant construction point is clear. For a skipped or unavailable check, say so in `verification` rather than converting uncertainty into a finding.
-
-## JSON-only output checklist
-
-- No Markdown or prose outside the JSON object.
-- Preserve the user's exact top-level keys and enum values.
-- Escape quotes/newlines correctly.
-- Use repository-relative paths and integer line numbers.
-- Mention passed commands, skipped integration checks, missing GitHub checks, and clean worktree state in the verification string.
+- "Default suite passed" and "database suite passed" are two statements.
+- "It races" needs a failure you saw. "It could race" is a Medium, with the reason.
+- Missing isn't wrong unless a requirement asks for it. Name the requirement.

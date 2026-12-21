@@ -1,94 +1,52 @@
-# Pre-Code Spec Gap Patterns — Worked Example (Deerngo Bot)
+# Spec gap patterns
 
-> Source: Deerngo Bot VRM project, QA review of spec docs (013 ACs, 022 API Spec, 023 DB Schema) before any code was written. 6 spec gaps found across 3 document pairs.
+Contradictions that show up again and again when documents are written at different times. The examples come from a small service that receives events, matches payments and shows a public scoreboard.
 
-## Document pairs reviewed
+## 1. Fallback against required
 
-| Pair | Documents | Gaps Found |
-|------|-----------|:----------:|
-| AC ↔ API Spec | `013_acceptance_criteria.md` × `022_API_specification.md` | 2 |
-| AC/API ↔ DB Schema | `022_API_specification.md` × `023_database_schema_DDL.md` | 2 |
-| API Spec ↔ operational docs | `022_API_specification.md` × ADR-012 | 2 |
+- Criterion: "If the display name is missing, use the handle."
+- API spec: "`display_name`: required, 1 to 255 characters", so a missing one returns a validation error.
 
-## Gaps found
+Both can't be true. **Options:** make the field optional and build the fallback, or keep it required and rewrite the criterion.
 
-### DEF-S001: Fallback vs Required contradiction (AC ↔ API Spec)
+The most common gap of all: one writer thinks of the user, the other of the data.
 
-**AC-001f** states: *"A subscriber event arrives with youtube_handle but no display_name... The record is created with display_name = youtube_handle (fallback)."*
+## 2. Counting twice
 
-**API Spec §4.1** defines `display_name` as **Required** with validation: `"Required, string, 1–255 chars"` → returns `VALIDATION_ERROR` if missing.
+- Schema: a trigger adds the amount to the total when the status changes to `matched`.
+- Life: a payment goes matched → manual review → matched. The amount is added twice.
 
-**Contradiction:** If API rejects empty `display_name`, AC-001f cannot pass. If API allows it, the validation rule is wrong.
+Checking "the status changed" isn't enough, because it did change. **Options:** record that the amount was counted, or calculate the total from the rows instead of adding it up.
 
-**Resolution options:**
-- A: Make `display_name` optional in API spec. Backend implements fallback.
-- B: Keep `display_name` required. Remove or rewrite AC-001f.
+Ask of anything that adds up: **can this happen more than once?**
 
-**Pattern:** This is the most common spec gap — one author writes permissive behavior (fallback), another writes strict validation. Happens when ACs and API specs are written by different personas at different times.
+## 3. Promised, never tested
 
----
+- API spec: "100 requests a minute per address."
+- Criteria: nothing.
 
-### DEF-S003: Trigger idempotency risk (DB Schema ↔ AC)
+Then nobody tests it, and nobody notices when it breaks. The same happens with paging limits, CORS, body size and error formats. **Options:** add a criterion and a case, or write down that it comes in a later phase.
 
-**DB Schema §5.2** defines `sync_viewer_points()` trigger: fires `AFTER UPDATE ON donations WHEN (OLD.match_status IS DISTINCT FROM NEW.match_status)`, adds `NEW.amount_thb` to `total_points`.
+## 4. A lock without a way to change it
 
-**Risk:** If a donation transitions `pending → matched → manual_review → matched`, the trigger fires twice on `→ matched`, double-counting the amount.
+- Decision: "Webhooks are signed with a shared secret."
+- Missing: how the secret is first exchanged, how it is replaced after a leak, and whether two may be valid during the change.
 
-**The `IS DISTINCT FROM` guard prevents re-fire on same status, but doesn't prevent re-entry from a different starting status.**
+**Ask for:** a rotation procedure, before go-live. `operator` writes the runbook.
 
-**Resolution:** Add explicit guard: `IF OLD.match_status != 'matched' AND NEW.match_status = 'matched' THEN ...`
+## 5. The other side retries
 
-**Pattern:** DB triggers that accumulate values (SUM, COUNT) are inherently risky if the triggering condition can be satisfied multiple times. Always check: "can this transition happen more than once?"
+- API spec: "Invalid signature returns 401."
+- Unknown: whether the sender tries again after a 401.
 
----
+If it does, one bad message comes back for hours. **Find out** from the sender's documentation. The answer decides between a refusal and "received, ignored".
 
-### DEF-S004: Defined behavior with no test coverage (API Spec ↔ ACs)
+## Where the gaps hide
 
-**API Spec §5** defines rate limiting: "100 requests/minute per IP (Fiber middleware)" and webhook tier at "200 requests/minute."
-
-**ACs (013):** No acceptance criterion covers rate limiting behavior. No test case verifies 429 response.
-
-**Resolution options:**
-- A: Add AC + test case for rate limit behavior (recommended)
-- B: Explicitly defer to Phase 2
-
-**Pattern:** API specs often define infrastructure behavior (rate limiting, CORS, pagination limits) that ACs skip because they focus on business logic. QA should flag these gaps.
-
----
-
-### DEF-S005: Security operations gap (API Spec ↔ operational docs)
-
-**API Spec §4.4** defines HMAC-SHA256 webhook verification with `secret_key` from environment variable.
-
-**Gap:** No documentation for:
-1. Initial key generation/sharing with EasyDonate
-2. Key rotation procedure (security incident response)
-3. Whether EasyDonate supports multiple active keys during rotation
-
-**Resolution:** Document key rotation procedure. Consider vault-based secret management.
-
-**Pattern:** Security mechanisms defined in API specs rarely include operational runbooks. The spec says "use HMAC" but doesn't say "here's how to rotate the key when it's compromised."
-
----
-
-### DEF-S006: External system retry behavior unclear (API Spec)
-
-**API Spec §4.4** defines webhook error response: `401` for invalid HMAC signature.
-
-**Gap:** Some webhook systems retry on 4xx errors. If EasyDonate retries on 401, returning 401 for invalid signatures causes repeated failed attempts. Better to return `200` with `{"skipped": true}`.
-
-**Resolution:** Verify EasyDonate's webhook retry policy. If they retry on 4xx, change error response to 200-with-error-body.
-
-**Pattern:** Webhook error responses must account for the sender's retry behavior. Always check: "does this external system retry on my error codes?"
-
----
-
-## Technique summary
-
-The cross-reference pairs that yield the most gaps:
-
-1. **AC ↔ API Spec** — permissive vs strict field handling
-2. **API Spec ↔ DB Schema** — trigger idempotency, constraint coverage
-3. **API Spec ↔ ACs** — infrastructure behavior with no test coverage
-4. **Security mechanisms ↔ operational docs** — missing runbooks
-5. **Error responses ↔ external system behavior** — retry policy mismatches
+| Pair | Typical find |
+|---|---|
+| Criteria and API | Fallback against required |
+| API and schema | Counting twice, a limit with no constraint |
+| API and criteria | Behaviour without a test |
+| Security and operations | No procedure |
+| Error codes and the outside world | Retry storms |

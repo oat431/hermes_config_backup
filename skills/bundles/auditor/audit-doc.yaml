@@ -1,0 +1,10 @@
+# /audit-doc
+name: audit-doc
+description: "Audit a checklist, a document set or templates, findings first"
+skills:
+  - session-protocol
+  - hat-qa-lead
+  - document-audit
+  - checklist-audit
+instruction: >
+  Announce the hat. Say which of the two audits fits. Read everything, count, and give findings with places. Change nothing until I say yes.

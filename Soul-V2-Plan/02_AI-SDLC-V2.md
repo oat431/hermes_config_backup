@@ -87,12 +87,14 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 
 | Trigger | Hat | Load first |
 |---|---|---|
-| Test plan, test strategy | qa-lead | `spec-driven-qa-authoring` |
+| Test plan, test strategy | qa-lead | `test-strategy`, `spec-driven-qa-authoring` |
+| "Can we release?" | qa-lead | `release-verdict` |
 | Review a PR / follow up review comments | qa-engineer | `pr-follow-up-review`, `spec-driven-code-review` |
 | Playwright suite | qa-engineer | `playwright-suite-health-review` |
-| Security review, threat model | security-engineer | `security-review-pass` |
+| Security review | security-engineer | `security-review-pass` |
+| Threat model | security-engineer | `threat-modeling` |
 | Privacy, PDPA, ISO | compliance-officer | `privacy-regulatory-research`, `iso-standards-compliance-review` |
-| Checklist audit | qa-lead | `checklist-audit` |
+| Audit a checklist or a set of documents | qa-lead | `checklist-audit`, `document-audit` |
 
 ### manager and designer
 

@@ -1,59 +1,35 @@
-# QA Follow-Up Checklist
+# Working through review findings
 
-Use this after a reviewer comments on an open PR.
+For whoever fixes. The goal is that the reviewer can check each point in minutes.
 
-## Gather evidence
+1. **Read everything first.** Reviews, line remarks and comments are three separate lists (commands on the main page), plus the spec sections they mention.
+2. **Sort:** blocking (contract, security, data, test gate) and the rest. Disagree with one? Answer with a reason before changing anything.
+3. **Reproduce it with a test that fails,** at the place where the problem appears: through the real route, not the helper function.
+4. **Fix the cause, and only that.** Keep the PR's scope. A finding outside it becomes an issue.
+5. **Look for siblings** of the same mistake.
+6. **Run everything:** format, tests without cache, race detector, build, dependency check, and the database tests against a disposable database. A red run gets reported, not described as passed.
+7. **Commit and push**, with Panomete's yes for the push: `fix(members): address review findings`.
+8. **Check that it arrived:** `git ls-remote --heads origin <branch>` shows the new commit. Update the linked issue too.
+9. **Answer each finding** with the commit and how it was checked. Use `--body-file`, or line breaks get lost.
+10. **Stop.** Ask for a fresh review of the new head commit. Don't approve or merge your own fix.
 
-```bash
-gh pr view <PR> --repo <OWNER>/<REPO> --json number,state,baseRefName,headRefName,headRefOid,mergeStateStatus,reviewDecision,statusCheckRollup,url
+## Test patterns that settle an argument
 
-gh api repos/<OWNER>/<REPO>/pulls/<PR>/reviews --paginate
-gh api repos/<OWNER>/<REPO>/pulls/<PR>/comments --paginate
-gh api repos/<OWNER>/<REPO>/issues/<PR>/comments --paginate
-gh pr diff <PR> --repo <OWNER>/<REPO>
-```
+| Finding | The test that proves it |
+|---|---|
+| Rate limit | N requests succeed; N+1 gives 429, the promised body, and `Retry-After` if promised |
+| Validation message | Each field left out alone; the whole body compared |
+| Error not logged | Make the repository fail, catch the log: general answer outside, cause inside, no secrets |
+| Race | Start many at once, count results and rows |
 
-## Go/Fiber verification matrix
+## Database tests on Windows with PostgreSQL in Docker
 
-```bash
-make fmt
-make test
-make vet
-make build
-go test -race ./...
-go mod tidy -diff
-git diff --check
-```
-
-Required boundary checks commonly include:
-
-- Empty JSON request: exact required-field messages and four details.
-- Overlong handle/name: exact max-length message, separate from required.
-- Repository failure: generic client response plus captured structured log.
-- 100 requests accepted, 101st request returns `429 RATE_LIMITED`.
-
-## Mandatory integration gate
-
-The gate must fail without a DSN, then pass against an isolated PostgreSQL
-instance:
+A socket path from inside the container doesn't work from Windows. Use a normal network address with the test account, or build the test for Linux and run it inside the container:
 
 ```bash
-make test-integration
-DEERNGO_TEST_DATABASE_URL='<isolated-test-dsn>' make test-integration
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c -o bin/repo.test ./internal/repository
+docker cp bin/repo.test <container>:/tmp/repo.test
+docker exec -e TEST_DATABASE_URL <container> /tmp/repo.test -test.v
 ```
 
-On Windows with PostgreSQL in Docker, use TCP from the host or run compiled
-Linux test binaries inside the database container when using the container's
-Unix socket. Record the actual output; never report a failed run as passed.
-
-## Publish follow-up
-
-```bash
-git status --short --branch
-git push origin <feature-branch>
-gh pr comment <PR> --repo <OWNER>/<REPO> --body-file follow-up.md
-gh issue comment <ISSUE> --repo <OWNER>/<REPO> --body-file follow-up.md
-gh pr view <PR> --repo <OWNER>/<REPO> --json headRefOid,mergeStateStatus,reviewDecision,state,url
-```
-
-Leave the PR open for fresh QA review; do not merge based only on local tests.
+`-e NAME` without a value passes on the variable from your shell, so the connection string stays out of the command and the history. Delete the copied file afterwards.

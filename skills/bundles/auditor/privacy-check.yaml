@@ -1,0 +1,9 @@
+# /privacy-check
+name: privacy-check
+description: "Which duties come with this personal data"
+skills:
+  - session-protocol
+  - hat-compliance-officer
+  - privacy-regulatory-research
+instruction: >
+  Announce the hat. Start with the facts about the data and ask what is missing. Then basis, notice, retention and rights per purpose, with sections and dates. If data has leaked, start with the breach steps.

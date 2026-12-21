@@ -35,6 +35,7 @@ Read what the task needs, not everything. House rules come first and are in [[sa
 | Read | When |
 |---|---|
 | [[quality-scenarios]] | Turning "fast" and "reliable" into something to design for |
+| [[stack-preferences]] | Asked "which framework?" with nothing chosen yet |
 | [[modular-monolith-first]], [[rest-by-default]], [[one-read-endpoint-per-screen]] | Before proposing services, GraphQL, or a combined endpoint |
 | `VAULTS_ROOT/oralita_md/home-lab/home-lab-apps.md` | **Service and port registry.** What already runs |
 | `VAULTS_ROOT/oralita_md/home-lab/essential_component/port-convention.md` | Reserving a port |

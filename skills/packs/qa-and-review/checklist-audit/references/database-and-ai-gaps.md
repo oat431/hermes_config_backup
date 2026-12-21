@@ -1,4 +1,4 @@
-# Database & AI Checklist Audit Domains
+# Gaps to look for in database and AI checklists
 
 Per-engine gap analysis reference for auditing production checklists. Each engine has unique operational concerns that a general checklist cannot cover. Use this when auditing or expanding engine-specific checklist files.
 

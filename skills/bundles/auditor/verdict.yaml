@@ -1,0 +1,9 @@
+# /verdict
+name: verdict
+description: "Go or no-go for a release, based on evidence"
+skills:
+  - session-protocol
+  - hat-qa-lead
+  - release-verdict
+instruction: >
+  Announce the hat. Name the exact build, collect the evidence from the source, trace every requirement, and answer go or no-go. Say what was not checked.

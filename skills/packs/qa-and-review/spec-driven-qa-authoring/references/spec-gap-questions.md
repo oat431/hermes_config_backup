@@ -1,69 +1,34 @@
-# QA → PO Spec Gap Review Meeting Minute Template
+# Asking for a decision on a spec gap
 
-> Use this template when QA finds spec contradictions during Phase 2 that need PO resolution before test cases can be finalized.
+One page or one issue per batch of gaps, sent to whoever owns the requirement. For Panomete's projects that's an issue in the tracker with the label `question`; only write a separate document if the project keeps meeting notes.
 
-## Naming Convention
+## Shape
 
-```
-meeting_minute/MM{N}_qa-to-po_{YYYYMMDD}.md
-```
+```markdown
+## Spec questions: <feature>, <date>
 
-Example: `MM04_qa-to-po_20260730.md`
+Found while writing the test cases. <n> criteria covered, <n> cases written, <n> waiting on the answers below.
 
-## Structure
+### GAP-01: <the contradiction in one line>
+- **A says:** "<quote>" (<document, section>)
+- **B says:** "<quote>" (<document, section>)
+- **If we don't decide:** <what breaks, or which reading gets built by accident>
+- **Options:** 1) <change A, cost>  2) <change B, cost>
+- **I'd choose:** <one, with the reason>
+- **Waiting on this:** TC-02.4, TC-02.5
 
-```yaml
----
-document_type: Meeting Minutes
-version: "1.0"
-status: Final  # Update to "Final" after PO responds
-author: "QA Engineer"
-created: "YYYY-MM-DD"
-last_updated: "YYYY-MM-DD"
-project_name: "[Project Name]"
-meeting_type: "QA → PO Spec Gap Review"
-participants: ["QA Engineer", "PO"]
-classification: "Internal"
-tags: [meeting-minutes, spec-gaps, requirements, qa]
----
+### For the developer (nothing to decide)
+- <implementation risk worth knowing>
+
+| Gap | Decision | By | Date |
+|---|---|---|---|
+| GAP-01 | | | |
 ```
 
-## Sections
+## Rules
 
-### 1. Purpose
-Why QA is raising these gaps (test case authoring found contradictions).
-
-### 2. Context
-- What QA produced (documents, coverage)
-- Summary metrics (ACs covered, test cases written, gaps found)
-
-### 3. Spec Gaps Requiring PO Decision
-For each gap:
-- **Source documents** (quoted contradiction)
-- **Conflict** (what breaks if not resolved)
-- **Impact on Testing** (which TCs depend on this)
-- **Decision options** (2-3 resolution paths with trade-offs)
-
-### 4. Spec Gaps — Dev-Facing (No PO Decision Needed)
-Implementation risks Dev should be aware of. PO aware but no decision required.
-
-### 5. Decision Record
-| ID | Question | PO Decision | Date | Notes |
-Fill after PO responds.
-
-### 6. Action Items
-| Action ID | Action | Owner | Priority | Depends On |
-Include QA update tasks that depend on PO decisions.
-
-### 7. Handoff Summary
-- Flow diagram showing where in the pipeline this sits
-- What PO gets (and what action is required)
-- What happens after PO decides
-
-## Key Patterns
-
-1. **Always give PO options, not just the problem.** Each gap should have 2-3 resolution paths with clear trade-offs.
-2. **Link each gap to specific TCs.** PO needs to understand the downstream impact of their decision.
-3. **Separate PO decisions from Dev tasks.** PO decides *what* the behavior should be. Dev implements *how*. Don't mix them.
-4. **Update the Decision Record in-place.** After PO responds, update the same meeting minute — don't create a new document. The decision table is the audit trail.
-5. **After decisions, update test cases immediately.** Don't batch — update TCs, close DEF-S entries, then proceed to 044/045.
+1. Options, not just the problem. Two or three, with what each costs.
+2. Say which cases are waiting. That shows what the delay costs.
+3. Keep **what** (the requirement's owner decides) apart from **how** (the developer decides).
+4. Write the answers in the same place. That table is the record.
+5. Then update the criteria first (their owner does that), the cases next, and close the gap.

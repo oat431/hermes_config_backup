@@ -1,47 +1,27 @@
-# Verified Onion Resources & Address-Verification
+# Who to trust for onion addresses
 
-Research-backed reference (searxng/web search, 2026-08-25). Addresses rotate — **never hardcode .onion addresses in guidance**; teach the verified-address pattern. Where possible cite clearnet URLs for reaching each resource.
+From research in August 2026. Sites change owners, so look again before relying on one.
 
-## Resource trust table
+| Source | Trust | Why |
+|---|---|---|
+| torproject.org | 🟢 High | The project itself: download, manual, bridges |
+| The organisation's own HTTPS page | 🟢 High | The address comes from the owner |
+| Ahmia, `ahmia.fi` | 🟢 High | Open source, filters abuse material |
+| DuckDuckGo over Tor | 🟢 High | Well-known search |
+| EFF, `eff.org` | 🟢 High | Guides on protecting yourself |
+| dark.fail | 🟢 Fairly high | Checks its links. Still check the address |
+| tor.taxi, onion.live | 🟡 Medium | Kept by volunteers. Some list illegal categories |
+| Torch, Haystak, Tor66 and similar | 🟡 Low to medium | Little or no filtering. Only if asked |
+| "Top 100" articles | 🔴 Low | Written to sell VPNs, old links |
+| Hidden Wiki and copies | 🔴 Low | Dead links, scams, traps |
 
-| Resource | URL | Trust | Notes |
-|---|---|---|---|
-| Ahmia | ahmia.fi | 🟢 High | Open-source Tor search engine; actively filters illegal/abuse content. Safest "central station". Has own onion + clearnet gateway |
-| DuckDuckGo onion | via Tor | 🟢 High | Classic entry search engine |
-| dark.fail | dark.fail | 🟢 High | Most trusted verified link directory (uptime-checked, community-vetted) — still verify individual addresses |
-| Tor Project docs | torproject.org | 🟢 High | Official documentation, download, bridges |
-| EFF guides | eff.org | 🟢 High | Surveillance self-defense |
-| tor.taxi / daunt | tor.taxi, onion.live | 🟡 Medium | Community directories; "link works" ≠ "safe content"; some list illegal categories |
-| tornews.com "top 100" lists | tornews.com | 🔴 Low | SEO content farm, VPN affiliate marketing, stale links |
-| deepstrike.io, dexpose.io, wizcase | — | 🔴 Low | Same content-farm category; wizcase pushes Tor-over-VPN (bad advice) |
-| The Hidden Wiki + clones | — | 🔴 Low | 80% dead links, 15% scams/honeypots. Skip |
+## Worth a visit
 
-## Known-good orgs with onion mirrors (legal, interesting)
+BBC, The New York Times and ProPublica (news where it's blocked) · archive.today · Proton Mail · SecureDrop (how newspapers receive tips) · Facebook's onion · the CIA's own onion site. All legal, and good examples of "it's just a website".
 
-- BBC / NYT / ProPublica — journalism for censored regions; great "it's just a website" lesson
-- archive.today (archive.ph) — web archiving over Tor
-- Proton Mail — email fully over onion
-- SecureDrop portals — real whistleblower submission infrastructure
-- CIA (cia.gov) — official onion site
-- Facebook — onion mirror for censored regions; impressive engineering scale
+## Why the source matters
 
-## Address-verification principle
+The address is made from the server's public key. Connecting proves that you reached **that** key. It doesn't prove whose key it is.
 
-The onion address IS the server's public-key hash — connecting proves you reached the real server (no CA, no DNS poisoning). Therefore:
-
-- Address from a **trusted channel** (org's own clearnet HTTPS site, Onion-Location) → cryptographically certain it's real.
-- Address from a **random directory** → zero assurance; typosquatted fake mirrors are trivial.
-
-**Onion-Location**: visiting a clearnet site that offers an onion shows a purple onion icon in the Tor Browser address bar — click to jump to the site's own verified onion address.
-
-## Verification commands (Windows)
-
-```powershell
-certutil -hashfile .\tor-browser-windows-x86_64-portable.exe SHA256
-```
-
-Compare output against official checksum from torproject.org download page. `certutil` is built into Windows; `-hashfile` computes the file fingerprint; `SHA256` selects the algorithm.
-
-## Search-engine ecosystem (beyond the top 3)
-
-Security-research sources also name: Torch, Haystak, OnionLand, Deep Search, VormWeb, Tor66, Excavator. Less vetted than Ahmia/DDG — mention only if user asks for depth; note the trade-off.
+- From the organisation's own site: you know whose it is.
+- From a random list: it could be a copy that passes everything on and keeps your password.

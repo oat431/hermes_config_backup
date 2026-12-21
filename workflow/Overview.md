@@ -6,7 +6,7 @@
 
 ---
 
-> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`.
+> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`. With the `auditor` soul: the review, checklist, security, privacy and ISO skills.
 
 ## Skills Map
 
@@ -30,7 +30,6 @@
 
 | Skill | Use when |
 |-------|---------|
-| **project-launch-checklist** | Building two-tier production launch checklists — generic (framework-agnostic) + framework-specific companions. |
 | **project-document_templates** | Generating project document templates (PRD, tech spec, architecture decision records). |
 | **md-project-document_templates** | Markdown-native project document templates — lighter, faster than the full template system. |
 | **document_template-authoring** | Authoring new document templates — defining sections, prompts, and output formats. |
@@ -70,15 +69,14 @@ Skills created inside individual specialist profiles (not in the main library). 
 
 | Profile folder | # Skills | New since 2026-08-24 marked ★ |
 |---------|----------|-------|
-| product-owner | 8 | go-hexagonal-api, go-backend-api/service, knowledge-base-quality-audit, evidence-based-document-audit, privacy-regulatory-research, go-fiber-backend-development, vault-restructuring ★ |
-| full-stack | 13 | go-fiber-api-server, go-background-scheduler-api-poller, react-vite-spa, full-stack-repository-bootstrap, construction-docs, checklist-review, github-pr-qa-followup, interview-prep-coaching, interview-answer-cards, web-research, ai-chatbot-grounded-retrieval ★, job-hunting-loop-repo ★, knowledge-base-maintenance |
-| educator | 11 | curriculum-vault-authoring, educational-content-authoring, career-guidance-authoring, career-path-overlay-authoring, educational-notes-bilingual, multilingual-note-conversion, obsidian-note-authoring, obsidian-vault-restructuring, exercise-authoring, iso-standards-compliance-review, self-learning-course-authoring ★ |
-| qa | 9 | spec-driven-qa-authoring, spec-driven-code-review, github-pr-follow-up-review, checklist-audit, knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★, doc-localization ★, playwright-suite-health-review ★ |
+| product-owner | 6 | go-hexagonal-api, go-backend-api/service, knowledge-base-quality-audit, go-fiber-backend-development, vault-restructuring ★ |
+| full-stack | 11 | go-fiber-api-server, go-background-scheduler-api-poller, react-vite-spa, full-stack-repository-bootstrap, construction-docs, interview-prep-coaching, interview-answer-cards, web-research, ai-chatbot-grounded-retrieval ★, job-hunting-loop-repo ★, knowledge-base-maintenance |
+| educator | 10 | curriculum-vault-authoring, educational-content-authoring, career-guidance-authoring, career-path-overlay-authoring, educational-notes-bilingual, multilingual-note-conversion, obsidian-note-authoring, obsidian-vault-restructuring, exercise-authoring, self-learning-course-authoring ★ |
+| qa | 4 | knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★, doc-localization ★ |
 | journey-writer | 8 | campaign-journal, wiki-lore-research, writing-practice-audit, online-profile-cards ★, mermaid-render-validation ★, swe-knowledge-vault-refine ★, wish-snippet-library ★, wishes-snippet-library ★ |
 | career-coach | 3 | career-artifact-prep, career-coaching, career-path-vault-authoring ★ |
 | book-summarizer | 2 | narrative-book-summaries ★, research-paper-summaries ★ |
 | gym | 2 | fitness-coaching, weekly-training-review |
-| security-engineer | 2 | security-review-pass, tor-darkweb-exploration |
 | llmops | 2 | note-plaintext-cleanup ★, personal-ai-notes ★ |
 | deck | 1 | presentation-design |
 | audiophile | 1 | personal-audio-guidance ★ |
@@ -113,7 +111,7 @@ Skills created inside individual specialist profiles (not in the main library). 
 ### Workflow C: Create a Project Launch Checklist
 
 ```
-1. Load skill: /skill project-launch-checklist
+1. Load skill: /skill checklist-audit (v2, in `skills/packs/qa-and-review/`)
 2. Run: "Create a launch checklist for <project type>"
 3. Produces: generic checklist (~45 items) + framework-specific companion
 ```

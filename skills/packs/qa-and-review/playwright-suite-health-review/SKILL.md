@@ -1,108 +1,111 @@
 ---
 name: playwright-suite-health-review
-description: "Use when reviewing an inherited Playwright E2E suite."
-version: 1.0.0
-author: Hermes Agent (QA)
+description: "Use when taking over or judging a Playwright end-to-end suite: does it run, what does it cover, why are tests skipped, what to fix first."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [qa, playwright, e2e, review, automation, coverage, traceability]
-    related_skills: [spec-driven-qa-authoring, dogfood]
+    tags: [playwright, e2e, test-automation, review, auditor]
+    related_skills: [test-strategy, spec-driven-qa-authoring]
 ---
 
-# Playwright Suite Health Review (pre-improvement assessment)
 
-## When to use
+# Playwright Suite Health Review
 
-- Inherited or assigned Playwright project: "review the whole project first, then improve it".
-- A team asks for coverage numbers, blockers, or a work plan before funding automation work.
-- You must produce a review + open questions document set for a client/team handoff.
+Find out what an existing suite is worth before anyone improves it. The result is a review with numbers that can be repeated, and a list of questions. No tests get rewritten.
 
-## Workflow
+**Core idea:** first see whether a fresh clone can run it at all. Coverage of a suite that nobody can start is zero.
 
-### 1. Recon (single batched pass)
+## When to Use
 
-Read: `package.json`, `playwright.config.ts`, full `tests/` tree (file sizes), `docs/` folders,
-`.gitignore`, `git log --format="%ad %h %s" --date=short -25`, `git branch -a`, `git remote -v`.
-Note: which fixtures/workbooks the code references vs what exists (grep `path.resolve`,
-`captureWorkbookSnapshot`, `process.env`).
+- An inherited suite: "review the whole project first, then improve it"
+- Someone wants coverage numbers, blockers or a plan before paying for the work
 
-### 2. Fresh-clone runability probe (do this BEFORE reading every test)
+## 1. Look around
+
+Read `package.json`, `playwright.config.ts`, the `tests/` tree, `docs/`, `.gitignore`, and the last 25 commits. Note every file, workbook and environment variable that the code expects, and whether it exists.
+
+## 2. Try it like a newcomer
+
+Before reading the tests one by one, and without a `.env`:
 
 ```bash
-pnpm install --frozen-lockfile          # or npm ci
-pnpm exec playwright test --list        # WITHOUT .env first — catch module-load throws
+pnpm install --frozen-lockfile      # or: npm ci
+pnpm exec playwright test --list    # finds tests, runs nothing
 ```
 
-Check the four classic blockers and record exact error text:
-- `.env` missing → module-level `throw` breaks even `--list` (lazy-check fix is a finding).
-- Workbook/fixture files referenced at repo root but absent (often gitignored `*.xlsx`).
-- Browser: `channel: "chrome"` needs **system** Chrome (check `Program Files`, `Program Files (x86)`,
-  AND `%LOCALAPPDATA%\Google\Chrome`); bundled browsers live in `ms-playwright` — compare build
-  numbers via `pnpm exec playwright install --dry-run` (stale builds fail launch).
-- No README/runbook; `.gitignore` exclusions (`*.md`, `.xlsx`, `.env*`) that block docs.
+| Usual blocker | Sign |
+|---|---|
+| Missing `.env` | Even `--list` fails, because a file throws an error while loading. The check belongs inside the test |
+| Missing workbook or fixture | It was ignored by Git, so it exists on one computer |
+| Browser | `channel: "chrome"` needs Chrome installed on the system (also look in `%LOCALAPPDATA%\Google\Chrome`). Bundled browsers: compare with `playwright install --dry-run` |
+| No instructions | No README, or `.gitignore` hides `*.md` |
 
-To keep surveying: create placeholder `.env` (printf, not write_file), copy source-of-truth
-fixtures into expected locations. **Document every local change in the review.**
+Copy the exact error text. To get further, make a `.env` with **placeholder** values. Real ones are filled in by Panomete. Write down every local change you make.
 
-### 3. Test inventory (authoritative counts)
+**Listing is safe. Running is not:** a suite may write to a shared test environment. Ask before the first real run, and never point it at production.
+
+## 3. Count, with a command
 
 ```bash
 pnpm exec playwright test --list --reporter=json > testlist.json
 ```
-Parse shape: `suites[].specs[].tests[]`; `test.annotations[].type` (`fixme`/`skip`);
-`test.projectName`. Node: strip BOM (`raw.replace(/^\uFEFF/,'')`). Count per project and per file
-(active vs fixme). Quote totals like "826 listed / 156 active / 670 fixme".
 
-### 4. Source-of-truth traceability (when a test-case workbook exists)
+Count from `suites[].specs[].tests[]` (suites can be nested; PowerShell may put an invisible BOM in front of the file), with `projectName` and `annotations[].type` (`fixme`, `skip`). Report per project and per file: listed, active, blocked. For example "826 listed, 156 active, 670 fixme".
 
-Read `.xlsx` with exceljs from a scratch script:
+- Never count by eye. The same case in two projects counts once.
+- These are facts about the **code**. They don't say that anything passes.
 
-```bash
-NODE_PATH=<repo>/node_modules node <scratch>/inspect.cjs <workbook.xlsx>
-```
+## 4. Compare with the source of the cases
 
-- Find header row: cell(col 2) === "TC No." (sources often use header row 14 **or** 15 across revisions).
-- Data rows = header+1 upward; effective TC ≈ row − headerRow. Count description-non-empty rows.
-- Map spec case IDs (test titles / case arrays) vs workbook rows → represented / active / blocked /
-  **unrepresented** (no code at all). Unrepresented tails are usually the newest additions.
-- Verify row constants the code hardcodes (e.g. `row: 16` = TC1) against the real workbook —
-  wrong mappings are silent data corruption in write-back suites.
+If the cases live in a workbook or the tracker, match IDs both ways: in code and active, in code but blocked, **not in code at all**, and in code but no longer in the source. The newest cases are usually the missing ones.
 
-### 5. Fixme taxonomy (why blocked)
+Does the suite write results back into the workbook by row number? Check those numbers against the real file. A shifted header silently puts results on the wrong case.
 
-Classify fixme titles by keyword buckets, **most-specific-first** (order determines result):
-known defect → route 404 → workbook Question → multi-user → printer/hardware → time/SLA →
-fixture/seed → selectors-unverified → mutating/no-cleanup → other. Report approximate counts;
-label as heuristic.
+For a workbook, a small script outside the repository with a library such as `exceljs` is enough; `NODE_PATH=<repo>/node_modules` lets it use what's installed.
 
-### 6. Compose the review set (4 files pattern)
+## 5. Ask why tests are blocked
 
-- `00_review_index.md` — purpose, TL;DR, reading order.
-- `01_*_review.md` — snapshot, what works (give credit), verification log (numbered V1…Vn with
-  exact results), numbered findings F-01… each with severity + evidence (file:line) + impact +
-  recommendation, risk table, phased roadmap (Phase 0 runnability → stabilize → coverage → CI → scale).
-- `02_coverage_and_traceability.md` — inventory tables, per-module workbook↔code table,
-  fixme taxonomy, wishlist mapping, re-runnable commands.
-- `03_questions_for_team.md` — numbered questions grouped by theme, each with why/blocks and an
-  inline **Answer:** slot. Mark [BLOCKING] for runnability/data-contract items.
+Sort by the text of the `fixme`, most specific reason first, because one title can match several:
 
-## Pitfalls
+known defect → page doesn't exist → open question → needs several users → needs hardware → depends on time → missing data → selector never confirmed → changes data and can't clean up → other
 
-- **Credential redaction**: terminal *display* shows `***` even when the file on disk is correct;
-  verify with `grep -c '[*][*][*]' file` (0 = clean). Create `.env` via `printf` in terminal, not write_file.
-- **write_file re-write guard**: overwriting a scratch file you created earlier this session may be
-  refused ("not seen its full current content") — read it first, or use a new filename (suffix v2/v3).
-- **Windows paths for native tools**: pass `C:/...` forward-slash paths; `cd /f/...` (bash builtin) is fine
-  but `node /f/...` is not. Use `NODE_PATH` for scratch scripts needing repo `node_modules`.
-- **Don't run against shared/production UAT** without credentials and permission. Listing-level numbers
-  are static facts — label them as such (not pass/fail evidence) in the report.
-- **Count carefully, programmatically** — never eyeball per-file counts; dedupe duplicate TC references
-  (same TC fixme'd in two project files) before summing.
-- If `.gitignore` hides `*.md`, the review docs land untracked — mention it and ask before changing ignore rules.
+Call the numbers approximate. They come from titles.
 
-## Deliverable quality bar
+## 6. Judge the code
 
-Every number traceable to a command; every finding has file:line evidence; no source file modified
-without documentation; questions have answer slots; roadmap ordered by dependency (runnability before coverage).
+| Healthy | Weak |
+|---|---|
+| Finds elements by role, label or test ID | Long CSS paths, position in a list |
+| Waits for something visible | Fixed waits |
+| Makes its own data and cleans it up | Depends on another test or on yesterday's data |
+| Signs in once and reuses the state | Signs in through the screen every time |
+| One retry in CI, trace kept on failure | Many retries hiding an unstable test |
+
+The vault's Playwright checklist goes further (the auditor's map has the path).
+
+## 7. Write it up
+
+1. **Review:** what works (say it), what was checked with exact results, findings F-01… with severity, file and line, effect and advice, then a plan
+2. **Coverage and traces:** the tables, and the commands to repeat them
+3. **Questions for the team:** numbered, each with why it matters and an **Answer:** line. Mark those that block
+
+**Order of the plan:** make it run → make it stable → fill the gaps → put it in CI → grow. Coverage before stability produces more unstable tests.
+
+## Common Mistakes
+
+| Mistake | Instead |
+|---|---|
+| Rewriting while reviewing | Findings first, then a decision |
+| "156 tests pass" after `--list` | "156 are active", until a run says more |
+| Changing `.gitignore` to save the review | Mention that it hides `.md` files, and ask |
+| Believing a `***` on screen is in the file | The terminal hides secrets. `grep -c '[*][*][*]' <file>` shows what is on disk |
+| `/c/...` paths for Node or Python on Windows | `C:/...`; only Git Bash knows the other form |
+
+## Finished When
+
+- [ ] A newcomer could repeat every number with a command in the report
+- [ ] Every finding has a file and a line
+- [ ] Every local change is listed or undone
+- [ ] The plan starts with whatever stops it from running

@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's, the designer's and the manager's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's, the designer's, the manager's and the auditor's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -72,6 +72,29 @@ Shared: `grill-me` (the interview technique, for every soul; absorbs `grill-with
 | `requirements-to-backlog` | Stories into GitHub issues | Same name |
 | `change-and-closure` | Changed scope, agreements, outcome, closing or stopping | New, from the kit's `B3`, `B5` and `O3` |
 
+## Auditor
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-qa-lead` | Test strategy, gates, the verdict | v1 `qa-engineer` soul, R10 |
+| `hat-qa-engineer` | Cases, reviews, evidence | v1 `qa-engineer` soul, R11 |
+| `hat-security-engineer` | Threats, security reviews | v1 `security-engineer` soul, R12 |
+| `hat-compliance-officer` | Privacy, standards | v1 `security-engineer` soul (privacy part), R13 |
+| `hat-safety-engineer` | Software that can hurt people | R14; v1 had none |
+| `test-strategy` | What to test, how much, when | New, from the v1 soul and the vault notes |
+| `release-verdict` | Release or not | New, from the v1 soul and the kit |
+| `spec-driven-qa-authoring` | Test documents from specs | Same name |
+| `spec-driven-code-review` | A PR against its spec | Same name |
+| `pr-follow-up-review` | A PR after fixes | `github-pr-follow-up-review`, `github-pr-qa-followup` |
+| `playwright-suite-health-review` | An inherited Playwright suite | Same name |
+| `checklist-audit` | Review or write checklists | Same name, `checklist-review`, `project-launch-checklist` |
+| `document-audit` | A document set against a standard | `evidence-based-document-audit` |
+| `security-review-pass` | Security review of own systems | Same name |
+| `threat-modeling` | What could go wrong, before building | New, from the v1 soul and a worked example |
+| `privacy-regulatory-research` | Privacy law, PDPA first | Same name |
+| `iso-standards-compliance-review` | Documents against ISO and IEEE | Same name (was under `educator`) |
+| `tor-darkweb-exploration` | Legal reading over Tor | Same name |
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -102,6 +125,6 @@ Still in Git history, at commit `c840c86`.
 | The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 
-Backlog and phase plans went to the manager's skills. Three files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
+Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Three files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

@@ -1,212 +1,101 @@
 ---
-name: github-pr-follow-up-review
-description: "Use for GitHub PR re-reviews after fixes."
-version: "1.0.0"
-author: "Hermes Agent"
+name: pr-follow-up-review
+description: "Use when a pull request was fixed after review and needs a fresh check, or when working through review findings one by one."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [windows, macos, linux]
 metadata:
   hermes:
-    tags: [github, pull-request, qa, re-review, verification, integration-testing]
-    related_skills: [github-code-review, requesting-code-review]
+    tags: [pull-request, re-review, qa, verification, auditor, worker]
+    related_skills: [spec-driven-code-review, release-verdict]
 ---
 
-# GitHub PR Follow-up Review
 
-A follow-up review is a fresh quality gate, not a confirmation of the author's summary or the previous review. Use this skill after a developer pushes fixes to an open PR, especially when an earlier review had findings, a premature approval, or contradictory evidence.
+# PR Follow-Up Review
 
-## When to use
+Findings were reported, fixes were pushed. Now somebody has to find out whether they're really fixed.
 
-- The user asks to re-review a PR after fixes.
-- A PR head commit changed after QA findings.
-- A previous approval is challenged by new test output or an independent reviewer.
-- The PR description claims verification but the repository has no corresponding CI checks.
-- The change includes middleware, routing, database integration tests, or test-gate changes.
+**Core idea:** a follow-up is a new review of the current commit. The author's summary and the earlier verdict are both claims to check.
 
-## Review principles
+| You are | Use |
+|---|---|
+| The reviewer (`auditor`) | This page |
+| The one fixing (`worker`) | `references/fixing-findings.md`, then stop and ask for this page |
 
-1. **Current head wins.** Fetch/read the current PR head and compare it with the base; do not rely on the PR body, old comments, or a previous verdict.
-2. **Acceptance criteria are the oracle.** Cross-reference the current implementation against the user story, ACs, API specification, database schema, and security standards.
-3. **Verify claims with live evidence.** Run tests, inspect output, and exercise boundary behavior. Never report a claimed check as passed unless the tool output proves it.
-4. **Independent evidence beats confidence.** Use a fresh review pass or subagent for difficult changes, but adjudicate its claims against the code and a focused reproduction before posting.
-5. **Correct the record explicitly.** If later evidence overturns an earlier approval, post a correction that says the old verdict is superseded and explains why.
+Never both on the same PR.
 
-## Workflow
+## 1. Get the current state
 
-### 1. Capture the current PR state
-
-Use `gh` or the GitHub API to collect:
-
-- PR number, title, author, base branch/SHA, head branch/SHA, state, mergeability.
-- Changed-file list and diff from the base.
-- Existing reviews/comments and status checks.
-- Whether the authenticated account is the PR author; GitHub will reject a formal approve/request-changes review from the PR author.
-
-Confirm the local worktree is clean before relying on local code. Never let temporary probes or generated files become part of the review state.
-
-### 2. Re-read the governing contract
-
-Read the exact sections needed for the changed story:
-
-- User story and acceptance criteria.
-- API response/error and middleware requirements.
-- Database schema, constraints, triggers, and migration behavior.
-- Security coding standards and the project test plan.
-- Development workflow/CI requirements.
-
-Separate code defects from requirements gaps. Use the documented severity and merge-gate rules.
-
-### 3. Inspect the fix diff and surrounding code
-
-Review both:
-
-```text
-git diff <base>...<head>
-git diff <old-reviewed-head>..<new-head>
-```
-
-The second diff shows what the developer attempted to fix; the first verifies the complete PR still satisfies the feature contract. Read the full surrounding functions, route registration, test setup, and build targets—not only changed lines.
-
-### 4. Verify middleware and route tiers
-
-Fiber route grouping has a subtle scope rule:
-
-- Middleware passed to `app.Group("/api/v1", middleware)` is prefix middleware and matches descendants such as `/api/v1/webhooks`.
-- Adding a child group with a higher limit does not bypass an inherited parent limiter. A 100/minute parent plus a 200/minute child still rejects at 100.
-- If tiers differ, make the route groups non-overlapping or attach middleware at explicit route scope. If all endpoints must be limited, include root and health routes or document an explicit exemption.
-
-Always use a fresh app/process for in-memory limiter probes. Verify exact boundaries:
-
-| Route tier | Requests allowed | First rejected |
-|---|---:|---:|
-| Standard | 100 | 101 |
-| Webhook | 200 | 201 |
-
-Check the status, `RATE_LIMITED` JSON envelope, `Retry-After`, and rate-limit headers where required. Do not infer correct scope from the source layout alone.
-
-### 5. Verify integration-test gates and isolation
-
-A separate Make target is not automatically a mandatory gate.
-
-- Run the normal target with `DEERNGO_TEST_DATABASE_URL` unset. If `go test ./...` passes with `t.Skip`, the default path is false-green for database behavior.
-- Run the integration target without the DSN and confirm it fails non-zero.
-- Inspect `.github/workflows/` and Makefile dependencies to confirm CI/`make all` actually invokes the mandatory integration gate.
-- Run the integration target with an isolated test database and record real results.
-
-Database test isolation:
-
-- Package-level Go tests can run concurrently.
-- Tests that `TRUNCATE` a shared database and reuse fixed handles are unsafe under `go test -p=2`.
-- Reproduce deliberately with repeated package-parallel runs, for example `go test -p=2 -count=20 -failfast ./internal/repository ./internal/server`.
-- Fix the class of problem with isolated databases/schemas, unique per-test fixtures, or explicit serialization. A sequential happy path does not make a destructive shared database CI-safe.
-
-### 6. Verify response contracts and error paths
-
-For API create/update behavior, assert all contract fields, not only status and one field:
-
-- `data.id` is present and valid.
-- Every required input and returned field is present and normalized as specified.
-- `created_at` and `updated_at` are present and sensible.
-- New/upsert status codes are correct.
-- Validation details and top-level messages exactly match the API specification.
-- Internal failures are logged with safe context while clients receive a generic error.
-
-Add boundary tests for empty input, maximum lengths, invalid timestamps, duplicate/upsert semantics, and any new rate-limit tier.
-
-### 7. Run and classify verification
-
-Run the project’s real commands, usually:
+Reviews, line remarks and ordinary comments live in three different places, and the web page may hide some:
 
 ```bash
-go test -count=1 ./...
-go test -count=1 -race ./...
-go vet ./...
-go build -trimpath -o bin/<binary> ./cmd/server
-gofmt -d .
-go mod tidy -diff
-git diff --check
+gh pr view <n> --json headRefOid,baseRefOid,state,mergeStateStatus,reviewDecision,statusCheckRollup
+gh api repos/<owner>/<repo>/pulls/<n>/reviews --paginate
+gh api repos/<owner>/<repo>/pulls/<n>/comments --paginate
+gh api repos/<owner>/<repo>/issues/<n>/comments --paginate
 ```
 
-Run the mandatory database target separately with an isolated DSN. Record unavailable tools honestly; do not fabricate linter or vulnerability-scan results.
+"Mergeable" and "no failing checks" don't mean approved. There may be no checks at all.
 
-On Windows with `core.autocrlf`, `go mod tidy -diff` and formatting tools may report line-ending-only noise. Verify normalized content in a disposable copy rather than rewriting the review worktree merely to make a read-only check quiet.
+## 2. Look at two differences
 
-### 8. Publish the verdict
+```bash
+git diff <reviewed-head>..<new-head>
+git diff <base>...<new-head>
+```
 
-Use this decision rule:
+The first shows what was changed because of the review. The second shows whether the whole change still does what was agreed. If the branch was rebased, the first one is misleading; use `git range-diff`.
 
-- **Approve** only when no critical/high/merge-blocking findings remain and the relevant evidence is real.
-- **Request changes** when a contract, security, data-integrity, test-gate, or deterministic integration problem remains.
-- **Comment** for genuinely non-blocking observations only.
+## 3. Go through the findings one by one
 
-If the authenticated user owns the PR, post a detailed comment and inline comments instead of claiming a formal blocking review was submitted. Include the exact head SHA, findings, commands run, and any limitations.
+| Finding | Claimed fix | Reproduced before? | Now | Result |
+|---|---|---|---|---|
+| H1 webhook limited at 100 | separate groups | yes, blocked at 101 | blocked at 201 | Fixed |
 
-## Common failure patterns
+- Repeat the exact steps that showed the problem. The same steps have to pass now.
+- Fixed **here**, or everywhere the same mistake was made?
+- Is there a test that would catch it coming back? Undo the fix in a scratch copy, and that test should fail.
+- Did the fix break something next to it?
 
-### Parent limiter masks a child tier
+"Won't fix" is a valid answer if the reason is written down and the person who owns the requirement agrees.
 
-Symptom: source contains both `rateLimit(100)` on `/api/v1` and `rateLimit(200)` on `/api/v1/webhooks`, but the webhook returns `429` at request 101.
+## 4. Check the gates themselves
 
-Root cause: prefix middleware inheritance.
+Fixes often add a test that never runs. Four quick checks are in `references/test-gates-and-isolation.md`: does it fail without a database, does CI call it, does it survive parallel runs, and does it check the whole answer?
 
-Fix: remove overlap; attach standard limiting only to non-webhook routes or use explicit route middleware.
+Different rate limits on nested paths have their own trap: `references/fiber-rate-limit-tiers.md`.
 
-### Green default suite with skipped integration tests
+## 5. Give one verdict
 
-Symptom: `go test ./...` exits 0 while output contains `--- SKIP` for PostgreSQL tests.
-
-Root cause: required DSN is absent and tests call `t.Skip`; the new fail-fast target is not part of the normal/CI path.
-
-Fix: wire the integration target into CI/`all`, or make the required integration command the documented gate and ensure CI invokes it.
-
-### Parallel package interference
-
-Symptom: first insert reports upsert/update instead of create, fixed fixture is missing, or display name comes from another test.
-
-Root cause: multiple packages truncate and mutate the same database with fixed identifiers.
-
-Fix: isolate fixtures or serialize the package tests.
-
-### Premature approval
-
-Symptom: a review says “approved” and later evidence finds a remaining defect.
-
-Fix: post a correction immediately, state that the earlier verdict is superseded, and give the developer one authoritative current verdict.
-
-### Literal `\n` in GitHub comments
-
-Symptom: posted review comments show `\n` as visible text instead of line breaks.
-
-Root cause: `gh pr comment --body '...\n...'` or `gh api -f body='...'` does not interpret `\n` as newlines.
-
-Fix: use `execute_code` with `json.dumps({"body": multiline_string})` piped to `gh api --method POST/PATCH --input -`. See `references/pr-follow-up-verification-pitfalls.md` for the full pattern.
-
-## Handoff format
+| Verdict | When |
+|---|---|
+| **Approve** | Nothing blocking is left, and the evidence is from this commit |
+| **Changes needed** | Contract, security, data or a required gate is still wrong |
+| **Comment** | Only small things are left |
 
 ```markdown
-## QA Follow-up Review
-
-**Head:** <sha>
-**Verdict:** Approved ✅ / Changes Requested 🔴 / Comment 💬
-
-### Blocking findings
-- **path:line** — evidence, requirement, and required fix.
-
-### Non-blocking observations
-- **path:line** — evidence and recommendation.
-
-### Verification
-- `command` — result
-
-### Limitations
-- Missing checks/tools or environment constraints, stated plainly.
+## Follow-up review
+**Commit:** <sha>  **Verdict:** approve / changes needed / comment
+**Fixed and checked:** …
+**Still open:** path:line, evidence, requirement, what is needed
+**New:** …
+**Ran:** `command`, result
+**Not checked:** …
 ```
 
-## References
+This replaces the earlier verdict, and says so. How to post it, and why an approval may not be possible on Panomete's own PRs: `spec-driven-code-review` → `publishing-on-github`.
 
-- `references/pr-follow-up-verification-pitfalls.md` — reusable Fiber boundary probes, integration-gate checks, isolation reproductions, and correction guidance.
+## Common Mistakes
 
-## Related skills
+| Mistake | Instead |
+|---|---|
+| Reading only the fix commit | Also the whole change |
+| Ticking off "done" because the author says so | Repeat the steps |
+| Raising new small remarks every round | Blockers only, after the first round |
+| Merging because it's green now | Merging is Panomete's |
 
-- `github-code-review` — initial GitHub PR review and comment mechanics.
-- `requesting-code-review` — pre-commit verification for the implementer’s own changes.
+## Finished When
+
+- [ ] Every earlier finding says fixed, open, or agreed not to fix
+- [ ] Each "fixed" was seen on the current commit
+- [ ] There is exactly one verdict standing

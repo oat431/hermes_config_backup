@@ -260,7 +260,7 @@ Current user skill set (as of 2026-08-22):
 | Category | Skills |
 |---|---|
 | Book/vault | oralita-book-sum-obs ⭐, bok-essential-documents, vault-completion, obsidian-vault-filling, obsidian-vault-builder, obsidian-vault-maintenance |
-| Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, project-launch-checklist, skill-library-maintenance. Spec writing moved to `skills/packs/spec-and-docs/` |
+| Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, skill-library-maintenance. Spec writing moved to `skills/packs/spec-and-docs/` |
 | Decks | pptx-deck-series, presentation-from-vault |
 | Dev | go-fiber-api, mcp-server-patterns, hermes-profile-setup, full-stack-monorepo |
 | Homelab | Moved to `skills/packs/` (v2, 2026-12-21). They belong to the `operator` profile, see `skills/Overview.md` |
@@ -314,15 +314,14 @@ model:
 
 > ⚠️ `financial-advisor` soul is **gitignored** (private) — copy it from USB/private storage, not the repo.
 
-Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
+Repeat for all 13 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
 | manager (v2)†     | `souls/ai-sdlc/manager-soul.md`            |
 | full-stack        | `AI-SDLC/full-stack-developer-soul.md`     |
 | operator (v2)†    | `souls/ai-sdlc/operator-soul.md`           |
-| qa                | `AI-SDLC/qa-engineer-soul.md`              |
-| security-engineer | `AI-SDLC/security-engineer-soul.md`        |
+| auditor (v2)†     | `souls/ai-sdlc/auditor-soul.md`            |
 | designer (v2)†    | `souls/ai-sdlc/designer-soul.md`           |
 | data-engineer     | `AI-SDLC/data-engineer-soul.md`            |
 | educator          | `Life Styles/educator-soul.md`             |
@@ -333,7 +332,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | journey-writer    | `Life Styles/journey-writer-soul.md`       |
 | deck*             | `Life Styles/deck-soul.md`                 |
 
-\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 

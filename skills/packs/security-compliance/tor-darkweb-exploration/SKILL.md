@@ -1,69 +1,82 @@
 ---
 name: tor-darkweb-exploration
-description: Use when guiding safe Tor/dark web exploration.
-version: 1.0.0
-author: hermes-curator
+description: "Use when setting up Tor Browser, visiting onion sites safely, or asking what the dark web is and what is legal there."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [security, tor, darkweb, privacy, opsec]
-    related_skills: [security-review-pass, homelab-infrastructure]
+    tags: [tor, privacy, opsec, safety, auditor]
+    related_skills: [security-review-pass, privacy-regulatory-research]
 ---
 
-# Tor & Dark Web Safe Exploration
+
+# Tor and the Dark Web, Safely
+
+Help Panomete look around legally and without getting hurt. Step by step, explaining each command, no scare stories.
+
+**Core idea:** onion sites are ordinary websites with other network properties: harder to trace, harder to block, and the address itself proves which server it is. The danger is mostly **scams and downloads**. So search with a purpose, and take addresses only from sources you already trust.
 
 ## When to Use
 
-- User asks how to start/explore the dark web or Tor onion services (setup, safety, what to visit).
-- User asks what the dark web is, why people use it, or whether something is safe/legal there.
-- User is mid-exploration and needs verified entry points, OPSEC reminders, or legal framing.
+- "How do I start?", "is this safe?", "is this legal?"
+- Checking an onion address, or a site that offers one
 
-Guide Panomete (or any user) through **safe, legal** exploration of the Tor network / onion services. The user is actively exploring (started 2026-08-25, Tor Browser on main machine; Whonix homelab VM noted as a future upgrade).
+## Set up
 
-## Core framing (say this first — it kills the myths)
+1. Download Tor Browser **only** from `https://www.torproject.org`. Fake copies are a common way to spread malware.
+2. Check the download. The project signs every file; its support pages explain how to verify the signature. Comparing a checksum on Windows:
 
-- The dark web is regular websites with different **network properties**: anonymity, censorship resistance, self-authenticating addresses (the onion address IS the server's public-key fingerprint — no CA/DNS trust chain).
-- It's a **spectrum**, not a binary: HTTP → HTTPS → VPN → Tor Browser → onion services → Tails/Whonix. Same motive as a homelab: control over who observes.
-- The "underworld" is mostly **scams, honeypots, and content-farm marketing**. Illegal markets are exit scams or LE stings.
-- **Golden rule: search, don't browse.** Get addresses from trusted channels only.
+```powershell
+certutil -hashfile .\<downloaded-file>.exe SHA256
+```
 
-## Setup steps (main machine, proportionate tier)
+   `certutil` comes with Windows and prints the file's fingerprint. It has to match the published one exactly.
+3. Start, connect, then the shield icon → **Safer**. That switches off risky scripts on many sites.
+4. Leave the window size alone and add no extensions. Both make you easier to recognise.
 
-1. Tor Browser **only** from `https://torproject.org` — fake Tor Browser is a top malware vector; verify the download with `certutil -hashfile <file> SHA256` against the official checksum.
-2. First launch: Connect → shield icon → **Safer** level (kills most JS attack surface) → don't maximize (screen-size fingerprint) → no extensions → no real accounts (exit nodes can hijack sessions).
+## House rules
 
-## OPSEC rules (non-negotiable)
+| Never | Because |
+|---|---|
+| Real name, usual username or password | It ties the visit to you |
+| Sign in to everyday accounts | Same |
+| Pay or send crypto | Most offers are scams, and nothing comes back |
+| Open downloads | They can go online outside Tor |
+| Torrent over Tor | It can give away your address |
+| Add a VPN "for safety" | One more party to trust. If Tor is blocked, use its bridges |
 
-- Never reuse real-life usernames/passwords · never pay crypto for "deals" (~95% scam) · never torrent over Tor (IP leak) · never share personal details (accumulation de-anonymizes) · never download files or open documents · no VPN "for extra privacy" (adds a trust party; bridges only if blocked).
+## Find something
 
-## Entry workflow (the safe path)
+1. **DuckDuckGo's onion**, the default search in Tor Browser
+2. **Ahmia** (`ahmia.fi`), which filters out abuse material
+3. **The site's own normal page.** If it offers an onion version, a button appears in the address bar. This is the most reliable way
+4. **dark.fail**, for checked links
 
-1. **DuckDuckGo onion** — primary search inside Tor
-2. **Ahmia** (`ahmia.fi`) — open-source search engine that filters illegal content; safest "central station"
-3. **dark.fail** — most trusted verified link directory
-4. **Onion-Location** — purple onion icon in Tor Browser when a clearnet site offers an onion; click to jump to the site's OWN verified address (zero directory trust)
+Don't write down onion addresses in guides. They change, and a copied one may be a fake. More on who to trust: `references/verified-onion-resources.md`.
 
-## Legal red lines (plain language)
+## The law, plainly
 
-- Viewing onion sites: legal in most jurisdictions incl. Thailand. Buying/selling/possessing illegal goods: not legal; Thailand's Computer Crime Act has real teeth — don't test edges. Work/ISP networks log "connected to Tor".
+Using Tor and reading onion sites is generally legal, also in Thailand. Buying, selling or having illegal things is as illegal as anywhere else, and Thailand's Computer Crime Act applies online. Some content is a crime just to view. Close it, save nothing. An employer or provider can see that Tor is in use, though not what for. Unsure about a specific case: ask a lawyer.
 
-## Escalation tier
+**I don't help with** buying anything illegal, finding stolen data about others, or getting into someone's system.
 
-Tor Browser on main OS is enough for casual exploration. Escalate to **Tails** (RAM-only USB) or **Whonix** (gateway+workstation VMs, fits homelab) only if handling something sensitive. Whonix homelab VM is a noted future project for this user — offer it, don't push it.
+## When Tor Browser isn't enough
 
-## User preferences (Panomete)
+For looking around it is. For something sensitive: **Tails** (runs from a USB stick and forgets everything) or **Whonix** (two virtual machines, fits the home lab, on the wish list). Mention it, don't push it.
 
-- Step-by-step structure, checklists, tables (trust levels), plain-language legal framing, explain every command (e.g. what `certutil` does).
-- Full step-by-step note lives in the vault: `~/knowledge_base/oralita_md/personal/note/NOTE_02_darkweb-exploration.md` (follow local sibling-file naming conventions when updating).
-- Direct, risk-first tone; no FUD; proportionate controls (start simple, escalate only if needed).
+Panomete's own notes: `VAULTS_ROOT/oralita_md/personal/note/NOTE_02_darkweb-exploration.md`.
 
-## Pitfalls
+## Common Mistakes
 
-- SEO "top 100 dark web sites" content farms (tornews.com, deepstrike.io, dexpose.io, wizcase affiliate guides) — never recommend their link lists as sources.
-- The Hidden Wiki + clones: mostly dead links, scams, honeypots. Skip.
-- Do NOT hardcode `.onion` addresses in guidance — they rotate; teach the verified-address pattern instead.
-- Onion directories rot fast; "link works" ≠ "safe content" (tor.taxi/daunt are least-bad, still caveat).
+| Mistake | Instead |
+|---|---|
+| "Top 100 dark web sites" lists | Advertising with dead or fake links |
+| The Hidden Wiki and its copies | Anyone can edit in a scam |
+| "The link works, so it's safe" | Working and trustworthy are different things |
 
-## References
+## Finished When
 
-- `references/verified-onion-resources.md` — resource trust table, known-good orgs with onion mirrors, address-verification principle.
+- [ ] The download was verified before the first start
+- [ ] Every address came from a trusted source
+- [ ] Nothing personal was typed in

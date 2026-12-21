@@ -1,0 +1,9 @@
+# /recheck-pr
+name: recheck-pr
+description: "Findings were fixed: check the current commit again"
+skills:
+  - session-protocol
+  - hat-qa-engineer
+  - pr-follow-up-review
+instruction: >
+  Announce the hat. Collect all earlier findings, repeat the steps that showed each one, look at the whole change again, and give one verdict for the current commit. Post only after my yes.

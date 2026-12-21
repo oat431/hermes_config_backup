@@ -1,147 +1,58 @@
-# Spring Cloud Gateway Security Pitfalls
+# Spring Cloud Gateway: what to check
 
-> Recurring defects found during code review of Spring Cloud Gateway + Spring Security (Boot 4.x / Security 7.x) projects. These are class-level pitfalls — they will recur across Spring Boot gateway projects. Cite these when reviewing `SecurityConfig.java`, filter classes, and rate-limiter configs.
+For gateways on WebFlux with Spring Security. Checked against the Spring Security 7.0 source and documentation in December 2026. Look at `SecurityConfig`, every class in `filter/`, the rate limiter, and the compose file.
 
-## Pitfall 1: JWKS cache never refreshes (HIGH)
+| # | Check | Severity if wrong |
+|---|---|---|
+| 1 | A withdrawn signing key keeps working | Medium, High after a key leak |
+| 2 | Browser preflight gets a 401 | High (function) |
+| 3 | Service tokens arrive without an identity | Medium |
+| 4 | **Clients can send the identity headers themselves** | Critical |
+| 5 | Rate limits disappear on restart | Medium |
+| 6 | Trace IDs are replaced | Low |
+| 7 | Security headers | Low to Medium |
 
-**Symptom:** After Keycloak rotates its signing keys, all new tokens are rejected with 401 until the gateway is restarted.
+## 1. Signing keys
 
-**Root cause:** `oauth2ResourceServer().jwt(Customizer.withDefaults())` uses the default `ReactiveJwtDecoder`, which caches the JWKS from the `jwk-set-uri` indefinitely. There is no automatic refresh on key rotation.
+The default decoder keeps the key set in memory. When a token arrives with an **unknown** key ID it fetches the set again, so a normal key rotation works without a restart.
 
-**Where to look:** `SecurityConfig.java`, the `oauth2ResourceServer` chain. If you see `Customizer.withDefaults()` with no explicit `ReactiveJwtDecoder` bean, this pitfall is present.
+What does not happen: a key that was **removed** at the identity provider stays trusted here until something triggers a new fetch. After a key leak, restart the gateway as part of the procedure, and test it.
 
-**Fix:**
-```java
-@Bean
-public ReactiveJwtDecoder jwtDecoder() {
-    return NimbusReactiveJwtDecoder
-        .withJwkSetUri(jwksUri)
-        .jwsAlgorithm(SignatureAlgorithm.RS256)
-        .cache(Duration.ofMinutes(5))   // <-- the missing piece
-        .build();
-}
-```
+An older version of this note said that rotation breaks the gateway until a restart, and recommended `.cache(Duration…)` on the reactive decoder. Neither matches the current source. If new tokens do fail after a rotation, look at the network path to the key address first.
 
-**Defect report template:** "Gate caches Keycloak JWKS on startup and never refreshes. After key rotation, all new tokens rejected until Gate restarts."
+## 2. Preflight
 
----
+Browsers send `OPTIONS` without a token. If security runs before CORS, the answer is 401 and the real request never happens. API clients work, so it looks like a browser problem.
 
-## Pitfall 2: CORS preflight (OPTIONS) returns 401 (HIGH)
+Provide a `CorsConfigurationSource` bean and enable `.cors(…)` in the security chain, or put the `CorsWebFilter` before it. **Test:** `OPTIONS` with `Origin` and `Access-Control-Request-Method`, no token, from an allowed and from a foreign origin.
 
-**Symptom:** Browser cross-origin requests fail at the preflight stage. The actual authenticated request is never sent. API clients work fine (they send the token directly); only browser clients break.
+## 3. Service-to-service tokens
 
-**Root cause:** `SecurityConfig` configures `.anyExchange().authenticated()` without permitting `OPTIONS` preflight requests. Spring Security's authorization check runs before the CORS filter can generate a preflight response. Browsers never send `Authorization` on OPTIONS, so the preflight fails with 401.
+A `client_credentials` token has no email and often no user. A filter that only reads user fields forwards nothing, and the service behind it can't tell who called. Read the client ID as well (the field's name depends on the identity provider), and forward it under its own header, not as a user.
 
-**Where to look:** `SecurityConfig.java`, the `authorizeExchange` chain. If `HttpMethod.OPTIONS` is not in the `permitAll()` matchers, this is present. Also check `CorsConfig.java` — the `CorsWebFilter` must be ordered BEFORE the `SecurityWebFilterChain` (typically `@Order(-1)` or a dedicated `CorsWebFilter` bean).
+## 4. Forged identity headers
 
-**Fix (two options):**
+If the gateway adds `X-User-Id`, the services behind it trust it. So the gateway has to **remove** any such header that arrives from outside, on every route, including routes without sign-in. And the services must not be reachable around the gateway.
 
-Option A — permit OPTIONS:
-```java
-.authorizeExchange(auth -> auth
-    .pathMatchers(HttpMethod.OPTIONS, "/**").permitAll()   // <-- add this
-    .pathMatchers("/actuator/**", ...).permitAll()
-    .anyExchange().authenticated()
-)
-```
+**Test:** send `X-User-Id: someone-else` with a valid token, and without one.
 
-Option B — order CorsWebFilter first:
-```java
-@Bean
-@Order(-1)  // Before SecurityWebFilterChain
-public CorsWebFilter corsWebFilter() { ... }
-```
+## 5. Rate limits
 
-**Defect report template:** "CORS OPTIONS preflight requests to authenticated routes return 401. Browser clients completely blocked from calling gateway APIs."
+Counters live in Redis or Valkey. Two questions:
 
----
+- Without persistence they are gone after a restart. For short windows that's often acceptable. Write it down.
+- What happens when the store can't be reached: does everything pass, or nothing? That's a choice for `SEC-00`, not an accident.
 
-## Pitfall 3: Claim-forwarding filter skips client_credentials tokens (MEDIUM)
+## 6. Trace IDs
 
-**Symptom:** Service-to-service calls (client_credentials grant) produce no identifying headers downstream. Downstream services cannot audit or authorize the calling service.
+A filter that always makes a new ID breaks the link to the logs of the proxy in front. Keep an existing one, but only if it comes from your own proxy and looks valid. Otherwise strangers write in your logs.
 
-**Root cause:** A `GlobalFilter` like `JwtClaimHeaderFilter` extracts `sub`, `email`, `realm_access.roles`, `scope` — but client_credentials tokens have no `email` claim and `sub` is the client ID (not a user). If the filter doesn't also extract `client_id` (or fall back to it), downstream gets nothing.
+## 7. Headers
 
-**Where to look:** Any `GlobalFilter` / `JwtClaimHeaderFilter` that mutates the request to inject `X-User-*` headers. Check whether it handles the case where user-specific claims are absent.
+Spring Security on WebFlux adds a set of headers by default (no caching, no content sniffing, no framing, HSTS on HTTPS). So a missing `.headers(…)` block is not a finding. Look at the real response. Things to add on purpose: a content security policy and a referrer policy.
 
-**Fix:**
-```java
-String clientId = jwt.getClaimAsString("client_id");
-if (clientId != null) {
-    builder.header("X-Client-Id", clientId);
-}
-// For user tokens:
-String sub = jwt.getClaimAsString("sub");
-if (sub != null && !sub.equals(clientId)) {
-    builder.header("X-User-Id", sub);
-}
-```
+HSTS only appears on requests the application sees as HTTPS. Behind a proxy that ends TLS, check it from outside.
 
-**Defect report template:** "`JwtClaimHeaderFilter` does not forward claims for client_credentials tokens. Downstream services cannot identify the calling service."
+## Reporting
 
----
-
-## Pitfall 4: Rate-limit counters lost on cache restart (MEDIUM)
-
-**Symptom:** After the rate-limiter cache (Valkey/Redis) restarts, all rate-limit counters reset. Clients that were throttled can immediately resume full rates.
-
-**Root cause:** Spring Cloud Gateway's `RequestRateLimiter` stores counters in Redis, but the Redis/Valkey instance has no persistence configured (no RDB `save`, no AOF `appendonly`). On restart, the keyspace is wiped.
-
-**Where to look:** The Valkey/Redis container config (`docker-compose.yml`). Check for `save`, `appendonly`, or `--appendonly yes` in the command/args. Also check whether the gateway has a fail-open circuit around the rate-limiter (`ResilientRedisRateLimiter`-style wrapper).
-
-**Fix (container side):**
-```yaml
-# docker-compose.yml for valkey/redis
-command: ["valkey-server", "--appendonly", "yes", "--save", "60", "1000"]
-```
-
-**Defect report template:** "Rate limit counters reset when Valkey container restarts. Rate-limited clients can immediately resume full request rates."
-
----
-
-## Pitfall 5: TraceIdFilter overwrites upstream trace IDs (MEDIUM)
-
-**Symptom:** Distributed tracing breaks. The trace ID from Nginx/Cloudflare is overwritten at the gateway, so downstream services show a different trace ID than the edge logs.
-
-**Root cause:** A `TraceIdFilter` (custom `GlobalFilter`) unconditionally generates a new trace ID without checking for an existing `X-Request-Id` or `X-B3-TraceId` header from upstream.
-
-**Where to look:** Any `TraceIdFilter` / `GlobalFilter` that calls `UUID.randomUUID()` or `MDC.put("traceId", ...)`. Check for a pre-existing-header guard.
-
-**Fix:**
-```java
-String existing = exchange.getRequest().getHeaders().getFirst("X-Request-Id");
-String traceId = (existing != null) ? existing : UUID.randomUUID().toString();
-builder.header("X-Request-Id", traceId);
-```
-
----
-
-## Pitfall 6: Missing security headers (MEDIUM)
-
-**Symptom:** No `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Strict-Transport-Security`, `Content-Security-Policy`, `Referrer-Policy` in responses.
-
-**Root cause:** `SecurityConfig` doesn't configure `.headers(headers -> headers.contentTypeOptions(...).frameOptions(...).httpStrictTransportSecurity(...))`. Spring Security's defaults changed across major versions; Boot 4 / Security 7 does not add all of these by default.
-
-**Where to look:** `SecurityConfig.java` — the `SecurityWebFilterChain` bean. If there's no `.headers(...)` block, this is present.
-
-**Fix:**
-```java
-.headers(headers -> headers
-    .contentTypeOptions(Customizer.withDefaults())
-    .frameOptions(frame -> frame.mode(SameOrigin))
-    .httpStrictTransportSecurity(hsts -> hsts.includeSubdomains(true).maxAge(31536000))
-    .referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
-)
-```
-
----
-
-## How to use this file during a review
-
-1. Open the project's `SecurityConfig` (or equivalent) first. Match it against Pitfalls 1, 2, 6.
-2. Open all `filter/` classes. Match against Pitfalls 3, 5.
-3. Open `RateLimiterConfig` / `CorsConfig` and the compose file. Match against Pitfalls 2, 4.
-4. For each pitfall that matches, file a defect in `043_defect_report.md` using the template wording, customized with the project's actual class names and endpoint paths.
-5. Cross-reference against the project's ADRs — if an ADR says "JWT local validation with zero per-request latency" but Pitfall 1 is present, the code does not honor the ADR. That strengthens the defect severity.
-
-These pitfalls are not exhaustive — each new project will surface project-specific defects too. But checking these six first covers the most common Spring Cloud Gateway security gaps.
+Use the project's own class names and paths. If an architecture decision promises something the code doesn't do, name the decision; that makes the finding stronger.

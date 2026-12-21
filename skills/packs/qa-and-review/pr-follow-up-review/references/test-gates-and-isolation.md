@@ -1,89 +1,34 @@
-# PR Follow-up Verification Pitfalls
+# Does the test gate really hold?
 
-Reusable notes from a Deerngo Bot re-review.
+## Four checks
 
-## Fiber limiter boundary probe
+1. **Without the database setting,** run the normal test command and look for `SKIP`. Green with skips means the database part is unproven.
+2. **Without the setting, run the integration command.** It has to **fail**. A skip here is a gate that is always open.
+3. **Find who calls it.** Read `.github/workflows/` and what `make all` does. A separate target that nobody calls is documentation.
+4. **With a disposable database,** run it, and then in parallel a number of times: `go test -p=2 -count=20 -failfast ./internal/repository ./internal/server`.
 
-If code uses:
+A target that fails properly:
 
-```go
-standardAPI := app.Group("/api/v1", rateLimit(100))
-webhookAPI := app.Group("/api/v1/webhooks", rateLimit(200))
+```make
+test-integration:
+	@test -n "$(TEST_DATABASE_URL)" || (echo "TEST_DATABASE_URL is required" >&2; exit 1)
+	go test -p=1 -count=1 ./internal/repository ./internal/server
 ```
 
-assume the groups overlap until proven otherwise. The parent prefix middleware also matches the webhook path. Start a fresh server/app, send 201 webhook requests, and record the first rejected request. Correct non-overlapping behavior is requests 1–200 allowed and request 201 rejected.
+(With `export TEST_DATABASE_URL` at the top, so the value never shows in the output.) In CI, a database service container makes every PR run it.
 
-Root and health routes may be outside API groups. If the security standard says all endpoints are rate-limited, send 101 requests to `/healthz` and either verify `429` or document an explicit exemption in the specification.
+## Tests that get in each other's way
 
-## Integration gate checks
+**Signs:** the first insert reports "updated"; a row is missing; a name belongs to another test. It comes and goes.
 
-1. Unset the database-test DSN and run `go test ./...`; scan output for `SKIP`.
-2. Unset the DSN and run `make test-integration`; it should fail non-zero.
-3. Inspect `make all`, `make test`, and `.github/workflows/`; a separate target is not a gate unless CI or the standard target invokes it.
-4. Run the target with an isolated DSN.
-5. Run package-parallel stress: `go test -p=2 -count=20 -failfast ./internal/repository ./internal/server`.
+**Cause:** packages run at the same time, empty the same tables, and use the same fixed names.
 
-Tests that truncate a shared database and reuse fixed fixture handles can produce false `created=false`/HTTP 200 results or missing rows when packages overlap. Prefer isolated schemas/databases or unique fixtures; serialization is an acceptable short-term guard.
+**Fix, best first:** a database or schema per package; unique names per test and no `TRUNCATE`; one package at a time with `-p=1`. The last one is a stopgap, and worth keeping as a second guard.
 
-## Contract assertions
+## Does it check the whole answer?
 
-For create endpoints, assert the complete response contract: ID, all input/returned fields, timestamps, status, and normalization. Add a dedicated test for each rate-limit tier. Exact validation messages should be asserted at both top-level and detail level.
+For create and update: ID, every field sent and returned, times, status, new against updated. For errors: top message **and** field messages. For limits: one test per tier, at the edge.
 
-## Windows line endings
+## Line endings
 
-With Git for Windows `core.autocrlf=true`, `go mod tidy -diff` may show only CRLF/LF differences. Use a disposable LF-normalized copy for read-only verification. Do not rewrite the review worktree or treat line-ending-only output as a dependency defect.
-
-## GitHub comment formatting (critical)
-
-`gh pr comment --body 'line1\nline2'` posts **literal backslash-n** characters, not newlines. The comment renders as one long line with visible `\n` on GitHub. This also applies to `gh pr review --body` and `gh api -f body='...'` for long content.
-
-**Correct approaches:**
-
-1. **Heredoc with `gh pr comment`:**
-
-```bash
-gh pr comment 123 --body "$(cat <<'EOF'
-## Title
-
-Paragraph with **markdown**.
-
-- Item 1
-- Item 2
-EOF
-)"
-```
-
-2. **JSON payload via `execute_code`** (most reliable, especially on Windows):
-
-```python
-import json, subprocess
-body = """## Title
-
-Paragraph with **markdown**.
-
-- Item 1
-- Item 2"""
-
-payload = json.dumps({"body": body})
-subprocess.run(
-    ["gh", "api", "repos/OWNER/REPO/issues/123/comments", "--method", "POST", "--input", "-"],
-    input=payload, capture_output=True, text=True
-)
-```
-
-3. **Fix an already-posted broken comment** (PATCH):
-
-```python
-import json, subprocess
-payload = json.dumps({"body": corrected_body})
-subprocess.run(
-    ["gh", "api", "repos/OWNER/REPO/issues/comments/COMMENT_ID", "--method", "PATCH", "--input", "-"],
-    input=payload, capture_output=True, text=True
-)
-```
-
-Find comment IDs: `gh pr view N --json comments --jq '.comments[] | .id'`.
-
-## Correcting an earlier verdict
-
-When new evidence overturns an approval, post one clear correction stating that the prior verdict is superseded. Include the current head SHA, exact reproduction, requirement references, required fixes, and the remaining items that were verified as fixed.
+`go mod tidy -diff` on Windows can report nothing but line endings: `spec-driven-code-review` → `windows-go-review`.

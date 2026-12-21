@@ -1,0 +1,9 @@
+# /security-check
+name: security-check
+description: "Security review of a codebase, feature or local service"
+skills:
+  - session-protocol
+  - hat-security-engineer
+  - security-review-pass
+instruction: >
+  Announce the hat. Settle what we protect and who can reach it, then read, run the tools and try it on a local copy. Give sorted findings with proof. Fix nothing, show no secrets.

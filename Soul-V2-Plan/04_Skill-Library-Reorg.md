@@ -41,8 +41,8 @@ skills/
 │   ├── dev-ai/                # ai-chatbot-grounded-retrieval, personal-ai-notes
 │   ├── product-and-project/   # product-brief, prioritization, planning, backlog, change and closure
 │   ├── spec-and-docs/         # project specs, templates, construction-docs, ADRs
-│   ├── qa-and-review/         # code review, PR follow-up, Playwright, checklists
-│   ├── security-compliance/   # security-review-pass, privacy, ISO
+│   ├── qa-and-review/         # test strategy, code review, PR follow-up, verdict, checklists
+│   ├── security-compliance/   # security review, threat model, privacy, ISO
 │   ├── design/                # ux-feature-design (new), figcraft, branding-ci, drawio-diagrams
 │   ├── vault/                 # all Obsidian vault build/fill/audit/maintain skills (merged)
 │   ├── language/              # kien-thai, kode-thai, thai-translation-pipeline, bilingual, localization
@@ -104,12 +104,12 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | `doc-localization` | qa | `language` |
 | `mermaid-render-validation` | journey-writer | `vault` (diagram checks for any note) |
 | `drawio-diagrams` | full-stack | `design` |
-| `project-launch-checklist` | main | `qa-and-review` (auditor), next to `checklist-audit` |
+| `project-launch-checklist` | main | Merged into `checklist-audit` (auditor) |
 | `web-research` | full-stack | `shared` |
 | `online-profile-cards` | journey-writer | `career` (praeceptor; GitHub profile READMEs) |
 | `publish-personal-project` | data-engineer | `dev-web` (GitHub publishing, not data) |
 | `construction-docs` | full-stack | `spec-and-docs` |
-| `tor-darkweb-exploration` | security-engineer | Review: keep under auditor or archive |
+| `tor-darkweb-exploration` | security-engineer | `security-compliance` (auditor), kept |
 
 ## 4. New skills to write
 
@@ -143,9 +143,17 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 
 - **Four of the five skills are new.** v1 had one manager skill, `requirements-to-backlog`. The rest was in the `product-owner` soul, or nowhere: v1 never had a project manager.
 - **`requirements-to-backlog` was split.** Phase and sprint planning is now `project-planning`.
-- **`project-launch-checklist` stays in v1 for now.** This plan gave it to the manager, but it is about writing and auditing production checklists. It fits `checklist-audit`, so it moves with the auditor.
+- **`project-launch-checklist` went to the auditor.** This plan gave it to the manager, but it is about writing and auditing production checklists, so it is now part of `checklist-audit`.
 - **Two references came from `project-document-templates`:** the Gantt patterns and the business case structure. The rest of that skill waits for the template merge in §2.
 - **One v1 instruction was wrong.** It used `gh milestone create`, which doesn't exist. Milestones go through `gh api`.
+
+### Auditor
+
+- **Three skills are new:** `test-strategy`, `release-verdict` and `threat-modeling`. In v1 that knowledge sat in the two souls or nowhere.
+- **Compliance officer and safety engineer are new hats.** v1 had neither as a role.
+- **Some v1 advice was wrong and is corrected:** two of the Spring Gateway pitfalls (key refresh and default headers) and outdated editions of standards.
+- **Project stories became general lessons.** Client and product names are gone.
+- **The vault audit skills and `doc-localization` stay in `workflow/qa/`.** They go to the `vault` and `language` packs.
 
 ## 6. Skill quality bar (every v2 skill)
 

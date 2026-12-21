@@ -1,0 +1,9 @@
+# /threat-model
+name: threat-model
+description: "What could go wrong with this design, before it is built"
+skills:
+  - session-protocol
+  - hat-security-engineer
+  - threat-modeling
+instruction: >
+  Announce the hat. List the entrances and trust boundaries first and check them with me. Then threats, choices, and requirements that can be tested. Keep it short.

@@ -44,7 +44,12 @@ For each: principles, voice, hats, skill routing, hard rules, handoffs.
   - [ ] Facts and decisions: `agent-knowledge-base/operator/`. The owner and audience of each item are proposals (K6), and some reasons in `decisions/` are reconstructed
   - [ ] Skill packs: `skills/Overview.md` first
 - [ ] `worker`
-- [ ] `auditor`
+- [ ] `auditor`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/ai-sdlc/auditor-soul.md`
+  - [ ] Hats: `hat-qa-lead`, `hat-qa-engineer`, `hat-security-engineer`, `hat-compliance-officer`, `hat-safety-engineer`
+  - [ ] Decisions: `agent-knowledge-base/auditor/decisions/` (2)
+  - [ ] Cards and facts: `agent-knowledge-base/auditor/`, and `designer/facts/stack-preferences.md`
+  - [ ] Skill packs: `skills/Overview.md`, section Auditor
 - [ ] `designer`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
   - [ ] Soul: `souls/ai-sdlc/designer-soul.md`
   - [ ] Hats: `hat-business-analyst`, `hat-software-architect`, `hat-ux-designer`
@@ -71,7 +76,8 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 2** Operator packs, `network-ops` included
 - [x] **Phase 2** Designer packs, `ux-feature-design` included
 - [x] **Phase 2** Manager pack `product-and-project`
-- [ ] **Phase 2** Packs for `worker` and `auditor` ([[04_Skill-Library-Reorg]])
+- [x] **Phase 2** Auditor packs `qa-and-review` and `security-compliance`
+- [ ] **Phase 2** Packs for `worker` ([[04_Skill-Library-Reorg]])
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
@@ -122,6 +128,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-21: auditor fleet drafted (soul, 5 hats, 13 pack skills, 8 bundles, knowledge base). The v1 `qa-engineer` and `security-engineer` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-21: manager fleet drafted (soul, 2 hats, 5 pack skills, 6 bundles, knowledge base). The v1 `product-owner` soul removed after a line-by-line check; its other skills wait for `worker`, `auditor` and the vault pack
 - [x] 2026-12-21: designer fleet drafted (soul, 3 hats, 9 pack skills, `grill-me`, 5 bundles, knowledge base). `ui-ux` joined it (D2). Old skills moved or merged, the v1 `ui-ux` soul removed
 - [x] 2026-12-21: operator cleanup. Old homelab, DevOps and PC skills and the v1 `devops` soul removed after a line-by-line check; three other skills moved to `hermes-admin` and `vault`. New procedure: move, don't copy (D9)
