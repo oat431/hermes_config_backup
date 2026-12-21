@@ -7,7 +7,7 @@ license: "internal"
 metadata:
   hermes:
     tags: [go, golang, fiber, hexagonal, mongodb, jwt, grpc, api, spec-first]
-    related_skills: [po-requirements-elicitation, test-driven-development]
+    related_skills: [requirements-elicitation, test-driven-development]
 ---
 
 # Go Hexagonal API (spec-first)

@@ -1,16 +1,13 @@
 ---
 name: drawio-diagrams
-description: "Use when creating or porting diagrams to draw.io files."
-version: 1.0.0
-author: Hermes Agent
+description: "Use when a .drawio file is wanted: create one, port a Mermaid diagram, edit or check one."
+version: 2.0.0
+author: Panomete
 license: MIT
-dependencies: []
-platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [DrawIO, Diagrams, Flowcharts, Architecture, Visualization, XML, Mermaid]
-    related_skills: [excalidraw, architecture-diagram]
-
+    tags: [drawio, diagrams, architecture, mermaid, visualization]
+    related_skills: [spec-driven-design, figcraft-design-system]
 ---
 
 # draw.io Diagram Skill
@@ -31,8 +28,8 @@ defects the schema does not mention**.
 - An existing `.drawio` needs a page added, edited, or verified — use the MCP's
   `list_pages` / `get_page` / `set_page` against it.
 
-Not the tool for hand-drawn Excalidraw JSON (see `excalidraw`) or an HTML/SVG
-render (see `architecture-diagram`).
+Not for a diagram that lives in a note: use Mermaid there, it stays editable as text.
+Hand-drawn Excalidraw files and HTML or SVG renders have their own Hermes skills.
 
 ## Workflow
 

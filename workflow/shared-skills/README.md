@@ -12,8 +12,7 @@ This directory contains skills that are used across multiple profiles with ident
 - `find-skills` - 5 profiles
 
 **Main version (custom variants exist in some profiles):**
-- `grill-me` - 7 profiles (ui-ux has custom version)
-- `grill-with-docs` - 7 profiles (ui-ux has custom version)
+- `grill-me` - moved to `skills/shared/grill-me` on 2026-12-21; `grill-with-docs` was folded into it
 - `obsidian-vault-builder` - 6 profiles (career-coach has custom version)
 
 ## Not Included

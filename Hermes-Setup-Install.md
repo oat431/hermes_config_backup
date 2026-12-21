@@ -260,7 +260,7 @@ Current user skill set (as of 2026-08-22):
 | Category | Skills |
 |---|---|
 | Book/vault | oralita-book-sum-obs ⭐, bok-essential-documents, vault-completion, obsidian-vault-filling, obsidian-vault-builder, obsidian-vault-maintenance |
-| Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, project-launch-checklist, software-specification, skill-library-maintenance |
+| Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, project-launch-checklist, skill-library-maintenance. Spec writing moved to `skills/packs/spec-and-docs/` |
 | Decks | pptx-deck-series, presentation-from-vault |
 | Dev | go-fiber-api, mcp-server-patterns, hermes-profile-setup, full-stack-monorepo |
 | Homelab | Moved to `skills/packs/` (v2, 2026-12-21). They belong to the `operator` profile, see `skills/Overview.md` |
@@ -323,7 +323,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | operator (v2)†    | `souls/ai-sdlc/operator-soul.md`           |
 | qa                | `AI-SDLC/qa-engineer-soul.md`              |
 | security-engineer | `AI-SDLC/security-engineer-soul.md`        |
-| ui-ux             | `AI-SDLC/ui-ux-designer-soul.md`           |
+| designer (v2)†    | `souls/ai-sdlc/designer-soul.md`           |
 | data-engineer     | `AI-SDLC/data-engineer-soul.md`            |
 | educator          | `Life Styles/educator-soul.md`             |
 | book-summarizer   | `Life Styles/book-summarizer-soul.md`      |
@@ -374,7 +374,7 @@ mcp_servers:
 ```
 
 > ⚠️ **Never commit live tokens.** The repo copy of any `config.yaml` must stay sanitized (model block only). MCP env lives in the machine-local file.
-> ui-ux additionally runs a `penpot` MCP server — keep it there if you use Penpot.
+> The `designer` profile also needs the FigCraft MCP server: see the skill `artcraft-mcp-wiring`.
 
 > Requires Node.js/npx (installed by Hermes in Step 1). Changes need an agent restart — no hot-reload.
 

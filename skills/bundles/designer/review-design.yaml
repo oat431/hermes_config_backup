@@ -1,0 +1,11 @@
+# /review-design
+name: review-design
+description: "Review a spec, design or built screen"
+skills:
+  - session-protocol
+  - hat-software-architect
+  - hat-ux-designer
+  - spec-driven-design
+  - ux-feature-design
+instruction: >
+  Pick the hat that fits what is under review and announce it. Findings only, ranked by effect, each with its place and a suggested fix. Change nothing. If this soul wrote it, say so first and suggest auditor for the verdict.

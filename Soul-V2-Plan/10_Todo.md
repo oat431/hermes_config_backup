@@ -22,7 +22,7 @@ Each has a default, so "use the default" is a valid answer.
 
 - [x] **D5** First soul: `operator`
 - [x] **D1** Names: `manager`, `designer`, `worker`, `auditor`, `operator`. IT support is a hat of `operator`
-- [ ] **D2** `ui-ux`: a hat under Designer, or its own soul?
+- [x] **D2** `ui-ux` is the `ux-designer` hat of `designer`
 
 ### 2. Write the shared template
 
@@ -45,7 +45,12 @@ For each: principles, voice, hats, skill routing, hard rules, handoffs.
   - [ ] Skill packs: `skills/Overview.md` first
 - [ ] `worker`
 - [ ] `auditor`
-- [ ] `designer`
+- [ ] `designer`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/ai-sdlc/designer-soul.md`
+  - [ ] Hats: `hat-business-analyst`, `hat-software-architect`, `hat-ux-designer`
+  - [ ] Decisions: `agent-knowledge-base/designer/decisions/` (4, shortened from NOTE 06 to 09)
+  - [ ] Cards and facts: `agent-knowledge-base/designer/`
+  - [ ] Skill packs: `skills/Overview.md`, section Designer
 - [ ] `manager`
 
 Only the soul chosen in D5 blocks the pilot. The other four can be detailed afterwards.
@@ -59,7 +64,8 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 1** Create `agent-knowledge-base/` with `_common/` and `operator/`
 - [x] **Phase 1** Save both templates in `souls/_templates/`
 - [x] **Phase 2** Operator packs, `network-ops` included
-- [ ] **Phase 2** Packs for the other four AI-SDLC souls ([[04_Skill-Library-Reorg]])
+- [x] **Phase 2** Designer packs, `ux-feature-design` included
+- [ ] **Phase 2** Packs for `worker`, `auditor` and `manager` ([[04_Skill-Library-Reorg]])
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
@@ -95,6 +101,8 @@ Then detail each one:
 
 ## Housekeeping
 
+- [ ] **Design library script.** `build_harness.py` needs `var_ids.json` from the deleted `ui-ux` profile. Details in `agent-knowledge-base/designer/facts/design-tools.md`.
+
 Found while writing this list, 2026-12-18.
 
 - [ ] **Money soul and git.** `Hermes-Setup-Install.md` (lines 63 and 315) says `financial-advisor-soul.md` is gitignored, but it is tracked and public. Its client profile table is blank in every version. Either ignore and untrack it, or correct the guide. Keep real figures out until then.
@@ -108,6 +116,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-21: designer fleet drafted (soul, 3 hats, 9 pack skills, `grill-me`, 5 bundles, knowledge base). `ui-ux` joined it (D2). Old skills moved or merged, the v1 `ui-ux` soul removed
 - [x] 2026-12-21: operator cleanup. Old homelab, DevOps and PC skills and the v1 `devops` soul removed after a line-by-line check; three other skills moved to `hermes-admin` and `vault`. New procedure: move, don't copy (D9)
 - [x] 2026-12-21: operator fleet drafted (soul, 4 hats, 13 pack skills, the shared session skill, 5 bundles, knowledge base), both checkers pass
 - [x] 2026-12-21: AI-SDLC first (D8), knowledge base inside this repo (K1), v1 folders deleted at the end (D9)

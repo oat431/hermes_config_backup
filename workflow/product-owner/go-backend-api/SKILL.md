@@ -7,7 +7,7 @@ license: "internal"
 metadata:
   hermes:
     tags: [golang, hexagonal, mongodb, jwt, grpc, docker, clean-code, backend]
-    related_skills: [spec-document-elicitation, requesting-code-review]
+    related_skills: [spec-authoring, requesting-code-review]
 ---
 
 # Go Backend API Development

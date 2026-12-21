@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's and the designer's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -41,6 +41,25 @@ Folder names are only for people; Hermes finds a skill by its `name`. The skill 
 
 Shared: `session-protocol` (new).
 
+## Designer
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-business-analyst` | Requirements, stories, specs | v1 `product-owner` soul (analysis part), R03 |
+| `hat-software-architect` | System shape, decisions, technology | v1 `full-stack` soul (architecture part), R04 |
+| `hat-ux-designer` | Flows, screens, design system, brand | v1 `ui-ux` soul, R05 |
+| `requirements-elicitation` | What to ask, in which order; provider and privacy traps | `po-requirements-elicitation`, `grill-me-requirements`, the interview half of `spec-document-elicitation` |
+| `spec-authoring` | Write, change and migrate specs in the kit | `project-spec-authoring`, `software-specification`, `project-spec-docs`, the writing half of `spec-document-elicitation` |
+| `spec-driven-design` | Architecture, ADRs, data, API, handoff | Same name |
+| `technology-selection-trade-study` | Platform, vendor, build or buy | Same name |
+| `obsidian-decision-note` | A general debate settled as a vault note | Same name |
+| `ux-feature-design` | Flow, screens, states, usability check | New, from the v1 `ui-ux` soul and the kit |
+| `figcraft-design-system` | Drawing in FigCraft | Same name, plus screens and the token layers from `penpot-mcp` |
+| `branding-ci` | Brand rules | Same name; the state of the brand is now a fact in the knowledge base |
+| `drawio-diagrams` | `.drawio` files | Same name |
+
+Shared: `grill-me` (the interview technique, for every soul; absorbs `grill-with-docs`).
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -65,5 +84,11 @@ Still in Git history, at commit `c840c86`.
 | `homelab-microservice-deployment/references/keycloak-pitfalls.md` | Covered by `keycloak-deployment` |
 | Port table in `homelab-microservice-deployment` | A fact, not a procedure. It lives in the registry note |
 | Machine profile in `windows-pc-ops` | Same reason; it is in the operator's facts |
+| `penpot-mcp` | FigCraft replaced Penpot. Its proxy lessons are in `nginx-streaming-proxy`, its token layers in `figcraft-design-system` |
+| `panomete-infra.md` (requirements) | A July 2026 snapshot of the server. The registry is current |
+| Case studies of single projects | Their lessons are in the skills; the stories, and the client's name, are not |
+| Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
+
+Four files went to skills that will belong to other souls: backlog and phase plans to `requirements-to-backlog`, the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

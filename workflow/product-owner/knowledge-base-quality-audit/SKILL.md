@@ -8,7 +8,7 @@ platforms: [windows, linux, macos]
 metadata:
   hermes:
     tags: [knowledge-base, documentation, audit, bok, traceability, consistency]
-    related_skills: [obsidian, po-requirements-elicitation, spec-document-elicitation]
+    related_skills: [obsidian, requirements-elicitation, spec-authoring]
 ---
 
 # Knowledge-Base Quality Audit

@@ -1,117 +1,54 @@
-# Designer Handoff Meeting Minute Template
+# Design handoff: [Project or feature]
 
-> Use this template when creating a PO → Designer handoff meeting minute for a new project.
-> Adapt sections based on project complexity.
+> Copy into the project, fill it, delete what doesn't apply. From `designer` to `worker`; add a section per position only if several receive it.
 
----
+**Date:** [YYYY-MM-DD] · **Tier:** [T-n] · **Status:** [ready for build / waiting for …]
 
-## Meeting Minutes — PO → Designer Handoff: [Project Name] Phase [N]
+## 1. In three sentences
 
-> **Date:** [YYYY-MM-DD]
-> **Type:** Requirements Handoff
-> **From:** PO Persona
-> **To:** Designer Persona
-> **Status:** ✅ Phase [N] requirements complete. Ready for design.
+[What this is, who it is for, and what "working" means.]
 
----
+## 2. Read in this order
 
-## 1. Purpose
+| # | Document | Version | Holds |
+|---|---|---|---|
+| 1 | `SRS-NN` | [X.Y] | [n stories, n criteria] |
+| 2 | `SDD-00`, ADRs | [X.Y] | [the shape, the decisions] |
+| 3 | `UX-NN` and frames | [X.Y] | [n screens, all states] |
 
-> Record completion of Phase [N] requirements and hand off to Designer for wireframes, architecture design, and UI/UX.
+## 3. Decisions to respect
 
----
+| ADR | Decision | Why | What it rules out |
+|---|---|---|---|
+| [ADR-nnnn] | [choice] | [reason] | [so don't …] |
 
-## 2. What PO Produced
+## 4. Where it runs, verified on [date]
 
-### Spec Documents
+| Part | Machine or platform | Reached by | Checked how |
+|---|---|---|---|
+| [backend] | [server, container] | [name and port from the registry] | [command or audit] |
 
-| Document | Path | Status | Key Metrics |
-|----------|------|--------|-------------|
-| Business Objectives | `01_requirement/011_business_objective.md` | ✅ | [X] objectives, [Y] KPIs |
-| User Stories | `01_requirement/012_user_stories.md` | ✅ | [X] stories, [Y] epics, [Z] points |
-| Acceptance Criteria | `01_requirement/013_acceptance_criteria.md` | ✅ | [X] BDD criteria ([Y]🔴, [Z]🟡) |
+## 5. Integrations
 
----
+| System | Direction | Contract | Confirmed? |
+|---|---|---|---|
+| [name] | [in / out] | [link] | [real sample / assumption] |
 
-## 3. Key Architecture Decisions
+## 6. Requirements that changed during design
 
-| Decision ID | Decision | Rationale | Impact |
-|------------|---------|-----------|--------|
-| DEC-001 | [Tech stack choice] | [Why] | [Scope] |
-| DEC-002 | [Database choice] | [Why] | [Scope] |
+| File | Was | Now | Agreed by |
+|---|---|---|---|
 
----
+## 7. Still open
 
-## 4. Integration Points (What Designer Needs to Know)
+| Question | Options | Blocks | Who decides |
+|---|---|---|---|
 
-| Service | Integration Type | Key Details |
-|---------|-----------------|-------------|
-| [Service A] | [REST/WebSocket/etc] | [Ports, auth, rate limits] |
+## 8. What I'd build first
 
----
+1. [The thinnest slice that proves the design works end to end]
+2. […]
 
-## 5. Phase [N] Scope — What Designer Must Deliver
+## 9. Not included
 
-### 🔴 Must Have
-
-| # | Document | Template Path | What It Covers |
-|---|----------|--------------|----------------|
-| 1 | Architecture Decision Records | `02_design/021_...` | [Content] |
-| 2 | API Specification | `02_design/022_...` | [Content] |
-| 3 | Database Schema (DDL) | `02_design/023_...` | [Content] |
-
-### 🟡 Should Have
-
-| # | Document | Template Path | What It Covers |
-|---|----------|--------------|----------------|
-| 4 | Wireframes | `02_design/026_...` | [Content] |
-| 5 | Style Guide | `02_design/028_...` | [Content] |
-
----
-
-## 6. Design Questions for Designer to Resolve
-
-| # | Question | Context | Suggested Approach |
-|---|----------|---------|-------------------|
-| 1 | [Question] | [Why it matters] | [Hint] |
-
----
-
-## 7. Technical Constraints (Designer Must Respect)
-
-| Constraint | Detail |
-|-----------|--------|
-| [Deployment] | [Where it runs] |
-| [Database] | [Which DB, version] |
-
----
-
-## 8. Decisions Needed from Designer
-
-| Decision ID | Question | Options |
-|:-----------:|---------|---------|
-| DEC-D01 | [Question] | [Option A / Option B] |
-
----
-
-## 9. Action Items
-
-| Action ID | Action | Owner | Priority | Depends On |
-|-----------|--------|:-----:|:--------:|:----------:|
-| D-001 | Review PO spec documents | Designer | 🔴 | — |
-| D-002 | Make design decisions | Designer | 🔴 | D-001 |
-| D-003 | Produce design documents | Designer | 🔴 | D-002 |
-| D-004 | Handoff to Dev | Designer | 🔴 | D-003 |
-
----
-
-## 10. Handoff Summary
-
-### What Designer Gets
-1. [List of deliverables]
-
-### What Designer Needs to Produce
-1. [List of expected documents]
-
-### What Designer Needs to Decide
-1. [List of decisions]
+[Left out on purpose, so nobody adds it or asks for it.]

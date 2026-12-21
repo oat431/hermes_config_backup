@@ -83,7 +83,9 @@ Do not include API keys, OAuth tokens, webhook secrets, raw donor names, full pr
 
 ## References
 
-For provider-limited membership pivots, see `po-requirements-elicitation` and its `references/pivot-decision-matrix.md`.
+- `references/requirements-to-github-backlog.md`: the first worked version of this workflow.
+- `references/phase-and-implementation-plans.md`: how to plan phases and sprints once the design is accepted. Uses `templates/phase-plan.md` and `templates/implementation-plan.md`.
+- Provider-limited membership pivots: skill `requirements-elicitation`, reference `provider-limited-membership-pivot`.
 
 ## Pitfalls
 

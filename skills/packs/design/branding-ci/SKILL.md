@@ -1,18 +1,20 @@
 ---
 name: branding-ci
-description: Use when auditing, amending or applying a brand CI doc set.
-version: 1.0
-author: UX (Hermes ui-ux profile)
+description: "Use when creating, checking, fixing or applying brand rules: colour, type, logo, tokens, charts, Thai text."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [branding, ci, style-guide, color, typography, deck, infographic, wcag, thai]
-    related_skills: [design-md, figcraft-design-system, daisyui, obsidian, claude-design, powerpoint]
+    tags: [branding, style-guide, color, typography, wcag, thai, deck, infographic]
+    related_skills: [figcraft-design-system, ux-feature-design]
 ---
 
 # Brand CI docs — audit, amend, apply
 
-For brand/CI folders that an AI reads before making decks, infographics, dashboards. The user's own system is Panomete (`~/knowledge_base/oralita_md/personal/brand/`) — current state, open items and file map in `references/panomete-brand.md`.
+For brand folders that an agent reads before making decks, infographics, dashboards or screens. Panomete's own brand: start at `VAULTS_ROOT/oralita_md/personal/brand/00_README.md`, which says what to read for each kind of work and which file wins. State and open items: `AGENT_KB_ROOT/designer/facts/panomete-brand.md`.
+
+**Apply it** to anything under `*.panomete.com`, to Panomete's decks, dashboards and status pages. **Don't** on client work or neutral examples. Unsure: ask.
 
 ## When to Use
 - User asks "can we improve / add to my brand / CI / style guide".
@@ -53,6 +55,14 @@ Check, in this order:
 ### 5. Verify
 Re-grep for the old wrong strings, check markdown table column counts per block, recompute every number written into the docs, `git -C <vault> diff --stat -- <folder>` (vault is git-tracked → changes revertible). Report residual hits that are intentional.
 
+A golden sample (HTML shown as an image) gets rendered and looked at. Headless Edge works; Chrome isn't installed:
+
+```bash
+msedge.exe --headless=new --disable-gpu --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=8000 --window-size=1920,1080 --screenshot=C:/abs/out.png file:///C:/abs/in.html
+```
+
+Compare it with the spec's own minimums: the first Panomete sample used pt values as px, so body text came out at 28 px instead of 48.
+
 ## Spec rules worth reusing
 - **Deck canvas:** PowerPoint Widescreen = 13.333 × 7.5 in = 960 × 540 pt; HTML/image slides 1920 × 1080 → **1 pt = 2 px**. Give both columns. Floor: body 24 pt (48 px); labels 18 pt; footer/source 12 pt non-essential only.
 - **Chart palette from a mono-hue brand:** keep brand color as series 1, add hue-separated colors at similar lightness, all ≥ 4.5:1 on bg, maximize min deuteranopia ΔE (`--search` mode of the script); default "highlight one, rest gray"; ≤ 6 series; direct labels; status colors never as series.
@@ -65,4 +75,5 @@ Re-grep for the old wrong strings, check markdown table column counts per block,
 - Don't trust the doc's own WCAG/grayscale checkmarks — they're often computed only for text-on-bg, not between tiers.
 - Wikilinks like `[[00_brand-roadmap]]` may resolve elsewhere in the vault (`templates/brand/`); search before calling them broken.
 - A token file copied in two places (vault + project export) diverges; fixing one, say so about the other.
-- If the brand applies is unclear (non-Panomete work), ask before applying Panomete CI.
+- A value changed in the authority file must reach the token file, the design export and the quick card in the same pass.
+- Open brand decisions belong in the folder's own `99_further-decisions.md`, not in a new note.

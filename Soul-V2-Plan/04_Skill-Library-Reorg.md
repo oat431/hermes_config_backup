@@ -42,7 +42,7 @@ skills/
 │   ├── spec-and-docs/         # project specs, templates, construction-docs, ADRs
 │   ├── qa-and-review/         # code review, PR follow-up, Playwright, checklists
 │   ├── security-compliance/   # security-review-pass, privacy, ISO
-│   ├── design/                # figcraft, penpot, branding-ci, drawio-diagrams
+│   ├── design/                # ux-feature-design (new), figcraft, branding-ci, drawio-diagrams
 │   ├── vault/                 # all Obsidian vault build/fill/audit/maintain skills (merged)
 │   ├── language/              # kien-thai, kode-thai, thai-translation-pipeline, bilingual, localization
 │   ├── learning/              # book summaries, curriculum, lessons, exercises
@@ -119,13 +119,23 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`, `hat-journey-writer`, `hat-career-coach`, `hat-financial-advisor`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
 | Hats for Mind, Meaning, Home, Places, People | No v1 soul covers these domains | To design; see [[03_Life-Style-V2]], L5 |
 
-## 5. Built so far: the operator's skills (2026-12-21)
+## 5. Built so far (2026-12-21)
+
+### Operator
 
 Drafts for review; the full list with sources is in `skills/Overview.md`. Three things differ from the plan above:
 
 - **`homelab-server-setup` is its own skill.** Section 2 said to fold the main profile's three setup skills into the three devops ones. Building a server from nothing is a separate job with its own order, and none of the three covers it.
 - **`hardware-ops` is in `ops-homelab`** and serves both the server and the PC. It is new.
 - **`penpot.md` wasn't copied.** Penpot was removed on 2026-12-10.
+
+### Designer
+
+- **The specs follow the kit, not `project_spec`.** Every v1 spec skill pointed at templates in `F:/projects/project_spec`, which no longer exists. `spec-authoring` has a table from the old document numbers to the kit.
+- **`penpot-mcp` is dropped,** not moved: FigCraft replaced Penpot.
+- **`ux-feature-design` is new.** The v1 `ui-ux` soul held that knowledge itself; no skill did.
+- **`grill-me` had no content in this repo.** The v1 copies only called a skill that wasn't here. The new one holds the technique.
+- **`technology-selection-trade-study`, `obsidian-decision-note` and `spec-driven-design`** went to the `spec-and-docs` pack, because the architect uses them with the specs.
 
 ## 6. Skill quality bar (every v2 skill)
 

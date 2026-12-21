@@ -49,6 +49,10 @@ When asked to review prep, ground every finding in real artifacts — never take
 5. Cross-check dates: "publish by Tuesday" claims against today's date.
 6. Report as **P0/P1/P2 triage** with time costs, and recommend ONE track when options exist.
 
+## Defending a challenge you submitted
+
+The handoff note and the dry-run format are in `references/challenge-defence.md`.
+
 ## Time triage
 
 With <24h to the interview: a mock interview round and code-walkthrough rehearsal outrank more silent reading. Sequence recommendations as an evening plan with per-item time budgets.

@@ -1,86 +1,50 @@
-# Hybrid Data Collection Pattern
+# Hybrid data collection
 
-## When to Use
+Use when a feature must catch events from a source that isn't always running: a desktop app, a browser extension, a mobile app, anything the user starts by hand.
 
-When a feature depends on capturing events from a source that **isn't always available**:
-- Desktop apps (streamer.bot, OBS plugins) — only running during sessions
-- Browser extensions — only active when browser is open
-- Mobile apps — only active when app is in foreground
-- User-initiated processes — only running when user starts them
-
-## The Pattern
-
-```
-Primary Source (always-on)     Secondary Source (when available)
-─────────────────────────      ──────────────────────────────────
-API polling (every N min)  +   Real-time push (webhooks/events)
-Webhook from platform      +   Desktop app capture
-Scheduled sync             +   User-triggered capture
+```mermaid
+flowchart LR
+    P["Always-on source: polling or webhook"] -->|every N minutes| D[("One table, upsert by unique key")]
+    S["Live source: app or plugin"] -->|when running| D
 ```
 
-**Both sources write to the same database with upsert logic (deduplicate by unique key).**
+The always-on source gives coverage. The live one gives speed. Both write to the same table, and the unique key removes duplicates.
 
-## Design Checklist
+## Decide and write down
 
-When proposing a hybrid approach, document ALL of these in the spec:
+| Topic | Question | Example |
+|---|---|---|
+| Primary | What is always on? | Provider API, polled |
+| Secondary | What is instant? | The streaming app's event |
+| Interval | How often to poll? | 15 minutes |
+| Freshness | Longest wait before data shows? | 15 minutes by polling, 5 seconds live |
+| Quota | Does polling fit the limit? | 96 calls a day against 10,000 units |
+| Unique key | What makes two records the same? | Provider user ID |
+| Conflict | Which value wins? | Keep the earliest timestamp |
+| Origin | Which source caught it? | `source` column |
+| Failure | Primary down? | Log, try next cycle, alert after N |
 
-| Aspect | Question | Example |
-|--------|----------|---------|
-| **Primary source** | What's the always-on source? | YouTube Data API polling |
-| **Secondary source** | What's the real-time source? | streamer.bot subscription event |
-| **Polling interval** | How often does the primary poll? | Every 15 minutes |
-| **Freshness SLA** | Max time before data appears? | 15 min (polling) or 5s (live) |
-| **API quota** | Does polling fit within rate limits? | 96 calls/day vs 10,000 unit quota |
-| **Deduplication** | What's the unique key? How is conflict resolved? | `youtube_handle`, preserve earliest timestamp |
-| **Source tracking** | Which source captured the record? | `source` field: "youtube_api" or "streamer_bot" |
-| **Fallback behavior** | What if primary source is down? | Log error, retry next cycle |
-| **Conflict resolution** | What if both sources fire for same event? | Upsert — preserve earliest timestamp, do NOT overwrite |
+Leaving any of these unsaid is the usual mistake: the trade-off exists either way.
 
-## Real Example: Deerngo Bot Subscriber Capture
+## Acceptance criteria to adapt
 
-**Problem:** streamer.bot only runs during live streams. Subscribers who join at 3am are never captured.
+| Scenario | Given | When | Then | Priority |
+|---|---|---|---|---|
+| Live capture | live source running | event fires | record saved with its source, within X s | must |
+| Offline capture | live source off | poll runs | record created or updated from the primary | must |
+| No duplicate | record exists from one source | the other reports the same event | one record, earliest timestamp kept | must |
+| Primary fails | API returns 401, 403 or times out | poll runs | logged without secrets, next cycle still runs, alert after N | must |
+| Schedule | interval has passed | — | a new poll starts by itself | must |
+| Nothing new | API returns nothing | poll runs | ends cleanly, no records | should |
 
-**Solution:**
-- **Primary:** Go backend polls `GET /youtube/v3/subscriptions` every 15 minutes (24/7)
-- **Secondary:** streamer.bot fires `YouTube > General > New Subscriber` during live streams, POSTs to Go API
-- **Database:** PostgreSQL with `youtube_handle` as unique key, `source` field to track origin
-- **Upsert:** Both sources insert/update on `youtube_handle`. Earliest `subscribed_at` timestamp is preserved.
-- **Quota:** 96 API calls/day (every 15 min) vs 10,000 unit/day quota = well within limits
+## Always-on sources
 
-```
-YouTube Data API ──────poll every 15min──────┐
-                                              ├──▶ PostgreSQL (upsert by handle)
-streamer.bot ──────real-time during live─────┘
-```
+| Source | Freshness | Cost |
+|---|---|---|
+| API polling | The interval | Quota per call |
+| Webhook, WebSub | Near real time | None, but needs a public address and proof of sender |
+| Database replication, log tailing | Near real time | Needs access to the source |
 
-## AC Template for Hybrid Capture
+Live sources: desktop app callback, browser extension, mobile push, WebSocket, host-app plugin.
 
-```markdown
-| AC-xxx | Real-time capture | [source B is running] | [event fires] | [record created with source="B", response time <Xs] | 🔴 |
-| AC-xxx | Offline capture | [source B is offline] | [polling scheduler runs] | [record created/updated with source="A"] | 🔴 |
-| AC-xxx | Upsert dedup | [record exists from source A] | [source B captures same event] | [record updated, no duplicate, earliest timestamp preserved] | 🔴 |
-| AC-xxx | Both sources fire | [source B captures event, then polling also finds it] | [upsert runs from second source] | [record NOT overwritten, earliest timestamp preserved] | 🔴 |
-| AC-xxx | Primary source error | [primary returns 403/401/timeout] | [scheduler detects error] | [error logged, next cycle skipped/alerted] | 🔴 |
-| AC-xxx | Polling interval | [scheduler is running] | [interval has passed] | [new poll cycle starts automatically] | 🔴 |
-| AC-xxx | No new data | [primary returns 0 records] | [scheduler processes response] | [no records created, completes without error] | 🟡 |
-```
-
-## Common Primary Sources
-
-| Source | Always-On? | Freshness | Cost |
-|--------|-----------|-----------|------|
-| REST API polling | ✅ | Interval-dependent | Quota units per call |
-| Webhook (push) | ✅ | Near real-time | None (push model) |
-| Database replication | ✅ | Near real-time | None |
-| Log file tailing | ✅ | Near real-time | None |
-| PubSubHubbub/WebSub | ✅ | Real-time | None (but limited platform support) |
-
-## Common Secondary Sources
-
-| Source | Availability | Freshness | Notes |
-|--------|-------------|-----------|-------|
-| Desktop app callback | When app is running | Real-time | e.g., streamer.bot HTTP Request sub-action |
-| Browser extension | When browser is open | Real-time | e.g., content script → backend |
-| Mobile app push | When app is active | Real-time | e.g., Firebase → backend |
-| WebSocket connection | When client is connected | Real-time | e.g., live dashboard updates |
-| Plugin/add-on hook | When host app is running | Real-time | e.g., OBS plugin, VS Code extension |
+"Best available, around the clock" is honest. "100% captured" isn't, when the provider hides or limits results.

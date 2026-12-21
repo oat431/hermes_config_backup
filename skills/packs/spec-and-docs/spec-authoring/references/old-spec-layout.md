@@ -1,107 +1,43 @@
-# SWEBOK Template Structure
+# The old numbered layout
 
-Standard template structure for software specification documents based on SWEBOK v4.
+Some projects still use folders `01_requirement` to `07_pm`, numbered by document type (SWEBOK order). The shared template folder it came from is gone; the finished projects are the examples. Keep the layout inside those projects. **New projects use the kit.**
 
-## Folder Structure
+## What the numbers mean, and where each goes in the kit
 
-```
-01_requirement/     — What to build (requirements)
-02_design/          — How to build it (architecture)
-03_construction/    — How to code it (developer guide)
-04_testing/         — How to verify it (test plan)
-05_devops/          — How to deploy it (CI/CD)
-06_security/        — How to secure it (security)
-07_pm/              — How to manage it (project management)
-```
+| Old | Document | Kit |
+|---|---|---|
+| 011 | Business objectives | `B1-Product-Brief` |
+| 012 | User stories | `SRS-NN` §2 |
+| 013 | Acceptance criteria | `SRS-NN` §2, under each story |
+| 014 | Stakeholder analysis | `B1` stakeholders, `SRS-NN` §1 |
+| 015 | Definition of done | `SRS-00` §5, additions in `SRS-NN` §5 |
+| 021 | Architecture decisions | One `ADR-nnnn` file per decision |
+| 022 | API specification | `SDD-00` §5 for conventions, `SDD-NN` §3, and OpenAPI as the source |
+| 023, 024 | Schema, ERD | `SDD-00` §3, `SDD-NN` §2 |
+| 025, 029 | Architecture document, overview | `SDD-00` |
+| 026, 027, 028 | Wireframes, prototype, style guide | `UX-NN` with links to frames; `UX-00` §4 |
+| 031 | Developer guide | `AGENTS` and the repo README |
+| 032 to 036 | Build, dependencies, commits, standards, review | `CON-01` to `CON-06` |
+| 041, 042 | Test plan, test cases | `TP-00`, `TP-NN` |
+| 043 to 045 | Defects, regression, coverage | `TR-NN` |
+| 051, 052 | Pipeline, deployment | `O1-Release-and-Deployment` |
+| 053, 054 | Release notes, operations manual | `O3-CHANGELOG`, `O2-Runbook` |
+| 061, 062 | Security report, standards | `SEC-00`, `SEC-NN` |
+| 071, 072 | Risk register, meeting minutes | `B2-Project-Plan`; decisions go to an ADR or `SRS` §6 |
 
-## Document Naming Convention
+## Rules inside the old layout
 
-Two-digit folder prefix + two-digit document prefix:
-- `011_business_objective.md` — folder 01, doc 01
-- `022_API_specification.md` — folder 02, doc 02
+- Folder names are singular: `01_requirement`, `meeting_minute`.
+- The number is the **document type**, not a counter. In `03_construction` only, a repo tag follows: `031_BE_README.md` and `031_FE_README.md` share 031.
+- Keep the template's file name, so links stay valid.
+- Frontmatter: `document_type, version, status, author, created, last_updated, project_name, project_id, classification, tags, standard_ref`.
+- Links between documents: `[[022_API_specification]]`.
+- Meeting notes live inside the project.
 
-## Required Frontmatter
+## Moving a project to the kit
 
-```yaml
----
-document_type: [Type Name]
-version: "1.0"
-status: Draft | Under Review | Approved | Baselined
-author: "[Author Name]"
-created: "[YYYY-MM-DD]"
-last_updated: "[YYYY-MM-DD]"
-project_name: "[Project Name]"
-project_id: "[Project-ID]"
-classification: "Internal"
-tags: [tag1, tag2, tag3]
-standard_ref:
-  - SWEBOK v4 — [Section]
-  - ISO/IEC/IEEE 29148 — Requirements Engineering
----
-```
-
-## Document Types by Folder
-
-### 01_requirement
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 011 | Business Objectives | SMART goals, KPI framework |
-| 012 | User Stories | As a/I want/So that format |
-| 013 | Acceptance Criteria | Given/When/Then (BDD) |
-| 014 | Stakeholder Analysis | Influence/interest matrix |
-
-### 02_design
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 021 | ADR | Architecture Decision Records |
-| 022 | API Specification | REST endpoints, request/response |
-| 023 | Database Schema DDL | PostgreSQL CREATE TABLE |
-| 024 | ERD | Mermaid erDiagram |
-| 025 | Software Architecture | High-level architecture diagram |
-
-### 03_construction
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 031 | Developer Guide | Setup, prerequisites, running |
-| 032 | Build Scripts | Build commands |
-| 033 | Dependency Manifest | Package versions |
-| 034 | Commit Messages & Changelog | PR/commit log |
-| 035 | Coding Standards | Style rules, linting |
-| 036 | Code Review Records | Review log |
-
-### 04_testing
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 041 | Test Plan | Strategy, scope, environment |
-| 042 | Test Cases | TC-ID, Given/When/Then |
-| 043 | Defect Report | Bug log |
-| 044 | Regression Test Suite | Regression tests |
-| 045 | Coverage Report | Coverage metrics |
-
-### 05_devops
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 051 | CI/CD Pipeline | GitHub Actions config |
-| 052 | Deployment Plan | Docker, infrastructure |
-| 053 | Release Notes | Version changelog |
-| 054 | Operations Manual | Runbook, health checks |
-
-### 06_security
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 061 | Security Test Report | Security testing results |
-| 062 | Security Coding Standards | Security rules |
-
-### 07_pm
-| File | Document Type | Purpose |
-|------|---------------|---------|
-| 071 | Risk Register | Risk log |
-| 072 | Meeting Minutes | Daily logs |
-
-## Key Formatting Rules
-
-1. **Tables over prose** — structured data is easier to maintain
-2. **Wikilinks** — `[[022_API_specification]]` for cross-references
-3. **Mermaid diagrams** — ERD, architecture, flowcharts
-4. **Status badges** — ✅ Approved, ⬜ Not Started, ⏳ In Progress
-5. **Priority markers** — 🔴 Must Have, 🟡 Should Have, 🟢 Could Have
+1. Inventory: list the files, note what is real and what is still template text.
+2. Group stories into features and give each its `F-NN`. This is the real work: agree on the list before moving anything.
+3. Copy the text section by section with the table above. Rewrite IDs once, with an old-to-new list.
+4. Mark unknowns `TBD`; don't invent to fill the new sections.
+5. Check against the code, then remove the old files only when Panomete says so.

@@ -71,7 +71,7 @@ hermes_config_backup/
 | # | Decision | Default in this plan |
 |---|---|---|
 | D1 | Profile slugs for the five fleet souls | ✅ **Decided 2026-12-21:** `manager`, `designer`, `worker`, `auditor`, `operator`. IT support became the `it-technician` hat of `operator` |
-| D2 | Does `ui-ux` join the Designer soul, or stay its own profile? | Joins Designer as the `ux-designer` hat |
+| D2 | Does `ui-ux` join the Designer soul, or stay its own profile? | ✅ **Decided 2026-12-21:** joins `designer` as the `ux-designer` hat |
 | D3 | Life-Style grouping | ✅ **Decided 2026-12-18:** four souls by domain of living: `selfhood`, `sanctuarium`, `praeceptor`, `artificium` ([[03_Life-Style-V2]]) |
 | D4 | Where does `audiophile` live? | ✅ Settled by D3: `artificium` (play and making) |
 | D5 | Which AI-SDLC soul goes first (the pilot) | ✅ **Decided 2026-12-21:** `operator`. Its soul, skills and knowledge base are drafted and wait for review |

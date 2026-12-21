@@ -125,3 +125,8 @@ For creating N templates at once:
 - **Verify checklist after edits** — use `grep` to confirm entries ended up in the right section
 - **Count documents carefully** — match checklist range to actual documents created
 - **Don't use `read_multiple_files`** — it doesn't exist in hermes_tools; use individual `read_file` calls
+
+## References
+
+- `references/essential-document-catalog-audit.md`: checking a template library against the bodies of knowledge.
+- `references/template-library-audit-and-rebuild.md`: how the shared library was audited and rebuilt.

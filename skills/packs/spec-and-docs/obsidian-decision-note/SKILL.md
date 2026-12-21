@@ -1,31 +1,28 @@
 ---
 name: obsidian-decision-note
-description: Use when writing oralita_md decision notes.
-version: 1.0.0
-author: Hermes Agent
+description: "Use when settling a general tech debate as a lasting vault note: X vs Y, when not to use X."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [Obsidian, Notes, Documentation, DecisionRecords]
-    related_skills: [obsidian, checklist-review]
+    tags: [obsidian, decision-note, tradeoffs, writing]
+    related_skills: [technology-selection-trade-study, spec-driven-design]
 ---
 
 # Obsidian Decision Notes (oralita_md)
 
 ## When to Use
 
-- The user asks for an opinion/verdict ("what do you think about X") and asks to save it under `~/knowledge_base/oralita_md/personal/note`.
+- Panomete asks for a verdict ("what do you think about X") and wants it kept, in `VAULTS_ROOT/oralita_md/personal/note`.
 - They frame a technical argument with two camps ("some said A, some said B") and want it settled.
-- Extending the decision-note series: `when-not-to-use-graphql.md`, `monolith-first-decision.md`, `ui-library-vs-own-design-system.md`.
+- Extending the series: `NOTE_06_monolith-first-decision.md`, `NOTE_07_when-not-to-use-graphql.md`, `NOTE_08_ui-library-vs-own-design-system.md`, `NOTE_09_api-aggregate-vs-client-composition.md`.
 
-Do NOT use for how-to notes, meeting notes, or checklist items — those are different genres (`checklist-review`).
-
-This is a *decision note*, distinct from a checklist or a how-to. Existing examples to imitate: `when-not-to-use-graphql.md`, `monolith-first-decision.md`, `ui-library-vs-own-design-system.md`.
+**A decision note is general** ("when is GraphQL the wrong choice?"). A decision about **one project** is an ADR in that project: `spec-driven-design`. Not for how-to notes, meeting notes or checklist items either.
 
 ## Non-negotiable house style
 
-Kebab-case filename describing the *decision axis*, not the topic: `api-aggregate-vs-client-composition.md`, `monolith-first-decision.md`. Never `notes-on-x.md`.
+File name `NOTE_NN_kebab-case.md`: the next free number in the folder, then the *decision axis*, not the topic. `NOTE_09_api-aggregate-vs-client-composition.md`, never `notes-on-x.md`.
 
 Structure, in this order:
 
@@ -39,7 +36,7 @@ Structure, in this order:
 
 ## Two rules that make these notes good instead of generic
 
-**Anchor to a checklist gap.** Search `~/knowledge_base/swe-knowledge/checklist/` for the relevant checklist first (e.g. `api-checklist/api.md`) and name the section in "Grew out of" and "Links". A checkbox can't carry the *why* — that is the note's reason to exist. Verify the gap is real by grepping the checklist for the topic; don't claim a gap that isn't there.
+**Anchor to a checklist gap.** Search `VAULTS_ROOT/swe-knowledge/checklist/` for the relevant checklist first (e.g. `api-checklist/api.md`) and name the section in "Grew out of" and "Links". A checkbox can't carry the *why* — that is the note's reason to exist. Verify the gap is real by grepping the checklist for the topic; don't claim a gap that isn't there.
 
 **Compute the numbers, never hand-wave them.** These notes are persuasive because they carry real arithmetic. Use `execute_code` for availability multiplication (0.999^n and monthly minutes on a 43,800 min month), latency models, cache-variant counts, connection-pool multipliers. Cite the modelling assumptions in-line. If the honest model *undercuts* the popular argument, say so — that reversal is the most valuable content in the note (e.g. client-parallel vs backend-aggregate latency is a tie, so latency is not the deciding axis).
 
@@ -60,3 +57,7 @@ Wikilinks must resolve to notes that actually exist in the same folder — list 
 ## Write it in one pass
 
 `write_file` the whole note at once — never build it incrementally with appends. Read two sibling notes first for tone; the prose is direct, declarative, opinionated, and uses "🔴/🟡" or bold for verdicts. Avoid hedging: the value of the note is that it takes a position.
+
+## The agents' copy
+
+A note that settles how agents should decide deserves a short decision card too. Propose one for `AGENT_KB_ROOT/designer/decisions/`: the decision, why, the cost accepted, when to revisit, and a pointer to the note.

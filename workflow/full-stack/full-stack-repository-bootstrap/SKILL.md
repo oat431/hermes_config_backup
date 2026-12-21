@@ -220,4 +220,5 @@ Do not claim a push, remote creation, migration against a real database, or home
 ## Reference material
 
 - `references/deerngo-bootstrap.md` — worked, path-specific bootstrap matrix and the lockfile/Docker context lessons from the Deerngo Bot two-repository setup.
+- `references/spring-boot-4.1-implementation.md` — build config and gotchas for the Spring Boot 4.1 / Java 25 platform services.
 - `references/issue-driven-go-postgres-pr.md` — issue-to-PR workflow for Go backend slices with local Docker PostgreSQL, socket-auth integration tests, and evidence capture.

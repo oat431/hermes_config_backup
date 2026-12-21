@@ -130,7 +130,7 @@ Don't load a gym profile with `terminal`, `github`, `docker` skills. The profile
 When the user wants a **new persona from their own domain** (not adapted from a foreign agent) — e.g. AI-SDLC role souls, life-style souls (educator, financial advisor, deck-builder) — use this workflow. It differs from adaptation: there's no source template, so the persona must be *grilled into existence* before writing.
 
 ### 1. Grill first, write after (most important rule)
-Never invent a persona. Run the interview (via `grill-me` / `grill-with-docs`, or manually if the user is mid-conversation) to pin:
+Never invent a persona. Run the interview (via `grill-me`, or manually if the user is mid-conversation) to pin:
 - **Who** the persona serves and their boundaries (e.g. "serves only me", "any audience")
 - **Philosophy** — teaching style, risk stance, design taste
 - **Deliverables** — what they produce and in what format (Obsidian md? PPTX? Excel formulas?)
@@ -248,7 +248,7 @@ When the user wants the whole Hermes setup on another computer (new PC, friend's
 4. **Profile handoff:** `hermes profile export` works but ships caches (~105 MB). Lean copy = `SOUL.md` + `memories/` + `config.yaml` only; skip `state.db`, `sessions/`, caches.
 5. **Profile skills are NOT in the main skills dir.** Each profile's `skills/` folder holds its own custom skills (created inside that profile's sessions) that do NOT appear in `$HERMES_HOME/skills/`. A backup that only walks the main skills dir silently misses them. Backup layout is SHALLOW skill dirs only — `workflow/hermes-main-profile/<skill>/` + `workflow/<profile>/<skill>/`, never a deep `skills/` tree copy (that is clone bloat; see "Syncing Created Skills to the Backup Repo") — plus a **shared-skills dedup layer**:
    - Hash-verify (md5sum) every copy of a multi-profile skill BEFORE consolidating. All copies identical → move one copy to `workflow/shared-skills/`, delete the per-profile copies, and write a `shared-skills/README.md` listing what's shared and what stays local.
-   - A profile with a **divergent variant** keeps its local copy (e.g. ui-ux's `grill-me`/`grill-with-docs`, career-coach's `obsidian-vault-builder`).
+   - A profile with a **divergent variant** keeps its local copy (e.g. career-coach's `obsidian-vault-builder`).
    - A skill with **many** variants never gets shared (e.g. `hermes-profile-setup` had 4 — stays per-profile).
    - Net effect 2026-09: 8 skills shared, 59 duplicate copies removed.
    Restore by copying back into `%LOCALAPPDATA%\hermes\profiles\<name>\skills\`.

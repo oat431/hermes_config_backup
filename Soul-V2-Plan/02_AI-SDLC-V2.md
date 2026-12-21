@@ -100,10 +100,10 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 |---|---|---|
 | Product brief, backlog, user stories | manager · product-manager | `requirements-to-backlog` |
 | Plan, schedule, risks | manager · project-manager | `project-launch-checklist` |
-| Requirements interview | designer · business-analyst | `grill-me`, `po-requirements-elicitation` |
-| SRS / spec writing | designer · business-analyst | `project-spec-authoring` |
-| Architecture, ADR, trade study | designer · software-architect | `technology-selection-trade-study`, `obsidian-decision-note` |
-| Wireframe, design system, brand | designer · ux-designer | `figcraft-design-system`, `branding-ci`, `penpot-mcp` |
+| Requirements interview | designer · business-analyst | `grill-me`, `requirements-elicitation` |
+| SRS / spec writing | designer · business-analyst | `spec-authoring` |
+| Architecture, ADR, trade study | designer · software-architect | `spec-driven-design`, `technology-selection-trade-study`, `obsidian-decision-note` |
+| Wireframe, design system, brand | designer · ux-designer | `ux-feature-design`, `figcraft-design-system`, `branding-ci` |
 
 ## Handoffs (go in every AI-SDLC-v2 soul)
 
@@ -128,4 +128,4 @@ manager ──goals──> designer ──specs──> worker ──builds──
 | `qa` | auditor | Its vault-audit skills move to the shared vault pack |
 | `security-engineer` | auditor | |
 | `devops` | operator | Its Hermes/MCP skills move to main |
-| `ui-ux` | designer | D2: or keep as own profile |
+| `ui-ux` | designer | As the `ux-designer` hat (D2) |

@@ -1,0 +1,11 @@
+# /screens
+name: screens
+description: "Design a feature's flow and screens"
+skills:
+  - session-protocol
+  - hat-ux-designer
+  - ux-feature-design
+  - figcraft-design-system
+  - branding-ci
+instruction: >
+  Announce the hat. Start from the stories and agree on the flow before drawing. Cover every state, not only the happy path. Finish with the ten heuristics and the accessibility list, and say plainly whether a real person has tried it.

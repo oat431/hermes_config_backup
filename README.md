@@ -37,8 +37,9 @@ This repo is part of a series that lives side by side in one folder, `knowledge_
 
 ## What's in here
 
-- **[soul-collection/](https://github.com/oat431/hermes_config_backup/tree/main/soul-collection)**: the personalities. The main soul (plus old v1) and 17 profile souls in two groups: **AI-SDLC** (the engineering crew: full-stack, devops, security, qa, data, llmops, product-owner, ui-ux) and **Life Styles** (journey-writer, book-summarizer, educator, career-coach, financial-advisor, gym, audiophile, deck, photo-artisan). The index is [profile-registry.md](https://github.com/oat431/hermes_config_backup/blob/main/soul-collection/profile-registry.md).
+- **[soul-collection/](https://github.com/oat431/hermes_config_backup/tree/main/soul-collection)**: the personalities. The main soul (plus old v1) and 16 profile souls in two groups: **AI-SDLC** (the engineering crew: full-stack, security, qa, data, llmops, product-owner; `devops` and `ui-ux` became the v2 souls `operator` and `designer`) and **Life Styles** (journey-writer, book-summarizer, educator, career-coach, financial-advisor, gym, audiophile, deck, photo-artisan). The index is [profile-registry.md](https://github.com/oat431/hermes_config_backup/blob/main/soul-collection/profile-registry.md).
 - **[workflow/](https://github.com/oat431/hermes_config_backup/tree/main/workflow)**: the skills. Every profile's skill library (500+ notes), shared skills, and archived old iterations.
+- **souls/, skills/, agent-knowledge-base/**: version 2, in progress. Skills move here from `workflow/` one fleet at a time. The plan is in `Soul-V2-Plan/`.
 - **[Hermes-Setup-Install.md](https://github.com/oat431/hermes_config_backup/blob/main/Hermes-Setup-Install.md)**: the runbook. Steps 0 to 9 to replicate this setup on any Windows machine: install Hermes, wire up the model provider, searxng search (homelab via Tailscale or local Docker), drop in skills and souls, hook up MCP servers, verify.
 - **Hermes-Config-Review-2026-10-23.md**: the latest full audit of the live config. Gateway migration story and the decisions still sitting on my desk.
 

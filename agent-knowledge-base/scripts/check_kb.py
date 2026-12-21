@@ -72,7 +72,11 @@ for p in notes:
             errors.append(f"{rel(p)}: broken link: {link}")
         else:
             linked.update(q for q in by_name[link] if q != p)
-    for pointer in set(re.findall(r"VAULTS_ROOT/([^\s`)\"'|]+)", body)):
+    # In backticks, or as a line under `sources:`, a path may contain spaces.
+    whole = r"`VAULTS_ROOT/([^`\n]+)`|^\s+- VAULTS_ROOT/(.+?)\s*$"
+    pointers = {a or b for a, b in re.findall(whole, body, re.M)}
+    pointers |= set(re.findall(r"VAULTS_ROOT/([^\s`)\"'|]+)", re.sub(whole, "", body, flags=re.M)))
+    for pointer in pointers:
         if "<" in pointer:
             continue
         vault = pointer.split("/")[0]

@@ -1,24 +1,45 @@
 ---
 name: figcraft-design-system
-description: Use when building or extending FigCraft design-system files.
-version: 1.0
-author: UX (Hermes ui-ux profile)
+description: "Use when drawing screens, components or a design system in FigCraft, or its layout comes out broken."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [figcraft, design-system, components, automation, headless]
-    related_skills: [daisyui, branding-ci]
+    tags: [figcraft, figma, design-system, components, tokens, screens]
+    related_skills: [ux-feature-design, branding-ci, artcraft-mcp-wiring]
 ---
 
-## When to Use
+# FigCraft: screens and design systems
 
-- Creating or extending any `.figcraft` design-system/component-library file via `figcraft-cli run`.
-- Anything touching Panomete's `panomete_design_system.figcraft` (variant sets, tokens, publishing, QA renders).
-- When FigCraft layout renders empty/collapsed and you need the known failure modes.
+FigCraft is the design tool, and its file is the source of truth for visuals. Kit documents say "Figma"; read that as FigCraft. It replaced Penpot on 2026-12-10 and still opens `.penpot` files.
 
-# FigCraft headless design-system building
+## When to use
 
-Proven while building `F:\projects\design\panomete_design_system\panomete_design_system.figcraft` (26 sets / 165 variants, published library `83a34195523e9ac5`). Reusable harness: `F:\projects\design\panomete_design_system\tools\build_harness.py` (`H.run`, `build_set`, `preview`). CLI: `"C:\Program Files\FigCraft\figcraft-cli.exe"`.
+- Drawing screens for a feature (`ux-feature-design` decides which ones).
+- Creating or extending a component library, variants or tokens.
+- A layout renders empty or collapsed.
+
+## Two ways in
+
+| Way | For |
+|---|---|
+| **MCP** (`figcraft-cli mcp`, or `--attach <port>` to the open app) | Screens, small edits, working next to Panomete. Setup: `artcraft-mcp-wiring` |
+| **CLI** (`figcraft-cli run <script>`) | Building many variants, repeatable exports. Everything below |
+
+The MCP opens and saves any path it is given; it has no sandbox. Name the file before saving over one. Commands change between versions: `figcraft-cli commands` lists the current ones.
+
+`template.list` then `file.newFromTemplate` gives a start: mobile app, landing page, dashboard, wireframe kit, design system.
+
+## Screens for a feature
+
+- One page per feature, named like its UX document. One frame per screen **and state**: `SCR-03.1 / empty`.
+- Use library components. Something missing goes into the library first, then into the screen.
+- Bind colours, radii and spacing to variables. A raw hex in a screen is drift waiting to happen.
+- Draw mobile and desktop where the layout changes, not at every width.
+- Export frames as PNG and look at them before saying they are done.
+
+Panomete's own library (26 sets, 165 variants), where it is and how it is named: `AGENT_KB_ROOT/designer/facts/design-tools.md`.
 
 ## Core mechanics
 
@@ -34,10 +55,10 @@ Proven while building `F:\projects\design\panomete_design_system\panomete_design
 - **`hug` parent + `fill` children ⇒ width 0 collapse.** Parent frame needs `sizingH:"fixed"` with explicit width whenever children use `sizingH:"fill"` (hit: table, list, dropdown menu).
 - **Component sets never re-hug after you resize variants** — fix with `node.set {ids:[set], width/height}` (bbox = 20px pad + children extents).
 - **frame/rect/ellipse children drop x,y unless passed explicitly** — absolute-positioned children (dots, checks, connectors) need `x`/`y` in create params; text/vector pass them natively.
-- **No `fillOpacity` key** — alpha lives in the paint: `fills:[{r,g,b,a}]` with 0-1 floats. Same-hue alpha over same-hue is invisible (progress lesson: outer dim track `a≈0.3`, inner solid fill).
+- **No `fillOpacity` key** — alpha lives in the paint: `fills:[{r,g,b,a}]` with 0-1 floats. Same-hue alpha over same-hue is invisible (a progress bar needs a dim outer track, `a≈0.3`, and a solid inner fill).
 - **Hug sizing on a pill/track collapses it to content size** — fixed w/h for toggle tracks.
 - **`edit.delete` (not node.delete).** Deleting a set deletes its variants. `select.byName {query, page:"all"}` matches layer-name SUBSTRINGS; text layers auto-name from content unless explicitly named.
-- **`variable.export {format:"css"}` emits unitless numbers** (`--radius-field: 32;`, `--border-width: 1;`) — browsers ignore them in `border-radius`/spacing. Post-process to px/rem (and daisyUI names: `--border`, `--depth`) before calling the file "drop-in"; the hand-fixed vault copy lives in the brand folder (see branding-ci).
+- **`variable.export {format:"css"}` emits unitless numbers** (`--radius-field: 32;`, `--border-width: 1;`) — browsers ignore them in `border-radius`/spacing. Post-process to px/rem (and daisyUI names: `--border`, `--depth`) before calling the file "drop-in". Panomete's corrected copy is in the brand folder (`branding-ci`).
 - **Props that DON'T exist:** `fillOpacity`. Valid oddities: `strokeSides [t,r,b,l]`, `dashes`, `mainAlign:"spaceBetween"`, `layout:null` for absolute children.
 
 ## QA loop (VLM alone is unreliable on small UI — it misreported correct toggles/checkboxes)
@@ -47,5 +68,10 @@ Proven while building `F:\projects\design\panomete_design_system\panomete_design
 3. **Ground truth:** PIL pixel-count exact colors (fill ratios, text presence `#CAC9C9`); `inspect.properties {id}` (W/H/pos + `token:` names); `inspect.componentCode {id}` → generated HTML exposes EMPTY variants (missing children) instantly.
 4. Audit sweep: inspect every variant, flag W or H < 8.
 
-## Panomete conventions used
-daisyUI names for sets (btn, alert…), variants Size×Style×State, radii: field=32 (buttons/fields), box=16 (cards/modals), selector=16; flat, no shadows; disabled=50% opacity; Sarabun/JetBrains Mono (both installed user-level).
+## Tokens in three layers
+
+Raw values (`green.600`) → theme (`primary`) → meaning (`button.primary.background`). Components use only the last layer, each layer refers to the one before it, and a theme change swaps the middle. A small project can skip the first. Components carry no raw values either way.
+
+## House conventions
+
+daisyUI names for sets (`btn`, `alert`), variants by Size × Style × State. Flat, no shadows; disabled is 50% opacity. Radii and fonts come from the brand's token file.

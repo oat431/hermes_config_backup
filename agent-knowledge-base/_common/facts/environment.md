@@ -18,4 +18,5 @@ audience: [all]
 | Languages | Thai and English. Notes may mix them; don't translate unless asked |
 
 - Some vaults are saved to Git automatically by an Obsidian plugin. In a public repo that means **a file can be published minutes after it is saved**, so nothing secret may be written there even for a moment.
+- **Hermes file tools on Windows drive paths** (`F:/…`): `search_files` can return nothing for a folder that exists; list it with `ls` or `find` instead. The `patch` tool wants the Windows form with backslashes.
 - Server and device details belong to the operator.

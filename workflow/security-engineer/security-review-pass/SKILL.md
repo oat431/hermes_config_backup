@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [security, review, audit, govulncheck, docker, jwt, findings]
-    related_skills: [requesting-code-review, github-code-review, software-specification, dogfood]
+    related_skills: [requesting-code-review, github-code-review, spec-authoring, dogfood]
 ---
 
 # Security Review Pass

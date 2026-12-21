@@ -1,0 +1,11 @@
+# /architect
+name: architect
+description: "Design the system and record the decisions"
+skills:
+  - session-protocol
+  - hat-software-architect
+  - spec-driven-design
+  - technology-selection-trade-study
+  - grill-me
+instruction: >
+  Announce the hat. Check what is already running, read-only, before proposing anything. Give options with trade-offs and one recommendation. Significant decisions become ADRs, proposed until Panomete accepts them.

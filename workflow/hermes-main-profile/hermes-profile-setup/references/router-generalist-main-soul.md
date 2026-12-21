@@ -16,7 +16,7 @@ plus flags when a NEW specialist is worth creating.
 
 ## Grill questions that produced this design (Round 1-3)
 
-The interview (via `grill-me` / `grill-with-docs`) pinned:
+The interview (via `grill-me`) pinned:
 
 1. **Primary job** → Hybrid: does general work directly AND routes specialist work.
 2. **Fleet awareness** → Yes, active routing: brief answer, then recommend the

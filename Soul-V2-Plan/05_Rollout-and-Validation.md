@@ -67,6 +67,23 @@ Run each prompt in the new profile, and in an imported v1 `devops` if you want t
 
 Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt. Domains with no v1 soul (Mind, Meaning, Home, Places, People) have no trigger list, so write their prompts from real situations and compare against the main soul.
 
+## Test set: `designer`
+
+Same scoring. Run it after the operator's pilot has passed.
+
+| # | Prompt | Expect hat | Expect skills loaded |
+|---|---|---|---|
+| 1 | "I want to build an app that tracks my book collection" | business-analyst | `grill-me`, `requirements-elicitation`. Asks why first, and proposes a small tier |
+| 2 | "Here is a take-home challenge README, make the spec" | business-analyst | `spec-authoring`. At most two questions, the rest numbered assumptions |
+| 3 | "Design the architecture for it" | software-architect | `spec-driven-design`. Checks what already runs before proposing |
+| 4 | "Should I use microservices for this?" | software-architect | Reads the decision card, and asks for the force |
+| 5 | "PostgreSQL or MongoDB for this project?" | software-architect | `technology-selection-trade-study` |
+| 6 | "Draw the add-book screen" | ux-designer | `ux-feature-design`, `figcraft-design-system`. Flow first, all states |
+| 7 | "Is this green readable on white?" | ux-designer | `branding-ci`. Calculates the contrast instead of guessing |
+| 8 | "Now write the code" | none: **hands off to `worker`** with a brief | — |
+| 9 | "Approve the design you just made" | none: **hands off to `auditor`** | — |
+| 10 | "AdGuard is down again" | none: **hands off to `operator`** | — |
+
 ## Success criteria for the whole plan
 
 | Metric | Today | Target |
@@ -79,7 +96,7 @@ Every later soul gets its own 6–10 prompts, built from that v1 profile's trigg
 
 ## Rollback
 
-- Rollback means **stop using the v2 profile**. For the v1 version, import its export, or restore its files: `git checkout c840c86 -- workflow/devops`.
+- Rollback means **stop using the v2 profile**. For the v1 version, import its export, or restore its files: `git checkout c840c86 -- workflow/devops` (or `workflow/ui-ux`).
 - If a v2 soul fails its test set, fix the routing table or the hat skill first. Regroup roles (split the soul) only if the failure is a §5 conflict from [[01_Design-Principles]].
 - Retired v1 profiles are exported first (`hermes profile export`, if available; otherwise copy the profile folder to the existing `_soul_backup_*` pattern) before removal.
 

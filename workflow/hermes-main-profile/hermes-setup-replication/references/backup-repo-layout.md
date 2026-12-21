@@ -80,4 +80,4 @@ Standard set on all profiles + main:
 - `searxng` — `mcp-searxng` (homelab `http://100.73.143.25:7004`)
 - `everyfile` — custom Python bridge to VoidTools Everything (see `mcp-server-patterns` skill)
 
-ui-ux additionally: `penpot` MCP.
+The `designer` soul needs the FigCraft MCP: skill `artcraft-mcp-wiring`. (The old `penpot` MCP is retired.)

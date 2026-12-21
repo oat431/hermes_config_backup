@@ -229,4 +229,3 @@ Never claim "Full Professional" on a B2 cert — interviewers probe English live
 ## Related Skills
 
 - `grill-me` — Use for STAR story extraction sessions
-- `grill-with-docs` — Use when grilling also needs domain modeling

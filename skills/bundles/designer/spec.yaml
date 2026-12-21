@@ -1,0 +1,10 @@
+# /spec
+name: spec
+description: "Turn a written source into a spec package"
+skills:
+  - session-protocol
+  - hat-business-analyst
+  - spec-authoring
+  - grill-me
+instruction: >
+  Announce the hat. Show how the source was read, the tier and the list of files first. Ask at most two questions that change several documents; everything smaller becomes a numbered assumption.

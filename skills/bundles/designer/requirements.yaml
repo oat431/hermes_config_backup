@@ -1,0 +1,11 @@
+# /requirements
+name: requirements
+description: "Interview me and write the requirements"
+skills:
+  - session-protocol
+  - hat-business-analyst
+  - grill-me
+  - requirements-elicitation
+  - spec-authoring
+instruction: >
+  Announce the hat. Read what exists before asking anything. Interview in small rounds with choices, settle the tier, then write one document at a time and stop for review after each. Unknowns go to the open questions, never guessed.
