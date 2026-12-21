@@ -113,3 +113,9 @@ rclone signs in on a machine with a browser, and Panomete pastes the token into 
 - **Nginx can't read files under `/home`:** add `www-data` to the user's group, `chmod -R g+rX` the folder, then **restart** Nginx. A reload keeps the old groups.
 - **`cloudflared service install` reads `/etc/cloudflared/`,** not `~/.cloudflared/`.
 - **Vendor repos lag behind a new Ubuntu release:** `references/ubuntu-2604-compat.md`.
+- **`cloudflared tunnel route dns` fails on an existing record.** Delete the old A or CNAME for that name first. Coming from a public IP, clear old A, MX, SPF and DMARC records that no longer apply.
+- **Hiding the Nginx version:** Ubuntu 26.04 ships `server_tokens build;`, so a search for `off` or a commented line finds nothing. Change that line to `server_tokens off;`.
+- **Opening a port for Tailscale only:** `sudo ufw allow in on tailscale0 to any port <port> proto tcp`. Firewall rules are Panomete's to run.
+- **SeaweedFS logs "no signing key found for STS service":** define the identities in a plain `s3.json`. Adding a `security.toml` is what breaks the Filer UI.
+- **AWS CLI against SeaweedFS** failed with `expected string or bytes-like object, got 'NoneType'` (CLI 2.36, Python 3.14). Use rclone or `mc`.
+- **rclone says "Failed to start auth webserver":** an earlier `rclone authorize` still holds the port. Close that one.

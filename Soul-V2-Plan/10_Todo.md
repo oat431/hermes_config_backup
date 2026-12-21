@@ -70,7 +70,7 @@ Full detail in [[05_Rollout-and-Validation]].
 - [ ] **Phase 5** Finance skill (`money-roadmap`) and health skills; settle L1 and L2 first
 - [ ] **Phase 6** Write `souls/profile-registry.md`, update the main soul, retire v1 pair by pair
 - [ ] **Phase 6** Pre-flight script, `install` ([[12_Pre-Flight-Script]])
-- [ ] **Phase 7** Tag `v1-final`, then delete `soul-collection/` and `workflow/` (checklist in [[05_Rollout-and-Validation]])
+- [ ] **Phase 7** Remove what is left of `soul-collection/` and `workflow/` (checklist in [[05_Rollout-and-Validation]])
 - [ ] Move the home-lab notes into `operator/facts/` (K4)
 - [ ] Write the staleness script (K2). The link check exists: `check_kb.py`
 - [ ] Choose the knowledge sources for the life souls (K5)
@@ -108,6 +108,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-21: operator cleanup. Old homelab, DevOps and PC skills and the v1 `devops` soul removed after a line-by-line check; three other skills moved to `hermes-admin` and `vault`. New procedure: move, don't copy (D9)
 - [x] 2026-12-21: operator fleet drafted (soul, 4 hats, 13 pack skills, the shared session skill, 5 bundles, knowledge base), both checkers pass
 - [x] 2026-12-21: AI-SDLC first (D8), knowledge base inside this repo (K1), v1 folders deleted at the end (D9)
 - [x] 2026-12-18: four life souls decided and named (D3, D4), plan docs updated

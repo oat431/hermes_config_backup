@@ -95,4 +95,4 @@ Keep them in **separate** souls if any of these hold:
 | Too many similar skills → wrong one triggers | Dedupe first ([[04_Skill-Library-Reorg]]); each profile only installs the packs its routing table names |
 | Hat switching hides a conflict of interest | Handoffs section; auditor independence is a soul-level rule, not a skill |
 | Shared memory mixes topics | Group only roles that pass §5; vault trail per hat (e.g. `audit\server\` for SRE) |
-| v2 is worse than v1 for some task | Side-by-side run and test prompts in [[05_Rollout-and-Validation]]; v1 stays live until v2 wins |
+| v2 is worse than v1 for some task | Side-by-side run and test prompts in [[05_Rollout-and-Validation]]; the v1 profile can be imported again from its export |

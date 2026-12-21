@@ -9,7 +9,7 @@ status: draft
 # 03 · Life-Style-v2: four life souls
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[02_AI-SDLC-V2]] · **Next:** [[04_Skill-Library-Reorg]]
-> **Folder:** `souls/life-style/` (new; v1 `Life Styles/` stays until Phase 7)
+> **Folder:** `souls/life-style/` (new; each v1 soul in `Life Styles/` goes when its v2 replacement is drafted)
 > **Status:** grouping and names decided (D3, 2026-12-18). Soul details (hats, voice, routing) are still to be designed, together with the AI-SDLC fleet.
 
 Life souls don't have a fleet structure to borrow, so they are grouped by **domain of living**: the ten areas every life has to handle, mapped in `~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`.

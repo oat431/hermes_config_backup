@@ -6,7 +6,9 @@
 
 ---
 
-## Skills Map (24 Main + 8 shared + 102 Profile-Specific = 134)
+> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. Rows further down that carry a date are history and still name them.
+
+## Skills Map
 
 ### 📚 PDF & Book Summarization _(in `hermes-main-profile/`)_
 
@@ -51,9 +53,6 @@
 
 | Skill | Use when |
 |-------|---------|
-| **homelab-server-setup** | Setting up and managing a homelab server — SSH hardening, Docker, Cloudflare Tunnel, Tailscale, Nginx reverse proxy, database containers, deployment. Re-created as a standalone live skill (distinct from the archived pre-merge version). |
-| **homelab-infra-setup** | Infrastructure provisioning — networks, volumes, DNS, reverse proxy. Absorbed `homelab-setup` + `homelab-server-setup`. |
-| **homelab-infrastructure** | Infrastructure-as-code for homelab services — compose files, configs, monitoring. Absorbed `homelab-management`. |
 
 ### ⚙️ Hermes Configuration
 
@@ -75,10 +74,9 @@ Skills created inside individual specialist profiles (not in the main library). 
 | product-owner | 13 | po-requirements-elicitation, go-hexagonal-api, go-backend-api/service, spec-document-elicitation, grill-me-requirements, requirements-to-backlog, project-spec-authoring, knowledge-base-quality-audit, evidence-based-document-audit, privacy-regulatory-research, go-fiber-backend-development, vault-restructuring ★ |
 | full-stack | 15 | go-fiber-api-server, go-background-scheduler-api-poller, react-vite-spa, spec-driven-design, full-stack-repository-bootstrap, construction-docs, checklist-review, github-pr-qa-followup, interview-prep-coaching, interview-answer-cards, web-research, ai-chatbot-grounded-retrieval ★, job-hunting-loop-repo ★, obsidian-decision-note ★, drawio-diagrams ★ |
 | educator | 11 | curriculum-vault-authoring, educational-content-authoring, career-guidance-authoring, career-path-overlay-authoring, educational-notes-bilingual, multilingual-note-conversion, obsidian-note-authoring, obsidian-vault-restructuring, exercise-authoring, iso-standards-compliance-review, self-learning-course-authoring ★ |
-| devops | 9 | homelab-infra-audit, homelab-microservice-deployment, keycloak-deployment, keycloak-docker, devops-doc-authoring, release-readiness-audit, windows-pc-audit ★, windows-pc-ops ★, knowledge-vault-curation ★ |
 | qa | 9 | spec-driven-qa-authoring, spec-driven-code-review, github-pr-follow-up-review, checklist-audit, knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★, doc-localization ★, playwright-suite-health-review ★ |
 | journey-writer | 8 | campaign-journal, wiki-lore-research, writing-practice-audit, online-profile-cards ★, mermaid-render-validation ★, swe-knowledge-vault-refine ★, wish-snippet-library ★, wishes-snippet-library ★ |
-| ui-ux | 4 | penpot-mcp, project-spec-docs, nginx-streaming-proxy, branding-ci ★ |
+| ui-ux | 3 | penpot-mcp, project-spec-docs, branding-ci ★ |
 | career-coach | 3 | career-artifact-prep, career-coaching, career-path-vault-authoring ★ |
 | book-summarizer | 2 | narrative-book-summaries ★, research-paper-summaries ★ |
 | gym | 2 | fitness-coaching, weekly-training-review |
@@ -244,9 +242,6 @@ These skills were consolidated into others. Full content preserved in `archived/
 | Archived Skill | Absorbed Into | Reason |
 |----------------|---------------|--------|
 | **full-stack-monorepo** | go-fiber-api | Monorepo scaffolding now part of go-fiber-api workflow |
-| **homelab-setup** | homelab-infra-setup | Merged — redundant with infra-setup's provisioning pipeline |
-| **homelab-server-setup** | homelab-infra-setup | Merged — server bootstrap is now part of infra-setup |
-| **homelab-management** | homelab-infrastructure | Merged — day-to-day mgmt now part of infrastructure skill |
 
 ---
 

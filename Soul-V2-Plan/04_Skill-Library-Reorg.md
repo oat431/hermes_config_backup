@@ -13,7 +13,18 @@ V2 souls share skills across what used to be separate profiles, so skills must b
 
 ## 1. New layout: `skills/`
 
-`workflow/` stays untouched as the v1 backup until Phase 7. `skills/` is built by copying (not moving) skills into domain packs.
+**Move, don't copy (changed 2026-12-21).** Skills move from `workflow/` into `skills/packs/` and are changed there, one fleet at a time. The full v1 is always at commit `c840c86`.
+
+For each fleet:
+
+1. List its v1 skills and what refers to them.
+2. `git mv` each skill to its pack, then edit it to meet the quality bar in §6. Git keeps the history of a moved file.
+3. Merging several into one: move the best one, fold the others in, then `git rm` them.
+4. **Before any `git rm`, compare line by line** and carry over what is unique. In the operator's cleanup this found about a dozen lessons the rewrite had dropped.
+5. Remove the fleet's v1 souls once the v2 soul is drafted.
+6. Fix `workflow/Overview.md`, `Hermes-Setup-Install.md` and `skills/Overview.md`, then run both checkers.
+
+Skills in a v1 folder that belong elsewhere go straight to their final pack (§3).
 
 ```text
 skills/
@@ -58,7 +69,7 @@ skills/
 
 ## 2. Duplicates to merge (candidates)
 
-Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold the other's unique `references/` in, archive the loser under `workflow/archived/`.
+Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold the other's unique `references/` in, remove the loser with `git rm`.
 
 | Topic | Skills today | Target |
 |---|---|---|

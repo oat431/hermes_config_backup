@@ -9,7 +9,7 @@ status: draft
 # Soul V2 Plan: AI-SDLC-v2 and Life-Style-v2
 
 > **What this is:** the improvement plan for a second soul collection built on the **role soul + skill** model. One soul per role family; specific knowledge comes from skills loaded at the start of a session ("talk to Operator, load `network-ops` first").
-> **What this is not:** an edit of the current souls. `soul-collection/AI-SDLC/` and `soul-collection/Life Styles/` stay exactly as they are until v2 is complete. V2 is built next to them.
+> **What this is not:** an edit of the current souls. `soul-collection/AI-SDLC/` and `soul-collection/Life Styles/` aren't rewritten. Each v1 soul and its skills stay until their v2 fleet is drafted, and are then moved or removed (D9).
 >
 > **Checked 2026-12-21:** no v1 specialist profile is installed in Hermes any more; only `default` is. They were exported on 2026-12-14/15 and then removed. So nothing runs side by side unless an export is imported again ([[05_Rollout-and-Validation]]).
 
@@ -45,8 +45,8 @@ hermes_config_backup/
 ├── souls/                  # ai-sdlc/, life-style/, _templates/, profile-registry.md
 ├── skills/                 # hats/, packs/, shared/ (doc 04)
 ├── Soul-V2-Plan/
-├── soul-collection/        # v1, deleted in Phase 7
-└── workflow/               # v1, deleted in Phase 7
+├── soul-collection/        # v1, shrinks fleet by fleet
+└── workflow/               # v1, shrinks fleet by fleet
 ```
 
 ## Documents
@@ -78,7 +78,7 @@ hermes_config_backup/
 | D6 | How long v1 and v2 run side by side before a v1 profile is retired | ⏳ **Needs a new answer:** no v1 profile is live. Suggested: two weeks of real use of each v2 soul, and import a v1 export only when a comparison is wanted |
 | D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `souls/profile-registry.md` first; main soul edit only with your OK |
 | D8 | Which collection goes first | ✅ **Decided 2026-12-21:** AI-SDLC first, life souls after; finance and health skills later |
-| D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** they stay until v2 is complete, then get deleted. Timing in [[05_Rollout-and-Validation]], Phase 7 |
+| D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** **move, don't copy.** When a fleet is drafted, its v1 skills are moved into `skills/` and changed there, and what they replace is removed in the same pass. Procedure in [[04_Skill-Library-Reorg]] §1. The complete v1 is commit `c840c86`. (Earlier the same day: keep everything until the end.) |
 
 ## Guardrails
 

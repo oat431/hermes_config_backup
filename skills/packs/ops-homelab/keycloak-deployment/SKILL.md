@@ -19,6 +19,7 @@ Keycloak 26+ in Docker behind Nginx and a Cloudflare Tunnel, on a single node. H
 | Log or symptom | Cause | Fix |
 |---|---|---|
 | `panomete-realm.json (Is a directory)`, crash loop | The file was missing at first start, so Docker created a directory | Stop, remove that directory, create the file, `docker compose up -d` (recreate, not restart) |
+| `Permission denied` when editing the realm file | Docker created it as root | `sudo chown <user>:<user>` on that file |
 | `HTTPS required` (403) | Keycloak sees plain HTTP: Cloudflare ends TLS, so `$scheme` is `http` | Nginx: `proxy_set_header X-Forwarded-Proto https;` |
 | `KC_SSL_REQUIRED` has no effect | The realm's own `sslRequired` wins | Change it in the realm |
 | `JOIN ... timed out`, about 20 s slower start | Trying to form a cluster | `KC_CACHE: local` |

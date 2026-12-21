@@ -1,6 +1,13 @@
 ---
 name: hermes-mcp-diagnosis
 description: "Use when a Hermes MCP server looks down or outdated."
+version: 1.1.0
+author: Panomete
+license: MIT
+metadata:
+  hermes:
+    tags: [hermes, mcp, troubleshooting]
+    related_skills: [artcraft-mcp-wiring]
 ---
 
 # Diagnosing & Upgrading a Hermes MCP Server

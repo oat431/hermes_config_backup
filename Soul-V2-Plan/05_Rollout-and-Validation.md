@@ -12,7 +12,7 @@ status: draft
 
 ## Phases
 
-Each phase ends with a commit to this repo. Nothing touches a live v1 profile until Phase 6, and nothing from v1 is deleted until Phase 7.
+Each phase ends with a commit to this repo. v1 files are moved or removed fleet by fleet, as each v2 fleet is drafted ([[04_Skill-Library-Reorg]] §1). The complete v1 is commit `c840c86`.
 
 **Order (2026-12-21):** the AI-SDLC fleet goes first, life souls after. `operator` is the first (D5). Finance and health skills come later, inside Phase 5.
 
@@ -21,12 +21,12 @@ Each phase ends with a commit to this repo. Nothing touches a live v1 profile un
 | **−1. One root** | Every repo under `~/knowledge_base`: paths rewritten, then a fresh clone onto C: ([[09_Knowledge-Base-Folder]]) | `~/knowledge_base/` | Every repo cloned and clean; a v1 profile reads a vault through the new path |
 | **0. Decide** | Answer D1–D7 in [[00_Soul-V2-Plan-Index]]; settle S1–S6 in [[11_Soul-Standard-Research]] | Updated index | All decisions written down |
 | **1. Foundation** | Knowledge base skeleton with `_common/guides/` ([[08_Agent-Knowledge-Base]]); soul template and hat template; the `soul-creator` skill ([[11_Soul-Standard-Research]]) | `agent-knowledge-base/`, `souls/_templates/`, `skills/packs/hermes-admin/soul-creator/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3; `soul-creator` can lint the example soul |
-| **2. Skill reorg** | AI-SDLC packs first: diff the duplicate candidates, build `skills/` by copying, merge duplicates, move misplaced skills, write `network-ops`. Life-style packs wait for Phase 5 | `skills/` + `Overview.md` | No two skills share a name or a trigger phrase; every AI-SDLC v1 skill is either in `skills/` or listed as dropped |
+| **2. Skill reorg** | AI-SDLC packs first: diff the duplicate candidates, move skills into `skills/`, merge duplicates, move misplaced skills, write `network-ops`. Life-style packs wait for Phase 5 | `skills/` + `Overview.md` | No two skills share a name or a trigger phrase; every AI-SDLC v1 skill is either in `skills/` or listed as dropped |
 | **3. Pilot: `operator`** (D5; drafts written 2026-12-21, waiting for review) | Write the soul, its hats and its knowledge base folder; create the profile; install only its packs; first version of the pre-flight **check** ([[12_Pre-Flight-Script]]) | One new profile | Passes its pilot test set (below) |
 | **4. Rest of AI-SDLC-v2** | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
 | **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified. The finance and health skills are built here, and v1 `financial-advisor`, `gym` and `health-guide` stay in use until theirs pass |
 | **6. Registry and cutover** | Write `souls/profile-registry.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6; finish the pre-flight **install** | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
-| **7. Remove v1** | Tag the repo `v1-final`, then delete `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
+| **7. Remove v1** | Remove what is left of `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
 
 ## Before the pilot: v1 isn't running
 
@@ -34,7 +34,7 @@ Checked on 2026-12-21: `hermes profile list` shows only `default`. The v1 profil
 
 - **Nothing is lost.** The exported `devops` skills match the copies in `workflow/`.
 - **There is no v1 to compare with by default.** To compare, import the `devops` export as a temporary profile. Otherwise score v2 on its own and leave out the "vs v1" row.
-- Wherever this plan says a v1 profile "stays in use" or gets "retired", read it as: its soul and skills stay in this repo until Phase 7.
+- Wherever this plan says a v1 profile "stays in use" or gets "retired", read it as: its soul and skills are still in this repo, or in commit `c840c86` if its fleet has moved.
 
 ## Pilot test set: `operator`
 
@@ -79,7 +79,7 @@ Every later soul gets its own 6–10 prompts, built from that v1 profile's trigg
 
 ## Rollback
 
-- Until Phase 7, v1 souls, v1 profiles and `workflow/` are never edited, so rollback means **stop using the v2 profile**. Nothing to restore.
+- Rollback means **stop using the v2 profile**. For the v1 version, import its export, or restore its files: `git checkout c840c86 -- workflow/devops`.
 - If a v2 soul fails its test set, fix the routing table or the hat skill first. Regroup roles (split the soul) only if the failure is a §5 conflict from [[01_Design-Principles]].
 - Retired v1 profiles are exported first (`hermes profile export`, if available; otherwise copy the profile folder to the existing `_soul_backup_*` pattern) before removal.
 
@@ -98,6 +98,6 @@ The old folders are deleted, not archived in place: copies would keep turning up
 - [ ] The main soul has its new home, `souls/hermes-main-soul.md`
 - [ ] Every v1 skill is either in `skills/` or on the dropped list
 - [ ] A search for `soul-collection` and `workflow/` across the repo and the live Hermes folder finds only history notes
-- [ ] Tag pushed: `git tag v1-final` and `git push origin v1-final`
+- [ ] Tag the last complete v1, not the current commit: `git tag v1-final c840c86`, then `git push origin v1-final`
 
 To get something back later: `git checkout v1-final -- soul-collection workflow`.

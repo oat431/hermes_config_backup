@@ -1,8 +1,8 @@
 ---
 name: artcraft-mcp-wiring
-description: "Wire PhotoCraft/LightCraft/DeckCraft/FigCraft MCP."
-version: 1.0.0
-author: devops
+description: "Use when wiring or fixing an ArtCraft app MCP: PhotoCraft, LightCraft, DeckCraft, FigCraft, PdfCraft."
+version: 1.1.0
+author: Panomete
 license: MIT
 triggers:
   - wire photocraft / lightcraft / deckcraft as MCP servers into a Hermes profile
@@ -13,7 +13,7 @@ triggers:
 metadata:
   hermes:
     tags: [mcp, artcraft, photo-editing, presentations, hermes-profiles, windows]
-    related_skills: []
+    related_skills: [hermes-mcp-diagnosis]
 ---
 
 # ArtCraft MCP Wiring (PhotoCraft / LightCraft / DeckCraft / FigCraft)
@@ -98,6 +98,8 @@ mcp_servers:
 - LightCraft library is created on first open if the path doesn't exist — a headless `mcp test` is enough to seed it.
 
 ## Wired state (last updated 2026-12-06)
+
+> These v1 profiles were exported and removed on 2026-12-14/15. The settings below are the recipe for wiring their v2 replacements, not what is live now.
 
 - `photo-artisan` profile: `photocraft` (read `F:\photo`, write `F:\photo\exports`), `lightcraft` (`--compact --library "F:\photo\LightCraft Library"`). E2E verified: agent called `doc_inspect` / saw 19 + 23 tools. **2026-12-06: removed the disabled `github` stub and `drawio`.**
 

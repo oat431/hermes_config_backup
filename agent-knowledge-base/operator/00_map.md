@@ -53,6 +53,17 @@ Read what the task needs, not everything. House rules come first and are in [[sa
 | `VAULTS_ROOT/document_template/16_Deployment_and_Operations/` | Runbook, deployment plan, DR plan, SLO, release notes templates |
 | `VAULTS_ROOT/document_template/25_Merge_Documents/roles/5-Operator-Fleet/` | Kit work: what each position owns |
 
+## A team's system, any hat
+
+Only when the work is for a team, not the homelab.
+
+| Read | When |
+|---|---|
+| `VAULTS_ROOT/swe-knowledge/body-of-knowledge/SWEBOK/06_Software_Engineering_Operations.md` | The formal basis for operations work |
+| `VAULTS_ROOT/swe-knowledge/software-engineering-note/06_Software_Engineering_Operations/` | CI/CD, flow, service operations, capacity |
+| `VAULTS_ROOT/document_template/19_Configuration_Management/` | Configuration plan, baselines, version description |
+| `VAULTS_ROOT/document_template/14_Security/` | The pipeline gates to implement. `auditor` decides which gates and thresholds |
+
 ## Hat: it-technician
 
 | Read | When |

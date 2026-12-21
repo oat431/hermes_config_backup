@@ -8,7 +8,7 @@ status: draft
 # 02 · AI-SDLC-v2: five fleet souls
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[01_Design-Principles]] · **Next:** [[03_Life-Style-V2]]
-> **Folder:** `souls/ai-sdlc/` (new; v1 `AI-SDLC/` stays until Phase 7)
+> **Folder:** `souls/ai-sdlc/` (new; each v1 soul in `AI-SDLC/` goes when its v2 replacement is drafted)
 > **Order:** this collection migrates before the life souls (D8). Which of the five goes first is open (D5)
 
 The five souls follow the five fleets in the roles vault (`document_template\25_Merge_Documents\roles\`). The 17 positions become **hat skills**, so the documents' `owner_persona` values keep working unchanged, and a fleet can later split back into one agent per position (higher tiers) without editing any document.

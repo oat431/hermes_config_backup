@@ -7,7 +7,7 @@
 | `_templates/` | `soul-template.md` and `hat-template.md` |
 | `scripts/` | `check_fleet.py`, which checks souls, hats, skills and bundles |
 
-v1 souls stay in `soul-collection/` until v2 replaces them.
+v1 souls stay in `soul-collection/` until their v2 fleet is drafted. The v1 `devops` soul is gone from there; `operator` replaces it.
 
 **A file here changes nothing in Hermes.** It is a draft until Panomete approves it and it is copied to a profile as `SOUL.md`.
 

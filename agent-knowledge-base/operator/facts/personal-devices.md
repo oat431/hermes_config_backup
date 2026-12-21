@@ -31,6 +31,8 @@ Versions and readings are from September 2026. Check before relying on them.
 - Git Bash may find MSYS2 Python first. `uv` and `pipx` need the python.org one.
 - The fans are loud on this model. NitroSense *Auto* for daily use; *Performance* spins them up even for light work. About 69 °C on the system drive under load was judged normal.
 - About a dozen Acer services run fan control and hotkeys. Leave them.
+- Main editor is Zed, from its own installer, not the Store version.
+- DNS: the notes disagree on whether this PC uses the homelab AdGuard or a public one. Read the live setting before changing anything.
 
 ## Phone
 

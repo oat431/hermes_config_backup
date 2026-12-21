@@ -1,14 +1,14 @@
 ---
 name: knowledge-vault-curation
-description: Use when auditing/expanding swe-knowledge study vaults.
-version: 1.0.0
-author: Ops (Hermes Agent)
+description: "Use when auditing or expanding a study vault: thin notes, missing topics, stale facts, renaming folders."
+version: 1.1.0
+author: Panomete
 license: MIT
 platforms: [windows]
 metadata:
   hermes:
     tags: [Obsidian, knowledge-vault, audit, note-authoring]
-    related_skills: [obsidian]
+    related_skills: []
 ---
 
 # Knowledge Vault Curation

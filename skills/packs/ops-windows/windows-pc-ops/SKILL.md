@@ -66,9 +66,11 @@ Windows prefers IPv6 DNS from the router over a static IPv4 entry, so a correct-
 - Test with `Resolve-DnsName`, which uses the real resolver; `nslookup` asks only the first server. A blocked name returns `0.0.0.0` or `::`.
 - After a router change: `ipconfig /release6`, then `/renew6`.
 
-Server side: `network-ops`.
+Commands to change it, and to undo the change: `references/pc-recipes.md`. Server side: `network-ops`.
 
 ## Pitfalls
+
+Worked examples for most of these are in `references/pc-recipes.md`.
 
 - **Docker Desktop runs on WSL2 here.** Uninstalling WSL removes its engine. If the goal is to drop an unwanted Linux distro, remove only that distro, and ask which one is meant.
 - **MSYS2 Python isn't native Python.** `uv` and `pipx` reject it with `Unknown operating system: mingw_x86_64_ucrt_gnu`. Point them at the python.org interpreter.

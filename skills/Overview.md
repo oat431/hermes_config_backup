@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. v1 is in `workflow/` and stays untouched until v2 replaces it. Skills here are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -41,7 +41,21 @@ Folder names are only for people; Hermes finds a skill by its `name`. The skill 
 
 Shared: `session-protocol` (new).
 
+## Moved, but not the operator's
+
+They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
+
+| Skill | Pack | For |
+|---|---|---|
+| `artcraft-mcp-wiring` | `hermes-admin` | Main profile |
+| `hermes-mcp-diagnosis` | `hermes-admin` | Main profile |
+| `knowledge-vault-curation` | `vault` | To be merged with the other vault skills |
+
+The checker warns that no soul names these three. That is right until those souls exist.
+
 ## Left out on purpose
+
+Still in Git history, at commit `c840c86`.
 
 | v1 item | Why |
 |---|---|
@@ -51,6 +65,5 @@ Shared: `session-protocol` (new).
 | `homelab-microservice-deployment/references/keycloak-pitfalls.md` | Covered by `keycloak-deployment` |
 | Port table in `homelab-microservice-deployment` | A fact, not a procedure. It lives in the registry note |
 | Machine profile in `windows-pc-ops` | Same reason; it is in the operator's facts |
-| `artcraft-mcp-wiring`, `hermes-mcp-diagnosis`, `knowledge-vault-curation` | Not operator skills; planned for the main profile and the vault pack |
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

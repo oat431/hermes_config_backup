@@ -263,7 +263,7 @@ Current user skill set (as of 2026-08-22):
 | Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, project-launch-checklist, software-specification, skill-library-maintenance |
 | Decks | pptx-deck-series, presentation-from-vault |
 | Dev | go-fiber-api, mcp-server-patterns, hermes-profile-setup, full-stack-monorepo |
-| Homelab | homelab-infra-setup, homelab-infrastructure, homelab-server-setup |
+| Homelab | Moved to `skills/packs/` (v2, 2026-12-21). They belong to the `operator` profile, see `skills/Overview.md` |
 
 ⭐ = protected skill (`oralita-book-sum-obs`) — never delete.
 
@@ -320,7 +320,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | ----------------- | ------------------------------------------ |
 | product-owner*    | `AI-SDLC/product-owner-soul.md`            |
 | full-stack        | `AI-SDLC/full-stack-developer-soul.md`     |
-| devops            | `AI-SDLC/devops-engineer-soul.md`          |
+| operator (v2)†    | `souls/ai-sdlc/operator-soul.md`           |
 | qa                | `AI-SDLC/qa-engineer-soul.md`              |
 | security-engineer | `AI-SDLC/security-engineer-soul.md`        |
 | ui-ux             | `AI-SDLC/ui-ux-designer-soul.md`           |
@@ -333,7 +333,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | journey-writer    | `Life Styles/journey-writer-soul.md`       |
 | deck*             | `Life Styles/deck-soul.md`                 |
 
-\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo.
+\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = replaces `devops`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 
