@@ -51,7 +51,12 @@ For each: principles, voice, hats, skill routing, hard rules, handoffs.
   - [ ] Decisions: `agent-knowledge-base/designer/decisions/` (4, shortened from NOTE 06 to 09)
   - [ ] Cards and facts: `agent-knowledge-base/designer/`
   - [ ] Skill packs: `skills/Overview.md`, section Designer
-- [ ] `manager`
+- [ ] `manager`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/ai-sdlc/manager-soul.md`
+  - [ ] Hats: `hat-product-manager`, `hat-project-manager`
+  - [ ] Facts: `agent-knowledge-base/manager/facts/project-portfolio.md`. Is ❌ in the registry "not running", and are the three unfinished apps still wanted?
+  - [ ] Cards and decision: `agent-knowledge-base/manager/`. The tier for a homelab app is a suggestion
+  - [ ] Skill pack: `skills/Overview.md`, section Manager. Four of the five are new
 
 Only the soul chosen in D5 blocks the pilot. The other four can be detailed afterwards.
 
@@ -65,7 +70,8 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 1** Save both templates in `souls/_templates/`
 - [x] **Phase 2** Operator packs, `network-ops` included
 - [x] **Phase 2** Designer packs, `ux-feature-design` included
-- [ ] **Phase 2** Packs for `worker`, `auditor` and `manager` ([[04_Skill-Library-Reorg]])
+- [x] **Phase 2** Manager pack `product-and-project`
+- [ ] **Phase 2** Packs for `worker` and `auditor` ([[04_Skill-Library-Reorg]])
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
@@ -116,6 +122,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-21: manager fleet drafted (soul, 2 hats, 5 pack skills, 6 bundles, knowledge base). The v1 `product-owner` soul removed after a line-by-line check; its other skills wait for `worker`, `auditor` and the vault pack
 - [x] 2026-12-21: designer fleet drafted (soul, 3 hats, 9 pack skills, `grill-me`, 5 bundles, knowledge base). `ui-ux` joined it (D2). Old skills moved or merged, the v1 `ui-ux` soul removed
 - [x] 2026-12-21: operator cleanup. Old homelab, DevOps and PC skills and the v1 `devops` soul removed after a line-by-line check; three other skills moved to `hermes-admin` and `vault`. New procedure: move, don't copy (D9)
 - [x] 2026-12-21: operator fleet drafted (soul, 4 hats, 13 pack skills, the shared session skill, 5 bundles, knowledge base), both checkers pass

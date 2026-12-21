@@ -98,8 +98,11 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 
 | Trigger | Soul · Hat | Load first |
 |---|---|---|
-| Product brief, backlog, user stories | manager · product-manager | `requirements-to-backlog` |
-| Plan, schedule, risks | manager · project-manager | `project-launch-checklist` |
+| Is it worth building, success measures, business case | manager · product-manager | `product-brief` |
+| What comes first, roadmap | manager · product-manager | `product-prioritization` |
+| Plan, schedule, risks | manager · project-manager | `project-planning` |
+| Stories into GitHub issues | manager · project-manager | `requirements-to-backlog` |
+| Changed scope, agreements, outcome, closing | manager · project-manager | `change-and-closure` |
 | Requirements interview | designer · business-analyst | `grill-me`, `requirements-elicitation` |
 | SRS / spec writing | designer · business-analyst | `spec-authoring` |
 | Architecture, ADR, trade study | designer · software-architect | `spec-driven-design`, `technology-selection-trade-study`, `obsidian-decision-note` |

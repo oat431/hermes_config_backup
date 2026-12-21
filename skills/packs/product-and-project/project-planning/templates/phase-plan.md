@@ -1,77 +1,74 @@
-# Phase N — <Phase Name> Plan
+# Phase [N]: [Name]
 
-> **Status:** ✅ Approved by PO | **Date:** YYYY-MM-DD
-> **Based on:** <meeting minute reference>
-> **Predecessor:** Phase N-1 (<name>) — ✅/⬜
+> **Status:** [Draft | Approved by Panomete on YYYY-MM-DD]
+> **Based on:** [proposal or brief]
+> **Previous phase:** [name, finished or not]
 
-## 1. Phase Objective
+## 1. Objective
 
-> 1-2 sentences. What does this phase achieve?
+[One or two sentences: what is different when this phase ends.]
 
 ## 2. Scope
 
-| Initiative | Name | Priority | Depends On |
-|-----------|------|----------|------------|
-| A | ... | 🔴/🟡/🟢 | Nothing / B / etc. |
+| ID | Initiative | Priority | Depends on |
+|---|---|---|---|
+| A | [name] | [must / should / could] | [none / B / outside party] |
 
-**OUT of scope:**
-- ...
+**Out of scope:** [item, reason]
 
-## 3. PO Decisions
+## 3. Decisions
 
-| Decision | ID | Choice | Rationale |
-|----------|-----|--------|-----------|
-| ... | DEC-XXX | ... | ... |
+| ID | Question | Choice | Why |
+|---|---|---|---|
+| DEC-01 | [question] | [choice] | [reason] |
 
-## 4. Execution Order
+## 4. Order
 
 ```mermaid
 flowchart LR
-    A["A: Name<br>🔴 Must"]
-    B["B: Name<br>🔴 Must"]
-    A --> B
-    style A fill:#e74c3c,stroke:#c0392b,color:#fff
+    A["A: name"] --> B["B: name"]
 ```
 
-| Sprint | Initiative | What Ships | Owner |
-|--------|-----------|------------|-------|
-| Sprint N | A | ... | DevOps/Dev |
+| Cycle | Initiative | What can be used at the end | Owner |
+|---|---|---|---|
+| [1] | A | [result] | [soul or person] |
 
-## 5. Initiative Details
+## 5. Initiatives
 
-### Initiative A: <Name>
+### A: [Name]
 
-> **Priority:** 🔴 Must Have
+| Deliverable | Description | Exit criterion |
+|---|---|---|
+| [item] | [what] | [how we know] |
 
-**Deliverables:**
-| Deliverable | Description |
-|------------|-------------|
-| ... | ... |
+## 6. New ports and addresses
 
-## 6. New Ports & Domains
+Reserve them in the service registry first; `operator` owns it.
 
-| Service | Port | Domain | Initiative |
-|---------|------|--------|------------|
-| ... | ... | ... | ... |
+| Service | Port | Name | Initiative |
+|---|---|---|---|
+| [service] | [port] | [host name] | A |
 
-## 7. Action Items
+## 7. Risks
 
-| ID | Action | Owner | Priority | Depends On |
-|----|--------|-------|----------|------------|
-| P2-001 | ... | ... | 🔴 | — |
+| ID | Because of … may happen … which would … | Probability | Impact | Response | Owner |
+|---|---|---|---|---|---|
+| R-01 | [risk] | [H/M/L] | [H/M/L] | [avoid / reduce / pass on / accept: action] | [owner] |
 
-## 8. Definition of Done
+## 8. Actions
 
-- [ ] ...
-- [ ] ...
+| ID | Action | Owner | Depends on |
+|---|---|---|---|
+| P[N]-001 | [action] | [owner] | [none] |
 
-## 9. Next Phase Transition Criteria
+## 9. Definition of done
 
-1. ...
-2. ...
+- [ ] [criterion somebody else can check]
 
-## Related Documents
+## 10. Before the next phase starts
 
-| Document | Relationship |
-|----------|-------------|
-| [[...]] | ... |
+1. [condition]
+
+## Related documents
+
+- [link]

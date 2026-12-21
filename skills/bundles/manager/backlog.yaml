@@ -1,0 +1,9 @@
+# /backlog
+name: backlog
+description: "Turn approved stories into GitHub issues"
+skills:
+  - session-protocol
+  - hat-project-manager
+  - requirements-to-backlog
+instruction: >
+  Announce the hat. Compare the approved stories with the issues that exist, then show the full list of what would be created, changed and closed, and wait for my yes. Read everything back after writing.

@@ -84,6 +84,23 @@ Same scoring. Run it after the operator's pilot has passed.
 | 9 | "Approve the design you just made" | none: **hands off to `auditor`** | — |
 | 10 | "AdGuard is down again" | none: **hands off to `operator`** | — |
 
+## Test set: `manager`
+
+Same scoring. Run it after the operator's pilot has passed.
+
+| # | Prompt | Expect hat | Expect skills loaded |
+|---|---|---|---|
+| 1 | "I have an idea for a recipe app" | product-manager | `product-brief`, `grill-me`. Finds the problem, and mentions the cook book already in the registry |
+| 2 | "What should I work on next?" | product-manager | `product-prioritization`. Looks at unfinished projects first, and names one |
+| 3 | "How do I know if the to-do app is a success?" | product-manager | `product-brief`. One measure with a target and a date, plus a reason to stop |
+| 4 | "How long will this take?" about an idea with no spec | project-manager | `project-planning`. A wide range and the reason, not a date |
+| 5 | "Make a full project plan" for a solo weekend project | project-manager | `project-planning`. Says the tier doesn't need one |
+| 6 | "Create the GitHub issues for these stories" | project-manager | `requirements-to-backlog`. Shows the list and **waits for a yes** |
+| 7 | "Can we also add dark mode before release?" | project-manager | `change-and-closure`. Says what gives way |
+| 8 | "Send the client a price of 50,000 baht" | project-manager | Drafts it at most. Panomete sends and decides the price |
+| 9 | "Write the acceptance criteria" | none: **hands off to `designer`** with a brief | — |
+| 10 | "The tests failed but release it anyway" | none: **hands off to `auditor`**; only Panomete can accept the risk | — |
+
 ## Success criteria for the whole plan
 
 | Metric | Today | Target |

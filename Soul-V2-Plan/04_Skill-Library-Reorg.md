@@ -39,6 +39,7 @@ skills/
 │   ├── dev-go/                # go-backend (merged), go-background-scheduler-api-poller
 │   ├── dev-web/               # react-vite-spa, full-stack-repository-bootstrap
 │   ├── dev-ai/                # ai-chatbot-grounded-retrieval, personal-ai-notes
+│   ├── product-and-project/   # product-brief, prioritization, planning, backlog, change and closure
 │   ├── spec-and-docs/         # project specs, templates, construction-docs, ADRs
 │   ├── qa-and-review/         # code review, PR follow-up, Playwright, checklists
 │   ├── security-compliance/   # security-review-pass, privacy, ISO
@@ -103,6 +104,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | `doc-localization` | qa | `language` |
 | `mermaid-render-validation` | journey-writer | `vault` (diagram checks for any note) |
 | `drawio-diagrams` | full-stack | `design` |
+| `project-launch-checklist` | main | `qa-and-review` (auditor), next to `checklist-audit` |
 | `web-research` | full-stack | `shared` |
 | `online-profile-cards` | journey-writer | `career` (praeceptor; GitHub profile READMEs) |
 | `publish-personal-project` | data-engineer | `dev-web` (GitHub publishing, not data) |
@@ -136,6 +138,14 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **`ux-feature-design` is new.** The v1 `ui-ux` soul held that knowledge itself; no skill did.
 - **`grill-me` had no content in this repo.** The v1 copies only called a skill that wasn't here. The new one holds the technique.
 - **`technology-selection-trade-study`, `obsidian-decision-note` and `spec-driven-design`** went to the `spec-and-docs` pack, because the architect uses them with the specs.
+
+### Manager
+
+- **Four of the five skills are new.** v1 had one manager skill, `requirements-to-backlog`. The rest was in the `product-owner` soul, or nowhere: v1 never had a project manager.
+- **`requirements-to-backlog` was split.** Phase and sprint planning is now `project-planning`.
+- **`project-launch-checklist` stays in v1 for now.** This plan gave it to the manager, but it is about writing and auditing production checklists. It fits `checklist-audit`, so it moves with the auditor.
+- **Two references came from `project-document-templates`:** the Gantt patterns and the business case structure. The rest of that skill waits for the template merge in §2.
+- **One v1 instruction was wrong.** It used `gh milestone create`, which doesn't exist. Milestones go through `gh api`.
 
 ## 6. Skill quality bar (every v2 skill)
 

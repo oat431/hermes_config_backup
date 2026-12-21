@@ -1,137 +1,68 @@
-# Gantt Chart Patterns — Mermaid Reference
+# Gantt charts in Mermaid
 
-7 reusable Gantt chart patterns for project documents. All use Mermaid `gantt` syntax.
+Use one when dates and overlaps matter to somebody. For order alone, a list or a flowchart is easier to read. The blank document is `Gantt-Chart-Schedule.md` in the document library, folder `06_Project_Management_Executing_and_MC`.
 
-## 1. Full Project Gantt (All Activities)
+## Syntax
+
+| Write | Meaning |
+|---|---|
+| `Name :a1, 2027-01-04, 10d` | Task with an ID, a start and a length |
+| `Name :a2, after a1, 5d` | Starts when `a1` ends |
+| `Name :crit, a3, after a2, 3d` | On the critical path |
+| `Name :milestone, m1, after a3, 0d` | A point in time |
+| `Name :milestone, crit, m2, after a3, 0d` | A decision point that everything waits for |
+| `Name :done, …` and `Name :active, …` | Progress |
+| `axisFormat %d %b %Y`, `tickInterval 1week` | Date labels and grid |
+| `excludes weekends` | Lengths count working days only |
+
+Give every task an ID, or nothing can follow it. Don't put a colon or a `#` in a task name.
 
 ```mermaid
 gantt
-    title Project Schedule
+    title Release 1
     dateFormat YYYY-MM-DD
-    axisFormat %d %b %Y
+    axisFormat %d %b
     tickInterval 1week
 
-    section Phase Name
-    Activity Name           :a1, 2026-08-01, 10d
-    Another Activity        :a2, after a1, 5d
-    Milestone               :milestone, after a2, 0d
-    Critical Milestone      :milestone, crit, after a2, 0d
+    section Foundation
+    Sign-in                :crit, a1, 2027-01-04, 10d
+    Empty list visible     :milestone, m1, after a1, 0d
+
+    section Core
+    Add and edit           :crit, b1, after a1, 10d
+    Import                 :b2, after a1, 6d
+
+    section Release
+    Test and fix           :crit, c1, after b1, 5d
+    Go live                :milestone, crit, m2, after c1, 0d
 ```
 
-Key patterns:
-- `after task_id` for dependencies
-- `milestone` for zero-duration events
-- `crit` for critical path highlighting
-- `tickInterval 1week` for weekly grid
+## Seven views
 
-## 2. Phase Summary (Executive View)
+One or two are normally enough. Pick by reader.
 
-```mermaid
-gantt
-    title Project Phases - High Level
-    dateFormat YYYY-MM-DD
+| View | For | Shape |
+|---|---|---|
+| Full project | Whoever runs it | All tasks, dependencies, milestones, critical path |
+| Phases | Sponsor, client | One bar per phase, nothing else |
+| Cycle | The team | Plan 1 day, build 8, review 1 |
+| People | Spotting overload | One section per role, share of time in the name, such as `Lead 50pct` |
+| Milestones | Decision makers | Only milestones, `crit` on the real decisions |
+| Critical path | "What must not slip?" | `crit` tasks, with the rest in its own section |
+| Readiness | Rollout to people | Sections for people, process and technology: training, documents, dry runs |
 
-    section Initiation
-    Charter and Kickoff         :a1, 2026-08-01, 6d
+## Exporting
 
-    section Planning
-    Requirements              :b1, after a1, 30d
-    Design                    :b2, after b1, 19d
-
-    section Execution
-    Sprint 1                  :c1, after b2, 10d
-    Sprint 2                  :c2, after c1, 10d
-```
-
-## 3. Sprint-Level Gantt
-
-```mermaid
-gantt
-    title Sprint Schedule
-    dateFormat YYYY-MM-DD
-
-    section Sprint 1
-    Planning                  :a1, 2026-10-05, 1d
-    Development               :a2, after a1, 8d
-    Review and Retro          :a3, after a2, 1d
-```
-
-Pattern: Plan (1d) - Dev (8d) - Review (1d) per sprint
-
-## 4. Resource Allocation Gantt
-
-```mermaid
-gantt
-    title Resource Allocation Timeline
-    dateFormat YYYY-MM-DD
-
-    section Management
-    PM 50pct                  :a1, 2026-08-01, 170d
-
-    section Development
-    Senior Dev 1              :d1, 2026-10-01, 90d
-    Senior Dev 2              :d2, 2026-10-01, 90d
-```
-
-Pattern: Group by role category, show allocation in label
-
-## 5. Milestone Gantt
-
-```mermaid
-gantt
-    title Key Milestones
-    dateFormat YYYY-MM-DD
-
-    section Gates
-    Project Kickoff           :milestone, 2026-08-08, 0d
-    Requirements Baselined    :milestone, 2026-09-05, 0d
-
-    section Deployment
-    Go-Live                   :milestone, crit, 2027-01-30, 0d
-```
-
-Pattern: Group milestones by phase, crit on key decision points
-
-## 6. Critical Path Gantt
-
-```mermaid
-gantt
-    title Critical Path
-    dateFormat YYYY-MM-DD
-
-    section Critical Path
-    Activity 1                :crit, a1, 2026-08-11, 12d
-    Activity 2                :crit, a2, after a1, 12d
-
-    section Non-Critical Float
-    Training                  :b1, after a2, 5d
-```
-
-Pattern: crit on all critical path activities, separate section for non-critical
-
-## 7. Readiness Improvement Gantt
-
-```mermaid
-gantt
-    title Readiness Improvement Actions
-    dateFormat YYYY-MM-DD
-
-    section People
-    Communication Campaign  :a1, 2026-09-01, 30d
-    Accelerated Training    :a2, 2026-09-15, 45d
-
-    section Process
-    Exception Documentation :c1, 2026-09-01, 14d
-    Process Dry Runs        :c2, after c1, 14d
-```
-
-Pattern: Group by improvement category, show dependencies
-
-## Export Commands
+GitHub, GitLab and Obsidian draw Mermaid themselves; VS Code and Confluence need an extension. For a file, with the Mermaid CLI installed (`@mermaid-js/mermaid-cli`, ask before installing):
 
 ```bash
-npm install -g @mermaid-js/mermaid-cli
-mmdc -i diagram.mmd -o diagram.png
-mmdc -i diagram.mmd -o diagram.svg
-mmdc -i diagram.mmd -o diagram.pdf
+mmdc -i schedule.mmd -o schedule.png
 ```
+
+The ending decides the format: `.png`, `.svg` or `.pdf`.
+
+## Pitfalls
+
+- Twenty bars nobody can read. Split by phase.
+- Real-looking dates in a template. Mermaid needs dates to draw, so label them as examples.
+- A chart and a table with different dates. Pick one as the source and say so.

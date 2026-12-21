@@ -1,0 +1,10 @@
+# /wrap-project
+name: wrap-project
+description: "Review the outcome, then close, continue or stop"
+skills:
+  - session-protocol
+  - hat-project-manager
+  - change-and-closure
+  - product-brief
+instruction: >
+  Announce the hat. Compare the result with the measures agreed at the start, without changing them. Give at most three lessons, each with the place it gets written into, then recommend continue, change or stop.

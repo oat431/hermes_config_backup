@@ -1,37 +1,37 @@
-# Business Case Template — Reference
+# Business case
 
-## Canonical Structure (14 sections)
+For a decision with real money or a client behind it: T4 rarely, T5 and up normally. Below that, §9 of `B1-Product-Brief` is enough. The full template is `Business-Case.md` in the document library, folder `01_Business_Analysis_and_strategy`.
 
-Based on BABOK v3 (Strategy Analysis) + PMBOK v8 (Initiating, ISO 21502).
+Based on BABOK v3 (strategy analysis), PMBOK v8 and ISO 21502.
 
-| # | Section | Purpose | Key Tables |
-|---|---------|---------|-----------|
-| 1 | Executive Summary | One-page decision view | Summary table (Problem, Investment, Benefits, ROI, Risks) |
-| 2 | Problem/Opportunity | What/Where/When/Who/Impact structured format | Problem statement table, Opportunity statement table |
-| 3 | Business Objectives | SMART goals with strategic alignment | Objectives table (ID, Objective, Metric, Target, Deadline, Alignment) |
-| 4 | Current State | People/Process/Technology/Data/Performance | Current state table, Pain points table, Current cost table |
-| 5 | Options Analysis | ≥3 options with weighted scoring | Option summary table, Weighted scoring matrix (1-5 × weights) |
-| 6 | Recommended Solution | Clear recommendation + scope boundaries | Solution overview table, In/Out scope table |
-| 7 | Cost-Benefit | CAPEX/OPEX, NPV/IRR/ROI/payback | Cost tables, Benefits table, Financial metrics table, Cash flow projection, Sensitivity analysis |
-| 8 | Risk Assessment | Business/Technical/Financial risks | Risk tables with Probability/Impact/Level/Mitigation, emoji heat map |
-| 9 | Implementation | Phased timeline, resources, dependencies | Timeline table, Resource table, Dependencies table |
-| 10 | Success Metrics | KPIs with baseline/target | KPI table, Benefits realization plan |
-| 11 | Stakeholder Impact | Impact assessment + change readiness | Impact table, Readiness assessment |
-| 12 | Assumptions & Constraints | Tracked assumptions, constraints, dependencies | Three separate tables |
-| 13 | Recommendation | Decision requested + conditions + next steps | Decision summary table, Next steps table |
-| 14 | Appendices | Financial model, research, glossary | Glossary table |
+## Structure
 
-## Design Decisions
+| # | Section | Purpose | Key content |
+|---|---|---|---|
+| 1 | Executive summary | One page, enough to decide | Problem, investment, benefit, return, main risks |
+| 2 | Problem or opportunity | What, where, when, who, impact | Structured statement |
+| 3 | Objectives | SMART, tied to a goal | ID, objective, measure, target, deadline |
+| 4 | Current state | People, process, technology, data, performance | Pain points and what they cost today |
+| 5 | Options | At least three, one of them "do nothing" | Weighted scores: weights add to 100%, scores 1 to 5 |
+| 6 | Recommendation | Which, and its limits | In and out of scope |
+| 7 | Cost and benefit | One-off and running costs | See below |
+| 8 | Risks | Business, technical, financial | Probability, impact, response |
+| 9 | Implementation | Phases, people, dependencies | Timeline |
+| 10 | Success | Measures with baseline and target | When benefits are checked, by whom |
+| 11 | People affected | Impact and readiness for change | Per group |
+| 12 | Assumptions, constraints, dependencies | Three separate lists | What breaks if each is wrong |
+| 13 | Decision requested | What, by when, on what conditions | Next steps |
+| 14 | Appendices | Model, research, glossary | |
 
-- **Weighted scoring matrix** (Section 5.3) uses percentage weights summing to 100%, scores 1-5 per criterion
-- **Cash flow projection** (Section 7.4) is a year-by-year table with Investment/Operating Cost/Benefits/Net/Cumulative columns
-- **Sensitivity analysis** (Section 7.5) tests 4 scenarios: benefits lower, costs higher, delayed start, discount rate change
-- **Risk heat map** (Section 8.4) uses emoji table (Probability × Impact) with risk IDs placed in cells — NEVER ASCII art
-- **Financial metrics** (Section 7.3) include NPV, IRR, ROI, Payback Period, Break-Even Point, Discount Rate, Analysis Period
+## The money part
 
-## Source Standards
+- **Cash flow by year:** investment, running cost, benefit, net, cumulative.
+- **Figures:** net present value, return, internal rate of return, payback, break-even. State the discount rate and the period. A figure without its assumptions can't be checked.
+- **Sensitivity:** benefits lower, costs higher, late start, different discount rate. If one of them turns the answer around, say so on page one.
+- Running cost includes the person who keeps it alive, not only hosting.
 
-- BABOK v3 — Strategy Analysis (Current State, Future State, Change Strategy, Solution Scope, Gap Analysis, Risk Analysis, Potential Value)
-- PMBOK v8 — Initiating (Business Case, Benefits Management Plan, Project Charter, Stakeholder Register)
-- ISO 21502 — Project Management Guidance
-- ISO/IEC/IEEE 12207 — Software Life Cycle Processes
+Figures come from Panomete or the client. Never fill one in to complete the table: write `TBD` with an owner. The decision to spend is theirs, not ours.
+
+## Drawing the risks
+
+A small table of probability against impact, with risk IDs in the cells. Not ASCII art.

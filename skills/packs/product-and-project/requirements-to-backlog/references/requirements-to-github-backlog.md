@@ -1,85 +1,97 @@
-# Requirements-to-GitHub Backlog Checklist
+# From stories to issues: details
 
-Use this reference when converting an approved requirements package into issues across multiple repositories.
+## Before you start
 
-## Preflight
+- [ ] Story IDs, points, priority and goal, from the spec
+- [ ] Criteria in their current wording, including later decisions
+- [ ] The plan: cycles, dependencies, work that isn't a story
+- [ ] README and folder layout of every repository
+- [ ] Existing issues, labels, milestones, default branch
+- [ ] Repository names confirmed with Panomete
 
-- [ ] Read `012_user_stories.md` and extract stable story IDs, story points, priority, sprint, epic, and objective.
-- [ ] Read `013_acceptance_criteria.md` and copy the current AC wording, including any later QA/PO decisions.
-- [ ] Read the phase plan for implementation ownership, dependencies, and non-story DevOps/security work.
-- [ ] Inspect each repository README and root contents.
-- [ ] Query existing issues, labels, milestones, and branches.
-- [ ] Confirm the default branch and repository names.
+## Who owns what
 
-## Ownership Map Pattern
+| Work | Repository |
+|---|---|
+| API, database, migrations, jobs | Backend |
+| Integration with an outside tool | Backend, or its own repository |
+| Public API used by the interface | Backend |
+| Pages, components, loading, empty and error states | Frontend |
+| Pipeline, tunnel, keys | Operations issue or the plan |
 
-| Work type | Owner repository | Example |
-|---|---|---|
-| API, database, migrations, schedulers | Backend | `US-002`, `US-003`, `US-020` |
-| streamer.bot configuration/integration | Backend/integration repo | `US-010`, `US-011`, `US-012` |
-| Public API consumed by the UI | Backend | `US-031` |
-| Public page, components, loading/error/empty states | Frontend | `US-030` |
-| DevOps/security controls | Keep in phase plan or separate operational issue | CI/CD, tunnel, key rotation |
+A milestone exists only where there is work for it. The backend may have cycles 1 to 3 while the frontend has only cycle 3.
 
-A story must have one owner repository. Create the backend/provider issue before the frontend/consumer issue and put the actual issue URL in the consumer body.
+## Labels
 
-## Metadata
+| Group | Names |
+|---|---|
+| Kind | `user-story`, `bug`, `change-request`, `integration` |
+| Priority | `priority:must`, `priority:should`, `priority:could` |
+| Feature | `feature:F-03` |
+| Repository area, if shared | `repo:backend`, `repo:frontend` |
 
-Create only missing custom labels. A useful baseline is:
+A cycle is a milestone, so it needs no label. Reuse a repository's own names if it has them.
 
-- `user-story`
-- `priority:must-have`, `priority:should-have`, `priority:could-have`
-- `epic:<name>`
-- `sprint:1`, `sprint:2`, `sprint:3`
-- `repo:backend`, `repo:frontend`
-- `integration`
-
-Create milestones only where that repository has work. For example, a backend repo may have Sprint 1–3, while a frontend repo may only have Sprint 3.
-
-## Issue Body Template
+## Issue body
 
 ```markdown
-## User Story
+## Story
 
-**As a** <role>
-**I want** <capability>
-**So that** <value>
+As a [role], I want [capability], so that [benefit].
 
-## Story Metadata
+| | |
+|---|---|
+| Story | US-03.2 |
+| Feature | F-03 [name] |
+| Goal | [from the brief] |
+| Priority | [must / should / could] |
+| Points | [n] |
+| Repository | [owner/name] |
 
-- **Story:** US-XXX
-- **Epic:** E-XX — <name>
-- **Objective:** OBJ-XX
-- **Priority:** 🔴 / 🟡 / 🟢
-- **Story points:** <points>
-- **Sprint:** Sprint N
-- **Repository:** <repo>
+## Acceptance criteria
 
-## Acceptance Criteria
+- [ ] **AC-03.2.1** [wording from the spec]
+- [ ] **AC-03.2.2** [wording from the spec]
 
-- [ ] **AC-XXXa:** <current accepted criterion>
-- [ ] **AC-XXXb:** <current accepted criterion>
+## Notes for building
 
-## Implementation Notes
+- [constraints, links to the design]
 
-- <constraints and design references>
+## Depends on
 
-## Source Documents
+- [URL of the provider's issue, or "nothing"]
 
-- `<path to user stories>`
-- `<path to acceptance criteria>`
-- `<path to relevant design document>`
+## Source
 
-## Cross-Repository Dependency
-
-- Depends on <owner repo> issue URL, if applicable.
+- `docs/software/SRS/SRS-03-[Name].md`, version [x.y]
 ```
 
-## Idempotent Creation and Verification
+Older projects use `US-031` and `AC-031a`. Keep the project's own style; never renumber a live backlog.
 
-- Use exact stable story IDs in issue titles, such as `US-031: Implement paginated public scoreboard API`.
-- Before creating, search all issues (open and closed) and skip an exact existing story title.
-- After creating, read back each issue and verify: title, state, labels, milestone, body, and returned URL.
-- Verify milestone open-issue counts and that every story appears exactly once.
-- Verify cross-repository URLs are present in consumer issues.
-- Report concrete URLs/numbers; never report a remote write as successful without read-back evidence.
+## Commands
+
+Reading changes nothing:
+
+```bash
+gh issue list --repo OWNER/REPO --state all --limit 500 --json number,title,state,labels,milestone,url
+gh label list --repo OWNER/REPO --limit 200
+gh api "repos/OWNER/REPO/milestones?state=all&per_page=100"
+```
+
+`--limit` matters: the default is 30, and a duplicate check on 30 of 80 issues finds nothing wrong. Search in GitHub can lag a few minutes behind, so compare against the full list instead.
+
+Writing, after the yes:
+
+```bash
+gh label create "priority:must" --repo OWNER/REPO --color B60205 --description "Release is pointless without it"
+gh api repos/OWNER/REPO/milestones -f title="Cycle 1: sign-in" -f due_on="2027-01-31T00:00:00Z"
+gh issue create --repo OWNER/REPO --title "US-03.2: Show the paginated list" --body-file body-US-03.2.md --label user-story --label "priority:must" --milestone "Cycle 1: sign-in"
+gh issue edit 41 --repo OWNER/REPO --body-file body-US-03.2.md
+gh issue close 17 --repo OWNER/REPO --reason "not planned" --comment "Superseded by US-05.1: [reason]"
+```
+
+`gh` has no `milestone` command; use `gh api` as shown. Labels and the milestone must exist before the issue that uses them.
+
+## Reading back
+
+For every issue written: title, state, labels, milestone, body and URL. Then across repositories: each story ID exactly once, milestone counts as planned, dependency links open. Fix what failed before reporting. Check each repository on its own; one may have succeeded while the other did not.

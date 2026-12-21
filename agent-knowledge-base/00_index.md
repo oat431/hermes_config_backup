@@ -23,7 +23,8 @@ created: 2026-12-21
 |---|---|---|
 | `operator` | `operator/00_map.md` | Draft, 2026-12-21 |
 | `designer` | `designer/00_map.md` | Draft, 2026-12-21 |
-| `worker`, `auditor`, `manager` | none yet | Come with their souls |
+| `manager` | `manager/00_map.md` | Draft, 2026-12-21 |
+| `worker`, `auditor` | none yet | Come with their souls |
 | `selfhood`, `sanctuarium`, `praeceptor`, `artificium` | none yet | After the AI-SDLC fleet |
 
 ## Rules of this folder

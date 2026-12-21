@@ -1,0 +1,9 @@
+# /next
+name: next
+description: "What should I work on next?"
+skills:
+  - session-protocol
+  - hat-product-manager
+  - product-prioritization
+instruction: >
+  Announce the hat. Look at what is already started before anything new. Name one thing for now, at most two waiting, and what is not happening with the reason. Read only: change nothing.

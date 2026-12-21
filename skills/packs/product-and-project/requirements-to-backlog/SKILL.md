@@ -1,96 +1,80 @@
 ---
 name: requirements-to-backlog
-description: "Use when turning requirements into verified GitHub issues."
-triggers:
-  - User asks to create or update GitHub issues from user stories
-  - A requirements pivot changes active stories, acceptance criteria, or repository ownership
-  - Backlog metadata may already exist and must be updated idempotently
-  - GitHub issue bodies require multiline Markdown, tables, emoji, or Unicode
+description: "Use when creating or updating GitHub issues, labels and milestones from user stories, or cleaning up a backlog."
+version: 2.0.0
+author: Panomete
+license: MIT
 metadata:
-  class: product-management
-  standards: [BABOK-v3, ISO-IEC-IEEE-29148, PMBOK-v8]
+  hermes:
+    tags: [backlog, github, issues, milestones, user-stories]
+    related_skills: [requirements-elicitation, spec-authoring, project-planning, change-and-closure]
 ---
 
-# Requirements-to-Backlog
 
-## Purpose
+# Requirements to Backlog
 
-Convert an approved requirements baseline into an implementation-ready GitHub backlog without duplicates, stale contracts, or unverifiable success claims.
+Turn approved stories into GitHub issues that someone can build from, with no duplicates and no out-of-date promises. The spec stays the source; an issue is a working copy that links back to it.
+
+## When to use
+
+- Stories are approved and work should start
+- A requirement changed and the issues must follow
+- The backlog is messy: duplicates, dead stories, missing criteria
+
+**Not for:** writing the stories (`requirements-elicitation`, `spec-authoring`) or choosing the order (`product-prioritization`). A story that isn't approved doesn't become an issue.
+
+**Ask before writing to GitHub.** Show first: how many issues will be created, changed and closed, in which repositories. One yes covers that list, nothing more.
 
 ## Workflow
 
-1. Read current requirements, acceptance criteria, phase plan, design/API/DDL, and repository READMEs.
-2. Inspect each repository's current issues, labels, milestones, default branch, and root layout.
-3. Build an ownership map: backend/API/database/integration stories in the backend repo; public UI stories in the frontend repo. A story belongs in one repo only.
-4. Map active stories to exact stable IDs; mark superseded stories historical/closed rather than leaving stale bodies active.
-5. Create or update milestones only in repositories with work for that sprint.
-6. Preserve default labels; add only missing custom labels for story, epic, priority, sprint, repository, and integration.
-7. Make each issue implementation-ready: story statement, stable ID, objective, epic, priority, points, sprint, every AC checkbox, implementation notes, source paths, and cross-repo dependencies.
-8. For provider integrations, create a separate technical gate for payload/auth/retry verification. For manual corrections, create a separate operational procedure issue.
-9. Use temporary body files and `--body-file` for complex Markdown. Avoid fragile inline `--body` quoting.
-10. Execute writes in small batches and record per-command exit codes.
-11. Re-read GitHub after writes and verify title, state, body, labels, milestone, URL, duplicate absence, and dependency links.
-12. Report actual issue URLs/numbers and milestone counts; distinguish created/updated/closed/blocked.
+1. **Read** the current specs, the plan, the design and each repository's README. In the kit: `SRS-NN`, `B2`, `SDD-NN`.
+2. **Look at GitHub.** Existing issues (open **and** closed), labels, milestones, default branch, folder layout. Don't assume a repository is empty.
+3. **Give each story one owning repository.** API, database, jobs and integrations go to the backend; pages and components to the frontend.
+4. **Match by story ID.** New, changed, unchanged or superseded.
+5. **Show the list and get a yes.**
+6. **Milestones** only where a repository has work in that cycle. **Labels:** add what's missing, keep GitHub's own.
+7. **Create the provider's issue first,** then the consumer's, with the real URL of the first one in it.
+8. **Write each body to a file** and use `--body-file`. Inline text breaks on backticks, tables, emoji and Thai.
+9. **Small batches.** Check every exit code. A batch can half succeed.
+10. **Read everything back** from GitHub and compare. Then report numbers and links: created, changed, closed, failed.
 
-## Idempotency Rules
+Commands, labels and the issue body: `references/requirements-to-github-backlog.md`.
 
-- Detect existing issues by exact stable story ID in title before creating.
-- Update existing issue in place if the story remains active.
-- If a story is superseded, preserve the decision/history in the issue body and close as `not planned`.
-- Never create a second issue merely because the requirements document version changed.
-- Verify both repositories independently; a multi-repo batch can partially fail.
+## Never twice
 
-## Issue Body Contract
+- The story ID is in the title: `US-03.2: Show the paginated list`. Look through open and closed issues for it before creating. Check existing labels and milestones by name in the same way.
+- Still active? Edit the issue. A new version of the spec isn't a reason for a new issue.
+- Superseded? Write what replaced it and why, then close as *not planned*. Don't delete.
+- Run it twice and the second run should change nothing.
 
-```markdown
-## User Story
-As a [role], I want [capability], so that [outcome].
+## Beyond stories
 
-## Story Metadata
-- Story: US-XXX
-- Epic: E-XX
-- Objective: OBJ-XX
-- Priority: 🔴/🟡/🟢
-- Story points: N
-- Sprint: Sprint N
-- Repository: owner/repo
+| Need | Do |
+|---|---|
+| A provider's payload, sign-in or retry behaviour isn't proven | Its own issue, as a gate that blocks the story |
+| People must correct data by hand | Its own issue for the procedure |
+| Pipeline, environment, key rotation | A separate operations issue or the plan. Not hidden in a story |
+| A bug | Label `bug` and its severity, not a story |
+| A change request | Label `change-request`; decided in `change-and-closure` first |
 
-## Acceptance Criteria
-- [ ] AC-XXXa: ...
+## What never goes into an issue
 
-## Implementation Notes
-...
+Keys, tokens, webhook secrets, connection strings, full provider payloads, names of real people. Name the variable, not the value. Public repositories are read by strangers, and editing an issue keeps its history.
 
-## Cross-Repository Dependency
-...
+## Checks
 
-## Source Documents
-...
-```
-
-Do not include API keys, OAuth tokens, webhook secrets, raw donor names, full provider payloads, or connection strings in issues.
-
-## Verification Checklist
-
-- [ ] Active story count matches the requirements baseline.
-- [ ] Superseded stories are not open as active work.
-- [ ] Each active story has exactly one owning repository.
-- [ ] Each issue has all active ACs as checkboxes.
-- [ ] Labels and milestones match the approved priority/sprint.
-- [ ] Cross-repo consumer issues link to the actual provider issue URL.
-- [ ] No duplicate stable IDs.
-- [ ] Remote re-read confirms all writes.
-
-## References
-
-- `references/requirements-to-github-backlog.md`: the first worked version of this workflow.
-- `references/phase-and-implementation-plans.md`: how to plan phases and sprints once the design is accepted. Uses `templates/phase-plan.md` and `templates/implementation-plan.md`.
-- Provider-limited membership pivots: skill `requirements-elicitation`, reference `provider-limited-membership-pivot`.
+- [ ] Number of active stories equals the spec's
+- [ ] Each active story has exactly one issue, in one repository
+- [ ] Every active criterion is a checkbox, worded as in the spec
+- [ ] Superseded stories aren't open
+- [ ] Labels and milestones match the plan
+- [ ] Consumer issues link to the provider's real URL
+- [ ] Everything was read back after writing
 
 ## Pitfalls
 
-- Inline `--body` quoting truncating or corrupting Markdown/Unicode.
-- Reporting a batch as complete when one or more issue edits failed.
-- Leaving closed issues with old subscriber/fuzzy/HMAC assumptions while developers treat them as current.
-- Creating frontend issues before the backend provider contract issue exists.
-- Treating issue creation as proof of implementation or test execution.
+- **Saying "done" when one of twenty failed.** Report each result.
+- **Old closed issues with old rules,** read by a developer as current. Put the superseded note at the top.
+- **The frontend issue before its API exists.** It gets built against a guess.
+- **An issue as proof.** It says work is planned, not built or tested.
+- **Two sources of truth.** If the criteria change, change the spec first, then the issue.

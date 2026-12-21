@@ -1,0 +1,9 @@
+# /change
+name: change
+description: "Someone wants to change the scope, date or cost"
+skills:
+  - session-protocol
+  - hat-project-manager
+  - change-and-closure
+instruction: >
+  Announce the hat. Say what changes, what it touches and what gives way, then recommend accept, later or no. After my yes, list which documents change and who owns each.

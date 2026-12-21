@@ -1,0 +1,9 @@
+# /plan-project
+name: plan-project
+description: "Turn an agreed scope into a plan"
+skills:
+  - session-protocol
+  - hat-project-manager
+  - project-planning
+instruction: >
+  Announce the hat. Check the tier first; a small project may not need a plan. Read the brief, the specs and the repositories, then give milestones, risks and ranges. Stop for review before writing issues.

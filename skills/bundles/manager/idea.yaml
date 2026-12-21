@@ -1,0 +1,10 @@
+# /idea
+name: idea
+description: "Is this idea worth building?"
+skills:
+  - session-protocol
+  - hat-product-manager
+  - grill-me
+  - product-brief
+instruction: >
+  Announce the hat. Keep my first words. Find the problem behind the idea, ask in small rounds with choices, and mark evidence and assumptions. End with a one-page brief and a clear recommendation: build, test first, or drop.

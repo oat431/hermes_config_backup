@@ -1,125 +1,84 @@
-# Phase [N] Implementation Plan — [Project Name]
+# Implementation plan: phase [N], [Project]
 
-> **Project:** [Project Name]
-> **Version:** 0.1 | **Status:** Draft
-> **Last Updated:** [YYYY-MM-DD]
+> **Version:** [0.1] · **Status:** [Draft | Approved] · **Updated:** [YYYY-MM-DD]
+> Who builds what, in which cycle. Status lives in the tracker: [URL]
 
----
+## 1. Objective
 
-## 1. Phase Objective
-
-> [1-2 sentence description of what this phase delivers]
-
-**Success Criteria:** [Measurable outcome]
-
----
+[What this phase delivers.] **Success:** [measurable result, from `B1`]
 
 ## 2. Scope
 
-| Epic | Stories | Points | Priority |
-|------|---------|:------:|:--------:|
-| E-01 [Name] | US-XXX, US-XXX | [X] | 🔴 |
-| E-02 [Name] | US-XXX, US-XXX | [X] | 🟡 |
+Counted from the specs on [date].
 
----
+| Feature | Stories | Points | Priority |
+|---|---|---|---|
+| F-01 [name] | US-01.1, US-01.2 | [n] | [must / should / could] |
 
-## 3. Sprint Plan
+**Not in this phase:** [items]
 
-### Sprint 1: [Focus Area]
+## 3. Cycles
 
-| # | Task | Owner | Story | Depends On | Estimate |
-|---|------|:-----:|-------|-----------|:--------:|
-| 1.1 | [Task description] | Dev | US-XXX | — | Xh |
-| 1.2 | [Task description] | Dev | US-XXX | 1.1 | Xh |
+### Cycle 1: [focus]
 
-**Sprint 1 Total:** ~Xh
-**Sprint 1 Deliverables:**
-- ✅ [Deliverable 1]
-- ✅ [Deliverable 2]
+| # | Task | Owner | Story | Depends on | Estimate |
+|---|---|---|---|---|---|
+| 1.1 | [task] | [owner] | US-01.1 | none | [range] |
+| 1.2 | [task] | [owner] | US-01.2 | 1.1 | [range] |
 
----
+**At the end you can:** [something to see or use]
 
-## 4. Repository & Branch Strategy
+## 4. Repositories
 
-### Repositories
+Confirmed with Panomete on [date].
 
-| Repo | Content | Language | Port |
-|------|---------|:--------:|:----:|
-| `repo-name` | [Description] | [Lang] | [Port] |
+| Repository | Holds | Language | Port |
+|---|---|---|---|
+| [name] | [what] | [language] | [port] |
 
-### Branch Strategy
+Branches, commits and pull requests: `CON-02-Git-Workflow`. [Exists / to be written by the tech lead before cycle 1]
 
-| Type | Format | Example |
-|------|--------|---------|
-| Main | `main` | `main` |
-| Develop | `develop` | `develop` |
-| Feature | `feat/{sprint}-{description}` | `feat/sprint1-feature-name` |
-| Bugfix | `fix/{description}` | `fix/bug-description` |
+## 5. Operations work
 
-### Sprint Branches
+| # | Task | Cycle | Details |
+|---|---|---|---|
+| O-01 | [environment, database, pipeline, monitoring, backup] | 1 | [details] |
 
-| Sprint | Branch Name |
-|--------|-------------|
-| Sprint 1 | `feat/sprint1-[focus]` |
-| Sprint 2 | `feat/sprint2-[focus]` |
-
----
-
-## 5. DevOps Tasks
-
-| # | Task | Priority | Sprint | Details |
-|---|------|:--------:|:------:|---------|
-| D-001 | [Task] | 🔴 | 1 | [Details] |
-
----
-
-## 6. Dependency Diagram
+## 6. Dependencies
 
 ```mermaid
 flowchart LR
-    subgraph Sprint1["Sprint 1"]
-        S1_1[Task 1] --> S1_2[Task 2]
+    subgraph C1["Cycle 1"]
+        T11["1.1"] --> T12["1.2"]
     end
-
-    subgraph Sprint2["Sprint 2"]
-        S2_1[Task 3] --> S2_2[Task 4]
+    subgraph C2["Cycle 2"]
+        T21["2.1"]
     end
-
-    S1_2 --> S2_1
+    T12 --> T21
 ```
 
----
+## 7. Risks
 
-## 7. Risk Register
+| ID | Because of … may happen … which would … | Probability | Impact | Response | Owner |
+|---|---|---|---|---|---|
+| R-01 | [risk] | [H/M/L] | [H/M/L] | [action] | [owner] |
 
-| ID | Risk | Probability | Impact | Mitigation | Owner |
-|----|------|:-----------:|:------:|-----------|:-----:|
-| R-001 | [Risk] | [Low/Med/High] | [Low/Med/High] | [Mitigation] | [Owner] |
+## 8. Release gates
 
----
+| Gate | Issue | Blocks production? |
+|---|---|---|
+| [provider check, privacy approval, test run] | [URL] | [yes / no] |
 
-## 8. Definition of Done
+## 9. Definition of done
 
-- [ ] [Criterion 1]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
+- [ ] [criterion]
 
----
+## 10. Before phase [N+1]
 
-## 9. Transition Criteria to Phase [N+1]
+1. [condition]
 
-1. [Criterion 1]
-2. [Criterion 2]
+## 11. Actions
 
----
-
-## 10. Action Items
-
-| Action ID | Action | Owner | Sprint | Priority | Status |
-|-----------|--------|:-----:|:------:|:--------:|:------:|
-| PLAN-001 | [Action] | [Owner] | 1 | 🔴 | ⬜ |
-
----
-
-> **Template Standard:** Based on PMBOK v8, ISO/IEC/IEEE 29148
-> **Usage:** Copy this template and fill in project-specific details. Adjust sprint count and task breakdown as needed.
+| ID | Action | Owner | Cycle | Status |
+|---|---|---|---|---|
+| PLAN-001 | [action] | [owner] | 1 | [open] |

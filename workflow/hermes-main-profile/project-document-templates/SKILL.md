@@ -119,8 +119,7 @@ Always include immediately after frontmatter:
 | Radar | `radar-beta` | Readiness assessment |
 | Journey | `journey` | Customer journey |
 
-See `references/gantt-chart-patterns.md` for 7 reusable Gantt chart patterns.
-See `references/gantt-chart-document-pattern.md` for standalone Gantt Chart document template.
+Gantt chart patterns moved to the v2 skill `project-planning` (`references/gantt-patterns.md`); the blank document is `Gantt-Chart-Schedule.md` in the template library.
 See `references/checklist-management-patterns.md` for checklist pitfalls and fix patterns.
 See `references/architecture-document-patterns.md` for architecture diagram types, ADR templates, trade study patterns.
 See `references/profile-checklist-patterns.md` for project-size profile checklists with backlinks.

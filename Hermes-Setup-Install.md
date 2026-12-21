@@ -318,7 +318,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
-| product-owner*    | `AI-SDLC/product-owner-soul.md`            |
+| manager (v2)†     | `souls/ai-sdlc/manager-soul.md`            |
 | full-stack        | `AI-SDLC/full-stack-developer-soul.md`     |
 | operator (v2)†    | `souls/ai-sdlc/operator-soul.md`           |
 | qa                | `AI-SDLC/qa-engineer-soul.md`              |
@@ -333,7 +333,7 @@ Repeat for all 14 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | journey-writer    | `Life Styles/journey-writer-soul.md`       |
 | deck*             | `Life Styles/deck-soul.md`                 |
 
-\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = replaces `devops`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 

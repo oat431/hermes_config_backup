@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's and the designer's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's, the designer's and the manager's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -60,6 +60,18 @@ Shared: `session-protocol` (new).
 
 Shared: `grill-me` (the interview technique, for every soul; absorbs `grill-with-docs`).
 
+## Manager
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-product-manager` | What to build and why | v1 `product-owner` soul, R01 |
+| `hat-project-manager` | Plan, risks, agreements, changes, closing | R02; v1 had no project manager |
+| `product-brief` | Is it worth building? Success and kill criteria | New, from the v1 soul and the kit's `B1`; the business case came from `project-document-templates` |
+| `product-prioritization` | What comes first, roadmap, saying no | New, from the v1 soul and the vault notes |
+| `project-planning` | Milestones, estimates, risks, Gantt, replanning | The planning half of `requirements-to-backlog`, and the Gantt patterns from `project-document-templates` |
+| `requirements-to-backlog` | Stories into GitHub issues | Same name |
+| `change-and-closure` | Changed scope, agreements, outcome, closing or stopping | New, from the kit's `B3`, `B5` and `O3` |
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -87,8 +99,9 @@ Still in Git history, at commit `c840c86`.
 | `penpot-mcp` | FigCraft replaced Penpot. Its proxy lessons are in `nginx-streaming-proxy`, its token layers in `figcraft-design-system` |
 | `panomete-infra.md` (requirements) | A July 2026 snapshot of the server. The registry is current |
 | Case studies of single projects | Their lessons are in the skills; the stories, and the client's name, are not |
+| The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 
-Four files went to skills that will belong to other souls: backlog and phase plans to `requirements-to-backlog`, the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
+Backlog and phase plans went to the manager's skills. Three files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.
