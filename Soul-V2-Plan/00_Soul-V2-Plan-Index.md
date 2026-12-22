@@ -2,14 +2,16 @@
 title: "Soul V2 Plan Index"
 tags: [hermes, soul, fleet, plan, v2]
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-22
 status: draft
 ---
 
 # Soul V2 Plan: AI-SDLC-v2 and Life-Style-v2
 
 > **What this is:** the improvement plan for a second soul collection built on the **role soul + skill** model. One soul per role family; specific knowledge comes from skills loaded at the start of a session ("talk to Operator, load `network-ops` first").
-> **What this is not:** an edit of the current souls. `soul-collection/AI-SDLC/` and `soul-collection/Life Styles/` aren't rewritten. Each v1 soul and its skills stay until their v2 fleet is drafted, and are then moved or removed (D9).
+> **What this is not:** a change to the running Hermes. Files here are copied into it only after a yes.
+>
+> **State 2026-12-22:** all ten souls and their skills are written, except the skills of `sanctuarium`. Panomete finds that they fit and tries them for a week; review about 2026-12-29 ([[10_Todo]]). The v1 folders `soul-collection/` and `workflow/` are removed; the complete v1 is commit `c840c86`.
 >
 > **Checked 2026-12-21:** no v1 specialist profile is installed in Hermes any more; only `default` is. They were exported on 2026-12-14/15 and then removed. So nothing runs side by side unless an export is imported again ([[05_Rollout-and-Validation]]).
 
@@ -44,9 +46,7 @@ hermes_config_backup/
 ├── agent-knowledge-base/   # doc 08: _common/ + one folder per soul
 ├── souls/                  # main/, ai-sdlc/, life-style/, _templates/
 ├── skills/                 # hats/, packs/, shared/ (doc 04)
-├── Soul-V2-Plan/
-├── soul-collection/        # v1, shrinks fleet by fleet
-└── workflow/               # v1, shrinks fleet by fleet
+└── Soul-V2-Plan/
 ```
 
 ## Documents
@@ -75,13 +75,13 @@ hermes_config_backup/
 | D3 | Life-Style grouping | ✅ **Decided 2026-12-18:** four souls by domain of living: `selfhood`, `sanctuarium`, `praeceptor`, `artificium` ([[03_Life-Style-V2]]) |
 | D4 | Where does `audiophile` live? | ✅ Settled by D3: `artificium` (play and making) |
 | D5 | Which AI-SDLC soul goes first (the pilot) | ✅ **Decided 2026-12-21:** `operator`. Its soul, skills and knowledge base are drafted and wait for review |
-| D6 | How long v1 and v2 run side by side before a v1 profile is retired | ⏳ **Needs a new answer:** no v1 profile is live. Suggested: two weeks of real use of each v2 soul, and import a v1 export only when a comparison is wanted |
+| D6 | How long v2 is tried before v1 counts as retired | ✅ **Decided 2026-12-22:** one week of real use, then a review together, about 2026-12-29 |
 | D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | ✅ **Done 2026-12-22:** a new main soul (`souls/main/main-soul.md`, draft) and a new registry in the knowledge base (`agent-knowledge-base/main/facts/fleet-registry.md`). The live one changes only with your OK |
 | D8 | Which collection goes first | ✅ **Decided 2026-12-21:** AI-SDLC first, life souls after; finance and health skills later |
-| D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** **move, don't copy.** When a fleet is drafted, its v1 skills are moved into `skills/` and changed there, and what they replace is removed in the same pass. Procedure in [[04_Skill-Library-Reorg]] §1. The complete v1 is commit `c840c86`. (Earlier the same day: keep everything until the end.) |
+| D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** **move, don't copy.** When a fleet is drafted, its v1 skills are moved into `skills/` and changed there, and what they replace is removed in the same pass. Procedure in [[04_Skill-Library-Reorg]] §1. The complete v1 is commit `c840c86`. **Finished 2026-12-22:** both v1 folders are gone |
 
 ## Guardrails
 
-- No v1 `SOUL.md`, profile `config.yaml`, or live profile folder is modified by this plan. New profiles are created; old ones are retired only after D6.
-- The main soul (`hermes-main-soul.md`) is changed only with explicit permission (D7).
+- No live `SOUL.md`, `config.yaml` or profile folder is changed without a yes to the exact change.
+- The live main soul is changed only with explicit permission (D7).
 - Every phase ends with a commit in this repo, so any step can be reverted.

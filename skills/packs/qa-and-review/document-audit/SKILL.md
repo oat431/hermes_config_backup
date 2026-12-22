@@ -1,13 +1,13 @@
 ---
 name: document-audit
 description: "Use when auditing a set of documents or templates: what is missing, wrongly prioritised, duplicated, badly sourced, or falsely marked as fixed."
-version: 2.0.0
+version: 2.1.0
 author: Panomete
 license: MIT
 metadata:
   hermes:
     tags: [document-audit, templates, evidence, traceability, auditor]
-    related_skills: [checklist-audit, iso-standards-compliance-review, privacy-regulatory-research, knowledge-vault-curation]
+    related_skills: [checklist-audit, iso-standards-compliance-review, privacy-regulatory-research, vault-audit]
 ---
 
 
@@ -42,7 +42,7 @@ List everything: headings, table rows, labels, priorities, cited sources. Count 
 
 ## 3. Compare with the sources
 
-For each source, separate four things: activities, inputs and results, techniques, and the situations it applies to. A body of knowledge such as SWEBOK describes practice. It almost never says "you must have this file".
+For each source, separate four things: activities, inputs and results, techniques, and the situations it applies to. A body of knowledge such as SWEBOK describes practice. It almost never says "you must have this file". What to look for in each of them (BABOK, PMBOK, SEBoK, CyBOK, DMBOK, SWEBOK): `references/bok-comparison.md`.
 
 ## 4. Look for five kinds of problem
 

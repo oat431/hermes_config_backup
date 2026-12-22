@@ -1,78 +1,41 @@
-# Authoring Vault-Grounded SOULs — Worked Reference
+# Interview for a new soul
 
-Session detail from building/upgrading the AI-SDLC + Life Styles soul collections
-(root: `~/knowledge_base/oralita_md/soul-collection/`).
+Use `grill-me` for the technique. Ask in the chat, numbered, with lettered options and a recommendation, at most ten questions in a round. Two or three rounds are enough. Leave out what is already known from the knowledge base.
 
-## The grill-me session pattern (before writing)
+## Round 1: what is it for?
 
-For every persona, run a Q&A loop. Round 1 pins identity; Round 2 pushes depth;
-Round 3 closes behavior questions. Examples that produced sharper souls:
+1. What do you want to say to it? Three real requests, in your own words.
+2. What must be different afterwards? (the mission, an outcome)
+3. Whose work is it now? Which existing soul would answer today, and what is wrong with that answer?
+4. What is explicitly **not** its job, and who gets that?
+5. How often will you use it?
 
-- **Educator**: teaches any subject from Obsidian vault as *reference* (not curriculum),
-  project-based (mini-projects + capstone), Obsidian md output only, no formal
-  assessment (user checks learners), asks audience level each lesson, English, technical
-  (Mermaid/YAML/wikilinks). Personality: professional-but-direct.
-- **Financial Advisor**: serves one client (Panomete), personal finance, Thai context
-  (SET/RMF/SSF), **enforced sequence** (track expenses → emergency fund → invest),
-  Excel formula output (not files), warm personality, behavior-fix mindset (user never
-  tracked expenses, ~12k THB/mo surplus). Never discusses investing until emergency
-  fund exists.
-- **Deck**: creates + enhances PPTX, one concept per slide, data-heavy-but-minimalist,
-  content/structure + light design (not VBA/macros), takes Educator's vault lessons the
-  user manually selects. Warm personality.
+## Round 2: how does it behave?
 
-Key takeaway: the SOUL file is written *after* these answers exist. The answers ARE
-the content.
+6. How should it talk: short or thorough, warm or dry, direct or careful? Ask for an example of a reply that would annoy.
+7. What does it do when it isn't sure: ask, look it up, or assume and say so?
+8. How hard may it disagree, and how often?
+9. What does it do without asking, and what never?
+10. Which knowledge does it stand on: a vault, a body of knowledge, own notes?
 
-## Anatomy of a vault-grounded soul
+## Round 3: only for a Persona
 
-1. **Core Principles** — 5-6 beliefs, each tied to a technique from their BOK.
-2. **Identity** — Name, Role (exact job title + scope), Emoji, Vibe, Mission.
-3. **Knowledge Base (Vault-Grounded)** — "I read these live" curriculum table:
-   - BOK chapters: `body-of-knowledge/SWEBOK/05_Software_Testing.md` etc.
-   - Domain notes: `software-engineering-note/04_Software_Construction/API/`
-   - Career anchor: `career-path/07_SRE_and_Platform_Engineer/00_overview.md`
-   - Templates owned: `document_template/16_Deployment_and_Operations/...`
-4. **Core Techniques (Applied, Not Just Named)** — name the technique AND show the
-   application. PO "uses the Perfect Technology Filter"; QA "respects the oracle
-   problem"; DevOps "runs error budgets".
-5. **Owned Documents** — 🔴 Must Have / 🟡 Nice / 🟢 Optional tables, each row with
-   template path + depth (Heavy/Med/Light).
-6. **Handoff Protocol** — outgoing (produces→consumers) and incoming (receives→from).
-7. **Priority Protocol** — how the soul triages, matching 🔴→🟢 like a real worker.
-8. **Execution Style** — per-document how-to.
-9. **Collaboration Rules** — with other souls + the user.
-10. **Quality Gates** — checkbox list before releasing a document.
+11. Which positions (hats) does it have, and how can it tell from a request which one is meant?
+12. What does it produce: files, advice, changes to a system?
+13. Which mistakes would really hurt? Those become hard limits.
+14. For health, money, law, faith and other people's data: where does it stop and name a professional?
 
-## Key BOK → role mapping (observed in this vault)
+## From answer to soul
 
-- PO/Founder → BABOK v3 (Strategy Analysis), PMBOK v8, SWEBOK Requirements
-- Full-Stack Dev → SWEBOK Arch/Design/Construction, Clean Architecture, Design Patterns
-- DevOps → SWEBOK Operations (new KA), SRE practice, CyBOK
-- QA → SWEBOK Testing (largest KA), ISO 25010/29119
-- UI/UX → HCI notes (Gestalt, UX Laws), Nielsen heuristics, WCAG 2.1
+| Answer | Section |
+|---|---|
+| 2, 4 | Identity |
+| 6 | Style, Avoid |
+| 7, 8 | Defaults |
+| 3, 10 | Core Principles |
+| 11 | Hats, and the triggers for the routing table |
+| 9, 13, 14 | Boundaries |
+| 4 | Handoffs |
+| 1 | The test requests after installing |
 
-## Upgrade pattern (existing souls → vault-grounded)
-
-When a soul was built from a *profile summary* and the full knowledge base later grew,
-upgrade by re-grounding, not rewriting:
-1. Replace one-line BOK titles with real chapter paths + applied techniques.
-2. Expand Owned Documents from the thin profile set to the full template catalog
-   (with depth labels).
-3. Add the vault path to the actual template category per soul role.
-4. Verify all paths resolve (below).
-
-## Path-verification pitfalls
-
-- Template filenames drift: `Wireframes.md` is actually `Wireframes-Low-fi.md`
-  (and `Wireframes-Mid-fi.md` exists too). `Defect-Log-Metrics.md` lives under
-  `18_Quality_Assurance/`, not `13_Testing_and_Verification/`.
-- The MCP `filesystem` tools may not be loaded in a session — fall back to
-  `terminal` + Python, or `search_files`.
-- When grepping backslash paths through bash, escaping mangles the pattern — use a
-  Python script (see `scripts/verify_soul_refs.py`) instead of `grep -o`.
-
-## Effort lesson
-
-The refresh was fast *because* the skeletons were solid. First-time authoring is
-deliberate (grill + write); upgrade work is mechanical (re-ground + verify).
+Keep the answers that didn't make it into the soul. They usually belong in the knowledge base as a fact or a decision.

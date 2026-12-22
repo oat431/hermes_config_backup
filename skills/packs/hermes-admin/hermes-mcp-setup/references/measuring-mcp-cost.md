@@ -1,7 +1,6 @@
-# Measuring MCP process cost on Windows
+# Measuring what MCP servers cost on Windows
 
-Recipes for proving where MCP cost comes from before tuning anything. Save each block as a
-`.ps1` file and run it with `powershell -NoProfile -ExecutionPolicy Bypass -File <path>`.
+Everything here only reads. Save a block as a `.ps1` file and run it with `powershell -NoProfile -ExecutionPolicy Bypass -File <path>`. Measure in a quiet moment: every test of a server starts it, and then you measure yourself.
 
 ## Run PowerShell from a file, never a quoted one-liner
 
@@ -46,7 +45,7 @@ $all | Where-Object { $_.Name -match 'python|node' } | ForEach-Object {
 }
 ```
 
-## Attribute children to a parent — check against ALL live PIDs
+## Attribute children to a parent: check against ALL live PIDs
 
 The trap: filtering the candidate parents first (e.g. only `python|node|Hermes`) makes every
 child of an `npx` shim look orphaned, because its real parent is `cmd.exe`. That fabricates
@@ -96,13 +95,13 @@ Process **count** and memory move in opposite directions here, so never report o
 | pipx-shimmed python | shim python + real python | 2 procs, ~70 MB combined |
 | native exe (`*-cli mcp`) | 1 | ~16 MB |
 
-Deferring servers therefore cuts process count sharply while memory can stay flat — the survivors
+Deferring servers therefore cuts process count sharply while memory can stay flat: the survivors
 load fully instead of half-starting. Say which metric improved.
 
 ## The cost that is not MCP
 
 The desktop shell spawns one **session-ticket helper** per profile (`_session_ticket` in the
-command line) to populate a cross-profile agent list, and those have no idle timeout — they live
+command line) to populate a cross-profile agent list, and those have no idle timeout: they live
 as long as the desktop does. On an install with many profiles this block can rival the MCP
 servers, and no `mcp_servers` setting touches it. Measure it separately before promising that
 an MCP config change fixes "all agents are open".

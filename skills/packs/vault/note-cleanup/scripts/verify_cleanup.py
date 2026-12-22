@@ -7,7 +7,7 @@ Gates, per markdown file:
   2. content-word equality, alignment-aware (difflib), init/blank insertions allowed
   3. EOL style unchanged (LF stays LF, CRLF stays CRLF, mixed stays mixed)
   4. no punctuation defects introduced (compare defect SETS, never absolute text)
-  5. every mermaid block has exactly one %%{init line, zero unterminated fences
+  5. no mermaid block with two %%{init lines, none lost its init line, no block left open
 
 Exits 0 when clean, 1 when a gate fails. All reads use newline="" so verification never
 rewrites line endings as a side effect.
@@ -87,6 +87,9 @@ def main(argv):
         print(__doc__)
         return 2
     root, base = argv[1], argv[2]
+    if not os.path.isdir(root) or not os.path.isdir(base):
+        print("both must be folders")
+        return 2
     expect = None
     if "--expect-residue" in argv:
         expect = int(argv[argv.index("--expect-residue") + 1])
@@ -121,9 +124,13 @@ def main(argv):
             blocks += count
             if unterm:
                 fails.append((rel, "unterminated fence"))
+            old_count, old_counts, _ = mermaid_blocks(old)
+            if count != old_count:
+                fails.append((rel, "mermaid blocks " + str(old_count) + " -> " + str(count)))
             for idx, n in enumerate(counts, 1):
-                if n != 1:
-                    fails.append((rel, "mermaid block " + str(idx) + " has " + str(n) + " inits"))
+                before = old_counts[idx - 1] if count == old_count else n
+                if n > 1 or n < min(before, 1):
+                    fails.append((rel, "mermaid block " + str(idx) + " has " + str(n) + " init lines"))
 
             if old == new:
                 continue
@@ -163,4 +170,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main(sys.argv))

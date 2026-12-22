@@ -19,6 +19,9 @@ Choose the row, load its hat, then its skills, all before giving advice. What to
 | Exercises, practice, problem sets | Educator | `exercise-authoring` |
 | "I want to learn X", a course for oneself | Educator | `self-learning-course-authoring`, `grill-me` |
 | School curriculum, or a role's learning path, as a vault | Educator | `curriculum-vault-authoring` or `career-path-overlay-authoring` |
+| Build a study vault, or fill the notes that are missing | Educator | `vault-building`, `note-authoring` |
+| Is a study vault complete and up to date? | Educator | `vault-audit` |
+| A lesson or summary as a PDF | The current one | `pdf-authoring` |
 | Study notes change their main language | Educator | `bilingual-note-conversion` |
 | Technical or reference book | Book summarizer | `technical-book-summaries` |
 | Biography, history, self-help, essays | Book summarizer | `narrative-book-summaries` |

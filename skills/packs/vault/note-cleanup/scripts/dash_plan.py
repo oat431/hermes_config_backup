@@ -1,106 +1,174 @@
 #!/usr/bin/env python3
-"""Render an emdash_apply.py plan in memory and flag lines whose punctuation would read wrong.
+"""Replace long dashes in notes from a plan: count them, preview the lines, then write.
 
-    python preview_plan.py <root> <plan.json> [--all]
+    python dash_plan.py scan    <root>                    # how many, and where (prose, header, code)
+    python dash_plan.py list    <root> > plan.json        # a plan to fill in: one "?" for each dash
+    python dash_plan.py preview <root> plan.json [--all]  # the finished lines that read wrong
+    python dash_plan.py write   <root> plan.json [--accept-flags]
 
-Why this exists: the per-dash token chooser sees only the text between the previous dash
-and the current one, so it cannot know that the line already carries a colon, that a second
-dash is closing an aside, or that the segment opens a subordinate clause. Reading the
-finished line is the only reliable check, and on a 600-line plan that is expensive. This
-prints just the suspects so they can be fixed with per-line overrides before writing.
+The plan is {"note.md": {"12": [":", ","]}}: line number, then one token per dash from left to right.
+  ":"  explanation or label    ","  aside                    ";"  two full sentences
+  "P"  new sentence            "SP" same, after ? ! ...      "("  and ")" a pair of brackets
+  "BOLD" colon inside **Label**    "MID" middle dot (# 01 · Title)    "..." a broken-off thought
+  "N/A" an empty table cell    "KEEP" the dash is the subject
 
-Exit 1 when anything is flagged (use it as a gate before the applier), 0 otherwise.
-`--all` also prints clean multi-dash lines, which is where a line-wide rule misfires.
-
-The preview is for FLAGGING. The applier is authoritative for the final text: P and SP are
-approximated here (period + capitalise) because a preview needs the shape, not the bytes.
+`write` changes nothing unless every line fits: right number of dashes, no "?", not in the frontmatter
+or in a code block, and no line flagged (or you looked and passed --accept-flags). Line endings stay
+as they were. Why a preview: a token is chosen from the words around one dash, so it cannot see that
+the line already has a colon. Only the finished line shows that.
+Exit code: 0 clean, 1 flagged or refused, 2 wrong use. Python standard library only.
 """
 import json
 import re
 import sys
 from pathlib import Path
 
-G = "\u2014"
-TOK = {":": ": ", ",": ", ", ";": "; ", ".": ". ", "(": " (", "),": ") ", "N/A": " N/A "}
-
+DASH = "\u2014"
+SKIP = {".git", ".obsidian", ".trash", "node_modules"}
+PLAIN = {":": ": ", ",": ", ", ";": "; ", "(": " (", ")": ") ", "MID": " \u00b7 ", "...": "... ", "N/A": " N/A "}
 FLAGS = [
-    (r":\s+(and|but|so|yet|because|which|who|while|whereas)\b", "colon+conjunction"),
-    (r"::", "double colon"),
-    (r",,", "double comma"),
-    (r"\s[,.;](?=\s|$)", "space before punctuation"),
-    (r"[?!.]\s+[a-z]", "lowercase after sentence end"),
+    (r":\s+(and|but|so|yet|because|which|who|while|whereas)\b", "colon before a joining word"),
+    (r"::", "double colon"), (r",,", "double comma"), (r"[,;:]\s*\.(?!\.)", "comma or colon before a full stop"),
+    (r"\?\s*\.", "full stop after ?"), (r"\s[,.;](?=\s|$)", "space before punctuation"),
+    (r"(?<!\.\.)[?!.]\s+[a-z]", "small letter after a sentence"),
 ]
 
 
-def cap(s):
-    return s[:1].upper() + s[1:] if s else s
+def read(p):
+    with open(p, encoding="utf-8", newline="") as f:
+        return f.read()
 
 
-def render(line, tokens):
-    parts = line.split(G)
-    out = parts[0]
-    for i, tok in enumerate(tokens):
-        nxt = parts[i + 1]
-        if tok == "KEEP":          # glyph under discussion: leave it and the rest alone
-            out += G + nxt
+def notes(root):
+    root = Path(root)
+    if root.is_file():
+        return root.parent, [root]
+    return root, [p for p in sorted(root.rglob("*.md")) if not SKIP & set(p.relative_to(root).parts)]
+
+
+def zones(lines):
+    """For each line: 'header', 'code' or 'prose'."""
+    out, fence, header = [], None, bool(lines) and lines[0].strip() == "---"
+    for i, line in enumerate(lines):
+        if header:
+            out.append("header")
+            header = not (i and line.strip() == "---")
             continue
-        out = out.rstrip()
-        nxt = nxt.lstrip()
-        if tok == "BOLD":
-            out += ": " + nxt
-        elif tok in ("P", "SP"):
-            out += ". " + cap(nxt)
-        elif tok in TOK:
-            out += TOK[tok] + nxt
+        m = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            out.append("code")
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+        elif m:
+            fence = m.group(1)
+            out.append("code")
         else:
-            out += G + nxt          # unknown token: keep the glyph so the flag surfaces
+            out.append("prose")
     return out
 
 
-def read(p):
-    with open(p, encoding="utf-8", newline="") as fh:
-        return fh.read()
+def render(line, tokens):
+    """The finished line. Raises ValueError when a token does not fit."""
+    parts = line.split(DASH)
+    out = parts[0]
+    for tok, nxt in zip(tokens, parts[1:]):
+        if tok == "KEEP":
+            out += DASH + nxt
+            continue
+        left, right = out.rstrip(), nxt.lstrip()
+        if tok == "BOLD":
+            if not left.endswith("**"):
+                raise ValueError("BOLD needs ** right before the dash")
+            out = left[:-2] + ":** " + right
+        elif tok in ("P", "SP"):
+            ends = left.rstrip("*_\"')").endswith(("?", "!", "...", "."))
+            if (tok == "SP") != ends:
+                raise ValueError("SP is only for after ? ! or ..., P for everything else")
+            out = left + (" " if tok == "SP" else ". ") + right[:1].upper() + right[1:]
+        elif tok in PLAIN:
+            out = left + PLAIN[tok] + right
+        else:
+            raise ValueError(f"unknown token {tok!r}")
+    return out
+
+
+def flags(old, new):
+    hits = [label for pat, label in FLAGS if len(re.findall(pat, new)) > len(re.findall(pat, old))]
+    if new.count(": ") >= 2 and new.count(": ") > old.count(": ") and not new.lstrip().startswith("|"):
+        hits.append("two colons")
+    return hits
 
 
 def main(argv):
-    if len(argv) < 3:
+    if len(argv) < 3 or argv[1] not in ("scan", "list", "preview", "write") or not Path(argv[2]).exists():
         print(__doc__)
         return 2
-    root, plan_path = Path(argv[1]), Path(argv[2])
-    show_all = "--all" in argv
-    plan = json.loads(read(plan_path))
-    flagged = total = 0
+    mode = argv[1]
+    root, files = notes(argv[2])
+    if mode in ("scan", "list"):
+        total, plan = {"prose": 0, "header": 0, "code": 0}, {}
+        for p in files:
+            lines = read(p).splitlines()
+            rel, here = p.relative_to(root).as_posix(), {"prose": 0, "header": 0, "code": 0}
+            for n, (line, zone) in enumerate(zip(lines, zones(lines)), 1):
+                k = line.count(DASH)
+                here[zone] += k
+                if k and zone == "prose":
+                    plan.setdefault(rel, {})[str(n)] = ["?"] * k
+            for z in total:
+                total[z] += here[z]
+            if mode == "scan" and any(here.values()):
+                print(f"{rel}: " + ", ".join(f"{v} {z}" for z, v in here.items() if v))
+        print(json.dumps(plan, ensure_ascii=False, indent=1) if mode == "list"
+              else f"{len(files)} notes: " + ", ".join(f"{v} {z}" for z, v in total.items()))
+        return 0
+    if len(argv) < 4:
+        print(__doc__)
+        return 2
+
+    plan, refused, flagged, planned, ready = json.loads(read(argv[3])), 0, 0, 0, []
     for rel, spec in plan.items():
         path = root / rel
-        if not path.exists():
-            print(f"MISSING FILE {rel}")
-            flagged += 1
+        if not path.is_file():
+            print(f"REFUSED {rel}: no such note")
+            refused += 1
             continue
-        lines = read(path).replace("\r\n", "\n").split("\n")
+        raw = read(path).splitlines(keepends=True)
+        zone = zones([x.rstrip("\r\n") for x in raw])
         for key in sorted(spec, key=int):
-            n = int(key)
-            old = lines[n - 1]
-            if old.count(G) != len(spec[key]):
-                print(f"COUNT MISMATCH {rel}:{n}  dashes={old.count(G)} tokens={len(spec[key])}")
-                flagged += 1
+            n, planned = int(key), planned + 1
+            try:
+                if not 1 <= n <= len(raw):
+                    raise ValueError("no such line")
+                old = raw[n - 1].rstrip("\r\n")
+                if zone[n - 1] != "prose":
+                    raise ValueError(f"this line is {zone[n - 1]}, edit it by hand")
+                if old.count(DASH) != len(spec[key]):
+                    raise ValueError(f"{old.count(DASH)} dashes but {len(spec[key])} tokens; make the plan again")
+                new = render(old, spec[key])
+            except ValueError as e:
+                print(f"REFUSED {rel}:{n}: {e}")
+                refused += 1
                 continue
-            total += 1
-            new = render(old, spec[key])
-            hits = [label for pat, label in FLAGS
-                    if len(re.findall(pat, new)) > len(re.findall(pat, old))]
-            if new.count(":") >= 2 and old.count(":") == 0 and not new.lstrip().startswith("|"):
-                hits.append("two colons")
-            if hits:
-                flagged += 1
-                print(f"\n[{', '.join(hits)}] {rel}:{n}")
-                print(f"  O: {old.strip()[:190]}")
-                print(f"  N: {new.strip()[:190]}")
-            elif show_all and len(spec[key]) >= 2:
-                print(f"\n[ok] {rel}:{n}")
-                print(f"  N: {new.strip()[:190]}")
-    print(f"\n{flagged} flagged of {total} planned lines")
-    return 1 if flagged else 0
+            hits = flags(old, new)
+            flagged += bool(hits)
+            if hits or ("--all" in argv and len(spec[key]) > 1):
+                print(f"\n[{', '.join(hits) or 'ok'}] {rel}:{n}\n  before: {old.strip()[:200]}\n  after:  {new.strip()[:200]}")
+            raw[n - 1] = new + raw[n - 1][len(old):]
+        ready.append((path, "".join(raw)))
+    print(f"\n{planned} lines planned, {flagged} flagged, {refused} refused")
+    if mode == "write":
+        if refused or (flagged and "--accept-flags" not in argv):
+            print("Nothing was changed.")
+            return 1
+        for path, text in ready:
+            with open(path, "w", encoding="utf-8", newline="") as f:
+                f.write(text)
+        print(f"{len(ready)} notes changed")
+        return 0
+    return 1 if refused or flagged else 0
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main(sys.argv))

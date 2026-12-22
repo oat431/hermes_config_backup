@@ -1,6 +1,6 @@
 # hermes_config_backup
 
-The safety net for my AI workstation. Hermes runs on this Windows box across 18 profiles, and the machine has already died on me once. This repo is how I rebuild the whole thing from scratch: the souls, the skills, and a step-by-step runbook.
+The safety net for my AI workstation. Hermes runs on this Windows box, one main agent plus nine specialists, and the machine has already died on me once. This repo is how I rebuild the whole thing from scratch: the souls, the skills, and a step-by-step runbook.
 
 ## Pre-flight: set up `~/knowledge_base`
 
@@ -37,9 +37,10 @@ This repo is part of a series that lives side by side in one folder, `knowledge_
 
 ## What's in here
 
-- **[soul-collection/](https://github.com/oat431/hermes_config_backup/tree/main/soul-collection)**: the main soul that is live today (plus old v1) and the old index. The new main soul is a draft in `souls/main/`. All profile souls became v2 souls: `operator`, `designer`, `manager`, `auditor`, `worker`, `selfhood`, `artificium`, `praeceptor` and the new `sanctuarium` in [souls/](https://github.com/oat431/hermes_config_backup/tree/main/souls). The index is [profile-registry.md](https://github.com/oat431/hermes_config_backup/blob/main/soul-collection/profile-registry.md).
-- **[workflow/](https://github.com/oat431/hermes_config_backup/tree/main/workflow)**: the skills. Every profile's skill library (500+ notes) and shared skills that have not moved to v2 yet.
-- **souls/, skills/, agent-knowledge-base/**: version 2, in progress. Skills move here from `workflow/` one fleet at a time. The plan is in `Soul-V2-Plan/`.
+- **[souls/](https://github.com/oat431/hermes_config_backup/tree/main/souls)**: ten souls. `main` for everyday help and Hermes itself, `manager`, `designer`, `worker`, `auditor` and `operator` for software work, `selfhood`, `praeceptor`, `artificium` and `sanctuarium` for life.
+- **[skills/](https://github.com/oat431/hermes_config_backup/tree/main/skills)**: the skill library, sorted by topic, with slash commands. Start with `skills/Overview.md`.
+- **[agent-knowledge-base/](https://github.com/oat431/hermes_config_backup/tree/main/agent-knowledge-base)**: facts, decisions and house rules the souls read, and the table that says which skill is for what.
+- **[Soul-V2-Plan/](https://github.com/oat431/hermes_config_backup/tree/main/Soul-V2-Plan)**: why it is built this way, and what is left to do. The version before it, with 18 profiles, is at commit `c840c86`.
 - **[Hermes-Setup-Install.md](https://github.com/oat431/hermes_config_backup/blob/main/Hermes-Setup-Install.md)**: the runbook. Steps 0 to 9 to replicate this setup on any Windows machine: install Hermes, wire up the model provider, searxng search (homelab via Tailscale or local Docker), drop in skills and souls, hook up MCP servers, verify.
 - **Hermes-Config-Review-2026-10-23.md**: the latest full audit of the live config. Gateway migration story and the decisions still sitting on my desk.
 

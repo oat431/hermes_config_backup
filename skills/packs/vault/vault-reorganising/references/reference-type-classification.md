@@ -10,7 +10,7 @@ When scanning for old-path references after a vault move, classify each hit befo
 | Absolute path (forward slash) | `~/knowledge_base/old-parent/subfolder/` | Python code blocks, shell commands, some prose | Replace with new forward-slash path |
 | Relative with prefix | `old-parent/subfolder/File.md` | Table cells in SOUL.md, skill `references/` files | Replace with `subfolder/` (folder now at vault root) |
 | Standalone relative | `subfolder\File.md` (backslash) or `subfolder/File.md` | Backtick-quoted paths in table cells | Replace with `new_name\` or `new_name/` |
-| Obsidian wikilink (external) | `[[old-folder/subfolder/Note-Name]]` | Career-path notes, BOK chapters | Convert to absolute path `F:\path\to\note.md` |
+| Obsidian wikilink (external) | `[[old-folder/subfolder/Note-Name]]` | Career-path notes, BOK chapters | Convert to absolute path the path `VAULTS_ROOT/…/note.md` |
 | Obsidian wikilink (relative) | `[[subfolder/Note-Name\|Alias]]` | Career-path notes with aliases | Convert to absolute path, drop alias or use Markdown link |
 | Prose folder name | "the old-name library", "old-name system" | Skill descriptions, llmops SOUL.md, skill pitfall text | Update to new folder name |
 | Obsidian tag | `tags: [..., old-name, ...]` in YAML frontmatter | Skill `tags:` arrays | Update tag to match new folder name |

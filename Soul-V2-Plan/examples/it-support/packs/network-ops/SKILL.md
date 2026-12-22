@@ -69,6 +69,6 @@ Any change here → fix note in `audit\server\` (symptom → root cause → fix 
 
 ## References
 
-- `workflow/devops/homelab-server-recovery/references/dns-resolver-chain.md`
+- (v1, commit `c840c86`) `workflow/devops/homelab-server-recovery/references/dns-resolver-chain.md`
 - `workflow/devops/homelab-microservice-deployment/references/adguard-dns-filtering.md`, `tailscale-cicd-bridge.md`
 - `workflow/archived/homelab-server-setup/references/tailscale-setup.md`, `cloudflare-tunnel-setup.md`, `nginx-proxy-patterns.md`

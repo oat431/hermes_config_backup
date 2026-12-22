@@ -138,11 +138,7 @@ for path in sorted((ROOT / "souls").glob("*/*-soul.md")):
     scan_secrets(routing, table)
     names = set(re.findall(r"`([a-z][a-z0-9-]+)`", table)) - SOULS
     used |= names
-    # Skills that still wait in workflow/ may be named, so a soul can be drafted before its skills move.
-    waiting = {n for n in names - set(skills) if any((ROOT / "workflow").glob(f"*/{n}/SKILL.md"))}
-    if waiting:
-        warnings.append(f"{rel(routing)}: {len(waiting)} skills are still v1, in workflow/: {', '.join(sorted(waiting))}")
-    for n in sorted(names - set(skills) - waiting):
+    for n in sorted(names - set(skills)):
         errors.append(f"{rel(routing)}: names skill '{n}', which doesn't exist")
     worn = re.search(r"^## Hats\n(.*?)^## ", text, re.S | re.M)
     known = set(re.findall(r"^\| ([^|]+?) \|", worn.group(1), re.M)) - {"Hat", "Mode"} if worn else set()

@@ -1,164 +1,102 @@
+#!/usr/bin/env python3
+"""Add or remove tags in the frontmatter of many notes, by folder. Shows the change first.
+
+    python tag_notes.py <vault> rules.json            # shows what would change
+    python tag_notes.py <vault> rules.json --write    # changes the notes
+
+rules.json, checked in order:
+    [{"folder": "Database", "add": ["database"]},
+     {"folder": "Database/Graphs", "add": ["graph-db"], "remove": ["graphs"]},
+     {"name": "*Overview*", "add": ["overview"]}]
+
+"folder" matches whole folder names from the vault root, never part of a word, so "Graph" does not
+hit "GraphQL". "name" is a file pattern. Only the tags are touched: other fields, their order and the
+line endings stay as they were. Notes whose tags cannot be read safely are listed and skipped.
+Python standard library only.
 """
-Bulk-tag all .md files in a vault with YAML frontmatter tags based on path patterns.
-Usage: python tag-vault.py <vault_root>
-"""
-import os, re, yaml, sys
+import fnmatch
+import json
+import re
+import sys
+from pathlib import Path
 
-# === CONFIGURE TAG RULES ===
-# (path_fragment, [tags...]) — order matters, more specific first
-TAG_RULES = [
-    # Vault-level
-    ("fitness", ["fitness"]),
-    ("programming-note", ["programming"]),
-    ("software-engineering-note", ["software-engineering"]),
-    ("English Skill", ["english", "teaching"]),
-    ("math-for-software-engineering-note", ["math"]),
-    ("project-checklist", ["checklist"]),
-    # Sub-categories — add your own...
-    ("programming-note/API", ["api", "protocols"]),
-    ("programming-note/Database", ["database", "sql", "nosql"]),
-    ("programming-note/Microservice", ["microservices", "architecture"]),
-    ("programming-note/Algorithm", ["algorithms", "data-structures"]),
-    ("programming-note/QA", ["testing", "qa"]),
-    ("programming-note/Cybersecurity", ["security", "cybersecurity"]),
-    ("programming-note/Computer Networks", ["networking", "protocols"]),
-    ("programming-note/Operating Systems", ["os", "linux"]),
-    ("Clean Code", ["clean-code"]),
-    ("Clean Architecture", ["clean-architecture"]),
-    ("Design Pattern", ["design-patterns", "oop"]),
-    ("Human Computer Interaction", ["hci", "ux", "ui"]),
-    ("clean-agile", ["book-summary", "agile", "uncle-bob"]),
-    ("clean-craftsmanship", ["book-summary", "craftsmanship", "uncle-bob"]),
-    ("the-pragmatic-programmer", ["book-summary", "pragmatic-programmer"]),
-    ("clean-coder", ["book-summary", "professionalism", "uncle-bob"]),
-    ("Professionalism", ["professionalism"]),
-    ("Software Design", ["software-design"]),
-    ("Body of Knowledge", ["swebok"]),
-]
-
-# === FALSE-MATCH CLEANUP RULES ===
-# (path_contains, tags_to_remove)
-CLEANUP_RULES = [
-    # Software engineering files shouldn't have grammar/english tags
-    (lambda p: "software-engineering-note" in p and "English" not in p, 
-     {"grammar", "english", "teaching", "thai-speakers", "common-mistakes"}),
-    # Programming-note non-algorithm files shouldn't have discrete-math/graphs
-    (lambda p: "programming-note" in p and "Algorithm" not in p,
-     {"discrete-math", "graphs"}),
-    # Clean-coder shouldn't have clean-code tag
-    (lambda p: "clean-coder" in p, {"clean-code"}),
-    # Architecture/design-pattern files shouldn't have grammar tag
-    (lambda p: "architecture" in p.lower() or "design-pattern" in p.lower(), {"grammar"}),
-]
+SKIP = {".git", ".obsidian", ".trash", "node_modules"}
 
 
-def get_tags(filepath, rules=TAG_RULES):
-    tags = set()
-    normalized = filepath.replace("\\", "/")
-    for fragment, rule_tags in rules:
-        if fragment in normalized:
-            tags.update(rule_tags)
-    fn = os.path.basename(filepath).lower()
-    if "overview" in fn or " content" in fn:
-        tags.add("overview")
-    if "introduction" in fn:
-        tags.add("introduction")
-    return sorted(tags)
+def wanted(rel, rules):
+    add, remove = [], set()
+    for r in rules:
+        folder = r.get("folder", "").strip("/")
+        if folder and not (rel.lower() + "/").startswith(folder.lower() + "/"):
+            continue
+        if "name" in r and not fnmatch.fnmatch(rel.rsplit("/", 1)[-1].lower(), r["name"].lower()):
+            continue
+        add += r.get("add", [])
+        remove |= set(r.get("remove", []))
+    return add, remove
 
 
-def process_file(filepath, dry_run=False):
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
-    
-    tags = get_tags(filepath)
-    if not tags:
-        return False
-    
-    fm_match = re.match(r'^---\s*\n(.*?)\n---', content, re.DOTALL)
-    
-    if fm_match:
-        fm_text = fm_match.group(1)
-        rest = content[fm_match.end():]
-        try:
-            fm = yaml.safe_load(fm_text) or {}
-        except:
-            fm = {}
-        existing = fm.get("tags", [])
-        if isinstance(existing, str):
-            existing = [existing]
-        merged = sorted(set(existing) | set(tags))
-        if merged == existing:
-            return False
-        fm["tags"] = merged
-        new_fm = yaml.dump(fm, default_flow_style=False, allow_unicode=True, sort_keys=False).strip()
-        new_content = f"---\n{new_fm}\n---{rest}"
+def retag(text, add, remove):
+    """Return the new text, or None when the tags cannot be read safely."""
+    nl = "\r\n" if "\r\n" in text else "\n"
+    m = re.match(r"---\r?\n(.*?\r?\n)?---[ \t]*(?=\r?\n|$)", text, re.S)
+    if not m:
+        return f"---{nl}tags: [{', '.join(add)}]{nl}---{nl}{nl}{text}" if add else text
+    head = m.group(1) or ""
+    t = re.search(r"^tags:[ \t]*(.*?)(\r?\n)((?:[ \t]*-[ \t]+.*\r?\n)*)", head, re.M)
+    if not t:
+        if re.search(r"^tags\s*:", head, re.M):
+            return None
+        return text if not add else f"---{nl}{head}tags: [{', '.join(add)}]{nl}{text[m.start() + 3 + len(nl) + len(head):]}"
+    inline, items = t.group(1).strip(), t.group(3)
+    if inline and items or "#" in inline or (inline.startswith("[") != inline.endswith("]")):
+        return None
+    raw = inline.strip("[]").split(",") if inline else [re.sub(r"^\s*-\s+", "", x) for x in items.splitlines()]
+    old = [x.strip().strip("\"'") for x in raw if x.strip()]
+    new = [x for x in old if x not in remove]
+    new += [x for i, x in enumerate(add) if x not in new and x not in remove and x not in add[:i]]
+    if new == old:
+        return text
+    if items:
+        lead = re.match(r"[ \t]*", items).group(0)
+        block = f"tags:{t.group(2)}" + "".join(f"{lead}- {x}{t.group(2)}" for x in new)
     else:
-        fm = {"tags": tags}
-        new_fm = yaml.dump(fm, default_flow_style=False, allow_unicode=True, sort_keys=False).strip()
-        new_content = f"---\n{new_fm}\n---\n\n{content}"
-    
-    if not dry_run:
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(new_content)
-    return True
+        block = f"tags: [{', '.join(new)}]{t.group(2)}"
+    start = m.start(1)
+    return text[:start + t.start()] + block + text[start + t.end():]
 
 
-def cleanup_false_matches(base_dir):
-    """Remove tags that leaked into wrong vaults via name overlap."""
-    fixed = 0
-    for root, dirs, files in os.walk(base_dir):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
-        for fn in files:
-            if not fn.endswith(".md"):
-                continue
-            fp = os.path.join(root, fn)
-            with open(fp, "r", encoding="utf-8") as f:
-                content = f.read()
-            fm_match = re.match(r'^---\s*\n(.*?)\n---', content, re.DOTALL)
-            if not fm_match:
-                continue
-            try:
-                fm = yaml.safe_load(fm_match.group(1)) or {}
-            except:
-                continue
-            tags = set(fm.get("tags", []))
-            if isinstance(tags, str):
-                tags = {tags}
-            original = tags.copy()
-            rel = fp.replace(base_dir, "").lstrip("\\/").replace("\\", "/")
-            for check_fn, remove_tags in CLEANUP_RULES:
-                if check_fn(rel):
-                    tags -= remove_tags
-            if tags != original:
-                fm["tags"] = sorted(tags)
-                rest = content[fm_match.end():]
-                new_fm = yaml.dump(fm, default_flow_style=False, allow_unicode=True, sort_keys=False).strip()
-                with open(fp, "w", encoding="utf-8") as f:
-                    f.write(f"---\n{new_fm}\n---{rest}")
-                fixed += 1
-                print(f"  Cleaned: {rel}")
-    return fixed
+def main(argv):
+    if len(argv) < 3 or not Path(argv[1]).is_dir():
+        print(__doc__)
+        return 2
+    root, rules = Path(argv[1]), json.loads(Path(argv[2]).read_text(encoding="utf-8"))
+    changed, skipped = 0, []
+    for p in sorted(root.rglob("*.md")):
+        parts = p.relative_to(root)
+        if SKIP & set(parts.parts):
+            continue
+        rel = parts.as_posix()
+        add, remove = wanted(rel, rules)
+        if not add and not remove:
+            continue
+        with open(p, encoding="utf-8", newline="") as f:
+            text = f.read()
+        new = retag(text, add, remove)
+        if new is None:
+            skipped.append(rel)
+        elif new != text:
+            changed += 1
+            print(f"{rel}: +{add}" + (f" -{sorted(remove)}" if remove else ""))
+            if "--write" in argv:
+                with open(p, "w", encoding="utf-8", newline="") as f:
+                    f.write(new)
+    for rel in skipped:
+        print(f"SKIPPED, tags not in a form I can edit safely: {rel}")
+    print(f"{changed} notes " + ("changed" if "--write" in argv else "would change (add --write)"))
+    return 0
 
 
 if __name__ == "__main__":
-    base = sys.argv[1] if len(sys.argv) > 1 else r"F:\projects\orlita_md"
-    print(f"Tagging vaults under: {base}")
-    
-    tagged = skipped = 0
-    for root, dirs, files in os.walk(base):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
-        for fn in files:
-            if not fn.endswith(".md"):
-                continue
-            fp = os.path.join(root, fn)
-            if process_file(fp):
-                rel = fp.replace(base, "").lstrip("\\/")
-                print(f"  Tagged: {rel} → {get_tags(fp)}")
-                tagged += 1
-            else:
-                skipped += 1
-    
-    print(f"\nTagged: {tagged}, Skipped: {skipped}")
-    
-    cleaned = cleanup_false_matches(base)
-    print(f"False matches cleaned: {cleaned}")
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main(sys.argv))

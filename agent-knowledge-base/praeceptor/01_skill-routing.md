@@ -19,6 +19,7 @@ Choose the row, load its hat, then its skills, all before giving advice. What to
 | The job-hunting loop, its hits or its errors | Career coach | `job-hunting-loop-repo` |
 | GitHub profile, online card | Career coach | `online-profile-cards` |
 | Notes on an occupation, or on a role's path | Career coach | `occupation-vault-authoring` or `career-path-overlay-authoring` |
+| Many of those notes at once, or their links are broken | Career coach | `vault-building`, `vault-audit` |
 | Expenses, budget, fund, debt, tax, investing | Financial advisor | `money-roadmap` |
 | "Can I afford this?", a purchase above 10,000 baht | Financial advisor | `money-roadmap` |
 | Writing Thai, or checking it until clean | The current one | `kien-thai` or `kode-thai` |

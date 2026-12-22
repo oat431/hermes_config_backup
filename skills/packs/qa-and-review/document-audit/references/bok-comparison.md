@@ -61,3 +61,15 @@ Separate:
 - contradictions inside the source notes;
 - missing content from the local vault;
 - external-standard questions that were not checked.
+
+## What to check in each source
+
+- **BABOK:** business, stakeholder, solution **and transition** requirements; confirming and communicating what was elicited; evaluating the solution afterwards; requirement or design?
+- **PMBOK:** benefits and value, seven performance domains, five Focus Areas (not phases), positive risks too, procurement only when something is bought, tailoring as ongoing work
+- **SEBoK:** real lifecycle stages, the system and what surrounds it, decision management, operation, maintenance and retirement, people as part of the system
+- **CyBOK:** all 21 areas, above all law, human factors, privacy, who owns an accepted risk, forensics; infrastructure controls only where they apply
+- **DMBOK:** the 11 areas plus ethics, data science, maturity, organisation and change; glossary, lineage and models kept once
+- **SWEBOK:** requirements to maintenance, configuration management, economics, professional practice. Ready for production includes rollback, monitoring, incidents and recovery
+- **UX and HCI:** say first which source counts. Not every project needs every research method
+
+Words that get mixed up: compliance, conformance and certification; verification and validation; must and recommended.

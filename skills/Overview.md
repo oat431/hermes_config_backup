@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so have three life-style fleets, selfhood, artificium and praeceptor. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Each skill exists once. All fleets have moved here, the main profile last (2026-12-22); only `sanctuarium` has no skills of its own yet. **None of them is installed in Hermes by being here.** Column "Built from": v1 is the old library, at commit `c840c86`.
 
 | Folder | Holds |
 |---|---|
@@ -187,15 +187,31 @@ The `language` pack is installed too.
 
 ## Main
 
-These sat in the v1 `devops` folder. Moved with small changes to the header; the `main` soul names them now. The other skills of the main profile, eleven of them named in `agent-knowledge-base/main/01_skill-routing.md`, are still in `workflow/`.
+| Skill | Pack | Use it for | Built from (v1) |
+|---|---|---|---|
+| `soul-creator` | `hermes-admin` | Make, review, adapt and install a soul | `hermes-soul-maintenance`, the soul parts of `hermes-profile-setup`, plan note 11 |
+| `hermes-profile-setup` | `hermes-admin` | Profiles, model, memory, retiring a profile | Same name, from 449 lines to a short text |
+| `hermes-setup-replication` | `hermes-admin` | New computer; save live skills here | Same name, `skill-backup-workflow` |
+| `hermes-web-backends` | `hermes-admin` | Search and page reading | Same name, checked against today's Hermes |
+| `hermes-mcp-setup` | `hermes-admin` | Add a tool server, start it only when needed | `mcp-server-patterns`, `hermes-mcp-lazy-ttl-fix` |
+| `hermes-mcp-diagnosis` | `hermes-admin` | A tool server is down or outdated | Same name |
+| `artcraft-mcp-wiring` | `hermes-admin` | Connect the ArtCraft programs | Same name |
+| `skill-library-maintenance` | `hermes-admin` | Find, write, improve and merge skills | Same name, `find-skills` |
 
-| Skill | Pack | For |
-|---|---|---|
-| `artcraft-mcp-wiring` | `hermes-admin` | Main profile |
-| `hermes-mcp-diagnosis` | `hermes-admin` | Main profile |
-| `knowledge-vault-curation` | `vault` | To be merged with the other vault skills |
+## Vaults, templates and PDF
 
-The checker lists the eleven that are still v1.
+Used by several souls. The routing tables say which.
+
+| Skill | Pack | Use it for | Built from (v1) |
+|---|---|---|---|
+| `vault-building` | `vault` | Build a vault or fill missing notes | `obsidian-vault-builder`, `obsidian-vault-filling`, `vault-completion`, `knowledge-vault-scaffolding` |
+| `vault-audit` | `vault` | Links, gaps, outdated notes: look and report | `obsidian-vault-audit`, `knowledge-vault-audit`, `knowledge-vault-curation`, `obsidian-vault-maintenance` |
+| `vault-reorganising` | `vault` | Rename, move, split, tag | `obsidian-vault-restructuring`, `vault-restructuring` |
+| `note-authoring` | `vault` | Write a note or a README | `obsidian-note-authoring`, `vault-readme-enhance` |
+| `note-cleanup` | `vault` | Odd characters, dashes, leftover markup | `note-plaintext-cleanup`, `vault-note-cleanup` |
+| `mermaid-check` | `vault` | A diagram doesn't show | `mermaid-render-validation` |
+| `document-templates` | `spec-and-docs` | Find, write and change document templates | `project-document-templates`, `md-project-document-templates`, `document-template-authoring`, `bok-essential-documents`, `template-library-audit-and-rebuild` |
+| `pdf-authoring` | `writing` | Make and finish a PDF | Same name |
 
 ## Left out on purpose
 
@@ -224,8 +240,14 @@ Still in Git history, at commit `c840c86`.
 | Salary ranges for 2024 and 2025 | No source, and old. Two dated public sources instead |
 | The investing order with named funds and a share for crypto | That is product advice. The skill gives a rule: broad, cheap, speculative last and tiny |
 | Five guides to single occupations, and five repair scripts | The finished notes are in `occupation-knowledge`; the scripts belonged to the old folder |
+| `yuanbao` | A chat platform that left Hermes. It can be added again from its catalogue |
+| `find-skills` | Somebody else's skill, still in the registry. The method is in `skill-library-maintenance` |
+| `hermes-desktop-plugins` | Hermes ships its own, newer version |
+| Template patterns per field (architecture, security, testing, data, UX) | The template library holds the finished templates |
+| Copies of the SearXNG files | They are in `Hermes-Setup-Install.md` |
+| The old main soul and `profile-registry.md` | Replaced by `souls/main/main-soul.md` and `agent-knowledge-base/main/facts/fleet-registry.md` |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 
-Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Two files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, and the challenge dry-run to `interview-prep`.
+Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Two files went to skills that will belong to other souls: the template library audits to `document-templates`, and the challenge dry-run to `interview-prep`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

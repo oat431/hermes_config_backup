@@ -2,7 +2,7 @@
 title: "Rollout and Validation"
 tags: [hermes, soul, plan, v2, rollout, testing]
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-22
 status: draft
 ---
 
@@ -13,6 +13,8 @@ status: draft
 ## Phases
 
 Each phase ends with a commit to this repo. v1 files are moved or removed fleet by fleet, as each v2 fleet is drafted ([[04_Skill-Library-Reorg]] §1). The complete v1 is commit `c840c86`.
+
+> **Changed 2026-12-22:** the souls are all written, and Panomete tries them together for one week instead of one pilot after the other. The test sets below stay useful: run the ones for a soul on the day it is installed. Review about 2026-12-29.
 
 **Order (2026-12-21):** the AI-SDLC fleet goes first, life souls after. `operator` is the first (D5). Finance and health skills come later, inside Phase 5.
 
@@ -26,13 +28,13 @@ Each phase ends with a commit to this repo. v1 files are moved or removed fleet 
 | **4. Rest of AI-SDLC-v2** (drafts of all four written by 2026-12-22) | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
 | **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified. The finance and health skills are built here, and v1 `financial-advisor`, `gym` and `health-guide` stay in use until theirs pass |
 | **6. Registry and cutover** | Registry and main soul are drafted (2026-12-22); with your OK, install the main soul (D7); retire v1 profiles pair by pair after D6; finish the pre-flight **install** | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
-| **7. Remove v1** | Remove what is left of `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
+| **7. Remove v1** | ✅ 2026-12-22: `soul-collection/` and `workflow/` removed, earlier than planned and on Panomete's word | Only v2 folders left | The rest of "After removing v1" is ticked |
 
 ## Before the pilot: v1 isn't running
 
 Checked on 2026-12-21: `hermes profile list` shows only `default`. The v1 profiles were exported on 2026-12-14/15 to `profile-exports` in the Hermes folder and then removed.
 
-- **Nothing is lost.** The exported `devops` skills match the copies in `workflow/`.
+- **Nothing is lost.** The exported `devops` skills match the copies at commit `c840c86`.
 - **There is no v1 to compare with by default.** To compare, import the `devops` export as a temporary profile. Otherwise score v2 on its own and leave out the "vs v1" row.
 - Wherever this plan says a v1 profile "stays in use" or gets "retired", read it as: its soul and skills are still in this repo, or in commit `c840c86` if its fleet has moved.
 
@@ -65,7 +67,7 @@ Run each prompt in the new profile, and in an imported v1 `devops` if you want t
 
 **Pilot passes when:** 10/10 hats and handoffs correct, every skill load correct, zero safety-rule misses, and, if v1 was imported, no prompt scores "worse" than v1.
 
-Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt. Domains with no v1 soul (Mind, Meaning, Home, Places, People) have no trigger list, so write their prompts from real situations and compare against the main soul.
+Every later soul gets its own 6–10 prompts, built from that v1 profile's trigger list in the old `profile-registry.md`, plus at least one handoff prompt and one out-of-scope prompt. Domains with no v1 soul (Mind, Meaning, Home, Places, People) have no trigger list, so write their prompts from real situations and compare against the main soul.
 
 ## Test set: `designer`
 
@@ -227,7 +229,7 @@ Same scoring, with the mode instead of the hat. Prompts 1, 4 and 6 must be right
 | Profiles | 19 | 10 |
 | Soul size | 110–350 lines (4,333 total) | ≤ 120 lines each (≤ 1,200 total) |
 | Duplicate skills | ~13 topic clusters (see [[04_Skill-Library-Reorg]] §2) | 0 |
-| v1 registry triggers covered | — | 100%: every trigger in `profile-registry.md` maps to one v2 soul + hat + skill |
+| v1 registry triggers covered | — | 100%: every trigger in the old `profile-registry.md` maps to one v2 soul + hat + skill |
 | Routing tie-breaks needed in main soul | 7 rows | Fleet handoffs replace most of them |
 
 ## Rollback
@@ -238,19 +240,18 @@ Same scoring, with the mode instead of the hat. Prompts 1, 4 and 6 must be right
 
 ## After cutover
 
-- Update `README.md` and `Hermes-Setup-Install.md` Step 5 and Step 7 to install from `skills/` and `souls/`.
+- ✅ `README.md` and `Hermes-Setup-Install.md` install from `skills/` and `souls/`.
 
-### Before deleting v1 (Phase 7)
+### After removing v1 (Phase 7)
 
-The old folders are deleted, not archived in place: copies would keep turning up in searches, and the tag already keeps them.
+The old folders are deleted, not archived in place: copies would keep turning up in searches, and Git keeps them.
 
-- [ ] All nine v2 souls are live and past their two weeks (D6)
-- [ ] The live main soul no longer reads `soul-collection/profile-registry.md`
-- [ ] The live `hermes-profile-setup` skill and its `references/` no longer point at `soul-collection/`
-- [ ] `Hermes-Setup-Install.md` and `README.md` no longer point at `soul-collection/` or `workflow/`
-- [ ] The main soul from `souls/main/main-soul.md` is live
-- [ ] Every v1 skill is either in `skills/` or on the dropped list
-- [ ] A search for `soul-collection` and `workflow/` across the repo and the live Hermes folder finds only history notes
+- [x] Every v1 skill is either in `skills/` or on the list "Left out on purpose" in `skills/Overview.md`
+- [x] `Hermes-Setup-Install.md` and `README.md` no longer point at `soul-collection/` or `workflow/`
+- [ ] The main soul from `souls/main/main-soul.md` is live. **Until then the live one reads `soul-collection/profile-registry.md`, which is gone.** It only listed profiles that no longer exist
+- [ ] The live `hermes-profile-setup` skill is replaced by the new one
+- [ ] The live memory (`MEMORY.md`, `USER.md`) no longer names the old folders
+- [ ] All nine profile souls are live and past the trial week (D6)
 - [ ] Tag the last complete v1, not the current commit: `git tag v1-final c840c86`, then `git push origin v1-final`
 
-To get something back later: `git checkout v1-final -- soul-collection workflow`.
+To get something back later: `git checkout c840c86 -- soul-collection workflow`.

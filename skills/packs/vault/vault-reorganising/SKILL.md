@@ -1,117 +1,102 @@
 ---
-name: vault-restructuring
-version: 0.1.0
-description: Split or move vault folders; repoint every cross-reference.
-author: Panomete, Hermes Agent
+name: vault-reorganising
+description: "Use when notes or vault folders are moved, renamed, merged, split or tagged, a folder becomes its own repository, or broken links need repair."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [Obsidian, vault, restructuring, migration, references, wikilinks]
-    related_skills: []
+    tags: [obsidian, vault, rename, move, links, tags]
+    related_skills: [vault-audit, vault-building, note-cleanup]
 ---
 
-# Vault Restructuring
+# Vault Reorganising
 
-Split, move, or rename parts of an Obsidian knowledge vault and systematically repoint every cross-reference so nothing breaks silently. Use when the user reorganizes vault structure — extracting a subfolder into a standalone repo, merging vaults, renaming folders, or moving notes between locations.
+Move, rename, split and tag without breaking what points there.
+
+**Core idea:** moving a note is easy. The work is in everything that refers to it.
 
 ## When to Use
 
-- User moves a vault subfolder to its own repo or standalone vault.
-- User renames or restructures vault folders.
-- User merges or splits vault sections.
-- Any vault reorganization where cross-references (wikilinks, absolute paths, prose) could break.
+- Folders are regrouped, renamed or merged; a folder becomes its own repository
+- "Fix the broken links", links broke after a move
+- One big note becomes several: `references/splitting-notes.md`
+- Tags for many notes
 
-Don't use for: creating/editing a single note (use the `obsidian` skill), or auditing content quality (use `knowledge-base-quality-audit`).
+Only a review → `vault-audit`. Wording and punctuation → `note-cleanup`.
 
-## Procedure
+## 1. Look first
 
-### 1. Classify files: what moves vs what stays
+```bash
+git -C "<vault>" status --short          # did the user already start moving things?
+git -C "<vault>" log -1 -- "<folder>"    # is there a commit to go back to?
+python <vault-audit>/scripts/check_links.py "<vault>" --collisions > before.txt
+```
 
-Scan both source and target locations. For each remaining file, determine coupling:
+`<vault-audit>` is the folder of that skill. No commit for this folder? Copy it to a dated place **outside** the vault: a copy inside doubles every name.
 
-- **Zero coupling** — file references nothing outside its own folder. Move it.
-- **Internal coupling only** — file links to siblings that also move. Move together; links resolve within the new location.
-- **External coupling (bridge)** — file uses Obsidian wikilinks to resolve into a vault it would leave behind. These wikilinks break across separate Obsidian vaults. Decide: convert wikilinks to absolute paths (loses clickability) or keep the file as a bridge layer in the original vault.
+List what refers to the things that will change:
 
-Bridge-layer principle: a file that maps vault content to an external knowledge base (e.g., BOK mapping docs linking to body-of-knowledge chapters) couples to that vault's structure. It doesn't belong in a portable repo. Keep it in the source vault; move the content it indexes.
+- links and frontmatter in **all** vaults, not only this one
+- paths in scripts, `README.md`, `CLAUDE.md`, `AGENTS.md`
+- Hermes: skills and the agent knowledge base. Report those. `SOUL.md` and configuration change only with a clear yes
 
-### 2. Inventory all reference types before touching files
+What counts as a reference and what must stay: `references/reference-type-classification.md`.
 
-Scan every file in the move set for:
+## 2. Propose
 
-- **External wikilinks** — `[[Note Name]]` pointing to files that stay behind. These break in the new location.
-- **Internal wikilinks** — `[[Note Name]]` pointing to files that also move. These resolve fine; don't touch them.
-- **Absolute path references** — `F:\path\to\old\location\` in prose or backticks. These break.
-- **Relative path references** — `swe-knowledge/subfolder/` or `subfolder\` in backticks. These break if the folder moves.
-- **Prose references** — the folder name mentioned in sentences (e.g., "the document_template library"). Update to the new name.
-- **YAML frontmatter `name:` fields** — these are registered skill identifiers, NOT path references. NEVER change them.
-- **Prose skill-by-name references** — backtick-quoted skill names like `` `project-document-templates` ``. These reference skills by registered name. NEVER change them.
+Old path, new path, reason, number of links affected. Offer a light version too. Name folders for what they hold (guides, reference), not for a level (basic, advanced): levels keep changing.
 
-### 3. Execute the move
+Wait for the yes. Publishing or hiding private notes is a separate question.
 
-- Create target directories (`_governance/`, category folders, `99_Archive/` as needed).
-- Copy files to target, then delete from source (preserves content + clears old location).
-- Delete duplicates that already exist in the target.
-- Remove empty source directories (except those retaining bridge-layer files).
+## 3. Move
 
-### 4. Repair links in moved files
+1. `git mv` for files Git knows, a plain move for the rest. Move first, edit second.
+2. Moving alone doesn't break links by name. **Renaming does**, also links from the note to itself.
+3. A note that mostly points into the old vault stays there. What it describes can move.
+4. The whole order for a big job, and how to stop publishing a note but keep it: `references/reorg-playbook.md`.
 
-Order matters — replace absolute paths first, then relative, then prose. This avoids partial-match collisions when the old and new names share a substring (e.g., `document-template` → `document_template`: hyphen vs underscore).
+## 4. Repair links
 
-1. Absolute path form: `F:\old\parent\subfolder\` → `F:\new\location\`
-2. Relative-with-prefix form: `old-parent/subfolder/` → `subfolder/` (the folder is now at vault root, not under old parent)
-3. Standalone relative form: `subfolder\` → `new_name\` (when not preceded by old parent, not pointing to bridge docs)
-4. Prose mentions: "the old-name library" → "the new-name library"
-5. Obsidian tags: `document-template` → `document_template` (tag names should match the new folder name)
+Group the broken ones by target. Sixty decisions usually fix hundreds of links.
 
-For wikilinks: convert `[[External Note]]` to the absolute path `F:\path\to\note.md`. Preserve `[[Internal Note]]` as-is if both notes moved together.
+```bash
+python <vault-audit>/scripts/check_links.py "<vault>" --map map.json           # look
+python <vault-audit>/scripts/check_links.py "<vault>" --map map.json --write   # do it
+```
 
-### 5. Scan and repoint incoming references
+The map is `{"old target": "new target"}`. The shown text and `#headings` stay. The tool refuses to touch a link that still works.
 
-Search the source vault AND all related locations for references pointing INTO the moved files:
+- Choose by **content**, not by a similar name or number. Usual patterns: `references/naming-drift-playbook.md`.
+- Two notes with the same name need the full path in the link.
+- Links to notes that are only planned stay. **Never turn them into bold text and never write a note only to make a link work.**
+- Another vault: write the path or web address.
+- Moving notes **into** another vault: take out the single files first, then move the rest of the folder. Count the notes on both sides before and after. The same subject in two vaults can be on purpose, one short and one deep: ask which one leads.
 
-- `[[old-folder/subfolder/Template-Name]]` wikilinks — these are now broken. Repoint to absolute path.
-- `old-folder/subfolder/` path references in prose — repoint.
-- **Hermes profiles**: check `SOUL.md` files, skill `SKILL.md` files, and `references/` files across ALL profiles (the old path appears in section headers, table cells, and footers). Each profile's `skills/` dir is independent — the same shared skill is copied per-profile and must be updated in each copy.
-- **Hermes backup**: if `~/knowledge_base/hermes_config_backup` exists, it mirrors the live profiles (`soul-collection/` + `workflow/`). Sync it in the same pass — same replacement strategy, same skill-name exclusions.
-- **Project context files**: `AGENTS.md`, `.hermes.md`, `CLAUDE.md` in any vault the user works in (e.g., `oralita_md/CLAUDE.md`).
-- **External knowledge dirs**: any sibling vault that references the moved folder (e.g., `ai-knowledge/`).
+## 5. Tags
 
-### 6. Verify and commit
+```bash
+python scripts/tag_notes.py "<vault>" rules.json            # look
+python scripts/tag_notes.py "<vault>" rules.json --write    # do it
+```
 
-- Re-scan all modified locations for residual old-path references (excluding legitimate skill-name identifiers).
-- **Categorize every residual** before concluding work is incomplete — a naive grep across the Hermes tree produces ~1,700+ false positives (see pitfalls 8–9). Classify each hit as source-of-truth (must fix) vs non-source-of-truth (preserve) before declaring done.
-- Verify internal wikilinks in moved files still resolve within the new location.
-- Verify the new repo's wikilink graph: count total wikilinks, count internally resolved, count external/broken. Target: zero unexpected broken.
-- Commit to the repo and push.
-- Commit and push the backup repo too if it exists.
+Rules go by whole folder names, so `Graph` doesn't hit `GraphQL`. One tag for the vault, one or two for the subject, `overview` for overviews. Existing tags stay unless a rule removes them. Daily and personal notes are left out unless the user names them.
 
-## Pitfalls
+## 6. Check
 
-> See `references/reference-type-classification.md` for the full matrix of which reference forms are actionable, which are identifiers to preserve, and which files to exclude from the scan entirely.
+- [ ] `check_links.py` again: **no new** broken or ambiguous links compared with `before.txt`
+- [ ] A search for the old name in all vaults; each hit is changed or on purpose
+- [ ] `git status` shows renames, not deleted and new files; nothing unplanned
+- [ ] Line endings unchanged (`git diff --stat` shows no whole-file changes)
+- [ ] Indexes and counts updated
+- [ ] Commit or push only when asked. These vaults also save themselves from time to time
 
-1. **YAML `name:` fields are skill identifiers, not path references.** Changing them breaks skill catalog lookups. A line like `name: document-template-authoring` in YAML frontmatter is a registered skill name — never touch it during path migration.
-2. **Backtick-quoted skill names in prose are references to skills by name.** A line like `` `md-project-document-templates` in productivity category `` references a skill, not a folder. Preserve it.
-3. **Bridge docs that couple to an external vault via wikilinks should stay, not move.** A BOK mapping doc with `[[BABOK v3 - Overview]]` links into a vault it would leave behind. Moving it breaks those links. Keep it as a bridge layer in the source vault.
-4. **Replacement order matters when old and new names share a substring.** When renaming `document-template` to `document_template` (hyphen→underscore), replace absolute paths first, then relative, then prose. Replacing prose first can create partial matches that break later replacements.
-5. **Obsidian wikilinks resolve case-insensitively.** `[[Definition-of-Done]]` resolves to `Definition-of-done.md`. A wikilink that looks mismatched may not be broken — verify before repairing.
-6. **Use a mutable list container for counters inside `re.sub` callbacks.** Python's `nonlocal` binding fails inside nested functions in `exec()` contexts (like `execute_code`). Use `counter = [0]` and increment `counter[0]` instead.
-7. **Quoted broken-link evidence in audit reports is not a live link.** A QG report documenting "`[[Security-Controls]]` — targets never existed" is historical evidence, not navigation. Don't repair it.
-8. **Hermes session dumps and caches are not source of truth.** `sessions/request_dump_*.json` files are immutable conversation records containing the old system prompt at the time; `.skills_prompt_snapshot.json`, `.usage.json`, and `.hub/index-cache/` are auto-regenerating caches. They contain old paths but must be EXCLUDED from migration — editing immutable records falsifies history, and caches regenerate on next Hermes startup.
-9. **A naive final-verification grep produces ~1,700 false positives.** Scanning the entire Hermes tree for the old name hits session dumps (immutable), snapshot/usage/hub caches (auto-regenerating), NPM `node_modules` data (third-party), and `MEMORY.md` (correctly describes the move). Categorize every hit before reporting "stale refs remain" — only `.md`/`.yaml`/`.yml` source files in `skills/` and `SOUL.md` are actionable.
-10. **Do not edit Obsidian's `workspace.json` manually.** It tracks `lastOpenFiles` and will contain old paths after a move, but it is Obsidian editor state that auto-regenerates on vault open — moved files show as "not found" and drop off the recent list naturally. Hand-editing it risks corrupting workspace state.
-11. **`re.sub` callback counters must use a mutable container in `execute_code`.** Python `nonlocal` raises `SyntaxError: no binding for nonlocal` inside `exec()` contexts (like `execute_code` / hermes_tools kernel). Use `counter = [0]` and increment `counter[0]` inside the callback function — never `nonlocal counter`.
-12. **Check the path-stripped line, not the raw match, when classifying residuals.** When a YAML `name:` field spans two lines (`---\nname: document-template-authoring`), a line-based `rfind('\n')` capture returns the `---` delimiter line, not the `name:` line — causing misclassification as a stale path ref. Strip and match the full line including the field name.
+## Common Mistakes
 
-## Verification
-
-- [ ] Every moved file exists at the target and is gone from the source.
-- [ ] Zero residual old-path references in moved files (excluding skill-name identifiers).
-- [ ] Zero broken wikilinks in the new repo (all resolve internally or were converted to absolute paths).
-- [ ] All incoming references from the source vault and related locations repointed.
-- [ ] SOUL.md and skill files across all Hermes profiles updated (including shared skills copied per-profile).
-- [ ] Hermes backup (`hermes_config_backup`) synced with the same replacements and pushed.
-- [ ] Project context files (`AGENTS.md`, `CLAUDE.md`) in related vaults updated.
-- [ ] Final verification: every residual categorized as source-of-truth or non-source-of-truth; only `.md`/`.yaml`/`.yml` in `skills/` and `SOUL.md` treated as actionable.
-- [ ] Commits pushed to both the new repo and the backup repo.
+| Mistake | Instead |
+|---|---|
+| Replacing text in all files at once | A map of whole link targets, looked at first |
+| Short name replaced before the long one that contains it | Longest first |
+| "Fixing" a skill's `name:` because it contains the old folder name | That's a name, not a path |
+| Editing `.obsidian/workspace.json` | Obsidian writes it again itself |
+| Removing a folder Obsidian holds open | Say so; it goes after a restart |

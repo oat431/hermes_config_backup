@@ -110,7 +110,9 @@ Voice-class souls stop after **Defaults**. Session Protocol and Memory & Continu
 
 ### What a new soul-creator skill should do
 
-The current creator is one section of `workflow/hermes-main-profile/hermes-profile-setup/SKILL.md` (449 lines that also cover memory cleanup, provider migration, sync and replication). A separate skill makes soul work loadable on its own and leaves `hermes-profile-setup` for profile plumbing.
+✅ **Built 2026-12-22:** `skills/packs/hermes-admin/soul-creator/`.
+
+The v1 creator was one section of `hermes-profile-setup` (449 lines that also cover memory cleanup, provider migration, sync and replication). A separate skill makes soul work loadable on its own and leaves `hermes-profile-setup` for profile plumbing.
 
 | Mode | Input | Output |
 |---|---|---|
@@ -136,10 +138,10 @@ Keep from today's creator: grill-first, the review-first gate, the install check
 
 | #   | Question                                                                    | Default                                                                        |
 | --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| S1  | Name and home of the new skill                                              | `soul-creator`, in the main profile; later a shared pack                       |
-| S2  | Adopt the merged template (Identity/Style/Avoid/Defaults + v2 sections)?    | Yes                                                                            |
-| S3  | Keep the Voice / Persona / Node classes?                                    | Yes                                                                            |
-| S4  | Session Protocol + Memory & Continuity: in every soul, or one shared skill? | One shared skill (fewer lines per soul)                                        |
+| S1  | Name and home of the new skill                                              | ✅ `soul-creator`, in `hermes-admin` for the main profile                       |
+| S2  | Adopt the merged template (Identity/Style/Avoid/Defaults + v2 sections)?    | ✅ Yes: `souls/_templates/soul-template.md`                                     |
+| S3  | Keep the Voice / Persona / Node classes?                                    | ✅ Yes: in `soul-creator`                                                       |
+| S4  | Session Protocol + Memory & Continuity: in every soul, or one shared skill? | ✅ One shared skill: `session-protocol`                                         |
 | S5  | Ship each v2 soul as an agent distribution?                                 | Later, after the pilot. Decide it together with P2 in [[12_Pre-Flight-Script]] |
 | S6  | Review the main soul against this before building the creator?              | ✅ Done 2026-12-22                                                               |
 

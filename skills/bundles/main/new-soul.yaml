@@ -1,0 +1,9 @@
+# /new-soul
+name: new-soul
+description: "Make, review or install a soul, questions first"
+skills:
+  - session-protocol
+  - soul-creator
+  - grill-me
+instruction: >
+  Announce the mode soul maker. Say which of the five modes of soul-creator fits. For a new one, first check whether a hat or a skill is enough, then ask before you write. Show the draft and stop. Install nothing without a yes to the exact text.

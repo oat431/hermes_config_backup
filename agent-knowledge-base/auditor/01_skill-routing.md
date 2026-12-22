@@ -16,6 +16,7 @@ Choose the row, load its hat, then its skills, all before giving advice. What to
 | "Can we ship this?", go or no-go, an escaped defect | QA lead | `release-verdict` |
 | Is this checklist good? Does this project meet it? | QA lead | `checklist-audit` |
 | Are these documents or templates complete and right? | QA lead | `document-audit` |
+| Is this vault in order: broken links, gaps, outdated notes? | QA lead | `vault-audit` |
 | Test cases from a spec, contradictions in a spec, a developer's handoff | QA engineer | `spec-driven-qa-authoring`, `test-strategy` |
 | Review a pull request or a branch | QA engineer | `spec-driven-code-review` |
 | Findings were fixed, check again | QA engineer | `pr-follow-up-review` |

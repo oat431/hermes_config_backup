@@ -2,7 +2,7 @@
 title: "Skill Library Reorg"
 tags: [hermes, skills, plan, v2, cleanup]
 created: 2026-12-12
-status: draft
+status: done
 ---
 
 # 04 · Skill Library Reorg
@@ -13,7 +13,9 @@ V2 souls share skills across what used to be separate profiles, so skills must b
 
 ## 1. New layout: `skills/`
 
-**Move, don't copy (changed 2026-12-21).** Skills move from `workflow/` into `skills/packs/` and are changed there, one fleet at a time. The full v1 is always at commit `c840c86`.
+✅ **Finished 2026-12-22.** Everything below is how it was done. What came from where is in `skills/Overview.md`.
+
+**Move, don't copy (changed 2026-12-21).** Skills moved from `workflow/` into `skills/packs/` and were changed there, one fleet at a time. The full v1 is always at commit `c840c86`.
 
 For each fleet:
 
@@ -57,7 +59,8 @@ skills/
 │   ├── writing/               # campaign-journal, wiki-lore-research, writing-practice-audit, snippets
 │   ├── money/                 # money-roadmap (new, extracted from financial-advisor soul)
 │   └── hermes-admin/          # profile setup, MCP, replication, soul maintenance (main soul only)
-└── shared/                    # find-skills, grill-me, web-research, yuanbao, hermes-desktop-plugins
+├── shared/                    # session-protocol, grill-me, web-research
+└── bundles/                   # slash commands, one folder per soul
 ```
 
 > Hermes indexes every `SKILL.md` under a profile's `skills\` folder; the category folder is cosmetic (`Hermes-Setup-Install.md` Step 5). So each v2 profile installs **only the packs its routing table names**. That keeps trigger collisions low.
@@ -156,7 +159,7 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Compliance officer and safety engineer are new hats.** v1 had neither as a role.
 - **Some v1 advice was wrong and is corrected:** two of the Spring Gateway pitfalls (key refresh and default headers) and outdated editions of standards.
 - **Project stories became general lessons.** Client and product names are gone.
-- **The vault audit skills and `doc-localization` stay in `workflow/qa/`.** They go to the `vault` and `language` packs.
+- **The vault audit skills and `doc-localization`** went to the `vault` and `language` packs later.
 
 ### Worker
 
@@ -174,7 +177,7 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Two pairs were merged:** the note conversion skills, and the two PowerPoint skills of the main profile into `presentation-design`.
 - **One slide kit instead of five sets of helper code.** It was tested by building, checking and rendering a deck.
 - **Blood pressure at home: see a doctor from 135/85** on average, instead of 140/90, which is the value for measurements in a clinic.
-- **The two note skills stay in `workflow/educator/`** for the `vault` pack. `career-guidance-authoring` went to `praeceptor`.
+- **The two note skills** went to the `vault` pack later. `career-guidance-authoring` went to `praeceptor`.
 
 ### Artificium
 
@@ -184,7 +187,7 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Stricter about people in photos.** v1 would deliver heavy changes and say so. v2 doesn't reshape bodies or faces, and puts nobody in a scene that did not happen.
 - **No hat for play.** Games and hobbies get a few lines in the soul and one card.
 - **The campaign vault is private and in another folder than v1 said.** A fact card has the place; no player's name is in this repo.
-- **Four skills stay in `workflow/journey-writer/`** for the `vault` pack. `online-profile-cards` went to `praeceptor`.
+- **Four skills** went to the `vault` pack later. `online-profile-cards` went to `praeceptor`.
 
 ### Praeceptor
 
@@ -196,7 +199,17 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **The CV build script stops when the template has changed.** The old one skipped the repair and dropped unknown sections without a word.
 - **Personal stories are out of the skills.** They are in the private career vault.
 - **Command names were compared with Hermes.** `/resume` is taken, so it is `/cv`. Selfhood's `/learn` was taken too and is now `/study`.
-- **`hermes-soul-maintenance` stays in `workflow/career-coach/`** for the main profile.
+- **`hermes-soul-maintenance`** became part of `soul-creator` later.
+
+### Main, vaults and templates
+
+- **`soul-creator` is new** and has five modes: new, review, adapt, install, moved paths. It uses the interview of `grill-me` and the checker.
+- **Seventeen vault skills became six.** One per job: build, audit, reorganise, write, clean, check diagrams. Their scripts only look, unless told to write.
+- **Two old claims about Hermes were out of date.** Reading web pages works without a key now with some providers, and a function that a repair script needed is gone.
+- **The repair for tool servers that all start at once** was wiped by a Hermes update. The new script finds the right file, shows what it would do, and writes only with `--apply`.
+- **Retiring a profile** needs its name, and an export that is newer than anything in the profile. The old script accepted any archive with the same name.
+- **Five template skills became one.** The library itself holds the templates; the skill says how to find, write and change them.
+- **Dropped:** `yuanbao`, `find-skills`, `hermes-desktop-plugins`. Reasons in `skills/Overview.md`.
 
 ## 6. Skill quality bar (every v2 skill)
 
@@ -205,4 +218,4 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - `description:` starts with **"Use when …"** and names concrete triggers; no two skills in one profile share a trigger phrase.
 - `metadata.hermes.related_skills` lists siblings in the same pack.
 - One skill per folder; long material goes to `references/`, runnable code to `scripts/`.
-- Update `workflow/Overview.md` → write `skills/Overview.md` with the pack map.
+- `skills/Overview.md` has a row for it.

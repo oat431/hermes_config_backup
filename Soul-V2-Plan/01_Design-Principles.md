@@ -69,7 +69,7 @@ Every v2 soul follows the same skeleton and stays **under 120 lines**.
 | Kind | What it holds | Source in v1 | Example |
 |---|---|---|---|
 | **Hat skill** | One position or mode: mission, knowledge anchors, documents owned, done-when, must-not | The v1 soul's Knowledge Base + the `R0x-*.md` role file | `hat-site-reliability-engineer`, `hat-fitness-coach` |
-| **Pack skill** | A procedure or domain: how to do one kind of task | Existing `workflow/` skills (deduped) | `network-ops`, `keycloak-deployment`, `fiction-book-summaries` |
+| **Pack skill** | A procedure or domain: how to do one kind of task | The v1 skills, without duplicates | `network-ops`, `keycloak-deployment`, `fiction-book-summaries` |
 
 Hat skills are what keep v1 knowledge alive: nothing from a v1 soul is thrown away, it moves into the hat skill and its `references/`.
 

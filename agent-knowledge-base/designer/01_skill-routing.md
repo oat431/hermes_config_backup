@@ -20,6 +20,8 @@ Choose the row, load its hat, then its skills, all before giving advice. What to
 | Which database, framework, platform, vendor? Build or buy? | Software architect | `technology-selection-trade-study` |
 | "When is X the wrong choice?", a general debate worth keeping | Software architect | `obsidian-decision-note` |
 | A draw.io file, or a diagram to port | Software architect | `drawio-diagrams` |
+| A Mermaid diagram shows an error, or has to follow the brand | Software architect | `mermaid-check` |
+| A document type that the kit doesn't have | Business analyst | `document-templates` |
 | Flow, wireframe, screens, usability, "is this easy to use?" | UX/UI designer | `ux-feature-design`, `figcraft-design-system` |
 | Component library, tokens, FigCraft trouble | UX/UI designer | `figcraft-design-system`, `branding-ci` |
 | Brand, colours, contrast, style guide | UX/UI designer | `branding-ci` |

@@ -1,8 +1,7 @@
 # Vault Reorg Playbook
 
 Battle-tested sequence for reorganizing an Obsidian vault that is ALSO a git repo
-(possibly public). Proven on oralita_md 2026-08-22: 99 notes, catch-all "Quick Note"
-dissolved into topic homes, 2 commits pushed, zero newly-broken links.
+(possibly public). Proven on a public vault of 99 notes: no newly broken links.
 
 ## 0. Scope rules
 - Ask which folders are out of scope (tool backups, etc.) and prune them from EVERY
@@ -44,7 +43,7 @@ questions. Do not start moving files before the user picks.
 ## 4. Unpublish-but-keep-local (PII)
 1. Rewrite `.gitignore` (folder-level `/career/` or file-level entries).
 2. `git rm --cached <paths>` — keeps disk copies, drops from index.
-3. Commit + push.
+3. Commit, and push after a yes.
 4. VERIFY: `git ls-files | grep -iE '<pii-patterns>'` returns nothing; every file
    still exists on disk.
 5. Tell the user git HISTORY still contains the data; `git filter-repo` scrub or
@@ -54,7 +53,7 @@ questions. Do not start moving files before the user picks.
 Re-run link resolution over the whole vault. Classify remaining unresolved:
 - Pre-existing cross-VAULT links (e.g. grammar notes living in another vault) →
   leave alone, document the policy (README note works well).
-- Newly broken by YOUR renames → fix immediately and commit.
+- Newly broken by YOUR renames → fix them now.
 The bar is zero NEW breaks, not zero breaks overall.
 
 ## Pitfalls encountered

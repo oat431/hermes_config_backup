@@ -15,6 +15,7 @@ if len(sys.argv) != 2:
     print("usage: python nonascii_scan.py <note.md>")
     sys.exit(2)
 
+sys.stdout.reconfigure(encoding="utf-8")
 text = open(sys.argv[1], encoding="utf-8").read()
 
 counts = Counter(ch for ch in text if ord(ch) > 127)
@@ -27,7 +28,7 @@ for ch, n in counts.most_common():
     print(f"  {ch!r}  U+{ord(ch):04X}  x{n}  {name}")
 
 bad = {
-    "\u2014": "em-dash", "\u2013": "en-dash", "\u2026": "ellipsis",
+    "\u2014": "em-dash", "\u2026": "ellipsis",
     "\u2192": "arrow ->", "\u2190": "arrow <-", "\u00a7": "section sign",
     "\u2260": "not-equal", "\u201c": "curly quote", "\u201d": "curly quote",
     "\u2018": "curly quote", "\u2019": "curly quote",

@@ -1,0 +1,9 @@
+# /vault-check
+name: vault-check
+description: "Look through a vault: links, gaps, old notes, diagrams"
+skills:
+  - session-protocol
+  - vault-audit
+  - mermaid-check
+instruction: >
+  Announce the mode helper. Ask which vault if I didn't say. Only look and count, then give the findings with places, the worst first. Change nothing until I say yes.

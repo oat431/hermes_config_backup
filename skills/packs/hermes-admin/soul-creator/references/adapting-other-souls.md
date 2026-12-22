@@ -1,42 +1,29 @@
-# SOUL.md Adaptation: OpenClaw → Hermes
+# Adapting a soul from somewhere else
 
-Worked example from adapting `miguelsalva/openclaw-personal-trainer-templates` for a Hermes gym profile.
+There is no shared standard for `SOUL.md`. Hermes, OpenClaw and others use the same file name with different ideas of what goes in.
 
-## Source
+## Mapping
 
-```
-https://raw.githubusercontent.com/miguelsalva/openclaw-personal-trainer-templates/master/workspace/SOUL.md
-```
+| There | Here |
+|---|---|
+| OpenClaw `SOUL.md` (values, tone, limits) | The soul |
+| OpenClaw `IDENTITY.md` (name, emoji, vibe) | Section Identity |
+| OpenClaw `AGENTS.md` (operating rules) | House rules in the knowledge base, or a skill |
+| OpenClaw `USER.md`, `MEMORY.md`, daily journal files | Memory and the knowledge base. Hermes finds old chats by itself |
+| OpenClaw `TOOLS.md`, `HEARTBEAT.md` | The profile's tools and scheduled jobs |
+| Claude Code `CLAUDE.md` | Mostly a project's `AGENTS.md`; only tone and limits are soul material |
+| Claude Code subagent (`.claude/agents/*.md`) | A hat skill |
+| "I look in the files under `~/.openclaw/…`" | Remove. That path doesn't exist here |
+| "my human", "the user" | Panomete |
 
-## Mapping Table
+## Keep, rewrite, drop
 
-| OpenClaw concept | Hermes equivalent | Why |
-|---|---|---|
-| `~/.openclaw/state/coach/` file reads | `memory` tool | Hermes auto-injects memory entries into every session |
-| `memory/YYYY-MM-DD.md` daily journal | `memory` tool + `session_search` | No file journaling needed — memory persists, session_search recalls past conversations |
-| `MEMORY.md` long-term storage | Durable memory entries | Same persistence, tool-based instead of file-based |
-| "I look in the files" | "Check Hermes memory, check Obsidian vault" | Agent shouldn't reference non-existent paths |
-| No tool availability section | Added "Tools Available" section | Hermes agents need to know which tools they have |
-| Generic "my human" | Named "Panomete" | Personalization based on user profile |
+- **Keep** the domain thinking: how it weighs signals, what it refuses, its sense of proportion.
+- **Rewrite** the tone after the interview. A stranger's tone is the part that fits worst.
+- **Drop** installation steps, update commands, links that should be opened at the start, and anything that asks for keys or sends data away.
 
-## Sections Added (Hermes-specific)
+Example: a personal trainer for OpenClaw brought a good table "signal → what to do" and clear limits. Both stayed, as part of a hat skill. Its journal files, start-up routine and paths went.
 
-These don't exist in OpenClaw SOULs but are standard in Hermes:
+## Licence
 
-1. **Tools Available** — `memory`, `web`, `file`, `terminal`, `session_search`, `clarify`, `todo`
-2. **Memory & Continuity** — explains memory tool persistence model instead of file-based journaling
-3. **Self-update footer** — Hermes convention: update SOUL.md and notify user when it evolves
-4. **Profile-aware paths** — references `~/AppData/Local/hermes/profiles/gym/` not `~/.hermes/`
-
-## Sections Preserved (domain-specific, transportable)
-
-- Operating Philosophy ("active balance") and signal/action table — kept verbatim
-- Boundaries — kept with Hermes-appropriate wording
-- Vibe — data-driven, no cheerleading, concise
-- Core Principles — rewritten but same spirit
-
-## Sections Removed (OpenClaw-specific)
-
-- `Continuity` section referencing `memory/YYYY-MM-DD.md` and `MEMORY.md` files → replaced with Hermes memory model
-- Any paths starting with `~/.openclaw/`
-- Agent-specific commands that don't exist in Hermes
+Note the source and its licence next to the draft. No licence means: take ideas, not sentences.

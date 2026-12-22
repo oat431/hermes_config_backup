@@ -1,97 +1,94 @@
 #!/usr/bin/env python3
-"""Idempotently apply the MCP lazy ttl_ms guard (upstream #127942 / PR #135112).
+"""Check, and on request repair, the Hermes fault that makes `lazy: true` MCP servers start at once.
 
-Usage:  python reapply_ttl_fix.py [--dry-run]
-Exits 0 when the guard is in place and verified.
+    python reapply_ttl_fix.py            look only, change nothing
+    python reapply_ttl_fix.py --apply    repair; keeps a copy next to the file
+
+Reads files only and never imports Hermes, so it can't start or change anything else.
+Exit code: 0 repaired or not needed, 1 fault present, 2 the code looks different: read it yourself.
 """
-from __future__ import annotations
-
 import argparse
+import ast
 import json
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
-HOME = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes"))
-
-CANDIDATES = [
-    HOME / "hermes-agent" / "tools" / "mcp" / "schema_cache.py",
-    HOME / "hermes-agent" / "tools" / "mcp_schema_cache.py",
-]
-
-GET_OLD = """    expired = (isinstance(ttl_ms, (int, float)) and isinstance(written_at, (int, float))
-               and (time.time() - written_at) * 1000.0 >= float(ttl_ms))"""
-GET_NEW = """    expired = (isinstance(ttl_ms, (int, float)) and ttl_ms > 0
-               and isinstance(written_at, (int, float))
-               and (time.time() - written_at) * 1000.0 >= float(ttl_ms))"""
-
-WRITE_OLD = "    if isinstance(ttl_ms, (int, float)):\n"
-WRITE_NEW = "    if isinstance(ttl_ms, (int, float)) and ttl_ms > 0:\n"
+# The file moved between versions. The first one that exists and holds the function counts.
+CANDIDATES = ["tools/mcp/schema.py", "tools/mcp/schema_cache.py", "tools/mcp_schema_cache.py"]
+NUMBER = r"isinstance\(ttl_ms, \(int, float\)\)"
+READ = re.compile(rf"(expired = \(\s*{NUMBER})(?! and ttl_ms > 0)")
+WRITE = re.compile(rf"(\n    if {NUMBER})(:)")
 
 
-def patch(path: Path, dry: bool) -> str:
-    src = path.read_text(encoding="utf-8")
-    if GET_NEW in src and WRITE_NEW in src:
-        return "already patched"
-    misses = []
-    if GET_OLD not in src and GET_NEW not in src:
-        misses.append("get_cached_entry")
-    if WRITE_OLD not in src and WRITE_NEW not in src:
-        misses.append("write_cache_entry")
-    if misses:
-        return f"MANUAL REVIEW: pattern missing in {', '.join(misses)} (source changed upstream?)"
-    out = src.replace(GET_OLD, GET_NEW).replace(WRITE_OLD, WRITE_NEW, 1)
-    if not dry:
-        path.with_suffix(path.suffix + ".bak-ttlfix").write_bytes(path.read_bytes())
-        path.write_text(out, encoding="utf-8")
-    return "patched"
+def find(home):
+    for name in CANDIDATES:
+        path = home / "hermes-agent" / name
+        if path.is_file() and "def get_cached_entry" in path.read_text(encoding="utf-8"):
+            return path
+    return None
 
 
-def verify(home: Path) -> int:
-    sys.path.insert(0, str(home / "hermes-agent"))
-    os.environ.setdefault("HERMES_HOME", str(home))
-    try:
-        from tools.mcp import schema_cache as sc
-    except Exception as exc:
-        print(f"  import failed: {exc}")
-        return 1
-
-    cache = home / "cache" / "mcp_schema_cache.json"
-    if not cache.is_file():
-        print("  no schema cache yet - connect once, then re-verify")
-        return 0
-    entries = json.loads(cache.read_text(encoding="utf-8"))
-    bad = 0
-    for name, entry in entries.items():
-        got = sc.get_cached_entry(name, entry.get("fingerprint", ""))
-        mark = "served" if got is not None else "MISS"
-        if got is None:
-            bad += 1
-        print(f"  {name:14s} ttl_ms={entry.get('ttl_ms')!r:6} -> {mark}")
-    return 1 if bad else 0
+def state(text):
+    """fixed, faulty or unknown, judged for the reading and the writing side together."""
+    fixed = [bool(re.search(rf"expired = \(\s*{NUMBER} and ttl_ms > 0", text)),
+             bool(re.search(rf"\n    if {NUMBER} and ttl_ms > 0:", text))]
+    if all(fixed):
+        return "fixed"
+    faulty = [len(READ.findall(text)) == 1, len(WRITE.findall(text)) == 1]
+    return "faulty" if all(a or b for a, b in zip(fixed, faulty)) else "unknown"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true")
+def cache_report(home):
+    path = home / "cache" / "mcp_schema_cache.json"
+    if not path.is_file():
+        return "no saved tool lists yet"
+    entries = {k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if isinstance(v, dict)}
+    zero = sorted(k for k, v in entries.items() if v.get("ttl_ms") == 0)
+    return f"{len(entries)} saved tool lists, {len(zero)} of them count as expired at once: {', '.join(zero) or '-'}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--apply", action="store_true", help="repair the file")
+    ap.add_argument("--home", help="Hermes home; default: HERMES_HOME, else the usual place")
     args = ap.parse_args()
 
-    target = next((p for p in CANDIDATES if p.is_file()), None)
-    if target is None:
-        print("schema_cache.py not found under", HOME / "hermes-agent")
+    default = Path(os.environ["LOCALAPPDATA"]) / "hermes" if os.name == "nt" else Path.home() / ".hermes"
+    home = Path(args.home or os.environ.get("HERMES_HOME") or default)
+    path = find(home)
+    if path is None:
+        print(f"No schema cache code found under {home / 'hermes-agent'}. Did the file move again?")
         return 2
 
-    print(f"target: {target}")
-    print("patch :", patch(target, args.dry_run))
-    if args.dry_run:
+    raw = path.read_bytes()
+    text = raw.decode("utf-8").replace("\r\n", "\n")
+    now = state(text)
+    print(f"File:  {path}\nState: {now}\nCache: {cache_report(home)}")
+    if now == "fixed":
         return 0
+    if now == "unknown":
+        print("The code looks different from what this script knows. Nothing was changed.")
+        return 2
+    if not args.apply:
+        print("Nothing was changed. Repair with --apply, after a yes.")
+        return 1
 
-    print("verify (legacy ttl_ms=0 entries must be SERVED):")
-    rc = verify(HOME)
-    print("RESULT:", "OK" if rc == 0 else "entries still missing")
-    print("next: restart the Hermes app so the gateway re-registers lazily")
-    return rc
+    new = READ.sub(r"\1 and ttl_ms > 0", text)
+    new = WRITE.sub(r"\1 and ttl_ms > 0\2", new)
+    ast.parse(new)
+    if state(new) != "fixed":
+        print("The repair didn't work out. Nothing was changed.")
+        return 2
+    copy = path.with_name(path.name + ".bak-ttlfix")
+    shutil.copy2(path, copy)
+    path.write_bytes((new.replace("\n", "\r\n") if b"\r\n" in raw else new).encode("utf-8"))
+    print(f"Repaired. Copy of the old file: {copy}\nRestart the Hermes app, then count the processes.")
+    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

@@ -1,6 +1,6 @@
 # PdfCraft MCP tool map (v0.23.2, 217 tools)
 
-Enumerate the live list on any machine — never trust this file over the build:
+Enumerate the live list on any machine: never trust this file over the build:
 
 ```bash
 "/c/Program Files/PdfCraft/pdfcraft-cli.exe" tools > tools.json
@@ -8,7 +8,7 @@ Enumerate the live list on any machine — never trust this file over the build:
 
 It prints a JSON array of `{name, description, input_schema, read_only, command}`. Two traps when
 parsing it: the output contains **raw control characters inside description strings**, so plain
-`json.loads` fails — strip `[\x00-\x08\x0b\x0c\x0e-\x1f]` first; and it is large (~324 KB), so write
+`json.loads` fails: strip `[\x00-\x08\x0b\x0c\x0e-\x1f]` first; and it is large (~324 KB), so write
 it to a file rather than through a shell pipe you then truncate.
 
 `read_only: true` marks the inspection tools. `command` maps a tool to its GUI registry command.
@@ -48,7 +48,7 @@ it to a file rather than through a shell pipe you then truncate.
 - **Edit source text:** `text_replace`, `text_edit` (paragraph, keeps position/colour, reflows), `text_prepare`
   (make text inside Form XObjects editable first)
 - **Edit added content:** `content_update`, `content_update` moves/resizes/retypes in one call
-- **Deliver:** `doc_save` (incremental — keeps signatures valid), `doc_export_office` (docx/pptx/html/rtf/md),
+- **Deliver:** `doc_save` (incremental: keeps signatures valid), `doc_export_office` (docx/pptx/html/rtf/md),
   `doc_export_images`, `doc_export_text`, `doc_reduce`, `doc_optimize`
 - **Standards:** `pdfa_convert` + `pdfa_verify`, `print_readiness`, `accessibility_check` + `accessibility_report`
 
@@ -73,13 +73,13 @@ Page numbers are 1-based.
   validating family, embedding permissions and licence. Both respect root confinement.
 - `page_add_text` accepts **Western European (WinAnsi), plus Arabic, Hebrew or Thai** when the build has
   those craft-font faces. `doc_create from=text` is the narrow one: Helvetica or bundled Inter only,
-  Latin/Greek/Cyrillic — it refuses Thai outright.
+  Latin/Greek/Cyrillic: it refuses Thai outright.
 - Verify Thai visually. Correct extracted text does not prove correct glyphs, and Thai mark stacking
   can break while every codepoint survives.
 
 ## Why this is not a word processor
 
 217 tools cover *editing and finishing* a PDF. Only `page_add_text` / `page_add_image` add authored
-content, and they place at absolute coordinates with a wrap width — **there is no pagination,
+content, and they place at absolute coordinates with a wrap width: **there is no pagination,
 no widow/orphan control, no auto-TOC**. Flow-driven prose belongs in a converter (pandoc/typst) or
 in a real word processor; PdfCraft owns the last mile.

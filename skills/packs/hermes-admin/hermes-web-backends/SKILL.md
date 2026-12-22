@@ -1,78 +1,65 @@
 ---
 name: hermes-web-backends
-description: "Fix or configure Hermes web_search/web_extract backends."
-version: 1.0.0
-author: OraMesLita (curator)
+description: "Use when web search or reading a web page fails in Hermes, returns nothing, or should use another provider."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [hermes, web, search, extract, backend, searxng, firecrawl, tavily, exa, config]
-    related_skills: [hermes-agent, mcp-server-patterns]
+    tags: [hermes, web-search, web-extract, searxng, configuration]
+    related_skills: [hermes-mcp-diagnosis, web-research]
 ---
 
-# Hermes Web Search & Extract Backends
+# Web search and page reading in Hermes
 
-Configuring and troubleshooting which provider powers `web_search` / `web_extract` in Hermes. Providers are plugins under `$HERMES_HOME/hermes-agent/plugins/web/<name>/` (built-in, `kind: backend`), selected via `web.*` config keys. Reference: `references/web-provider-docs.md` (verbatim docs excerpt).
+Two tools, two jobs: `web_search` finds pages, `web_extract` reads one. Each can have its own provider, and **some providers can only search**. That is behind most errors.
 
-## Provider capability matrix
+## Who can do what
 
-| Provider | Env var (in $HERMES_HOME/.env) | Search | Extract | Key needed? |
-|---|---|---|---|---|
-| firecrawl (default) | FIRECRAWL_API_KEY (or FIRECRAWL_API_URL self-hosted) | ✔ | ✔ | yes (or self-host) |
-| searxng | SEARXNG_URL | ✔ | — | no (self-hosted) |
-| parallel | PARALLEL_API_KEY | ✔ | ✔ | yes |
-| tavily | TAVILY_API_KEY | ✔ | ✔ | yes (free tier: app.tavily.com) |
-| exa | EXA_API_KEY | ✔ | ✔ | yes (free tier: exa.ai) |
-| ddgs | (pip install ddgs) | ✔ | — | no |
-| brave-free | — | ✔ | — | no |
+Checked in version 1.0.6 on 2026-12-22. The current table: `hermes tools`, "Web Search & Extract".
 
-**Hard fact: there is NO keyless extract backend.** Extract always needs firecrawl/tavily/exa/parallel (or self-hosted Firecrawl). Search can be free via searxng/ddgs/brave-free.
+| Provider | Search | Read | Without a key? |
+|---|---|---|---|
+| SearXNG (own server) | yes | **no** | yes, needs `SEARXNG_URL` |
+| DDGS, Brave (free) | yes | **no** | yes |
+| Exa, Parallel, Keenable, Firecrawl | yes | yes | yes, with a limit |
+| Tavily | yes | yes | yes, if you choose it yourself |
 
-## Config keys & resolution
+A Hermes without any web settings rotates through the free ones. As soon as `web.backend` names a provider, that one counts.
+
+## The settings
 
 ```yaml
 web:
-  backend: searxng            # fallback: firecrawl | searxng | parallel | tavily | exa | ddgs | brave-free
-  search_backend: searxng     # optional per-capability override (mix free search + paid extract)
-  extract_backend: firecrawl  # optional per-capability override
-  extract_char_limit: 15000
+  backend: searxng          # for both jobs, unless a line below says otherwise
+  search_backend: ""        # only for searching
+  extract_backend: ""       # only for reading
 ```
 
-- Explicit `web.search_backend` / `web.extract_backend` win for their capability.
-- If `web.backend` is unset → auto-detect from keys: SEARXNG_URL → searxng; EXA_API_KEY → exa; TAVILY_API_KEY → tavily; PARALLEL_API_KEY → parallel; else firecrawl.
-- Registry fallback order (filtered by capability): firecrawl → parallel → tavily → exa → searxng → brave-free → ddgs.
+Usual mix here: search with the own SearXNG, read with a provider that can read:
 
-## Fix recipe: "ddgs is a search-only backend and cannot extract"
+```bash
+hermes config set web.search_backend searxng
+hermes config set web.extract_backend firecrawl
+```
 
-Symptom: `web_extract` errors with `Set web.extract_backend to firecrawl, tavily, exa, or parallel` (because `web.backend: ddgs` is search-only).
+The change counts from the next call, without a restart. Show it first and wait for a yes. A provider that reads pages for you sees every address you open. That is a decision for Panomete, not a detail.
 
-1. **Search** — point at the user's searxng (free, works live):
-   ```bash
-   H="$HERMES_HOME"
-   printf '\nSEARXNG_URL=http://<instance-ip:port>\n' >> "$H/.env"
-   hermes config set web.backend searxng
-   ```
-2. **Extract** — needs a keyed provider. User signs up (free tiers: Tavily 1k credits/mo, Firecrawl 500/mo, Exa), then:
-   ```bash
-   printf '\nTAVILY_API_KEY=<key>\n' >> "$H/.env"
-   hermes config set web.extract_backend tavily
-   ```
-3. **Verify**: call `web_search` — results mean provider resolution worked.
+## Find the fault
 
-**`web.*` config changes take effect LIVE (per-call registry resolution) — no session reset needed** (verified 2026-08-06). This differs from toolset changes, which need `/reset`.
+| What you see | Cause | Do |
+|---|---|---|
+| "search-only backend" | The provider can't read pages | Set `web.extract_backend`. Trying again changes nothing |
+| Search finds nothing at all | SearXNG is down, or not reachable from here | Open `<SEARXNG_URL>/search?q=test&format=json` |
+| That address says "invalid format" or 403 | JSON isn't switched on in SearXNG | `search.formats: [html, json]` in its `settings.yml`, then restart it |
+| Works in one profile only | `SEARXNG_URL` is missing in the other's `.env` | Add it there |
+| The MCP server `searxng` works, `web_search` doesn't | Two separate things with separate settings | Repair the one that is broken. Until then, the MCP tool can read pages too |
+| A single page stays empty | It is built by scripts, or refuses robots | Use the browser |
 
-## Pitfalls
+While reading is broken, for one page: `curl -sL "<address>"`.
 
-- **$HOME trap**: `~/.hermes` may NOT be the real home. Always use `$HERMES_HOME` (on Panomete's box: `C:\Users\Admin\AppData\Local\hermes`; `~/.hermes` does not exist). `hermes config get web` reads the right file regardless.
-- Use `hermes config set KEY VAL` — never hand-edit config.yaml.
-- `.env` vars are read via config-aware lookup (os.environ first, then `$HERMES_HOME/.env`) so gateway sessions/delegate children see them too.
-- The searxng **MCP** server config (config.yaml → `mcp.servers.searxng.env.SEARXNG_URL`) is SEPARATE from the native web backend — fixing one does not fix the other. MCP searxng's `web_url_read` CAN extract, so it's the workaround while native extract is unconfigured.
-- Never print `.env` values; list key names only: `grep -oE '^[A-Z_0-9]+=' "$H/.env"`.
-- Docs: https://hermes-agent.nousresearch.com/docs/user-guide/configuration → "Web Search Backends". If `web_extract` is broken, curl the docs page and strip HTML with python (`re.sub(r'<[^>]+>', ' ', ...)`) — avoids the broken extract path entirely.
-- Self-hosted Firecrawl: set FIRECRAWL_API_URL, key becomes optional (server-side `USE_DB_AUTHENTICATION`). Needs Docker — check daemon state first (Panomete's Docker was DOWN at 2026-08-05).
-- Provider plugins only advertise capabilities they implement (`supports_search` / `supports_extract`); registry routes each call to the right provider.
-- **Do NOT retry `web_extract` when the error is "search-only backend."** Retrying with the same backend (or another search-only backend) returns the same error. The only productive paths are: (a) `curl -sL "<url>"` to bypass the extract path entirely, (b) `web_search` for finding information, or (c) asking the user to set up a keyed extract backend (tavily/firecrawl/exa/parallel). A retry loop wastes turns.
+Only names from `.env`, never values. Is the server itself down? That is the `operator`'s work.
 
-## Signup links
+## Finished When
 
-- Tavily: https://app.tavily.com/home · Exa: https://exa.ai · Firecrawl: https://firecrawl.dev · Parallel: https://parallel.ai
+- [ ] One search and one page read worked, in the profile where it failed

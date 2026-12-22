@@ -34,7 +34,7 @@ Content notes link siblings by a stale or renumbered name (e.g. `[[01_Introducti
 
 ## The collision guard (non-negotiable)
 
-Before ANY auto-remap, run `broken_links.py --collisions`. If a *target* normalizes into a collision group, never auto-rewrite it — a valid `[[17_Probability]]` must not be flipped to `19_Probability`. Build an explicit file-scoped map for collision groups instead. Groups seen:
+Before ANY auto-remap, run `check_links.py --collisions`. If a *target* normalizes into a collision group, never auto-rewrite it — a valid `[[17_Probability]]` must not be flipped to `19_Probability`. Build an explicit file-scoped map for collision groups instead. Groups seen:
 
 - `probability`: `17_Probability`, `19_Probability`
 - `human body systems`: `04_Human_Body_Systems` (Science/Fundamental), `13_Human_Body_Systems` (Science/Advance/Biology)

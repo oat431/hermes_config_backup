@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [checklist, audit, gap-analysis, launch, auditor]
-    related_skills: [document-audit, release-readiness-audit, test-strategy, knowledge-vault-curation]
+    related_skills: [document-audit, release-readiness-audit, test-strategy, vault-audit]
 ---
 
 

@@ -1,89 +1,186 @@
 #!/usr/bin/env python3
-"""Scan an Obsidian vault for broken wikilinks.
+"""Check the [[links]] of an Obsidian vault, and repair them from a map you wrote.
 
-Resolves links the way Obsidian does: by note BASENAME (case-insensitive),
-ignoring path, heading (#...), and alias (|...). Handles the escaped-pipe
-markdown-table form [[note\\|alias]] and skips embeds ![[...]].
+    python check_links.py <vault> [--under FOLDER] [--collisions] [--json FILE]
+    python check_links.py <vault> --map map.json            # shows what would change
+    python check_links.py <vault> --map map.json --write    # changes the notes
 
-Usage:
-    python broken_links.py ~/knowledge_base/general-knowledge [--collisions]
+A link counts as:
+  ok         one file matches: exact path, unique end of a path, unique name, or a name in the same folder
+  ambiguous  several files match, so Obsidian picks one for you
+  relative   starts with ../ or ./ and the file is there (works from that folder only)
+  broken     nothing matches; "maybe" names files that match once numbers, case and _ - are ignored
 
-Output:
-    - broken-link count by top-level folder
-    - detail list (file -> [[target]])
-    - with --collisions: normalized-name collision groups (>=2 distinct
-      basenames sharing a stripped/space-normalized form). These are the
-      dangerous cases for any auto-remap pass — a target that normalizes to
-      a collision must NEVER be auto-rewritten; map it explicitly instead.
+The map is {"old target": "new target"}, without brackets. Aliases, #headings and line endings stay as
+they were. A map entry is refused when the old target still works or the new one does not exist.
+Code blocks and inline code are skipped. Exit code: 0 clean, 1 broken links or a refused map, 2 wrong use.
+Python standard library only.
 """
-import os
+import argparse
+import collections
+import json
+import posixpath
 import re
 import sys
-import collections
+from pathlib import Path
 
-def walk_md(root, exclude=('.git', '.obsidian', 'node_modules')):
-    out = []
-    for d, dn, fn in os.walk(root):
-        dn[:] = [x for x in dn if x not in exclude]
-        for f in fn:
-            if f.lower().endswith('.md'):
-                out.append(os.path.join(d, f))
-    return out
+SKIP = {".git", ".obsidian", ".trash", "node_modules"}
+LINK = re.compile(r"\[\[([^\[\]\n]+?)\]\]")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+INLINE = re.compile(r"(`+)(?:.*?)\1")
 
-def norm(s):
-    """Strip leading number prefix, unify separators/case for collision detection."""
-    s = re.sub(r'^\d{1,2}[_\-\s]+', '', s.strip().rstrip('\\').strip())
-    s = s.replace('_', ' ').replace('-', ' ').replace(',', '')
-    return re.sub(r'\s+', ' ', s).strip().lower()
 
-LINK = re.compile(r'\[\[(.*?)\]\]', re.DOTALL)
+def split_link(inner):
+    """'Note#Part\\|shown' -> ('Note', '#Part', '\\|shown')"""
+    m = re.match(r"(.*?)((?:#[^|\\]*)?)((?:\\?\|.*)?)$", inner, re.S)
+    return m.group(1).strip(), m.group(2), m.group(3)
 
-def targets_of(text):
-    for m in LINK.finditer(text):
-        inner = m.group(1).replace('\\|', '|')   # unescape table pipe
-        if inner.startswith('!'):
-            continue                              # skip embeds
-        if '#' in inner:
-            inner = inner.split('#')[0]           # drop heading
-        t = inner.split('|')[0].strip()           # drop alias
-        if t:
-            yield t
+
+def loose(name):
+    name = re.sub(r"^\d+(?:\.\d+)*[ _.\-]+", "", name.strip())
+    return re.sub(r"[\s_\-,]+", " ", name).strip().lower()
+
+
+class Vault:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.paths, self.names, self.loose = set(), collections.defaultdict(list), collections.defaultdict(set)
+        self.notes = []
+        for p in sorted(self.root.rglob("*")):
+            rel = p.relative_to(self.root)
+            if SKIP & set(rel.parts) or not p.is_file():
+                continue
+            rel = rel.as_posix()
+            key = rel[:-3] if rel.lower().endswith(".md") else rel
+            self.paths.add(key.lower())
+            self.names[posixpath.basename(key).lower()].append(key)
+            if key != rel:
+                self.notes.append(p)
+                self.loose[loose(posixpath.basename(key))].add(key)
+
+    def check(self, target, folder):
+        t = target.replace("\\", "/").strip("/")
+        if t.lower().endswith(".md"):
+            t = t[:-3]
+        low = t.lower()
+        if not low:
+            return "ok"                                   # [[#heading]] in the same note
+        if low.startswith(("../", "./")):
+            full = posixpath.normpath(posixpath.join(folder.lower(), low))
+            return "relative" if full in self.paths else "broken"
+        if low in self.paths:
+            return "ok"
+        found = [k for k in self.names.get(posixpath.basename(low), [])
+                 if "/" not in low or k.lower().endswith("/" + low)]
+        if not found:
+            return "broken"
+        near = [k for k in found if posixpath.dirname(k).lower() == folder.lower()]
+        return "ok" if len(found) == 1 or ("/" not in low and near) else "ambiguous"
+
+    def maybe(self, target):
+        return sorted(self.loose.get(loose(posixpath.basename(target.replace("\\", "/"))), []))
+
+
+def read(p):
+    with open(p, encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def links_in(text):
+    """Yield (start, end, inner) of each link outside code."""
+    pos, fence = 0, None
+    for line in text.splitlines(keepends=True):
+        m = FENCE.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+        elif m:
+            fence = m.group(1)
+        else:
+            code = [c.span() for c in INLINE.finditer(line)]
+            for k in LINK.finditer(line):
+                if not any(a <= k.start() < b for a, b in code):
+                    yield pos + k.start(1), pos + k.end(1), k.group(1)
+        pos += len(line)
+
 
 def main():
-    if len(sys.argv) < 2:
-        print(__doc__)
-        sys.exit(1)
-    root = sys.argv[1]
-    show_collisions = '--collisions' in sys.argv[2:]
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("vault")
+    ap.add_argument("--under", default="", help="only look at notes in this folder (links may go anywhere)")
+    ap.add_argument("--collisions", action="store_true", help="list names that only differ in number, case, _ or -")
+    ap.add_argument("--json", metavar="FILE", help="save the result as JSON")
+    ap.add_argument("--map", metavar="FILE", help='repair with {"old target": "new target"}')
+    ap.add_argument("--write", action="store_true", help="with --map: change the notes")
+    a = ap.parse_args()
+    if not Path(a.vault).is_dir():
+        print(f"not a folder: {a.vault}")
+        return 2
+    vault = Vault(a.vault)
+    under = a.under.replace("\\", "/").strip("/").lower()
+    notes = [p for p in vault.notes
+             if not under or p.relative_to(vault.root).as_posix().lower().startswith(under + "/")]
+    if not notes:
+        print("no notes found there")
+        return 2
 
-    files = walk_md(root)
-    basenames = [os.path.splitext(os.path.basename(p))[0] for p in files]
-    bset = set(b.lower() for b in basenames)
+    if a.map:
+        table = {k.lower(): v for k, v in json.loads(Path(a.map).read_text(encoding="utf-8")).items()}
+        refused = [f"new target does not work: {v}" for v in table.values() if vault.check(v.split("#")[0], "") != "ok"]
+        changes = []
+        for p in notes:
+            rel, text, edits = p.relative_to(vault.root).as_posix(), read(p), []
+            for start, end, inner in links_in(text):
+                target, anchor, alias = split_link(inner)
+                if target.lower() not in table:
+                    continue
+                if vault.check(target, posixpath.dirname(rel)) in ("ok", "relative"):
+                    refused.append(f"old target still works: [[{target}]] in {rel}")
+                    continue
+                edits.append((start, end, table[target.lower()] + anchor + alias))
+            if edits:
+                changes.append((p, rel, text, edits))
+        for r in sorted(set(refused)):
+            print("REFUSED", r)
+        if refused:
+            print("Nothing was changed.")
+            return 1
+        for p, rel, text, edits in changes:
+            for start, end, new in reversed(edits):
+                print(f"{rel}: [[{text[start:end]}]] -> [[{new}]]")
+                text = text[:start] + new + text[end:]
+            if a.write:
+                with open(p, "w", encoding="utf-8", newline="") as f:
+                    f.write(text)
+        n = sum(len(c[3]) for c in changes)
+        print(f"{n} links in {len(changes)} notes " + ("changed" if a.write else "would change (add --write)"))
+        return 0
 
-    broken = []
-    for p in files:
-        rel = os.path.relpath(p, root)
-        for t in targets_of(open(p, encoding='utf-8').read()):
-            base = os.path.basename(t.replace('\\', '/'))
-            if base.lower() not in bset:
-                broken.append((rel, t))
+    count, bad = collections.Counter(), {"broken": collections.defaultdict(list), "ambiguous": collections.defaultdict(list)}
+    for p in notes:
+        rel = p.relative_to(vault.root).as_posix()
+        for _, _, inner in links_in(read(p)):
+            target = split_link(inner)[0]
+            state = vault.check(target, posixpath.dirname(rel))
+            count[state] += 1
+            if state in bad:
+                bad[state][target].append(rel)
+    print(f"{len(notes)} notes, {sum(count.values())} links: " +
+          ", ".join(f"{count[s]} {s}" for s in ("ok", "ambiguous", "relative", "broken")))
+    for state, targets in bad.items():
+        for target, where in sorted(targets.items(), key=lambda x: (-len(x[1]), x[0])):
+            hint = vault.maybe(target) if state == "broken" else vault.names[posixpath.basename(target.replace("\\", "/")).lower()]
+            print(f"{state} [[{target}]] x{len(where)} in {', '.join(sorted(set(where))[:3])}"
+                  + (f"  maybe: {'; '.join(hint[:4])}" if hint else ""))
+    if a.collisions:
+        for name, keys in sorted(vault.loose.items()):
+            if len({posixpath.basename(k).lower() for k in keys}) > 1:
+                print(f"collision '{name}': {'; '.join(sorted(keys))}")
+    if a.json:
+        Path(a.json).write_text(json.dumps({"count": count, **bad}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 1 if bad["broken"] else 0
 
-    print(f"broken links: {len(broken)}")
-    by = collections.Counter(rel.split(os.sep)[0] for rel, _ in broken)
-    for top, c in sorted(by.items()):
-        print(f"  {top}: {c}")
-    print()
-    for rel, t in sorted(set(broken)):
-        print(f"  [{rel}]  [[{t}]]")
 
-    if show_collisions:
-        grp = collections.defaultdict(list)
-        for b in basenames:
-            grp[norm(b)].append(b)
-        coll = [(n, sorted(set(v))) for n, v in grp.items() if len(set(v)) >= 2]
-        print(f"\ncollision groups (>=2 distinct basenames): {len(coll)}")
-        for n, v in coll:
-            print(f"  '{n}': {v}")
-
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

@@ -1,329 +1,74 @@
 ---
-name: mcp-server-patterns
-description: "Add or troubleshoot MCP servers in Hermes Agent."
-version: 1.0.0
-author: OraMesLita
+name: hermes-mcp-setup
+description: "Use when adding an MCP server to Hermes, choosing which profile gets it, or when servers use too much memory or all start at once."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    triggers:
-      - "add mcp server"
-      - "mcp configuration"
-      - "filesystem mcp"
-      - "mcp not working"
-      - "mcp tools missing"
-      - "add searxng"
-      - "add brave search"
-      - "mcp server setup"
-    related_skills: [hermes-agent]
+    tags: [hermes, mcp, tools, lazy, performance, windows]
+    related_skills: [hermes-mcp-diagnosis, artcraft-mcp-wiring, hermes-profile-setup]
 ---
 
-# MCP Server Configuration Patterns
+# MCP servers in Hermes: add and keep them light
 
-Practical patterns for configuring MCP servers in Hermes Agent. Covers common setups, pitfalls, and optimization techniques.
+A tool server gives an agent new abilities, runs with your rights, and costs memory and attention. So: few, on purpose, only where they are used.
 
-## Quick Reference
+A server that exists but fails → `hermes-mcp-diagnosis`. PhotoCraft, LightCraft, DeckCraft, FigCraft, PdfCraft → `artcraft-mcp-wiring`.
 
-### Filesystem MCP — Parent Directory Access
+## Before adding
 
-**Key insight:** Specifying a parent directory grants access to ALL subdirectories automatically. No wildcards needed.
+1. **Is it needed?** Hermes already has files, a shell, web and a browser.
+2. **Who makes it?** Prefer the vendor's own server. `npm view <package> version deprecated time.modified` shows whether it is still looked after. An unknown package is a stranger's program with access to your files.
+3. **Which profiles?** Servers aren't inherited from main. Each profile has its own list. Add it only where a routing table needs it.
+4. **What may it touch?** The smallest folder, a read-only database user, a key with few rights.
 
-```yaml
-# ❌ Verbose — listing every subdirectory
-filesystem:
-  command: npx
-  args:
-    - -y
-    - '@modelcontextprotocol/server-filesystem'
-    - F:\projects\app1
-    - F:\projects\app2
-    - F:\projects\app3
+## Add
 
-# ✅ Clean — parent directory covers all subdirs
-filesystem:
-  command: npx
-  args:
-    - -y
-    - '@modelcontextprotocol/server-filesystem'
-    - F:\projects          # ALL subdirs automatically accessible
-    - ~/knowledge_base     # ALL Obsidian vaults
-```
-
-**Why this works:** The server treats specified directories as allowed roots. Any path under them is automatically accessible, including future subdirectories.
-
-### MCP SDK Installation
-
-**Prerequisite:** The `mcp` Python package must be installed for MCP support.
+Show the block, wait for a yes, then:
 
 ```bash
-# Install MCP SDK
-pip install mcp
-
-# Verify installation
-python -c "import mcp; print('MCP SDK installed')"
+hermes -p <profile> mcp add <name> -- npx -y <package> <arguments>   # local program
+hermes -p <profile> mcp add <name> <url>                             # server on the web
+hermes -p <profile> mcp test <name>
 ```
 
-**Pitfall:** If you see "MCP SDK not available -- skipping MCP tool discovery", the package is missing. MCP support is silently disabled without it.
-
-### MCP Roots Protocol
-
-For dynamic directory updates without server restart, use MCP Roots:
+What the entry should look like in `config.yaml`:
 
 ```yaml
-filesystem:
-  command: npx
-  args:
-    - -y
-    - '@modelcontextprotocol/server-filesystem'
-    # No directories specified — client provides via Roots protocol
+mcp_servers:
+  filesystem:
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "F:/projects"]
+    timeout: 120
+    connect_timeout: 60
+    lazy: true                   # start on first use
+    idle_timeout_seconds: 900    # stop after 15 quiet minutes
 ```
 
-**When to use:** When you need runtime directory updates via `roots/list_changed` notifications. Most users should stick with explicit directory args.
+- **`-y` for npx**, or it waits for an answer that nobody gives.
+- **Keys go into `.env`**, and the entry refers to them: `"${MCP_GITHUB_API_KEY}"`. Never into `args`: other programs can see those.
+- **One parent folder is enough.** A file server includes everything below it. That also means: don't give it your whole home folder.
+- **Either `command` or `url`**, not both.
+- A database server gets its own user that can only read.
 
-## Common MCP Server Configurations
+Afterwards `/reload-mcp`, or restart the app. A chat that is open keeps its old tools. Count the tools in a new one.
 
-### SearXNG — Privacy-respecting Web Search
+## Local file search with Everything
 
-```yaml
-searxng:
-  command: npx
-  args:
-    - -y
-    - mcp-searxng
-  env:
-    SEARXNG_URL: "http://your-searxng-instance:8080"
-  timeout: 30
-```
+`everyfile` finds files by name on all drives at once, but brings no server of its own. A small bridge does it: `references/everyfile-bridge.md`.
 
-**Why:** Replaces `ddgs` (often broken), private, no API key needed.
+## Too many processes, too much memory
 
-### Brave Search — High-quality Web Search
+1. **Measure** before changing anything: `references/measuring-mcp-cost.md`. It also shows how not to be fooled by processes that only look abandoned.
+2. **Remove** servers nobody uses from profiles. Best effect.
+3. **`lazy: true` and `idle_timeout_seconds`** for the rest.
+4. `single_instance: true` for a server that may run only once.
 
-```yaml
-brave-search:
-  command: npx
-  args:
-    - -y
-    - "@brave/brave-search-mcp-server"
-  env:
-    BRAVE_API_KEY: "your-brave-api-key"  # Free at brave.com/search/api
-  timeout: 30
-```
+**`lazy: true` is set, but everything starts anyway?** That is a known fault in Hermes, and each Hermes update brings it back: `references/lazy-start-bug.md`, with a script that checks and repairs.
 
-### everyfile — Instant Local File Search via Everything
+## Finished When
 
-`everyfile` does NOT ship a built-in MCP server module. You must write a bridge
-script that wraps the `everyfile` Python API using the MCP SDK (`MCPServer` in
-MCP 2.x, `FastMCP` in 1.x).
-
-**Prerequisites:** Windows, Python ≥ 3.11, VoidTools Everything installed and
-running. Install: `pip install everyfile[mcp]` (or `pipx install everyfile[mcp]`).
-
-**Bridge script** (save as `everyfile_mcp_server.py`):
-
-```python
-from everyfile import Everything, EverythingError
-from mcp.server.mcpserver import MCPServer
-
-mcp = MCPServer("everyfile")
-
-@mcp.tool()
-def search_files(query: str, max_results: int = 50, sort: str = "name",
-                 descending: bool = False, match_case: bool = False,
-                 match_path: bool = False, regex: bool = False) -> str:
-    ev = Everything()
-    cursor = ev.search(query, sort=sort, descending=descending,
-                       limit=max_results, match_case=match_case,
-                       match_path=match_path, regex=regex)
-    results = [row.to_dict() for row in cursor]
-    return json.dumps({"results": results, "count": len(results),
-                       "total": cursor.total}, default=str, ensure_ascii=False)
-
-if __name__ == "__main__":
-    mcp.run()
-```
-
-**Config (Hermes + Claude Code):**
-
-```yaml
-# Hermes config.yaml
-everyfile:
-  command: "C:/Users/<user>/AppData/Local/pipx/pipx/venvs/everyfile/Scripts/python.exe"
-  args:
-    - "C:/Users/<user>/AppData/Local/hermes/everyfile_mcp_server.py"
-```
-
-```bash
-# Claude Code
-claude mcp add -s user everyfile -- \
-  "C:/Users/<user>/AppData/Local/pipx/pipx/venvs/everyfile/Scripts/python.exe" \
-  "C:/Users/<user>/AppData/Local/hermes/everyfile_mcp_server.py"
-```
-
-**Why:** Sub-millisecond filename/path/metadata search across all NTFS drives
-(reads the MFT directly). Complements ripgrep — Everything for filenames, rg
-for content. Also works as a standalone CLI (`ev` command) and Python API.
-
-**Pitfall — MCP 2.x API rename:** `FastMCP` was renamed to `MCPServer` in MCP
-2.x. If you see `ModuleNotFoundError: No module named 'mcp.server.fastmcp'`,
-you're on MCP 2.x — import from `mcp.server.mcpserver` instead. The migration
-guide is at https://py.sdk.modelcontextprotocol.io/v2/migration/.
-
-**Pitfall — async functions in MCP 2.x:** Any `@mcp.tool()` that uses `await`
-(e.g. `await ctx.info(...)`) MUST be declared `async def`. A plain `def` with
-`await` inside produces `SyntaxError: 'await' outside async function`. If the
-tool doesn't need `await`, a plain `def` is fine.
-
-### Obsidian MCP — Direct Vault Manipulation
-
-```yaml
-obsidian:
-  command: npx
-  args:
-    - -y
-    - "@fazer-ai/mcp-obsidian"
-  env:
-    OBSIDIAN_API_KEY: "your-obsidian-api-key"  # Enable in Obsidian settings
-    OBSIDIAN_HOST: "localhost"
-    OBSIDIAN_PORT: "27123"
-  timeout: 30
-```
-
-### PostgreSQL — Database Access
-
-```yaml
-postgres:
-  command: npx
-  args:
-    - -y
-    - '@modelcontextprotocol/server-postgres'
-    - postgresql://user:pass@localhost:5432/dbname
-```
-
-### GitHub — Repository Management
-
-```yaml
-github:
-  command: npx
-  args:
-    - -y
-    - '@modelcontextprotocol/server-github'
-  env:
-    GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_xxxxxxxxxxxx"
-```
-
-## Transport Types
-
-### Stdio Transport (command-based)
-
-```yaml
-server_name:
-  command: "npx"             # Executable to run
-  args: ["-y", "pkg-name"]   # Command arguments
-  env:                       # Environment variables for subprocess
-    SOME_API_KEY: "value"
-  timeout: 120               # Per-tool-call timeout (seconds)
-  connect_timeout: 60        # Initial connection timeout (seconds)
-```
-
-### HTTP Transport (url-based)
-
-```yaml
-server_name:
-  url: "https://mcp.example.com/mcp"
-  headers:
-    Authorization: "Bearer sk-..."
-  timeout: 180
-  connect_timeout: 60
-```
-
-**Note:** A server config must have either `command` (stdio) or `url` (HTTP), not both.
-
-## Security Considerations
-
-### Environment Variable Filtering
-
-For stdio servers, Hermes only passes safe baseline variables:
-- `PATH`, `HOME`, `USER`, `LANG`, `LC_ALL`, `TERM`, `SHELL`, `TMPDIR`
-- Any `XDG_*` variables
-
-All other environment variables are excluded unless explicitly added via `env`. This prevents accidental credential leakage.
-
-```yaml
-github:
-  command: "npx"
-  args: ["-y", "@modelcontextprotocol/server-github"]
-  env:
-    # Only this token is passed to the subprocess
-    GITHUB_PERSONAL_ACCESS_TOKEN: "ghp_..."
-```
-
-### Credential Stripping in Error Messages
-
-Failed MCP tool calls automatically redact credential patterns:
-- GitHub PATs (`ghp_...`)
-- OpenAI-style keys (`sk-...`)
-- Bearer tokens
-- Generic `token=`, `key=`, `API_KEY=`, `password=`, `secret=` patterns
-
-## Troubleshooting
-
-### "MCP SDK not available -- skipping MCP tool discovery"
-
-```bash
-pip install mcp
-```
-
-### "No MCP servers configured"
-
-Check `~/.hermes/config.yaml` has `mcp_servers` key with at least one entry.
-
-### "Failed to connect to MCP server 'X'"
-
-Common causes:
-- **Command not found:** Ensure `npx`, `uvx`, or the command is on PATH
-- **Package not found:** For npx servers, add `-y` to auto-install
-- **Timeout:** Increase `connect_timeout`
-- **Port conflict:** For HTTP servers, verify URL is reachable
-
-### Tools not appearing
-
-- Check server is under `mcp_servers` (not `mcp` or `servers`)
-- Verify YAML indentation
-- Tool names are prefixed: `mcp_{server}_{tool}`
-- Look at startup logs for connection messages
-
-### Connection keeps dropping
-
-Client retries up to 5 times with exponential backoff (1s, 2s, 4s, 8s, 16s, capped at 60s). If fundamentally unreachable, gives up after 5 attempts.
-
-## Pitfalls
-
-- **Don't list every subdirectory.** Specify parent directories instead — the server grants access to all subdirs automatically.
-- **Don't forget `-y` for npx servers.** Without it, npx may prompt for installation, which hangs in automated environments.
-- **Don't put secrets in `args`.** Use `env` for API keys and tokens. Args are visible in process listings.
-- **Don't use both `command` and `url`.** A server config must have one or the other, not both.
-- **Don't assume MCP tools are available.** Check `hermes mcp list` to verify server status and tool discovery.
-- **Don't skip the MCP SDK.** Without `pip install mcp`, MCP support is silently disabled.
-
-## Verification
-
-After adding MCP servers:
-
-```bash
-# Check server status
-hermes mcp list
-
-# Verify tools are discovered
-hermes tools | grep mcp_
-
-# Test a specific tool
-hermes chat -q "List files in F:\projects using the filesystem MCP"
-```
-
-## Notes
-
-- MCP tools are called synchronously from the agent's perspective but run asynchronously on a dedicated background event loop
-- Server connections are persistent and shared across all conversations in the same agent process
-- Adding or removing servers requires restarting the agent (no hot-reload currently)
-- The native MCP client is independent of `mcporter` — you can use both simultaneously
+- [ ] `hermes mcp test` is fine, and one tool did something real in a new chat
+- [ ] No key stands in `config.yaml` or in the chat
+- [ ] The setup guide lists the server, without keys

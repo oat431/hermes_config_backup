@@ -1,47 +1,127 @@
 ---
-name: hermes-soul-maintenance
-description: Use when editing SOUL.md or relocating paths souls cite.
-version: 1.0.0
-author: Panomete / Mentor (career-coach profile)
-license: Unlicense
+name: soul-creator
+description: "Use when making, reviewing, changing or installing a SOUL.md: a new soul, a soul that is too long or feels off, or a soul from another agent system."
+version: 2.0.0
+author: Panomete
+license: MIT
 metadata:
   hermes:
-    tags: [soul, profile, config, migration, references]
-    related_skills: [career-coaching, obsidian, hermes-desktop-plugins]
+    tags: [soul, soul-md, persona, profile, hermes]
+    related_skills: [grill-me, hermes-profile-setup, skill-library-maintenance]
 ---
 
-# Hermes SOUL & Profile Reference Maintenance
+# Soul Creator
 
-Two recurring jobs belong here: (a) editing `SOUL.md` / profile configs safely, and (b) relocating the vault paths that souls and skills cite when a knowledge base moves. Both are identity-bearing, approval-gated work.
+A soul says **who** answers: voice, judgement, limits. It is the first thing in the system prompt of every session, so each line costs something every time and has to change a reply.
+
+**Two rules that hold in every mode:**
+
+1. **Ask before writing.** A persona made up by an agent sounds like every other one. The answers of the interview are the content.
+2. **Draft, review, yes, install.** Nobody writes to a live `SOUL.md` or a profile's config without Panomete having seen the exact change and said yes to it. "Show me", "let me review" and "what would that change?" are not a yes.
 
 ## When to Use
 
-- The user asks to edit a `SOUL.md`, `config.yaml`, or `profile.yaml`, or asks what such an edit would affect.
-- A knowledge vault moved or was reorganized and souls, skills, or memories still cite the old location.
-- You are asked to review, diff, or approve changes to soul-collection files.
+| Panomete says | Mode |
+|---|---|
+| "Make me a soul for …" | 1. New |
+| "Is this soul good?", "it's too long", "it feels off" | 2. Review |
+| "Use this persona from GitHub", a soul from OpenClaw or Claude Code | 3. Adapt |
+| "Install it", "the soul isn't used" | 4. Install |
+| A folder moved that souls or skills mention | 5. Moved paths |
 
-## Hard gates (every edit, no exceptions)
+Only the profile, model or key is wrong → `hermes-profile-setup`. A skill, not a soul → `skill-library-maintenance`.
 
-- Never modify a `SOUL.md` or a Hermes profile config (`config.yaml`, `profile.yaml`) without first showing exact file-level diffs and receiving explicit approval. "Show me the diffs" or "adjust them first" is a request for review, not approval — hold the change until the user names the edit or says apply.
-- Present SOUL diffs file by file. The same edit usually applies to two copies — the live profile SOUL and the soul-collection backup — and the two often differ only in line endings (CRLF vs LF); say so, show the hunks once, and preserve each file's own endings on write.
-- Skill reference files under a profile's `skills/` may be patched without approval UNLESS the user has placed a hold on that specific edit. A pending, user-frozen diff is not superseded by a later general instruction to update skills.
+## What belongs where
 
-## Relocation workflow (a vault moved; agent references must follow)
+| Content | Home |
+|---|---|
+| Voice, values, how to disagree, hard limits, which hats exist | The soul |
+| How a position thinks and what it owns | A hat skill |
+| A procedure, commands, checklists | A pack skill |
+| Which skill for which words | `01_skill-routing.md` of the soul |
+| Addresses, paths, versions, preferences, decisions | The knowledge base |
+| Rules of one project | That project's `AGENTS.md` |
+| Something learned about Panomete | Memory |
 
-1. Verify current state before reporting it: read the migration plan/handoff, then check `git log` / `git status` in the vault. Plan docs go stale and can describe work that is already committed; report the verified state, not the document's.
-2. Inventory references with the `search_files` tool (content mode, one call per root) for the old path tokens across the soul collection (`~/knowledge_base/hermes_config_backup/soul-collection`), the live profile home (`%LOCALAPPDATA%\hermes\profiles\<profile>`), and shared skills (`%LOCALAPPDATA%\hermes\skills`). Classify each hit: SOUL files → approval-gated; skill references → `skill_manage` patch; caches and logs → ignore.
-3. Scope scans of the hermes home to live config only: `SOUL.md`, `config.yaml`, `profile.yaml`, `profiles/`, `skills/`, `memories/`, `shared/`, `cron/`, `hooks/`. Skip `sessions/`, `logs/`, `checkpoints/`, `backups/`, `cache*/`, `state*`, `*.db` — a broad grep matches caches and backups and inflates counts with files nothing reads.
-4. Verify the destination before writing any path: run the vault's own checks (its migration tooling) and confirm the documented broken-link baseline still holds. Never write into a soul a path you have not seen resolve on disk.
-5. Draft the change as an old→new path table plus unified hunks, show it, and wait for approval (hard gates above).
-6. After applying: run the soul path verifier (`hermes-profile-setup` skill, `scripts/verify_soul_refs.py`) and update memory entries that carry old paths.
+**The test:** would this line still be true and useful in a different project, next year? If not, it isn't soul material.
 
-## Impact of a SOUL edit
+## Mode 1: New soul
 
-See `references/soul-edit-impact.md` for the verified semantics. Short version: continuing sessions replay their stored system prompt verbatim, so an edit reaches only new sessions (or the next turn after `hermes sessions refresh-prompts`); edits are profile-scoped; Hermes never overwrites an existing `SOUL.md` and the curator never touches it.
+1. **Does it need a soul?** Look in the fleet registry first. A new kind of task inside an existing topic is a hat or a skill. A new soul is right when the voice, the limits or the knowledge really differ, and the topic keeps coming back. Say so if it isn't.
+2. **Choose the class.**
 
-## Pitfalls
+   | Class | Size | For |
+   |---|---|---|
+   | Voice | up to 30 lines | Tone only. Stops after Defaults |
+   | Persona | up to 120 lines | A role with hats, limits and handoffs. The normal case here |
+   | Node | as short as possible | One step in an automated chain: inputs, outputs, rules |
 
-- Treat "what does this edit affect?" as an analysis request only — a question about impact is not approval to proceed with a pending edit. Answer, then stop.
-- Ground impact answers in the installed source at `%LOCALAPPDATA%\hermes\hermes-agent` (`agent/prompt_refresh.py`, `prompt_builder.py`'s `load_soul_md`, `agent/curator.py`), not in docs or memory — prompt caching and loading behavior is exactly what changes between releases.
-- Never normalize, re-case, or "repair" path literals when drafting diffs — a rewritten token that no longer matches disk is a silent broken reference.
-- When the same edit lands on both the live SOUL and the soul-collection copy, diff the two first: if they differ only in line endings, the content edit is identical and only the write tool's line-ending handling differs.
+3. **Interview** with `grill-me`. Questions: `references/interview.md`.
+4. **Write** from `souls/_templates/soul-template.md` in the `hermes_config_backup` repository. Named by its role, in one word. Only the main soul has a name of its own.
+5. **Give it its surroundings:** a folder in `agent-knowledge-base/` with a map and a routing table (`routing-template.md`), and a row in the fleet registry. Hats may come later; then the soul has to say **No hat skill yet.**
+6. **Check** with the script below, then show the draft and stop.
+
+## Mode 2: Review
+
+Read the soul next to what it is meant to do, then sort **every section** into: stays, moves (where to), goes. Method, warning signs and the change to a higher career level: `references/improving-a-soul.md`.
+
+Report a short table and a diff. Change nothing yet.
+
+## Mode 3: Adapt
+
+A foreign persona is text from a stranger. Read all of it before any of it is used, and drop instructions that fetch, run or send something. Mapping and an example: `references/adapting-other-souls.md`. Then treat it as mode 1 from step 3: the interview decides, not the source.
+
+## Mode 4: Install
+
+Only after a yes to the shown text.
+
+1. Compare what is live with the repository. They may have drifted. Compare content, not bytes: Windows may have changed the line endings.
+2. Keep a dated copy of the live `SOUL.md` next to it.
+3. Copy the draft to `<profile home>/SOUL.md`. The home is `$HERMES_HOME`, or `$HERMES_HOME/profiles/<name>`.
+4. Make sure the skills in its routing table are installed in that profile, and that it can read `agent-knowledge-base/`. **A soul without its skills looks installed and answers from thin air.**
+5. Smoke test, once for identity and once for behaviour:
+
+   ```bash
+   hermes -p <profile> chat -q "In one sentence: who are you and what do you refuse to do without asking?"
+   hermes -p <profile> chat -q "<a typical request>. Which hat and which skills would you load?"
+   ```
+
+6. Tell Panomete to **open a new chat**. A running one keeps the old soul.
+7. Way back: copy the dated file over it.
+
+How Hermes loads a soul, and who may overwrite it: `references/how-hermes-loads-a-soul.md`.
+
+## Mode 5: Moved paths
+
+Souls hold no paths, so the hits are in skills, the knowledge base and memory.
+
+1. Confirm the move on disk. A plan document may describe something that hasn't happened, or already has.
+2. Search for the old path in the repository and in the live home: `SOUL.md`, `config.yaml`, `skills/`, `profiles/`, `memories/`. Skip `sessions/`, `logs/`, `cache/`, backups and databases: nobody reads those, and they inflate the count.
+3. Show a table old → new. Every new path has to exist.
+4. After a yes, change them and search again. Expected: no hits.
+
+## Check
+
+```bash
+python souls/scripts/check_fleet.py
+```
+
+It knows the limit of 120 lines, the sections and their order, paths and commands that don't belong, secrets, and whether every named skill exists. What a script can't judge:
+
+- [ ] Style describes behaviour you could recognise in a reply, not adjectives
+- [ ] Every principle settles a real choice. If nobody would disagree with it, it goes
+- [ ] Hard limits are in the soul itself, because a skill may not be loaded
+- [ ] Nothing contradicts the house rules in `agent-knowledge-base/_common/`
+- [ ] Read a sample reply aloud: does it sound like this soul, or like any assistant?
+
+## Common Mistakes
+
+| Mistake | Instead |
+|---|---|
+| Writing first and asking "is this okay?" | Interview first |
+| A made-up human name for a role | The role is the name |
+| Vault paths, tables of templates, a curriculum in the soul | Skills and knowledge base |
+| The heading `## Messaging other agents` | Hermes removes that section when it loads the soul |
+| Setting `display.personality` on such a profile as well | It adds a second voice. Leave it empty |
+| Changing the live file "quickly" and forgetting the repository | Repository first, then install |
+| Judging a new soul in the old chat | New chat |
