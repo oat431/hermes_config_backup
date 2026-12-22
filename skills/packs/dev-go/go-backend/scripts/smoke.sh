@@ -7,7 +7,7 @@ HOST="${HOST:-http://localhost:8080}"
 API="$HOST/api/v1"
 PASS=0; FAIL=0
 EMAIL="smoke-$(date +%s)@example.com"
-PASSWORD="sm0ke-test-pass"
+PASSWORD="Smoke-$(date +%s)-Pw"
 
 step() { echo ""; echo "── $1"; }
 expect_status() {

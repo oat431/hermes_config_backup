@@ -1,0 +1,9 @@
+# /build-issue
+name: build-issue
+description: "Build one issue: branch, tests first, evidence, pull request"
+skills:
+  - session-protocol
+  - hat-software-engineer
+  - issue-to-pull-request
+instruction: >
+  Announce the hat. Read the issue and what it points to, then load the skill for the project's stack. Tell me in a few lines what will change and what won't, and wait for my yes before you write code.

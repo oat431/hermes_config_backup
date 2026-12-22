@@ -2,7 +2,7 @@
 title: "Soul V2 Todo"
 tags: [hermes, soul, plan, v2, todo]
 created: 2026-12-18
-updated: 2026-12-21
+updated: 2026-12-22
 status: active
 ---
 
@@ -43,7 +43,12 @@ For each: principles, voice, hats, skill routing, hard rules, handoffs.
   - [ ] House rules: `agent-knowledge-base/_common/guides/rules/` (every soul will use them)
   - [ ] Facts and decisions: `agent-knowledge-base/operator/`. The owner and audience of each item are proposals (K6), and some reasons in `decisions/` are reconstructed
   - [ ] Skill packs: `skills/Overview.md` first
-- [ ] `worker`
+- [ ] `worker`: drafts written 2026-12-22. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/ai-sdlc/worker-soul.md`
+  - [ ] Hats: `hat-tech-lead`, `hat-software-engineer`, `hat-data-engineer`, `hat-ml-engineer`
+  - [ ] Decisions: `agent-knowledge-base/worker/decisions/` (3, taken from the kit and the vault notes; are they really yours?)
+  - [ ] Facts: `agent-knowledge-base/worker/facts/dev-tools.md`
+  - [ ] Skill packs: `skills/Overview.md`, section Worker. Start with `go-backend` and `issue-to-pull-request`
 - [ ] `auditor`: drafts written 2026-12-21. **Panomete reviews them**, in this order:
   - [ ] Soul: `souls/ai-sdlc/auditor-soul.md`
   - [ ] Hats: `hat-qa-lead`, `hat-qa-engineer`, `hat-security-engineer`, `hat-compliance-officer`, `hat-safety-engineer`
@@ -77,7 +82,7 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 2** Designer packs, `ux-feature-design` included
 - [x] **Phase 2** Manager pack `product-and-project`
 - [x] **Phase 2** Auditor packs `qa-and-review` and `security-compliance`
-- [ ] **Phase 2** Packs for `worker` ([[04_Skill-Library-Reorg]])
+- [x] **Phase 2** Worker packs `dev-go`, `dev-java`, `dev-web`, `dev-workflow`, `dev-data`, `dev-ai`
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
 
@@ -113,6 +118,9 @@ Then detail each one:
 
 ## Housekeeping
 
+- [x] 2026-12-22: **Fiber checklist.** `swe-knowledge/checklist/api-checklist/fiber-v3-api.md` corrected for Fiber v3, examples compiled.
+- [ ] **React test setup.** `react-vite-spa` was last run with Vite 7 and MSW 2. Try it with Vite 8, Vitest 5 and MSW 3 in the next project.
+
 - [ ] **Design library script.** `build_harness.py` needs `var_ids.json` from the deleted `ui-ux` profile. Details in `agent-knowledge-base/designer/facts/design-tools.md`.
 
 Found while writing this list, 2026-12-18.
@@ -128,6 +136,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: worker fleet drafted (soul, 4 hats, 12 pack skills, `web-research`, 7 bundles, knowledge base). The v1 `full-stack`, `data-engineer` and `llmops` souls and the merged skills removed after a line-by-line check. **All five AI-SDLC fleets are drafted**
 - [x] 2026-12-21: auditor fleet drafted (soul, 5 hats, 13 pack skills, 8 bundles, knowledge base). The v1 `qa-engineer` and `security-engineer` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-21: manager fleet drafted (soul, 2 hats, 5 pack skills, 6 bundles, knowledge base). The v1 `product-owner` soul removed after a line-by-line check; its other skills wait for `worker`, `auditor` and the vault pack
 - [x] 2026-12-21: designer fleet drafted (soul, 3 hats, 9 pack skills, `grill-me`, 5 bundles, knowledge base). `ui-ux` joined it (D2). Old skills moved or merged, the v1 `ui-ux` soul removed

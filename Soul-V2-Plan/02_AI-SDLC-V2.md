@@ -78,9 +78,14 @@ Pack names refer to [[04_Skill-Library-Reorg]].
 | Go API / service | software-engineer | `go-backend` |
 | React / Vite frontend | software-engineer | `react-vite-spa` |
 | New repo, monorepo bootstrap | tech-lead | `full-stack-repository-bootstrap` |
-| Conventions, code review rules | tech-lead | `spec-driven-design` |
-| Pipeline, ETL, data quality | data-engineer | `hat-data-engineer` (+ pack once built) |
-| RAG, agent, prompt, eval | ml-engineer | `ai-chatbot-grounded-retrieval`, `personal-ai-notes` |
+| Conventions, `AGENTS.md`, code review rules | tech-lead | `construction-docs` |
+| Implement an issue | software-engineer | `issue-to-pull-request` + the stack's skill |
+| Java, Spring Boot | software-engineer | `spring-boot-service` |
+| Make a private project public | tech-lead | `publish-personal-project` |
+| Pipeline, ETL, data quality | data-engineer | `data-pipelines` |
+| RAG, chatbot | ml-engineer | `ai-chatbot-grounded-retrieval`, `ai-feature-evals` |
+| Prompt, model change, eval, guardrails | ml-engineer | `ai-feature-evals` |
+| Note for the AI series | ml-engineer | `personal-ai-notes`, `web-research` |
 | Background poller / scheduler | software-engineer | `go-background-scheduler-api-poller` |
 
 ### auditor
@@ -128,7 +133,7 @@ manager ──goals──> designer ──specs──> worker ──builds──
 |---|---|---|
 | `product-owner` | manager + designer (business-analyst) | Its Go skills move to worker |
 | `full-stack` | worker + designer (architect) + operator (writer) | Its interview/career skills move to Life-Style `praeceptor` |
-| `data-engineer` | worker | Hat skill needs most new content (only 1 pack today) |
+| `data-engineer` | worker | Its pack `dev-data` is new; v1 had no data skill |
 | `llmops` | worker | |
 | `qa` | auditor | Its vault-audit skills move to the shared vault pack |
 | `security-engineer` | auditor | |

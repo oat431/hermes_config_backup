@@ -20,7 +20,7 @@ OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"
 PRIVATE_IP = re.compile(rf"(?<![\d.])(?!100\.100\.100\.100)(?:192\.168|10\.{OCTET}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))"
                         rf"\.{OCTET}\.{OCTET}(?![\d./])")
 URL_PASSWORD = re.compile(r"\w+://[^\s:/@\"'`]*:([^\s@/\"'`]+)@")
-ASSIGNED = re.compile(r"(?i)\b(?![\w-]*(?:ttl|expir|limit|length))[\w-]*(?:password|passwd|secret|token|api_?key)[\w-]*\"?\s*[:=]\s*[\"']?([^\s\"'`,}]+)")
+ASSIGNED = re.compile(r"(?i)\b(?![\w-]*(?:ttl|expir|limit|length|-uri\b))[\w-]*(?:password|passwd|secret|token|api_?key)[\w-]*\"?\s*[:=]\s*[\"']?([^\s\"'`,}]+)")
 KEY_SHAPES = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[A-Z0-9]{16}\b")
 PLACEHOLDER = re.compile(r"(?i)[<>${}*()\[\]|\\]|^(your|change|example|xxx|test|user|pass|password|secret|token|"
                          r"none|null|true|false|redacted|\.\.\.|…|admin|postgres|valkey|off|on|yes|no)")

@@ -33,6 +33,7 @@ Some projects still use folders `01_requirement` to `07_pm`, numbered by documen
 - Frontmatter: `document_type, version, status, author, created, last_updated, project_name, project_id, classification, tags, standard_ref`.
 - Links between documents: `[[022_API_specification]]`.
 - Meeting notes live inside the project.
+- A spec kept inside a repository sits in `.agents/spec/`, with `000_spec_index.md` in front: reading order, status, and the numbered assumptions `A1`, `A2`, … that code comments refer to. Keep those numbers when you move it.
 
 ## Moving a project to the kit
 

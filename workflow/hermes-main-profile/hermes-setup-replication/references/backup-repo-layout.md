@@ -12,14 +12,12 @@ hermes_config_backup/
 │   ├── hermes-main-soul.md
 │   ├── hermes-main-soul-v1.md
 │   ├── profile-registry.md      ← routing table + re-install manifest
-│   ├── AI-SDLC/                 ← engineering souls (data-engineer, devops, full-stack,
-│   │                              llmops, product-owner, qa, security-engineer, ui-ux…)
 │   ├── Life Styles/             ← lifestyle souls (audiophile, book-summarizer, career-coach,
 │   │                              deck, educator, financial-advisor, gym, journey-writer…)
 │   └── _archive/                ← dated pre-overwrite soul stashes
+├── souls/, skills/, agent-knowledge-base/   ← v2. The engineering souls and skills moved here
 └── workflow/
     ├── Overview.md              ← LIVE skills map + restore instructions (counts live here, not in this file)
-    ├── archived/                ← consolidated/old skills (full-stack-monorepo, homelab-setup…)
     ├── hermes-main-profile/     ← main-profile skills (flat skill dirs)
     ├── shared-skills/           ← cross-profile dedup layer (divergent variants stay per-profile)
     └── <profile-name>/          ← per-profile custom skills (flat skill dirs — see shallow rule)

@@ -1,0 +1,9 @@
+# /fix-findings
+name: fix-findings
+description: "Work through review findings on a pull request, one by one"
+skills:
+  - session-protocol
+  - hat-software-engineer
+  - issue-to-pull-request
+instruction: >
+  Announce the hat. Collect the findings from the pull request I name. Check each one against the code first, then list which you would fix and which you disagree with, and why. Change nothing until I say yes.

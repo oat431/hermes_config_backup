@@ -12,7 +12,7 @@ The vault's templates in `VAULTS_ROOT/document_template/` already have a block f
 | No release and delivery part | 828 | `SCMP.md` §10 |
 | No criteria for stopping and resuming tests | 29119-3 | `13_Testing_and_Verification/Test-Plan.md` §6 |
 | No staff and training | 29119-3 | `Test-Plan.md` §7 |
-| No integrity level | 1012 | `18_Quality_Assurance/VandV-Plan.md` §2. ⚠️ see below |
+| No integrity level | 1012 | `18_Quality_Assurance/VandV-Plan.md` §2, see below |
 | Independence missing | 1012, 730 | `VandV-Plan.md` §3, `SQAP.md` §2 |
 | No handling of deviations | 1012 | `VandV-Plan.md` §7 |
 | Suppliers and records missing | 730 | `SQAP.md` §8 and §9 |
@@ -20,7 +20,7 @@ The vault's templates in `VAULTS_ROOT/document_template/` already have a block f
 
 ### ⚠️ Integrity levels: 4 is the highest
 
-In IEEE 1012, **level 4 is the most severe** and level 1 the least. An earlier version of this skill had it upside down, and when last checked (December 2026) so did the table in the vault's `VandV-Plan.md`. Used that way, the most dangerous part gets the least checking. IEC 61508 (SIL 4) and ISO 26262 (ASIL D) also count upwards. DO-178C goes the other way: level A is the most severe.
+In IEEE 1012, **level 4 is the most severe** and level 1 the least. An earlier version of this skill had it upside down, and so did `VandV-Plan.md` until 2026-12-22, so plans written from it before then need a check. Used that way, the most dangerous part gets the least checking. IEC 61508 (SIL 4) and ISO 26262 (ASIL D) also count upwards. DO-178C goes the other way: level A is the most severe.
 
 ## Editions
 

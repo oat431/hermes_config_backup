@@ -1,69 +1,60 @@
 ---
 name: personal-ai-notes
-description: "Use when writing notes for Panomete's personal AI vault."
-version: 1.0.0
-author: LLMOps
+description: "Use when writing or fixing a note in Panomete's personal AI series: numbering, house style, sources, links."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    triggers:
-      - "write a note"
-      - "note for me"
-      - "personal/ai"
-      - "add to the AI notes"
-    related_skills: [note-plaintext-cleanup]
+    tags: [ai, notes, obsidian, vault, writing, series]
+    related_skills: [web-research, ai-feature-evals]
 ---
 
-# Personal AI Notes (Panomete's vault)
+# Personal AI Notes
 
-Write notes into `~/knowledge_base/oralita_md/personal/ai/` (git repo) matching the established house style. Used for the Applied-AI knowledge series (applied concepts, frameworks, tools, security).
+Notes for Panomete about AI topics, in `VAULTS_ROOT/oralita_md/personal/ai/`. **The vault is public.** The general vault rules are in `AGENT_KB_ROOT/_common/guides/rules/vault-conventions.md`; this is what differs here.
 
-## When to Use
+## The series
 
-- User asks for a note / write-up "for me" about AI/LLM topics
-- Follow-up deep dives on the AI tooling landscape
-- Retrofit existing notes: see skill `note-plaintext-cleanup` for the character cleanup procedure
+- `NN_kebab-case.md` in reading order, with the year in the name when the topic ages fast. `00_overview.md` is the front door.
+- Every note has the tag `ai-series`.
+- **New notes get the next number.** Existing ones are never renumbered.
+- There is no conclusion, on purpose: the field moves. The overview says so.
+- Notes about making the series, such as reading lists, are part of the numbering too.
 
-## Series Numbering (`personal/ai` is now a numbered series)
+**Adding one:** write it, then add it to the overview (chain diagram, table, connections), and add a line to the closest existing note.
 
-The folder is a **numbered reading series**, modeled on `personal/meta-learning/`. Rules:
+Renumbering is rare and invasive: `git mv`, every link in the vault, also from outside the folder and in full GitHub addresses, then the check. Ask first.
 
-- Files are `NN_kebab-case.md`, in reading order: `00_overview.md`, then `01_` .. `NN_`.
-- `00_overview.md` is the front door: frontmatter, "The chain" mermaid flowchart, a `# | Note | The question it answers` table, "Why this order", "How this series works", "Candidate notes (a menu, not a plan)", "Knowledge connections", "Key takeaways".
-- Every note carries the tag **`ai-series`** so the series is searchable via `#ai-series`.
-- There is **no conclusion note, by design** - the field churns, so the series ends at a moving edge. Say this out loud in the overview instead of writing a fake conclusion.
-- New notes **append** as the next number, after `NN`; they never renumber existing files.
-- Backstage notes (vault proposals, reading lists) go at the **end**, since they document the making of the knowledge base rather than the knowledge.
+## Style
 
-**To add a note:** pick the next number, write it, add the `ai-series` tag, then wire it into `00_overview.md` (chain diagram + notes table + connections) and cross-link the nearest sibling. Verify with a link-resolution check that every `[[target]]` stem exists.
+- **Characters:** no long dashes, typographic arrows or box drawing. Write ` - `, `->`, `!=`. In a table, "no" instead of a dash. **Emoji stay;** Panomete likes them.
+- **Frontmatter:** `title`, `date`, `author`, `tags`, `status: living`. The notes so far say `author: LLMOps 🦙`. Keep that until Panomete picks a new name.
+- **Opening:**
 
-**To reorder or renumber (rare, invasive):** use `git mv` (never plain `mv`) so `git log --follow` keeps history, then rewrite every wikilink target with an exact-match dict (`re.sub(r"\[\[([^\]\|#]+)", ...)`), including links from **outside** the folder - `personal/note/modern-ai-agents-with-hermes.md` references these notes, including one GitHub blob URL. Then re-run the link check.
+```markdown
+> **Your question:** …
+> **Short answer:** …
+> **Verification:** web-checked YYYY-MM-DD, …
+```
 
-## House Style (all mandatory)
+- **Body:** numbered sections, tables, a clear verdict. Labels: ✅ Standard, 🟢 Emerging, 🟡 Niche. A "Skeptic's corner" for doubts.
+- **End:** related notes, sources with the date they were checked, a one-line footer.
+- **No section "Thai Speaker Traps".** Panomete had it removed.
+- Explain what each command does.
+- `[[links]]` to notes in this vault; other vaults as a path in code style.
 
-- **Characters**: no em-dash, en-dash, arrows, box-drawing, math symbols. Use ` - `, `->`, `!=`. **KEEP emojis** (user likes them: ✅🟢🟡🔴⚠️🦙 and section markers). Plain ASCII + Thai + emoji.
-- **Filenames**: lowercase-hyphen, include year when churn-prone (`ai-tools-landscape-2026.md`).
-- **Frontmatter**: `title`, `date`, `author: LLMOps 🦙`, `tags`, `status: living`.
-- **Opening blockquote**: `> **Your question:** ...` / `> **Short answer:** ...` / `> **Verification:** web-checked YYYY-MM-DD ...`.
-- **Structure**: numbered sections, tables, TL;DR/verdict tables, honest status labels (✅ Standard / 🟢 Emerging / 🟡 Niche), "Skeptic's corner" for caveats, "Related notes", "Sources (web-verified YYYY-MM-DD)", footer `*Authored by LLMOps 🦙, DATE. ...*`.
-- **No "Thai Speaker Traps" section** - user removed it from all notes in this folder (2026-09-30). Do not add it back. (Still used in the teaching vaults, just not personal/ai.)
-- **Cross-links**: `[[lowercase-hyphen-name]]` wikilinks to sibling notes; cross-vault references as inline code paths (they don't resolve across vaults).
-- **Commands**: explain what each does (user convention: explain every command).
+## Steps
 
-## Workflow
+1. Read the overview and the nearest notes. Maybe the answer belongs in one of them.
+2. Check the facts today (`web-research`), at the first source. Models, prices, tools and policies change monthly.
+3. Write it.
+4. Check it:
 
-1. Web-verify facts first (search + read primary sources); cite with verification date. Tooling/policy facts churn - never cite from memory alone. Note: the `web_extract` tool fails on a SearXNG-only backend ("search-only backend and cannot extract URL content") - read pages with the searxng MCP tool `mcp__searxng__web_url_read` instead, using `startChar`/`maxLength` to page through long articles and `section` to pull one heading.
-2. Check the folder for existing notes to cross-link.
-3. Write the note with write_file.
-4. Patch a companion line into the closest sibling note (keeps the graph connected).
-5. Verify: run a character scan (Python: flag non-ASCII outside Thai 0E00-0E7F, emoji ranges 1F000-1FAFF / 2600-27BF / 2B00-2BFF / 2300-23FF, FE0E/FE0F/200D; check wikilink targets exist). Fix any hits.
-6. The folder is a git repo - mention that the user can review with `git diff` before committing.
+```bash
+python scripts/check_ai_note.py ~/knowledge_base/oralita_md/personal/ai <note>.md
+```
 
-## Pitfalls
+It reports forbidden characters, links without a note, broken tables and missing frontmatter. Older notes have findings already; clean only what you were asked to.
 
-- Em-dash sneaks back in via copied text - always run the scan after writing.
-- Em-dashes also sneak in through TABLE CELLS: using "—" as an "absent/not applicable" marker is the easiest way to fail the scan. Use `no` (or an emoji already allowed) instead.
-- After editing, validate markdown tables programmatically (cell count per row) - a stray pipe silently breaks the whole table in Obsidian.
-- Thai text must stay intact (it is content).
-- Do not strip emoji - that was a user correction (2026-09-21); emojis stay.
-- Prefer `execute_code` scans WITHOUT subprocess calls (subprocess can trigger consent prompts); do git status via terminal tool instead.
+5. Show it, and mention `git diff`. The vault may be saved and published automatically within minutes, so nothing private goes in, not even for a moment.

@@ -1,0 +1,9 @@
+# /ai-change
+name: ai-change
+description: "Change a prompt, model or AI feature, measured before and after"
+skills:
+  - session-protocol
+  - hat-ml-engineer
+  - ai-feature-evals
+instruction: >
+  Announce the hat. Find the eval set and its baseline first. If there is none, propose a small one before any change. Then one change at a time, with the numbers before and after, and a few answers side by side.

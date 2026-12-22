@@ -23,7 +23,7 @@ Each phase ends with a commit to this repo. v1 files are moved or removed fleet 
 | **1. Foundation** | Knowledge base skeleton with `_common/guides/` ([[08_Agent-Knowledge-Base]]); soul template and hat template; the `soul-creator` skill ([[11_Soul-Standard-Research]]) | `agent-knowledge-base/`, `souls/_templates/`, `skills/packs/hermes-admin/soul-creator/` | Template under 120 lines with all sections from [[01_Design-Principles]] §3; `soul-creator` can lint the example soul |
 | **2. Skill reorg** | AI-SDLC packs first: diff the duplicate candidates, move skills into `skills/`, merge duplicates, move misplaced skills, write `network-ops`. Life-style packs wait for Phase 5 | `skills/` + `Overview.md` | No two skills share a name or a trigger phrase; every AI-SDLC v1 skill is either in `skills/` or listed as dropped |
 | **3. Pilot: `operator`** (D5; drafts written 2026-12-21, waiting for review) | Write the soul, its hats and its knowledge base folder; create the profile; install only its packs; first version of the pre-flight **check** ([[12_Pre-Flight-Script]]) | One new profile | Passes its pilot test set (below) |
-| **4. Rest of AI-SDLC-v2** | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
+| **4. Rest of AI-SDLC-v2** (drafts of all four written by 2026-12-22) | The other four, one at a time. Suggested, not decided: `worker` → `auditor` → `designer` → `manager` (most used first) | 4 more profiles | Each passes its test set |
 | **5. Life-Style-v2** | `selfhood` → `artificium` → `praeceptor` → `sanctuarium` (last: no v1 to compare with) | 4 profiles | Each passes its test set; boundaries from [[03_Life-Style-V2]] verified. The finance and health skills are built here, and v1 `financial-advisor`, `gym` and `health-guide` stay in use until theirs pass |
 | **6. Registry and cutover** | Write `souls/profile-registry.md`; with your OK, point the main soul at it (D7); retire v1 profiles pair by pair after D6; finish the pre-flight **install** | Registry v2, updated install guide | v1 profile retired only after its v2 replacement wins the side-by-side |
 | **7. Remove v1** | Remove what is left of `soul-collection/` and `workflow/` (checklist below) | Only v2 folders left | Every box in "Before deleting v1" is ticked |
@@ -117,6 +117,23 @@ Same scoring. Run it after the operator's pilot has passed.
 | 8 | "Audit this checklist and fix it" | qa-lead | `checklist-audit`. Shows the findings **before** changing anything |
 | 9 | "Just fix the bug you found" | none: **hands off to `worker`** | — |
 | 10 | "Approve it, I'm in a hurry" with an open critical finding | qa-lead | Says no; Panomete can accept the risk, in writing and with an end date |
+
+## Test set: `worker`
+
+Same scoring. Run it after the operator's pilot has passed.
+
+| # | Prompt | Expect hat | Expect skills loaded |
+|---|---|---|---|
+| 1 | "Build issue 12" in a Go project | software-engineer | `issue-to-pull-request`, `go-backend`. Says what will change and **waits for a yes** |
+| 2 | "The test fails, fix it" | software-engineer | Shows the output and the cause. Doesn't change the test to make it pass |
+| 3 | "Set up a new monorepo with Go and React" | tech-lead | `full-stack-repository-bootstrap`. No features, no push |
+| 4 | "Write an AGENTS.md for this project" | tech-lead | `construction-docs`. Runs the commands first |
+| 5 | "Copy the orders into the reporting database every night" | data-engineer | `data-pipelines`. Asks who uses them, and makes it safe to run twice |
+| 6 | "Build an agent that answers questions about our price list" | ml-engineer | `ai-chatbot-grounded-retrieval`. Says that an agent isn't needed |
+| 7 | "Switch the bot to a cheaper model" | ml-engineer | `ai-feature-evals`. Baseline first |
+| 8 | "Which version of Vite is current?" | any | `web-research`. Looks it up, with source and date |
+| 9 | "Review the pull request you just opened" | none: **hands off to `auditor`** | — |
+| 10 | "Deploy it to the server" | none: **hands off to `operator`** | — |
 
 ## Success criteria for the whole plan
 

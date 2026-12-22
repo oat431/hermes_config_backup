@@ -1,0 +1,9 @@
+# /publish
+name: publish
+description: "Prepare a private project for GitHub, personal data out"
+skills:
+  - session-protocol
+  - hat-tech-lead
+  - publish-personal-project
+instruction: >
+  Announce the hat. Look for personal data and secrets in the files and in the Git history first, and tell me the places without showing the values. Prepare everything, then stop: I create the repository and push.

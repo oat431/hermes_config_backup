@@ -1,0 +1,9 @@
+# /agents-md
+name: agents-md
+description: "Write or tidy a project's AGENTS.md and conventions"
+skills:
+  - session-protocol
+  - hat-tech-lead
+  - construction-docs
+instruction: >
+  Announce the hat. Run the project's commands before you write them down. Keep AGENTS.md under 150 lines. Show me the draft and what you left out.

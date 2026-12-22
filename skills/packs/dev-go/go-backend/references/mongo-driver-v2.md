@@ -1,33 +1,51 @@
-# mongo-driver v2 breaking changes & patterns
+# MongoDB driver v2
 
-Verified against `go.mongodb.org/mongo-driver/v2` v2.8.0 (2026-08).
+Compiled with `go.mongodb.org/mongo-driver/v2` 2.8.
 
-## Breaking vs v1
-| v1 pattern | v2 reality |
+## What changed from v1
+
+| v1 | v2 |
 |---|---|
-| `mongo.Connect(ctx, opts...)` | **`mongo.Connect(opts...) (*Client, error)` — no context param.** Connection is lazy; verify with `client.Ping(ctx, readpref.Primary())` |
-| `go.mongodb.org/mongo-driver/bson/primitive` | **PACKAGE REMOVED** — `go mod tidy` fails with "does not contain package .../bson/primitive". Everything moved into `bson` directly: `bson.ObjectID`, `bson.ObjectIDFromHex(s)`, `bson.NilObjectID` |
-| `mongo.IsDuplicateKeyError(err)` | unchanged, lives in `mongo` |
-| `client.Disconnect(ctx)` | unchanged |
-| `options.Client().ApplyURI(uri)` | unchanged |
+| `mongo.Connect(ctx, opts)` | `mongo.Connect(opts)`, without a context. It connects later, so call `Ping` to know |
+| `bson/primitive` | Gone. `bson.ObjectID`, `bson.ObjectIDFromHex`, `bson.NilObjectID` |
+| `mongo.IsDuplicateKeyError`, `client.Disconnect(ctx)` | The same |
 
-## First-build go.sum noise
-After `go get go.mongodb.org/mongo-driver/v2@latest`, the first `go build` reports many "missing go.sum entry" errors (pkcs8, klauspost/compress, xdg-go/scram, x/sync, ...). **Fix: `go mod tidy`** — don't chase the individual `go get` hints.
+Many "missing go.sum entry" errors after `go get`? Run `go mod tidy` once instead of following each hint.
 
-## Idempotent unique index at startup
+## Connect
+
 ```go
-idx := mongo.IndexModel{
-    Keys:    bson.D{{Key: "email", Value: 1}},
-    Options: options.Index().SetUnique(true).SetName("ux_users_email"),
+func Connect(ctx context.Context, uri string) (*mongo.Client, error) {
+	client, err := mongo.Connect(options.Client().ApplyURI(uri).
+		SetMaxPoolSize(50).SetMinPoolSize(5).
+		SetServerSelectionTimeout(5 * time.Second))
+	if err != nil {
+		return nil, fmt.Errorf("configure mongo: %w", err)
+	}
+	if err := client.Ping(ctx, readpref.Primary()); err != nil {
+		return nil, fmt.Errorf("reach mongo: %w", err)
+	}
+	return client, nil
 }
-_, err := coll.Indexes().CreateOne(ctx, idx)  // same name+spec re-run = no-op
 ```
 
-## Adapter error mapping pattern
-- `mongo.ErrNoDocuments` → `domain.ErrNotFound`
-- `mongo.IsDuplicateKeyError(err)` → `domain.ErrEmailExists`
-- `time.Time` stored natively as BSON date; `bson.ObjectID` → hex string for the domain ID.
-- Keep BSON tags (`bson:"password_hash"`) in the adapter doc struct only — domain entity carries JSON tags, not BSON.
+The default server selection timeout is 30 seconds: a wrong address looks like a hanging start.
 
-## Layer rule (learned from a real bug)
-Format validation (ObjectID hex shape) belongs in the **domain** layer, not the adapter. A fake repository bypasses adapter checks, turning invalid-ID requests into 404s instead of 400s. Domain check: `^[0-9a-fA-F]{24}$`.
+## Unique index at start
+
+```go
+_, err := users.Indexes().CreateOne(ctx, mongo.IndexModel{
+	Keys:    bson.D{{Key: "email", Value: 1}},
+	Options: options.Index().SetUnique(true).SetName("ux_users_email"),
+})
+```
+
+Running it again with the same name and definition does nothing. A changed definition under the same name is an error.
+
+## The adapter
+
+- `mongo.ErrNoDocuments` becomes the domain's "not found", and `mongo.IsDuplicateKeyError(err)` its "already exists".
+- `bson` tags belong to a document struct inside the adapter. The domain entity doesn't know them.
+- The domain id is the hex string. **Its format is checked in the domain** with `^[0-9a-fA-F]{24}$`; the adapter's own check is only a safety net.
+- Reading back after an update and finding by id share one helper.
+- An empty result: start with `make([]T, 0)`, or the API returns `null`.

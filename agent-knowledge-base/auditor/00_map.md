@@ -100,4 +100,4 @@ Read what the task needs, not everything. House rules come first and are in [[sa
 | `VAULTS_ROOT/document_template/18_Quality_Assurance/FMEA-FTA-Reports.md` | Failure analysis on paper |
 | `VAULTS_ROOT/document_template/18_Quality_Assurance/Integrity-Level-Assignments.md` | Assigning a level per part |
 
-⚠️ `VandV-Plan` in the same folder numbers the IEEE 1012 levels upside down. Level 4 is the highest.
+⚠️ In IEEE 1012, level 4 is the highest. V&V plans made from `VandV-Plan` before 2026-12-22 have it upside down.

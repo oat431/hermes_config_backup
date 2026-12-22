@@ -1,30 +1,21 @@
-# Mermaid Diagram Pitfalls (GitHub/Obsidian rendering)
+# Mermaid that doesn't render
 
-User renders mermaid in markdown spec docs; parse errors surface as "Unable to render rich display — Parse error on line N".
+GitHub shows "Unable to render rich display", Obsidian a parse error with a line number. It is almost always a label, not the logic.
 
-## Hard rule: special characters in node labels
+| In a label without quotes | Read as |
+|---|---|
+| `{` `}` | A diamond |
+| `->` | An arrow |
+| `(` `)` `[` `]` | Another shape |
+| `&`, `;`, `#` | Syntax, depending on the place |
 
-Mermaid flowchart treats certain characters inside **unquoted** node labels as shape/edge tokens:
+## Fix
 
-| Character | What mermaid thinks it is | Symptom |
-|-----------|---------------------------|---------|
-| `{` `}` | diamond shape start (`{{...}}`) | `Expecting 'SQE', ... got 'DIAMOND_START'` — e.g. `idx:pos{i}:d` in a label breaks the whole diagram |
-| `->` | edge arrow | parse error downstream |
-| `&` | text marker | risky in some shapes |
+1. **Quote the label:** `A["Position index: pos{i}, 60 sets"]`.
+2. Or leave the special character out, and keep the exact notation in the text.
+3. A cylinder with quotes, `[("…")]`, isn't shown the same everywhere. For a label with special characters, use a rectangle.
+4. `end` in lower case as a node name breaks a flowchart. Write `End`.
 
-**Fix pattern:**
-1. Quote the label: `A["Positional index sets — 60 sets"]` — quoted labels accept braces and arrows safely.
-2. Prefer removing braces entirely from diagram labels (keep `{i}` notation in prose/tables only — those are not parsed by mermaid).
-3. Cylinder `[(...)]` with quoted label `[("...")]` is inconsistent across renderers — when the label needs special chars, use a plain rectangle with quotes and keep cylinders only for simple labels.
-4. `<br>` line breaks inside labels are fine.
+Fine as they are: `<br>` in a label, `subgraph Hot["Hot pool"]`, `A -->|"status: reserved"| B`, `E -.->|label| R`, and `style` lines at the end.
 
-## Verified-safe constructs
-
-- Quoted subgraph titles: `subgraph Hot["Hot Pool — Valkey/Redis"]`
-- Edge labels with `|...|`: `A -->|status: reserved| B` (keep `=`, `+`, spaces fine)
-- Dotted edges: `E -.->|label| R`
-- `style` lines after edges are fine.
-
-## Pre-commit check
-
-Before committing any spec/proposal doc with a diagram, scan ONLY the mermaid blocks for `{`, `}`, `->` inside `[...]`/`(...)` labels (grep the whole file, then ignore prose/table matches). If a user reports "Unable to render rich display", the fix is always label quoting/shape simplification — not restructuring the diagram logic.
+**Before committing:** look at every diagram rendered once, in the place where it will be read. A script that searches for `{` or `->` inside labels finds candidates, but only rendering proves it.

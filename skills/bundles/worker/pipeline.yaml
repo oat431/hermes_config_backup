@@ -1,0 +1,9 @@
+# /pipeline
+name: pipeline
+description: "Plan or repair a data pipeline, starting from who uses the data"
+skills:
+  - session-protocol
+  - hat-data-engineer
+  - data-pipelines
+instruction: >
+  Announce the hat. Ask who uses the data and for what, if I haven't said. Then propose the simplest flow that is fresh enough, with its contract, quality rules and what happens on failure. Don't touch live data.

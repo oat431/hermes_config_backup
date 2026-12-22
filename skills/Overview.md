@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. The operator's, the designer's, the manager's and the auditor's have moved. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved: operator, designer, manager, auditor and worker. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -95,6 +95,29 @@ Shared: `grill-me` (the interview technique, for every soul; absorbs `grill-with
 | `iso-standards-compliance-review` | Documents against ISO and IEEE | Same name (was under `educator`) |
 | `tor-darkweb-exploration` | Legal reading over Tor | Same name |
 
+## Worker
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-tech-lead` | Repositories, conventions, dependencies | v1 `full-stack` soul, R06 |
+| `hat-software-engineer` | Features, bugs, tests | v1 `full-stack` soul, R07 |
+| `hat-data-engineer` | Pipelines, data quality | v1 `data-engineer` soul, R08 |
+| `hat-ml-engineer` | Language model features | v1 `llmops` soul, R09 |
+| `issue-to-pull-request` | From an issue to an open pull request | A reference inside `full-stack-repository-bootstrap`, the GitHub notes of `go-fiber-api`, and the branch rules |
+| `go-backend` | Go APIs and services | Six skills: `go-fiber-api`, `go-fiber-api-server`, `go-fiber-backend-development`, `go-backend-api`, `go-backend-service`, `go-hexagonal-api` |
+| `go-background-scheduler-api-poller` | A Go job that calls another API on a timer | Same name |
+| `spring-boot-service` | Spring Boot 4 | Two sets of notes inside `full-stack-repository-bootstrap` and `construction-docs` |
+| `react-vite-spa` | React with Vite, tests, demo mode | Same name, plus the frontend notes of `go-fiber-api` |
+| `full-stack-repository-bootstrap` | A new repository, setup only | Same name, plus the archived `full-stack-monorepo` |
+| `construction-docs` | `AGENTS.md`, README, `CON-01` to `CON-04` | Same name, rewritten for the kit |
+| `publish-personal-project` | Make a private project public | Same name (was under `data-engineer`) |
+| `data-pipelines` | ETL, sync, data quality, backfills | New, from the v1 `data-engineer` soul and the vault notes |
+| `ai-chatbot-grounded-retrieval` | A bot that answers from given facts | Same name, without the case study |
+| `ai-feature-evals` | Measure an AI feature; change a prompt or model | New, from the v1 `llmops` soul, the vault notes and two references of the chatbot skill |
+| `personal-ai-notes` | Notes for the personal AI series | Same name, plus a checking script |
+
+Shared: `web-research` (was under `full-stack`; now for every soul).
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -121,10 +144,11 @@ Still in Git history, at commit `c840c86`.
 | Machine profile in `windows-pc-ops` | Same reason; it is in the operator's facts |
 | `penpot-mcp` | FigCraft replaced Penpot. Its proxy lessons are in `nginx-streaming-proxy`, its token layers in `figcraft-design-system` |
 | `panomete-infra.md` (requirements) | A July 2026 snapshot of the server. The registry is current |
-| Case studies of single projects | Their lessons are in the skills; the stories, and the client's name, are not |
+| Case studies of single projects | Their lessons are in the skills; the stories, and names of clients, viewers and channels, are not |
+| Copies of the same Go, MongoDB and gRPC notes | Up to three versions existed. One is left, and its examples were compiled or run |
 | The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 
-Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Three files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, Spring Boot notes to `full-stack-repository-bootstrap`, and the challenge dry-run to `interview-prep-coaching`.
+Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Two files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, and the challenge dry-run to `interview-prep-coaching`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

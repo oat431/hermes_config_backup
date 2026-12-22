@@ -1,75 +1,113 @@
-# Testing & Demo-Mode Setup — verified configs and error→fix log
+# Vitest, Testing Library and MSW
 
-Session: 2026-08-19, repo `oat431/react-ts-component-snippets` (React 19, Vite 7, TS 5.9 strict, Tailwind 4 + daisyUI 5, react-router 7). Final state: lint 0 errors · 26/26 tests · build clean · GitHub Actions green (43s).
+First set up in August 2026 with React 19, Vite 7 and MSW 2. Vite 8, Vitest 5 and MSW 3 came out since. The package facts below were checked on 2026-12-22, but this setup wasn't run again with them.
 
-## File inventory added
+## Set up, in this order
 
+1. Dev dependencies: `vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom msw`
+2. `vitest.config.ts`: jsdom, globals, the setup file, and **the same `@` alias as the app**. Without it, imports work in the app and fail in tests.
+
+```ts
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+  test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+    css: false,
+  },
+});
 ```
-vitest.config.ts                 # jsdom + globals + setupFiles, '@' alias reused
-src/test/setup.ts                # jest-dom + MSW server lifecycle + matchMedia polyfill
-src/test/utils.tsx               # renderWithProviders (Router + Redux + Auth)
-src/mocks/handlers.ts            # REST handlers mirroring types/Auth.ts envelope
-src/mocks/browser.ts             # setupWorker — demo mode
-src/mocks/server.ts              # setupServer — Vitest
-.github/workflows/ci.yml         # npm ci → lint → build → test, Node 24, on main+dev
-src/hooks/*.ts                   # 8 custom hooks, 2 with colocated tests
-src/pages/*.test.tsx             # LoginPage, AuthContext tests
-src/store/cartSlice.test.ts      # pure reducer tests
+
+3. `src/test/setup.ts`:
+
+```ts
+import "@testing-library/jest-dom/vitest";
+import { server } from "../mocks/server";
+
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+// jsdom has no matchMedia
+window.matchMedia ??= (query) =>
+  ({ matches: false, media: query, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false }) as unknown as MediaQueryList;
 ```
 
-## Configs that mattered
+4. TypeScript: add `vitest/globals` to `types`, and `vitest.config.ts` to an `include`.
+5. Scripts: `"test": "vitest run"`. Run it with `npm test` or `npx vitest run`. `vite test` isn't a command.
 
-**vitest.config.ts** — `environment: 'jsdom'`, `globals: true`, `setupFiles: ['./src/test/setup.ts']`, `include: ['src/**/*.test.{ts,tsx}']`, `css: false`, and `resolve.alias` matching vite's (`@` → src). Without the alias, `@/` imports pass in the app but fail in tests.
+## One wrapper with all providers
 
-**tsconfig deltas** (use `sed -i`; `patch` refuses JSONC):
-- tsconfig.app.json: `"types": ["vite/client", "vitest/globals"]`, `"include": ["src", "vitest.config.ts"]`
-- tsconfig.node.json: `"include": ["vite.config.ts", "vitest.config.ts"]`
+A page renders a layout, the layout a menu, the menu a badge that reads the store. So a page test needs everything the app has:
 
-**main.tsx demo boot** — dynamic-import the worker behind the env flag, render in `.finally()`:
 ```tsx
-async function enableDemoMode() {
-    if (import.meta.env.RTCS_DEMO !== 'false') {
-        const { worker } = await import('./mocks/browser')
-        await worker.start({ onUnhandledRequest: 'bypass' })
-    }
+export function renderWithProviders(ui: ReactElement, { route = "/" } = {}) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <QueryClientProvider client={client}>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>,
+  );
 }
-enableDemoMode().finally(() => createRoot(...).render(...))
 ```
 
-**MSW handler contract** — mirror the API envelope from `types/Auth.ts` exactly (`{data, status: "SUCCESS"|"FAIL"|"ERROR", error}`), return real HTTP status codes (401 with the envelope body for bad creds), gate `/auth/detail` on the exact `Bearer` token so the 401→auto-logout path is testable end-to-end.
+A new client for each test, and no retries, or a test for an error waits for them.
 
-**setup.ts matchMedia polyfill** — jsdom has no `matchMedia`; pages using `useMediaQuery` crash without it. Stub `matches/media/addEventListener/removeEventListener/dispatchEvent`.
+## Fake answers for tests and demo
 
-## Error → fix log (each one cost a cycle; don't repeat)
+```text
+src/mocks/handlers.ts   the answers: same envelope, same status codes as the real API
+src/mocks/server.ts     setupServer(...handlers) from msw/node, for tests
+src/mocks/browser.ts    setupWorker(...handlers) from msw/browser, for the demo
+```
 
-| Symptom | Root cause | Fix |
-|---|---|---|
-| Page tests fail: "could not find react-redux context value; please ensure the component is wrapped in a `<Provider>`" (trace: NavBar → CartBadge → useSelector) | LoginPage renders MainLayout → NavBar → CartBadge which subscribes to the Redux store; test wrapped only Router+Auth | `renderWithProviders` util wrapping Router + Redux + Auth; pass `{route}` for MemoryRouter initial entry |
-| `TestingLibraryElementError: Found multiple elements with the text of: /password/i` | password show/hide toggle's `aria-label="Show password"` matched the same regex as the field label | rename auxiliary control ("Show secret"/"Hide secret"); keep aria-pressed |
-| `error TS6133: 'useState' is declared but never read` / duplicate `useRef` identifier | leftover imports in hand-written hooks/pages | strict `noUnusedLocals` catches these at build; fix imports |
-| `error TS2304: Cannot find name 'beforeAll'` in setup.ts | vitest globals not in tsconfig types | add `"vitest/globals"` to tsconfig.app types |
-| eslint parsing error on `vitest.config.ts`: "file was not found in any of the provided project(s)" | typed-lint project service didn't include it | add to tsconfig includes (both app and node) |
-| `react-hooks/set-state-in-effect` errors in AuthContext/useMediaQuery/VerifyEmailPage/HooksPage | compiler-era rule flags sync setState in effects | real fix where possible (useMediaQuery → useSyncExternalStore); documented `eslint-disable-next-line -- reason` where the pattern is intentional (session restore on mount, demo counters) |
-| `react-hooks/refs` + purity errors in usePrevious/RenderCount/HeavyPanel | reading refs during render / busy-wait in render IS the demo | scoped disables with written justification comments |
-| `no-misused-promises` on `setTimeout(() => navigate(...))` | navigate returns a promise passed to a void-returning callback | `setTimeout(() => { void navigate("/login"); }, 3000)` |
-| "Unused eslint-disable directive" warnings after fixes | earlier disables became redundant | `npx eslint . --fix` removes them; keep directives minimal |
-| `patch` tool refuses tsconfig edits: "candidate content fails .json syntax validation" | tsconfig files are JSONC (comments); validator is strict JSON | use `sed -i` for one-line edits |
-| `git push origin main` → "src refspec main does not match any" | repo default branch is `dev` | check `git branch -a` first; push `dev`; ALSO write CI `branches: [main, dev]` — a main-only trigger on a dev-default repo silently never runs |
-| `node` in shell is v12 (Hermes-bundled); Vite 7 needs ≥20.19 | PATH resolves to bundled node | `export PATH="/c/nvm4w/nodejs:$PATH"` (Node 24) at the start of every terminal call — PATH does not persist between calls |
+`npx msw init public/ --save` writes the worker file. Start it before the first render:
 
-## Test suite shape that worked (26 tests / 5 files)
+```ts
+async function startDemo() {
+  if (import.meta.env.APP_DEMO !== "true") return;
+  const { worker } = await import("./mocks/browser");
+  await worker.start({ onUnhandledRequest: "bypass" });
+}
+void startDemo().finally(renderApp);
+```
 
-1. `useDebounce.test.ts` — fake timers; four cases: immediate initial value, NOT updated before delay, updated after delay, timer resets on rapid changes (burst → one settled value). This last one is the money test — it proves the cleanup/return-clearTimeout behavior.
-2. `useLocalStorage.test.ts` — initial fallback, write-through persistence, fresh-mount read-back, functional updates.
-3. `cartSlice.test.ts` — pure reducers: add/increment/decrement-at-zero-removes/remove/clear + selectors (count, total). Use `?.` not `!` (typeChecked lint flags unnecessary assertions).
-4. `LoginPage.test.tsx` — behavior-first: accessible form (labels associated), empty-submit blocked with field errors, short-password error, `aria-invalid` present, wrong-creds alert (through MSW + real axios client), success stores tokens in localStorage, password toggle.
-5. `AuthContext.test.tsx` — probe component pattern for context values; session restore from storage; logout clears both; **401 event → auto-logout** (the interceptor↔context contract); useAuth-outside-provider throws.
+- **Demo mode is off unless it is switched on.** The other way round, a production build with a forgotten setting talks to fake data.
+- Let a protected answer check the token, so "session ended, user is signed out" can be tested from end to end.
+- Show the demo sign-in on the page, and say that it is a demo.
 
-## eslint.config.js scoping that ended at 0 errors
+MSW 3: ES modules only, Node 22.12 or newer, TypeScript 5.9 or newer. `graphql` moved to `msw/graphql`.
 
-- `globalIgnores(["dist", "public/mockServiceWorker.js"])`
-- tests + vitest.config + `src/test/**`: node+browser globals, `project: ["./tsconfig.app.json"]`, disable `no-floating-promises`, `require-await`, `unbound-method`
-- teaching-snippet files (usePrevious, RenderCount): `react-hooks/refs: off`
-- AuthContext.tsx: `react-refresh/only-export-components: off` (component + hook colocated by design)
-- main.tsx: `no-floating-promises: off` (top-level MSW boot)
-- pages + NavBar: `no-floating-promises: off` (event handlers with internal error handling)
+## What to test
+
+| Kind | Example |
+|---|---|
+| Hook with a timer | Debounce: first value at once, nothing before the delay, the new value after it, and **a quick series gives one value**. The last one proves the clean-up |
+| Hook with storage | Default, written through, read again after a fresh mount |
+| Pure logic | Reducers and selectors, without a DOM |
+| Page | Labels are connected, empty submit is blocked with messages, wrong password shows an alert, success goes on |
+| Context | A small probe component; sign out clears everything; a 401 signs out; using it outside its provider throws |
+
+## Error and cause
+
+| Message | Cause |
+|---|---|
+| `could not find react-redux context value`, "No QueryClient set" | The test lacks a provider. Use the wrapper |
+| `Found multiple elements with the text of: /password/i` | The button "Show password" matches as well. Match the exact label, or name the button differently |
+| `Cannot find name 'beforeAll'` | `vitest/globals` isn't in `types` |
+| ESLint: "file was not found in any of the provided project(s)" | The config file is in no `include` |
+| `matchMedia is not a function` | The stand-in above is missing |
+| `no-misused-promises` at `setTimeout(() => navigate(…))` | `setTimeout(() => { void navigate("/login"); }, 3000)` |
+| `Unused eslint-disable directive` | It was fixed; `npx eslint . --fix` removes the comment |
+| A date test fails on the year | `th-TH` shows the Buddhist year: 2026 is **2569** |
+| Hermes refuses `vite build` as a "long-lived process" | It takes every `vite` command for a server. Use `npm run build`, or `node ./node_modules/vite/bin/vite.js build` |
+| A tool refuses to edit `tsconfig.json` | It contains comments, so it isn't strict JSON. Edit it as text |

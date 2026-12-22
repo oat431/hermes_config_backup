@@ -1,0 +1,10 @@
+# /new-repo
+name: new-repo
+description: "Set up a new repository or monorepo, without features"
+skills:
+  - session-protocol
+  - hat-tech-lead
+  - full-stack-repository-bootstrap
+  - construction-docs
+instruction: >
+  Announce the hat. Look at the folder and read the decisions that exist. Show me the layout, ports and versions you would use and where each comes from. Setup only: no features, no remote, no push.

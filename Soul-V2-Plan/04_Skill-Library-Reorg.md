@@ -37,8 +37,11 @@ skills/
 │   ├── ops-windows/           # windows-pc-ops
 │   ├── ops-release/           # release-readiness-audit, devops-doc-authoring
 │   ├── dev-go/                # go-backend (merged), go-background-scheduler-api-poller
-│   ├── dev-web/               # react-vite-spa, full-stack-repository-bootstrap
-│   ├── dev-ai/                # ai-chatbot-grounded-retrieval, personal-ai-notes
+│   ├── dev-java/              # spring-boot-service (new)
+│   ├── dev-web/               # react-vite-spa
+│   ├── dev-workflow/          # full-stack-repository-bootstrap, issue-to-pull-request, publish-personal-project
+│   ├── dev-data/              # data-pipelines (new)
+│   ├── dev-ai/                # ai-chatbot-grounded-retrieval, ai-feature-evals (new), personal-ai-notes
 │   ├── product-and-project/   # product-brief, prioritization, planning, backlog, change and closure
 │   ├── spec-and-docs/         # project specs, templates, construction-docs, ADRs
 │   ├── qa-and-review/         # test strategy, code review, PR follow-up, verdict, checklists
@@ -74,7 +77,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 
 | Topic | Skills today | Target |
 |---|---|---|
-| Go backend | `go-fiber-api` (main), `go-fiber-api-server` (full-stack), `go-fiber-backend-development`, `go-backend-api`, `go-backend-service`, `go-hexagonal-api` (all 4 under product-owner) | `go-backend` (+ `go-hexagonal-api` as a reference if it's a distinct style) |
+| Go backend | `go-fiber-api` (main), `go-fiber-api-server` (full-stack), `go-fiber-backend-development`, `go-backend-api`, `go-backend-service`, `go-hexagonal-api` (all 4 under product-owner) | ✅ `go-backend`. The hexagonal style is one of its two project shapes, not a separate skill |
 | Keycloak | `keycloak-deployment`, `keycloak-docker` | `keycloak-deployment` |
 | Windows PC | `windows-pc-audit`, `windows-pc-ops` (both ship `pc-audit-probe.ps1`) | `windows-pc-ops` |
 | Homelab | `homelab-infra-setup`, `homelab-infrastructure`, `homelab-server-setup` (main) + 4 in `archived/` + `homelab-infra-audit`, `homelab-microservice-deployment`, `homelab-server-recovery` (devops) | Keep the three devops skills as the live set; fold anything unique from main's three into them |
@@ -107,7 +110,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | `project-launch-checklist` | main | Merged into `checklist-audit` (auditor) |
 | `web-research` | full-stack | `shared` |
 | `online-profile-cards` | journey-writer | `career` (praeceptor; GitHub profile READMEs) |
-| `publish-personal-project` | data-engineer | `dev-web` (GitHub publishing, not data) |
+| `publish-personal-project` | data-engineer | `dev-workflow` (GitHub publishing, not data) |
 | `construction-docs` | full-stack | `spec-and-docs` |
 | `tor-darkweb-exploration` | security-engineer | `security-compliance` (auditor), kept |
 
@@ -121,7 +124,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | Life mode skills (`hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`, `hat-photo-artisan`, `hat-audiophile`, `hat-journey-writer`, `hat-career-coach`, `hat-financial-advisor`) | Carry the v1 soul knowledge for grouped souls | v1 life souls |
 | Hats for Mind, Meaning, Home, Places, People | No v1 soul covers these domains | To design; see [[03_Life-Style-V2]], L5 |
 
-## 5. Built so far (2026-12-21)
+## 5. Built so far (2026-12-22)
 
 ### Operator
 
@@ -154,6 +157,14 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Some v1 advice was wrong and is corrected:** two of the Spring Gateway pitfalls (key refresh and default headers) and outdated editions of standards.
 - **Project stories became general lessons.** Client and product names are gone.
 - **The vault audit skills and `doc-localization` stay in `workflow/qa/`.** They go to the `vault` and `language` packs.
+
+### Worker
+
+- **Six Go skills became one.** They repeated each other and disagreed in places. The Go examples were compiled or run against real versions, apart from the migration tool, which was checked in its source.
+- **Four skills are new:** `issue-to-pull-request` and `spring-boot-service` (their text was hidden in references of other skills), `data-pipelines` and `ai-feature-evals` (their knowledge sat in two souls).
+- **Some v1 advice was wrong and is corrected:** the Tailwind 4 setup had no Vite plugin, Fiber v3 does answer 405 by itself, the Spring test class moved instead of disappearing, and the YouTube list shows subscribers with public subscriptions, not the most recent ones.
+- **`construction-docs` follows the kit** and starts with `AGENTS.md`. The old numbers are in `spec-authoring`.
+- **The interview skills stay in `workflow/full-stack/`.** They go to `praeceptor`.
 
 ## 6. Skill quality bar (every v2 skill)
 
