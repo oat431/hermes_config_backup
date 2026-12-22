@@ -1,79 +1,68 @@
 ---
 name: wiki-lore-research
-description: "Use when researching game/movie canon on fan wikis."
-version: 1.0.0
-author: journey-writer curator
+description: "Use when checking game, film or book canon on a fan wiki, or writing spoiler-safe canon notes: what officially happens?"
+version: 2.0.0
+author: Panomete
 license: MIT
-category: creative
 metadata:
   hermes:
-    triggers:
-      - canon check
-      - lore lookup
-      - fandom wiki
-      - wiki canon
-      - canon story notes
-      - spoiler notes
-      - what officially happened
+    tags: [lore, canon, wiki, bg3, research]
+    related_skills: [campaign-journal, creative-writing, web-research]
 ---
 
 # Wiki Lore Research
 
-Verify fiction canon — BG3 today, any game, movie, or book tomorrow — against fan-maintained wikis, and turn the findings into spoiler-safe canon-reference notes for the vault.
+What officially happened, from the wiki's own text, with a date. Memory of a game is often a mix of versions, mods and videos.
 
-## When to Use
+## Spoilers first
 
-- Fact-checking a campaign log while drafting ("was it Dammon at the Grove?")
-- Building / extending a `spoiler_cannon_story` section in a game memoir vault
-- Worldbuilding research for fiction set in an established universe
-- Any "what officially happened in canon?" question about a game, film, or show
+Before searching: how far has the user played? Results stay behind that line. If the answer itself is a spoiler, say that first and ask.
 
-## Access Paths
+## Which wiki
 
-### Path A — mediawiki MCP server (preferred when tools are present)
+| For | Wiki | API address |
+|---|---|---|
+| Baldur's Gate 3 | bg3.wiki | `https://bg3.wiki/w/api.php` |
+| Baldur's Gate 1 and 2 | baldursgate.fandom.com | `https://baldursgate.fandom.com/api.php` |
+| Forgotten Realms | forgottenrealms.fandom.com | `https://forgottenrealms.fandom.com/api.php` |
+| Something else | A community wiki first, Fandom second | Try `/w/api.php`, then `/api.php` |
 
-`@professional-wiki/mediawiki-mcp-server` is registered as **`mediawiki`** on this profile; its tools arrive as `mcp_mediawiki_*` (search-page, get-page, get-pages, get-site-info, list-wikis, cargo-query, …). Config: `$HERMES_HOME/profiles/journey-writer/mcp/mediawiki-mcp.json` — add new wikis there or via the `add-wiki` tool at runtime.
+Fandom has merged its BG3 wiki into the old saga, so BG3 is thin there. Test a new wiki with a character that is surely in the game.
 
-Note: MCP tools inject at session startup — in a session started before registration, use Path B.
+## How
 
-### Path B — raw MediaWiki API via curl (always works)
+The web pages of Fandom block programs; the API does not. If a `mediawiki` tool is available, use it. Otherwise:
 
-Every MediaWiki wiki exposes `api.php`. Workflow that verifiably works:
+1. **Find the exact title:** quest pages have surprising names.
+   `<api>?action=query&format=json&list=search&srlimit=5&srsearch=<words>`
+2. **Read the page,** one title at a time:
+   - bg3.wiki: `<api>?action=query&format=json&prop=extracts&explaintext=1&redirects=1&titles=<title>`
+   - Fandom: `<api>?action=query&format=json&prop=revisions&rvprop=content&rvslots=main&titles=<title>`
+3. Send a neutral program name as User-Agent, such as `lore-notes/1.0`. **No name, no e-mail address.**
 
-1. **Find exact page titles first**: `action=query&list=search&srsearch=<query>&srlimit=5` — quest/character pages often have non-obvious names (e.g. "Rite of Thorns (ritual)", "Raid the Emerald Grove").
-2. **Pull content one title at a time**: `action=query&prop=extracts&explaintext=1&titles=<one title>` — see pitfalls.
-3. **Send a descriptive User-Agent** (`-A "HermesAgent/1.0 (contact: …)"`) — MediaWiki API etiquette; CDN-fronted wikis may filter default clients.
+Both checked on 2026-12-22. Details and error messages: `references/mediawiki-api-quirks.md`.
 
-Full endpoint table and tested behaviors: `references/mediawiki-api-quirks.md`.
+## Judging what it says
 
-## Wiki Selection (BG3)
+- Quest journal text and dialogue are the strongest evidence. "It is believed" is the wiki's guess: say so.
+- Branching quest: a table of choice and result, not one story.
+- Patches change things. Note the version if the page names it.
+- Two pages disagree? Say so; don't choose the nicer one.
+- **Not found is an answer.** Never fill canon from memory without marking it.
 
-- **bg3.wiki** (wiki.gg) — community canon, fresh, complete quest-journal text. Default for BG3.
-- **baldursgate.fandom.com** — mechanically works, but BG3 content is sparse: Fandom merged the BG3 wiki into the classic-saga wiki. Use only for BG1/BG2 lore.
-- **forgottenrealms.fandom.com** — wider D&D / Forgotten Realms lore.
+## Canon notes
 
-For a new franchise: check whether a wiki.gg community wiki exists before defaulting to Fandom; wiki.gg wikis ship Cargo (structured data) and are usually the community-maintained one.
+One topic per file, from `templates/Canon-Story-Note.md`, in the folder the vault already uses. Each has:
 
-## Canon-Note Vault Pattern
+- the source addresses and the date of the check,
+- a spoiler warning at the top,
+- the official story in own words, not copied; short quotes only, with source,
+- what matters later,
+- **our run against canon**, with links to the session logs,
+- a line in the canon index.
 
-One topic per file under `spoiler_cannon_story/<act>/`, built from the skeleton in `templates/Canon-Story-Note.md`:
+Wiki text is under its own licence (usually CC BY-SA). Longer passages need the name of the wiki and the licence.
 
-- Source URLs + `verified:` date in frontmatter (wikis change — date every claim)
-- **The Official Story** — canon, in verified prose
-- **Canon Beats That Matter Later** — seeds that pay off in later acts, so spoilers stay useful instead of trivia
-- **Our Run vs Canon** — where the party's chronicle diverges, wikilinked to session logs
-- A `00-Canon-Index.md` at the folder root with wikilinks; hyphenated link targets only (vault convention — never spaces)
+## Done when
 
-## Pitfalls
-
-- **Fandom HTML is Cloudflare-walled**: browser, curl, and searxng web_url_read all fail on page fetches. The `api.php` endpoint still works: `action=query&prop=revisions&rvprop=content&rvslots=main&titles=<title>&format=json` returns raw wikitext. Note Fandom lacks the TextExtracts extension (`prop=extracts` errors) — always use revisions.
-- **API path varies by host**: bg3.wiki serves it at `/w/api.php`; Fandom at `/api.php`. If one 404s, try the other, or ask `get-site-info`.
-- **`prop=extracts` returns ONE full extract per request** — pass multiple titles and every extract after the first comes back empty. Loop over titles individually.
-- **cargo-query needs auth on bg3.wiki** (anonymous = permissiondenied; wiki policy, not a bug). search + get-page covers most writing needs; Cargo's bonus (structured spell/dialogue tables) only unlocks with a wiki account.
-- **Fandom merges**: always sanity-check that the wiki you're querying actually covers the game you're asking about (search a character you know is in the game before trusting results).
-- **Fandom HTML is Cloudflare-walled but `/api.php` is not**: when browser/curl/web_url_read all fail on a fandom.com page, query the MediaWiki API directly. Fandom also lacks `prop=extracts` — pull raw wikitext via `prop=revisions&rvprop=content&rvslots=main` (details in `references/mediawiki-api-quirks.md`).
-
-## Support Files
-
-- `references/mediawiki-api-quirks.md` — endpoint table, tested API behaviors, and the stdio MCP test-harness pattern
-- `templates/Canon-Story-Note.md` — the canon-note skeleton used for the BG3 vault
+The question has an answer with page and date, spoilers are where they belong, and guesses are marked.

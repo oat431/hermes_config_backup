@@ -33,10 +33,8 @@ strongest evidence — it enumerates the official outcome branches verbatim.>
   actual_story/. Honest about what canon accounts for and what is purely the party's
   own chaos.>
 
-<!-- Conventions:
-  - One topic per file; files named NN-Topic-Title.md (numbered, hyphenated — never spaces).
-  - Folder: spoiler_cannon_story/act<N>/ (or /prologue/), indexed from 00-Canon-Index.md.
-  - Wikilinks hyphenated only, per vault convention.
-  - Read existing vault files before writing (vault LESSON — an overwrite once cost a
-    party member's roster edits).
+<!-- Conventions (delete in the real note):
+  - One topic per file: NN-Topic-Title.md, no spaces.
+  - Put it in the canon folder of its act and add it to the canon index.
+  - Read an existing file again before writing to it.
 -->

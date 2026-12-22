@@ -83,6 +83,7 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 2** Manager pack `product-and-project`
 - [x] **Phase 2** Auditor packs `qa-and-review` and `security-compliance`
 - [x] **Phase 5** Selfhood packs `wellbeing`, `learning`, `presentation`, `language`
+- [x] **Phase 5** Artificium packs `studio`, `writing`
 - [x] **Phase 2** Worker packs `dev-go`, `dev-java`, `dev-web`, `dev-workflow`, `dev-data`, `dev-ai`
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
@@ -116,8 +117,14 @@ Then detail each one:
   - [ ] Hats: `hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`
   - [ ] Cards and facts: `agent-knowledge-base/selfhood/`. Start with `where-health-data-goes`: the fitness vault is public
   - [ ] Skill packs: `skills/Overview.md`, section Selfhood. Start with `thai-health-navigation` and `fitness-coaching`
+- [ ] `artificium`: drafts written 2026-12-22. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/life-style/artificium-soul.md`. The name "Tinker" is a proposal
+  - [ ] Hats: `hat-photo-artisan`, `hat-audiophile`, `hat-journey-writer`
+  - [ ] Facts: `agent-knowledge-base/artificium/facts/`. Is the gear list in `audio-gear` complete? Which place of the campaign vault is right?
+  - [ ] Card: `writing-about-real-people`
+  - [ ] Skill packs: `skills/Overview.md`, section Artificium. Start with `photo-editing` and `campaign-journal`
+  - [ ] Wire LightCraft and PhotoCraft when the profile exists (skill `artcraft-mcp-wiring`)
 - [ ] Praeceptor: Work, Money, People
-- [ ] Artificium: Play and making
 - [ ] Sanctuarium: Home, Places (no v1 soul to start from)
 - [ ] Confirm the handoff table in [[03_Life-Style-V2]]
 
@@ -141,6 +148,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: artificium fleet drafted (soul, 3 hats, 9 pack skills and the shared phone skill, 7 bundles, knowledge base). The v1 `photo-artisan`, `audiophile` and `journey-writer` souls and the merged skill removed after a line-by-line check
 - [x] 2026-12-22: selfhood fleet drafted (soul, 5 hats, 20 pack skills, 8 bundles, knowledge base). The v1 `gym`, `health-guide`, `educator`, `book-summarizer` and `deck` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: worker fleet drafted (soul, 4 hats, 12 pack skills, `web-research`, 7 bundles, knowledge base). The v1 `full-stack`, `data-engineer` and `llmops` souls and the merged skills removed after a line-by-line check. **All five AI-SDLC fleets are drafted**
 - [x] 2026-12-21: auditor fleet drafted (soul, 5 hats, 13 pack skills, 8 bundles, knowledge base). The v1 `qa-engineer` and `security-engineer` souls and the merged skills removed after a line-by-line check

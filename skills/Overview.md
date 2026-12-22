@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so has the first life-style fleet, selfhood. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so have two life-style fleets, selfhood and artificium. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -149,6 +149,26 @@ Shared: `web-research` (was under `full-stack`; now for every soul).
 
 The two outside skills `kien-thai` and `slidev` are longer than 200 lines, so the checker warns. They stay as their authors wrote them.
 
+## Artificium
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-photo-artisan` | Editing, retouching, judging photos | v1 `photo-artisan` soul |
+| `hat-audiophile` | Sound, gear, what not to buy | v1 `audiophile` soul |
+| `hat-journey-writer` | Game logs, stories, critique, wishes | v1 `journey-writer` soul |
+| `photo-editing` | The craft: order, retouching, people, export | New, from the v1 soul and the recipes in `lightcraft-mcp` |
+| `lightcraft-mcp` | Driving LightCraft | Same name, rewritten and tested with 0.23.0 |
+| `photocraft-mcp` | Driving PhotoCraft | New, tested with 0.24.6 |
+| `personal-audio-guidance` | Set up, fix, EQ, buy or not | Same name, shorter, plus the buying rules of the soul |
+| `android-phone-automation` | Audio settings on the phone | Shared with `operator` |
+| `campaign-journal` | A game session written up | Same name, plus the interview and continuity rules of the soul |
+| `wiki-lore-research` | What is canon | Same name, addresses checked again |
+| `creative-writing` | Story, journal, essay, worldbuilding, translation | New, from the v1 soul and the vault's writing guides |
+| `writing-practice-audit` | Honest critique | Same name |
+| `wishes-snippet-library` | Ritual wishes | `wish-snippet-library` and `wishes-snippet-library`, plus a checking script |
+
+The `language` pack is installed too.
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -180,6 +200,8 @@ Still in Git history, at commit `c840c86`.
 | Curriculum tables with Thai grade placements | The vault's own audits found wrong grades in them. The skill points to the checked maps instead |
 | Full song lyrics in lesson notes | Copyright. Lessons quote a few lines and link to the rest |
 | Helper code and palettes for slides, in five places | One kit is left: `presentation-design/scripts/deck_kit.py`, tested by building a deck |
+| Audio references for the Xiaomi Buds and the MX1 with the D1 | The vault's setup notes cover both in more detail. The skill points there |
+| Session notes in `writing-practice-audit` | A diary of one day, with a server address. Its lessons are in the skill |
 | Notes about the old `F:` drive and quirks of old tool versions | No longer true |
 | The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |

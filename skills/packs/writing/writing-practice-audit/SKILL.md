@@ -1,70 +1,74 @@
 ---
 name: writing-practice-audit
-description: Use when Panomete requests a writing audit or critique.
+description: "Use when Panomete asks for an audit, critique or honest feedback on a piece of writing or a note."
+version: 2.0.0
+author: Panomete
+license: MIT
+metadata:
+  hermes:
+    tags: [writing, critique, audit, feedback]
+    related_skills: [creative-writing, kien-thai, kode-thai]
 ---
 
-# Writing Practice Audits (journey-writer ✒️)
+# Writing Practice Audit
 
-Class-level workflow for Panomete's writing-practice vault (`~/knowledge_base/oralita_md/writing/`) and the LLM-as-auditor role agreed 2026-08-23 (POC validated by user; he returns for repeat audits).
+Feedback one can work with: hard on the text, fair to the writer.
 
-## Vault layout — three-layer system
+## The contract (agreed 2026-08-23)
 
-| Layer | Path | Content |
-|-------|------|---------|
-| Knowledge | `00_knowledge/` | Numbered guides (NN-Name.md): 00 types map · 01 review · 02 storytelling (8 structures incl. kishōtenketsu) · 03 media scripts · 04 wishing (+ TH↔EN register map) |
-| Audit | `01_audit/` | One audit file per practice piece |
-| Practice | `review/` `short_story/` `wishing/` | His drafts; live-file naming `YYYYMMDD-<title>.md` |
+1. **Problems first, praise second.** Don't open with a compliment.
+2. **Every problem quotes the text.** Without a quote it is an opinion.
+3. **Every finding is marked** `[objective]` (breaks the written guide) or `[taste]` (I would do it differently). Taste may be ignored.
+4. **At least three real weaknesses,** in good pieces too. If the third one is small, say that it is small; don't make it bigger.
+5. **No rewriting** unless asked. One changed sentence as an example is fine.
+6. **The writer has the last word.**
 
-Fill-in templates live separately at `~/knowledge_base/oralita_md/templates/writing/` (quick-note, review, short-story, media, wishing-template). Mirrors the fitness vault pattern (knowledge → audit → practice areas).
+And: pushback is not evidence. A finding changes when there is a reason, not because it was unwelcome.
 
-## The Auditor Contract (agreed, non-negotiable)
+## May I change the text?
 
-1. **Problems first, praise second** — never open with compliments
-2. **Every problem cites quoted evidence** from the piece (line-level quotes); an audit without quotes is opinion
-3. **Tag every finding** `[objective]` (violates the written framework) vs `[taste]` (you'd do differently) — taste can be freely rejected
-4. **Minimum 3 specific weaknesses** even for good pieces; an all-positive audit is worthless by definition
-5. **Never rewrite the piece** unless explicitly asked — the story/wish/review belongs to the writer
-6. **Final say is always his**
+| Said | Means |
+|---|---|
+| "review", "audit", "critique", "วิเคราะห์", "what do you think?" | Report, then wait |
+| "refine", "แก้ให้", "fix it" | Change it in place. Read the file again first and keep a copy |
 
-## Beyond the writing-practice vault
+When refining: prose may change freely. What a diagram or a table **claims** stays; a doubt about it is reported.
 
-The contract is not scoped to `writing/`. When he says "review this note" about a knowledge-vault note (curriculum, teaching, translation), the same order holds:
+## Steps
 
-1. **Mechanical checks first** — links resolve, frontmatter fields present, no dead targets. They are objective and cheap; do them before judging prose. Link-repair procedure: `obsidian-vault-maintenance`.
-2. **Then the prose** against the governing rule set — `kien-thai` for Thai prose; his own knowledge guides for drafts.
-3. **Problems first**, each quoted, tagged `[objective]` / `[taste]`; his ear decides.
+1. **Read the piece twice.** Once as a reader, noting where attention dropped; once with the guide.
+2. **Name what it is.** A true essay filed under short stories is still an essay. Say so, without drama.
+3. **Take the writer's own guide as the measure,** not general advice. In `oralita_md/writing/00_knowledge/`:
 
-Language matters: **"refine" / "แก้ให้" grants permission to rewrite in place** — back up the file first, then edit. **"Review" / "audit" / "วิเคราะห์" does not** — report and wait. When refining, rewrite prose freely but leave structural claims (what a diagram asserts, what a table includes) alone; flag those as suggestions instead of changing them silently.
+| Piece | Guide |
+|---|---|
+| Review | `fundamental/01-Review-Writing-Guide.md` |
+| Story | `fundamental/02-Storytelling-Guide.md` |
+| Script | `fundamental/03-Media-Script-Guide.md` |
+| Wish, card | `fundamental/04-Wishing-Note-Guide.md` |
+| Prompt | `fundamental/05-Prompt-Writing-Guide.md` |
+| Explanation | `fundamental/06-Expository-Writing-Guide.md` |
+| Argument | `fundamental/07-Persuasive-Writing-Guide.md` |
+| Anything, in depth | `advance/tier-3-craft/Evaluation-Rubric.md` |
 
-## Audit file placement & naming
+4. **A vault note** (lesson, translation, documentation): mechanical checks first, because they are cheap and certain: links open, frontmatter complete, code fences closed. Then the prose. Thai prose by the rules of `kien-thai`.
+5. **Look for the missing detail.** The weakness that came back in the first audits: the idea is there before the particular. Ask in every audit: which detail could only come from this writer?
+6. **Check public facts** (cast, dates, names, running time) with a search and report the result. What only the author can know stays the author's; say it once.
+7. Write the report from `templates/audit-report.md`.
 
-`01_audit/yyyymmdd_[category]_<title>.md` — e.g. `20260823_review_00example.md`.
+## Where it goes
 
-Frontmatter: `date`, `tags` ([audit, category]), `piece: "[[<practice file>]]"`, `auditor: journey-writer`.
+`oralita_md/writing/01_audit/YYYYMMDD_<category>_<title>.md`, with `date`, `tags: [audit, <category>]`, `piece` as a link, `auditor: artificium`. Look at a finished audit there for depth and tone. For something outside the practice vault, answer in the chat, unless a file is wanted. The vault is public: ask before saving an audit of a private text.
 
-Report shape (fill-in skeleton: `templates/audit-report.md`):
-1. **Summary Judgment** — 2–4 sentences, honest overall call
-2. **Skeleton Compliance** — table mapping piece against the relevant knowledge guide's steps (✅/⚠️/❌)
-3. **Problems (cited)** — numbered, quoted, tagged
-4. **What Works** — genuine strengths (after problems, never before)
-5. **Fix Priority** — 3–4 concrete moves for the next draft
+Two files called `00_example.md` make a link ambiguous. Suggest a name with a date.
 
-Audit against HIS knowledge guides (`00_knowledge/`), not generic writing advice — the rubric lives in his vault.
+## Templates in the vault
 
-## Template-layer rules
+- English only, without a Thai copy. The shape is the same in both languages (decided 2026-08-23). Don't offer it again.
+- What is special to a language, such as Thai particles and respect, lives in the guides.
+- Script vocabulary (`INT.`, `V.O.`, B-roll) stays English; the spoken text is in the language of the audience.
+- Never name a vault file exactly `soul.md` or `agents.md`: Hermes protects those names. Use `soul-template.md`.
 
-- **Templates are EN-only language-neutral skeletons.** User explicitly declined TH duplicates (2026-08-23): structure transfers across languages; do NOT offer per-language template versions again.
-- Culture/register specifics (Thai particles, elder honorifics, blessing stacks) live in the KNOWLEDGE layer (`04-Wishing-Note-Guide` register map), referenced by pointer from templates — not baked into template bodies.
-- Media scripts exception that stays: format vocabulary (`INT./EXT.`, `V.O.`, B-ROLL) is English industry-standard always; spoken/dialogue content goes in the audience's language. This is craft correctness, not translation duplication.
+## Done when
 
-## Pitfalls
-
-- Identical practice filenames (`00_example.md` × N folders) make `[[wikilinks]]` ambiguous in Obsidian — encourage dated unique filenames from birth.
-- ALWAYS `read_file` before overwriting any vault file (past data-loss incident in BG3 vault).
-- Genre honesty: label pieces what they are (a reflective true essay filed under short_story is personal essay/memoir lane — fine, but say so).
-- Facts about reviewed media split in two: verifiable public facts (cast, character names, runtime, release dates) CAN be checked via web_search against studio/Wikipedia sources — do it and report the result honestly (validated 2026-10-16 Whalefall audit); unverifiable plot claims stay the author's responsibility — note this once per audit if plot-heavy.
-- Recurring root cause seen in POC audits: idea arrives before the specific (philosophy without person, thesis without counterargument). Probe for "one detail only this subject could have generated" in every audit.
-
-## Exemplars
-
-The three validated POC audits live in `writing/01_audit/20260823_{review,short_story,wishing}_00example.md` — match their depth and tone.
+Every problem has a quote and a mark, the first three moves for the next draft are named, and nothing in the piece was changed without being asked.

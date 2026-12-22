@@ -88,7 +88,7 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | Checklists | `checklist-review` (full-stack), `checklist-audit` (qa), `evidence-based-document-audit` (product-owner) | `checklist-audit` + `document-audit` |
 | Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | ✅ `presentation-design`, `deckcraft-decks`, `slidev`; the two main skills are folded in |
 | Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | `interview-prep` |
-| Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | `wishes-snippet-library` |
+| Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | ✅ `wishes-snippet-library` |
 | Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between the `career` (praeceptor) and `learning` (selfhood) packs. `career-path-overlay-authoring` is in `learning`; the other three wait for praeceptor |
 
 ## 3. Misplaced skills to move
@@ -175,6 +175,16 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **One slide kit instead of five sets of helper code.** It was tested by building, checking and rendering a deck.
 - **Blood pressure at home: see a doctor from 135/85** on average, instead of 140/90, which is the value for measurements in a clinic.
 - **`career-guidance-authoring` and the two note skills stay in `workflow/educator/`.** They go to `praeceptor` and the `vault` pack.
+
+### Artificium
+
+- **The three v1 souls became three hats, and two gaps got a skill.** Photo editing and creative writing had all their knowledge in the souls: now `photo-editing` and `creative-writing`.
+- **`photocraft-mcp` is new.** v1 named PhotoCraft as the second tool but never said how to drive it.
+- **LightCraft and PhotoCraft were tried** on a made-up picture. The old LightCraft skill was 17 versions behind: export has its own tool now, white balance needs no extra setting, and an export without a size is cut to 3000 pixels.
+- **Stricter about people in photos.** v1 would deliver heavy changes and say so. v2 doesn't reshape bodies or faces, and puts nobody in a scene that did not happen.
+- **No hat for play.** Games and hobbies get a few lines in the soul and one card.
+- **The campaign vault is private and in another folder than v1 said.** A fact card has the place; no player's name is in this repo.
+- **Five skills stay in `workflow/journey-writer/`:** `online-profile-cards` goes to `praeceptor`, the other four to the `vault` pack.
 
 ## 6. Skill quality bar (every v2 skill)
 

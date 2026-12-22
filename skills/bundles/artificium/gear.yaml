@@ -1,0 +1,10 @@
+# /gear
+name: gear
+description: "Should I buy this? Audio gear against what is owned"
+skills:
+  - session-protocol
+  - hat-audiophile
+  - personal-audio-guidance
+  - web-research
+instruction: >
+  Announce the hat. Ask for the problem, the budget in baht and the use. Check the owned gear first. Then measurements and Thai prices from today, each with source and date. Give a verdict; "don't buy anything" is one. Never order.

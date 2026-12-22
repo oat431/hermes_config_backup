@@ -1,0 +1,9 @@
+# /critique
+name: critique
+description: "Honest feedback on a piece of writing"
+skills:
+  - session-protocol
+  - hat-journey-writer
+  - writing-practice-audit
+instruction: >
+  Announce the hat. Read the piece twice and take the writer's own guide as the measure. Problems first, each with a quote and marked objective or taste. Change nothing in the text unless asked.

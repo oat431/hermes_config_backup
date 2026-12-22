@@ -2,18 +2,11 @@
 
 Every phrase in a wishes file is either source-attested or `[craft]` (original). This file is the verified workflow for the attested half.
 
-## Dispatch pattern (2 parallel subagents)
+## The task for each language
 
-Split languages ~3+3 across two subagents, e.g.:
+> For EACH item give: (1) original script, (2) transliteration, (3) accurate English, (4) source (work and line or section), (5) one line on use and register, (6) `[VERIFIED: source]` or `[UNVERIFIED]`. At most two chat lines each. Prefer the primary text. **Do not invent phrases.** If it can't be verified, say so.
 
-- **Agent A:** Old Norse/runes + Latin + Ancient Greek
-- **Agent B:** Sanskrit/Pali + Thai (+ any new language)
-
-Task spec passed to each agent (this shape worked — keep it):
-
-> For EACH item give: (1) original script text, (2) transliteration, (3) accurate EN translation, (4) source citation (work + line/section), (5) one-line register/use note, (6) mark `[VERIFIED: source]` or `[UNVERIFIED]`. Keep quotes ≤2 chat lines. Prefer primary texts. **Do not invent phrases** — if unverifiable, say so explicitly.
-
-Also tell them which candidates to check per language (names, works, line refs) so they verify rather than browse.
+Give the candidates to check (names, works, lines), so the work is verifying and not browsing. If helpers do it in parallel, after the user agreed: two of them, about three languages each, with a time limit (35 to 40 minutes) and "anything unfinished is `[UNVERIFIED]`, return the report anyway". One slow helper holds up both.
 
 ## Tested source endpoints
 
@@ -24,7 +17,7 @@ Also tell them which candidates to check per language (names, works, line refs) 
 | Old Norse | heimskringla.no (ON texts, e.g. Hávamál), voluspa.org | Rune meanings: Wikipedia rune articles; rune poems are **medieval MSS** — label accordingly |
 | Sanskrit / Pali | SuttaCentral (Pali canon, raw text OK), sa.wikisource; archive.org scans (Griffith 1892, Telang SBE 8) work when secondary sites block scripts (sacred-texts.com & wisdomlib Cloudflare scripts out) | GRETIL and Cologne MW API endpoints were flaky in practice — cross-check ≥2 concordant secondary sources instead |
 | Thai | th.wiktionary API for spelling/meaning (`/w/api.php?action=query&prop=extracts&explaintext=1&titles=<word>&redirects=1`); Longdo mobile (`dict.longdo.com/mobile.php?search=…`, browser UA via Python → NECTEC Lexitron + Royal Institute Dictionary entries); press/social usage for naturalness | **Fetch via Python, not shell curl** (MSYS bash mangles Thai params). No classical corpus — naturalness is judged by the user (native speaker). **Always flag Thai lines as awaiting native-speaker sign-off.** |
-| Fandom quotes | MediaWiki `api.php` → `action=query&prop=revisions&rvprop=content` | HTML is Cloudflare-walled; see wiki-lore-research skill |
+| Fandom quotes | MediaWiki `api.php` → `action=query&prop=revisions&rvprop=content` | HTML is Cloudflare-walled; see the skill `wiki-lore-research` |
 
 ## Post-processing rules (before anything enters the file)
 
@@ -83,7 +76,10 @@ Also tell them which candidates to check per language (names, works, line refs) 
 - **RV 1.89: only v.6 is the svasti verse** (v.7 = Maruts; v.8 = bhadraṁ karṇebhiḥ). "svasti prāpta" and "kṣemaṁ gaccha" are unattested; the epic imperative is **svasti prāpṇuhi** (MBh 3.37.24), spoken by Draupadī, not Kuntī.
 - **DN 32 Āṭānāṭiya contains no travel wording** — the traveller application is later paritta practice; avihiṁsā = "non-harming," rendered loosely as "safety".
 - **Thai ไปดีนะ** doubles as a death/breakup farewell — not a cheerful send-off; keep ใน in ชีวิตใหม่ในต่างแดน.
+- "Ver heill ok sæll" is modern, not Old Norse.
+- ὑγιαίνετε is not attested. Singular ὑγίαινε; for several people ἔρρωσθε.
+- "สุขภาพเป็นลาภอันประเสริฐ" is modern wordplay. The traditional Thai form of Dhp 204 is "ความไม่มีโรคเป็นลาภอันประเสริฐ".
 
 ## Provenance footer
 
-Close each type file's Sources section with the verification note (e.g. "every attested item cross-checked against primary texts by verification subagents") — it tells the user which half of the file is folklore and which is craft.
+Close each type file's Sources section with the verification note (e.g. "every attested item cross-checked against the primary texts on YYYY-MM-DD") — it tells the user which half of the file is folklore and which is craft.

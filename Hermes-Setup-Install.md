@@ -297,9 +297,9 @@ Souls live in `souls/` (v2) and `soul-collection/Life Styles/` (life roles that 
 $H = "$env:LOCALAPPDATA\hermes\profiles"
 $S = "D:\hermes-backup\soul-collection"   # from the clone in Step 5
 
-# example: journey-writer
-mkdir -Force "$H\journey-writer"
-Copy-Item "$S\Life Styles\journey-writer-soul.md" "$H\journey-writer\SOUL.md"
+# example: career-coach
+mkdir -Force "$H\career-coach"
+Copy-Item "$S\Life Styles\career-coach-soul.md" "$H\career-coach\SOUL.md"
 ```
 
 Minimal profile `config.yaml` (this is the whole file — every profile uses the same model):
@@ -324,11 +324,11 @@ Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` /
 | auditor (v2)†     | `souls/ai-sdlc/auditor-soul.md`            |
 | designer (v2)†    | `souls/ai-sdlc/designer-soul.md`           |
 | selfhood (v2)†    | `souls/life-style/selfhood-soul.md`        |
+| artificium (v2)†  | `souls/life-style/artificium-soul.md`      |
 | career-coach      | `Life Styles/career-coach-soul.md`         |
 | financial-advisor | `Life Styles/financial-advisor-soul.md` 🔒 |
-| journey-writer    | `Life Styles/journey-writer-soul.md`       |
 
-🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 
@@ -369,7 +369,7 @@ mcp_servers:
 ```
 
 > ⚠️ **Never commit live tokens.** The repo copy of any `config.yaml` must stay sanitized (model block only). MCP env lives in the machine-local file.
-> The `designer` profile also needs the FigCraft MCP server: see the skill `artcraft-mcp-wiring`.
+> The `designer` profile also needs the FigCraft MCP server, and `artificium` needs LightCraft and PhotoCraft: see the skill `artcraft-mcp-wiring`.
 
 > Requires Node.js/npx (installed by Hermes in Step 1). Changes need an agent restart — no hot-reload.
 
@@ -386,7 +386,7 @@ Checklist (in order):
 - [ ] `hermes --version` works
 - [ ] `hermes doctor` — no red flags
 - [ ] Chat test: *"hello"* — responds via deepseek-v4-flash-0731
-- [ ] Profile test: switch to `journey-writer`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
+- [ ] Profile test: switch to `career-coach`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
 - [ ] Search test: *"search the web for X"* — searxng returns live results
 - [ ] MCP test: ask any profile to *"list github repos"* — github MCP responds
 - [ ] `hermes skills list` — technical-book-summaries present

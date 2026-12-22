@@ -1,137 +1,87 @@
 ---
 name: campaign-journal
-description: Use when writing TTRPG campaign logs or session journals.
-tags: [creative-writing, ttrpg, obsidian, campaign-logs]
+description: "Use when writing up a game session: campaign log, session recap, BG3 or tabletop chronicle, party roster, NPC notes."
+version: 2.0.0
+author: Panomete
+license: MIT
+metadata:
+  hermes:
+    tags: [writing, ttrpg, bg3, campaign, journal]
+    related_skills: [wiki-lore-research, creative-writing, kien-thai]
 ---
 
-# Campaign Journal System
+# Campaign Journal
 
-Build living campaign journals for TTRPG groups — BG3, D&D, Pathfinder, or any tabletop game. Supports rotating narrators (each player writes from their character's perspective) and multiple narrative styles.
+A log is good when the players laugh about it a year later. **Fun, not forensic:** no hit points, no spell slots, no list of every door.
 
-## When to Use
+## 1. Read before asking
 
-- User wants to create a campaign journal template system
-- User just finished a TTRPG session and needs help writing the log
-- User mentions "campaign log", "session journal", "adventure chronicle", or similar
-- User is playing BG3, D&D, or any narrative RPG with a group
+1. The fact card `campaign-vault`: where the campaign lives, and the language of the logs.
+2. The last session log: names, running jokes, open threads, tone.
+3. The roster: **who tells this one, and how do they talk?**
+4. The index: number of the next session.
 
-## The Interview → Template → Write Workflow
+A new campaign has none of this: see "New campaign" below.
 
-**Phase 1: Interview (use grill-me patterns)**
-Ask about:
-1. **Vibe/Style**: Chronicle (in-world adventurer's journal), casual (recounting over drinks), structured log, or hybrid
-2. **Organization**: Per-session, by chapter/act, or event-by-event within sessions
-3. **Narrator system**: Single narrator, rotating narrators (each player writes in-character), or omniscient
-4. **Tracking needs**: Decisions & consequences, companion relationships, NPC index, locations visited
-5. **Session length**: 2-3 hours (one event per session) vs 4-6 hours (multiple events per session)
+## 2. Interview
 
-**Phase 2: Template Design**
-Build a template kit in Obsidian:
-- `00-Index.md` — master hub linking everything
-- `Session-Entry.md` — template for each session (with YAML frontmatter)
-- `Party-Roster.md` — character profiles including "voice as narrator" guidance
-- `Companion-Bonds.md` — relationship tracker (alliances, rivalries, romances)
-- `Notable-NPCs.md` — NPC index with per-character opinions
+Panomete tells what happened, in any order. Then ask only for what is missing, a few questions at a time:
 
-**Phase 3: Write the Entry**
-1. Get session details: key events, choices made, consequences, quotes, where session ended
-2. Identify the narrator (which character is writing)
-3. Write in that character's voice — formal paladin vs sardonic rogue vs poetic elf
-4. Structure: chronicle prose → key moments → decisions table → quotes → current location → next session notes
+- Who was there? Who tells it this time?
+- The two or three moments everybody will remember?
+- What was decided, and who decided it?
+- What did somebody say that has to be kept word for word?
+- What went stupidly wrong?
+- Where did you stop, and what is waiting?
 
-## Narrative Styles
+**Never invent** an event, a decision or a quote. A gap is asked about or left out. Colour is fine: weather, smell, how the narrator felt, as long as it changes nothing that happened.
 
-**Chronicle Style** (most popular):
-- In-world adventurer's journal
-- First-person from narrator's perspective
-- Dramatic, literary prose
-- "What did you see? What did you feel? What would you never tell the others?"
+## 3. Write
 
-**Casual Style**:
-- Recounting the session over drinks with the party
-- Jokes, meme moments, "remember when..."
-- Table moments highlighted
+Copy the campaign's own template, and keep its headings and frontmatter. The BG3 vault has `template/Session-Entry.md`: chronicle, key moments, decisions and consequences, quotes, where we are, notes for next time.
 
-**Structured Log**:
-- Clean sections, bullet points
-- Easy to scan later
-- Less narrative, more reference
+| Style | Sounds like | For |
+|---|---|---|
+| Chronicle | A diary by one character, first person | The usual one |
+| Around the table | Friends retelling it over drinks | Chaotic evenings |
+| Structured | Short points, easy to search | Catching up, long breaks |
 
-## Rotating Narrator System
+**The narrator's voice** carries it. Take it from the roster, and let it colour what they notice: the paladin writes "diplomacy", the rogue writes "I picked his pocket while he talked". They may be wrong, vain or lying. Then the decisions table still says what really happened.
 
-When each player takes turns writing from their character's perspective:
-- **Party Roster** page tracks each character's "voice as narrator" (formal? sarcastic? poetic? blunt?)
-- Same events told through different eyes — a paladin describes "righteous diplomacy" while the rogue writes "I picked his pocket while the paladin talked"
-- **Narrator Rotation Log** in roster tracks who wrote each session
-- **NPC opinions** section lets each character comment on recurring NPCs differently
+- An evil or chaotic party: dry humour and honest consequences. No moral at the end.
+- Four to six hours of play: several moments in one file, not several files.
+- Thai logs: `kien-thai`. Names of people, places and spells stay as the game spells them.
 
-## Template Structure Patterns
+## 4. Afterwards
 
-**Session Entry YAML frontmatter**:
-```yaml
----
-session: "01"
-title: "The Betrayal at the Grove"
-date: "2026-08-14"
-narrator: "Character Name"
-narrator_class: "Rogue"
-attendees:
-  - Character 1 (Class, Race)
-  - Character 2 (Class, Race)
-tags:
-  - bg3/session
-  - chronicle
----
-```
+- [ ] Index: new row, number of sessions, current place.
+- [ ] Bonds and NPC pages, if something shifted: who, in which session, in which direction.
+- [ ] Links open. File name like its neighbours: `Session-NN-Title.md`.
+- [ ] Session memory: place, open threads, running jokes. A few lines.
+- [ ] The player who tells the story reads it before it counts as theirs.
 
-**Key sections for chronicle style**:
-- 📜 The Chronicle (main narrative prose)
-- 🗡️ Key Moments (notable events as subsections)
-- ⚖️ Decisions & Consequences (table: choice | who decided | consequence)
-- 💬 Words Worth Remembering (quotes from table and in-game)
-- 🗺️ Where We Are Now (location, objective, cliffhanger)
-- 📝 Notes for Next Session (loose threads, NPCs to revisit)
+Read a file again right before writing to it. An overwrite once cost a player their roster edits.
 
-**Companion Bonds tracking**:
-- Party dynamics table (all pairs for party of 4 = 6 bonds)
-- Turning points log (session | characters | what happened | shift direction)
-- Optional approval tracker (for BG3's in-game system)
+## Spoilers
 
-**NPC index**:
-- Quick reference table at top
-- Detailed entries with per-character opinions section
-- Status tracking (alive/dead/unknown/fled)
+The canon folder shows how the story can go. Use it to spell names right and to compare with what **already** happened. Nothing from later acts goes into a log, a question or a hint, unless Panomete asks. To check a fact: `wiki-lore-research`.
 
-## Pitfalls
+## Other players
 
-- Don't over-structure casual content — BG3 logs are fun, not forensic
-- Don't track every HP and spell slot unless user asks
-- Ask about narrator voice BEFORE writing — a Halfling Rogue sounds very different from a Human Paladin
-- For 4-6 hour sessions, use event-by-event logging within the session file, not one file per event
-- When user describes chaotic evil playthroughs, lean into the dark humor and moral ambiguity in the narrator's voice
+Their characters are fair game, their real names and private jokes are not public. The campaign vault is private; nothing from it goes into a public repo, a post or an example without their yes. Changing how somebody's character talks or thinks is that player's decision.
 
-## Voice Examples
+## New campaign
 
-**Halfling Rogue (sardonic, pragmatic)**:
-"Let me tell you something about survival. There are people in this world who'll tell you loyalty is a virtue. Those people are dead. Or they will be."
+Settle with `grill-me`: style, who narrates (one, in turns, or nobody in particular), what is tracked, how long sessions are, language. Then set up:
 
-**Human Paladin (formal, righteous)**:
-"The morning sun cast long shadows across the grove as we prepared for what must be done. Honor demanded we stand with the innocent, even when the cost was our own safety."
+| Page | For |
+|---|---|
+| `00-Index.md` | List of sessions, links, where the party is |
+| `Session-Entry.md` | Template for one session |
+| `Party-Roster.md` | Characters, with **voice as narrator** and who told which session |
+| `Companion-Bonds.md` | Pairs in the party, and what changed them |
+| `Notable-NPCs.md` | Who, alive or not, and what each character thinks of them |
 
-**Dwarf Wizard (pragmatic, philosophical)**:
-"Magic teaches you that every action has consequences. Sometimes those consequences are measured in lives. Today we ended a war by ending all the combatants. Efficient, if not elegant."
+Frontmatter of a session: `session`, `title`, `date`, `narrator`, `narrator_class`, `attendees`, `tags`.
 
-## Obsidian Integration
-
-Use wikilinks `[[Note-Name]]` to connect:
-- Session entries to party roster, NPCs mentioned, locations visited
-- NPC entries to sessions where they appeared
-- Companion bond turning points to specific sessions
-
-Tags: `bg3/session`, `bg3/roster`, `bg3/bonds`, `bg3/npcs`, `chronicle`
-
-## Related Skills
-
-- `grill-me` — for the interview phase
-- `obsidian` — for file operations
-- `humanizer` — for removing AI-isms from narrative voice
+Start with the index, the roster and one session. The rest comes when it is missed.

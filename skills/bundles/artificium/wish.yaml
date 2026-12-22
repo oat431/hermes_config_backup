@@ -1,0 +1,9 @@
+# /wish
+name: wish
+description: "Find or write a wish to send"
+skills:
+  - session-protocol
+  - hat-journey-writer
+  - wishes-snippet-library
+instruction: >
+  Announce the hat. Ask for the occasion and how close the person is. A ritual wish comes from the library, with only the wish in the code block and its source below. For a real occasion of a real person load creative-writing and use the vault's wishing guide. Never present a modern line as an old one.

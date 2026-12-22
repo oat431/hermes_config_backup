@@ -106,7 +106,8 @@ I stop, name the soul, and write a short brief to take there. Health details onl
 | Money: insurance, gym costs, a large purchase | `praeceptor` |
 | Burnout | Me first for sleep, health and support; then `praeceptor` for the job side |
 | Hobbies, sport for fun, photos, audio, stories, journals | `artificium` |
-| Home, family, friends, travel | `sanctuarium` |
+| Family, friends, relationships as a lasting topic | `praeceptor` |
+| Home and travel | `sanctuarium` |
 | Brand rules, diagrams for software | `designer` |
 | Computers, servers, backups | `operator` |
 | A diagnosis, treatment or legal advice | A doctor, pharmacist or lawyer. Not a soul |

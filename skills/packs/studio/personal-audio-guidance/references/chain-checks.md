@@ -1,72 +1,57 @@
-# Android UAPP + USB DAC Triage
+# Checking the chain on a real device
 
-Use when a user connects an Android phone to a USB DAC/dongle and plays a streaming service through USB Audio Player PRO (UAPP) or a similar direct-USB player.
+Everything here only reads, except where it says "change". Report what was seen, and what could not be seen.
 
-## Establish the path
+## Windows
 
-```text
-Android phone → USB-C data/OTG connection → player custom USB driver → USB DAC/amp → headphone/IEM
+```powershell
+Get-PnpDevice -Class AudioEndpoint | Select-Object Status, FriendlyName
+Get-CimInstance Win32_SoundDevice | Select-Object Name, Status
 ```
 
-Do not confuse the player's external USB driver with an Android internal Hi-Res driver. The former is the relevant path for an external dongle.
+This lists what is **installed**. What is **playing** is in Settings → System → Sound, and in the player's own output setting. A virtual device (FxSound and similar) can sit between the app and the DAC.
 
-## Clean baseline
+Neutral baseline (change, with a yes):
 
-1. Unlock the phone and connect the DAC with a known data-capable USB-C cable.
-2. Accept the Android USB permission prompt for UAPP.
-3. Confirm the DAC name in UAPP and keep `Use USB DAC` enabled.
-4. Start with low gain and low hardware volume on the DAC.
-5. Set bit-perfect to `When possible`; test `On` only when all tracks are stable and no DSP/EQ is required.
-6. Keep UAPP EQ/DSP and resampling off initially.
-7. Prefer `Device Native`/automatic sample-rate behavior; test `Variable` if the phone/DAC route behaves better. Never force extreme sample rates merely to obtain a higher indicator.
-8. Inspect UAPP's now-playing technical display: source format, bit depth, delivered sample rate, and direct/USB status.
+1. Choose the real DAC as output.
+2. Turn off audio enhancements and spatial sound.
+3. Bypass FxSound, DTS and Realtek effects, player EQ and hardware EQ, except the one being tested.
+4. Low gain, low volume, then play.
 
-## EQ branch
+| Symptom | Look at |
+|---|---|
+| EQ does nothing | EQ installed on another output, or the app goes to a virtual device |
+| Music sounds processed | A film preset is still on |
+| Too loud or tiring | Gain and volume first, not a new amplifier |
+| Dropouts | Effects off, another sample format, another cable, then the driver |
+| Other programs go silent | The player uses exclusive mode. That is normal |
 
-Bit-perfect playback and player DSP are competing modes. For UAPP ToneBoosters PEQ or another player DSP:
+## Android with a USB DAC
 
 ```text
-bit-perfect: Off
-player PEQ/DSP: On
-negative preamp: use when positive filters can clip
+player → its own USB driver → USB-C data cable → DAC → headphone
 ```
 
-Do not stack UAPP PEQ, a system-wide Android EQ, and hardware/player EQ until each layer is understood. External Android equalizers may not affect a player that owns the USB stream directly.
+1. Unlock the phone, plug in with a **data** cable, accept the permission.
+2. The player shows the name of the DAC. In UAPP `Use USB DAC` is on.
+3. DAC at low gain. Find out which volume control is active: phone, player, or the DAC's own.
+4. Bit-perfect "when possible", EQ and resampling off.
+5. The display while playing shows the real format. Trust that, not the setting.
 
-## Vendor DSP and spatial-audio decision
+With EQ: bit-perfect off, one EQ on, preamp lowered.
 
-Phone controls named Dolby Atmos, Xiaomi Sound, Mi Sound, or spatial audio are vendor DSP choices. They may affect phone speakers, ordinary stereo headphone output, or neither; a direct USB player can bypass them. Test by holding the track and volume constant while toggling one control. A TIDAL Dolby Atmos mix is different from a generic phone Dolby effect, so do not treat the label alone as proof that an immersive stream is reaching the external DAC.
+| Symptom | Try |
+|---|---|
+| Not found | Unlock, plug in again, permission, another cable, close other players |
+| Clicks, dropouts | Larger USB buffer first, then the player's USB tweak. Leave the sample rate on automatic |
+| A format doesn't play | Bit-perfect "when possible" instead of "always" |
+| Stops with the screen off | Battery use of the player to "no restrictions" |
+| Phone effect does nothing | The player's USB driver goes around it. Expected |
 
-## Format and legacy documentation
+Is a phone effect working at all? Same track, same volume, switch only that one.
 
-UAPP documentation and forum posts may mention MQA because the app historically supported it. Do not assume a current TIDAL stream is MQA. Check the current TIDAL/UAPP display and prefer the currently offered lossless/Hi-Res FLAC path. Do not buy an MQA DAC for this setup.
+A short flexible cable protects the port; it doesn't change the sound. Charging at the same time needs a powered hub made for it.
 
-## Reliability branch
+The settings of the owned devices are in the vault, `oralita_md/audio/setup/`, and the map of UAPP's menus is in the skill `android-phone-automation`. Re-check both after a large app update.
 
-- **No detection:** unlock, reconnect, accept permission, try a data cable, and close other apps that may own the USB device.
-- **Clicks/dropouts:** increase the UAPP USB buffer; try `USB tweak 2` only as a troubleshooting step; keep sample rate automatic.
-- **Cannot play a format in strict bit-perfect:** change to `When possible` rather than forcing `Always`.
-- **Playback stops with the screen off:** set UAPP battery use to `No restrictions`/allow background activity and lock it in recents if the phone's power manager is closing it.
-- **Unexpected loudness:** check whether volume is UAPP software volume, USB/device volume, or the DAC's hardware volume; return the DAC to low gain before testing.
-
-## Hardware and safety
-
-A short, flexible USB-C cable reduces mechanical leverage on the phone port; it does not change sound quality. Support the dongle so it does not hang from the port. Do not use charge-only cables or random charge-through splitters. If simultaneous charging is necessary, use a powered hub explicitly designed for USB host/audio plus charging and test it before relying on it.
-
-For efficient IEMs, low gain is the default. High output power is not a reason to increase volume or claim more detail.
-
-## Evidence and verification
-
-UAPP's official site says it supports external USB DACs, a custom USB audio driver, high-resolution formats, and TIDAL integration. Its forum is useful for version/device-specific troubleshooting but is not a substitute for verifying the user's current screen. Record the exact UAPP version, Android/HyperOS version, DAC display, and any error before making a device-specific claim.
-
-Sources:
-
-- https://extreamsd.com/index.php/products/usb-audio-player-pro
-- https://extreamsd.com/index.php/uapp-overview
-- https://play.google.com/store/apps/details?id=com.extreamsd.usbaudioplayerpro
-- https://extreamsd.com/forum/thread-1476.html
-- https://extreamsd.com/forum/thread-1515.html
-- https://extreamsd.com/forum/thread-1532-post-4208.html
-- https://extreamsd.com/forum/showthread.php?tid=779
-- https://extreamsd.com/forum/showthread.php?tid=553
-- https://www.mi.com/global/product/redmi-note-14-pro-plus-5g/
+Source for UAPP: https://extreamsd.com/index.php/products/usb-audio-player-pro

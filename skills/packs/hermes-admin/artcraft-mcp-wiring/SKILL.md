@@ -31,8 +31,8 @@ The storytold "ArtCraft" desktop apps install a CLI next to the GUI; the CLI dou
 
 | App | CLI exe | Version seen |
 |---|---|---|
-| PhotoCraft | `C:\Program Files\PhotoCraft\photocraft-cli.exe` | 0.7.0 |
-| LightCraft | `C:\Program Files\LightCraft\lightcraft-cli.exe` | 0.6.0 |
+| PhotoCraft | `C:\Program Files\PhotoCraft\photocraft-cli.exe` | 0.24.6 (2026-12-22) |
+| LightCraft | `C:\Program Files\LightCraft\lightcraft-cli.exe` | 0.23.0 (2026-12-22) |
 | DeckCraft | `C:\Program Files\DeckCraft\deckcraft-cli.exe` | 0.6.1 |
 | FigCraft | `C:\Program Files\FigCraft\figcraft-cli.exe` | 0.19.0 (2026-12-06) |
 | PdfCraft | `C:\Program Files\PdfCraft\pdfcraft-cli.exe` | 0.23.2 (2026-12-06) |
@@ -51,6 +51,13 @@ Updates ship through the ArtCraft Launcher, not the CLIs. Wiring survives versio
 - **DeckCraft**: `deckcraft-cli mcp [--connect PORT] [--sample]` — headless default, 25 tools. Connect drives an app started with `--control 7990`. CLI helper: `deckcraft-cli describe ID`.
 - **FigCraft**: `figcraft-cli mcp [--attach PORT|host:port]` (+ global `--no-system-fonts` / `FIGCRAFT_NO_SYSTEM_FONTS=1` for CI-stable renders). Headless default = one untitled document, 18 tools (Figma-class: nodes, auto layout, components, variables, prototyping, Dev Mode code export). Attach drives an app started with `figcraft --control 7979` (loopback only). Starter templates via `run_command` `template.list` → `file.newFromTemplate` (mobile-app, landing-page, dashboard, design-system, wireframe-kit, social-posts, slides, icon-set); MCP prompts: mobile_screen, design_system, landing_page, prototype_flow; resources `figcraft://document|commands|node/{id}|command/{id}`. No roots/sandbox — `open_file`/`save_file`/`export` take arbitrary paths.
 - All: newline-delimited JSON-RPC over stdio (protocol 2025-06-18 accepted), logs to stderr, exit on stdin EOF.
+
+**Changed by 2026-12-22 (seen in the help and a test run of LightCraft 0.23.0 and PhotoCraft 0.24.6):**
+
+- LightCraft's short tool list is the default now (16 tools). `--compact` is still accepted; `--command-tools` brings the long list.
+- Both apps send calls to their open window by themselves, if agents are allowed in the app. `--headless` keeps an agent out of the window; use it in a profile that should work alone.
+- PhotoCraft accepts several `--automation-read-root` folders. A direction without a root is denied.
+- LightCraft doesn't restrict an agent to folders. The hat and the skill do.
 
 Handshake probe (git-bash):
 

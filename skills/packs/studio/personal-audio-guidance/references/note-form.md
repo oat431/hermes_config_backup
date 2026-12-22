@@ -1,6 +1,6 @@
-# Obsidian Audio Knowledge Note Template
+# Form of an audio note
 
-Use this template for durable concept notes in the user's `audio/knowledge/` vault.
+For a concept in `oralita_md/audio/knowledge/`. A setup note in `setup/` follows its neighbours there.
 
 ```markdown
 ---
@@ -14,50 +14,35 @@ tags:
 
 # <Concept>
 
-## Plain-English definition
-
-<What it means without marketing language.>
+## In plain words
+<What it means, without marketing.>
 
 ## Why it matters
+<Which problem it solves, and when to care.>
 
-<What problem it solves and when the reader should care.>
+## How to read the values
 
-## How to interpret values
-
-| Value/label | What it tells you | What it does not prove |
+| Value or label | What it tells you | What it does not prove |
 |---|---|---|
-| <value> | <meaning> | <limitation> |
 
-## Applied to the user's setup
+## In my setup
+<The real chain, and what follows from it.>
 
-```text
-<source → software path → DAC/amp → connector → transducer>
-```
+## Is it worth it?
 
-<Explain the practical implication for owned gear.>
-
-## Decision matrix
-
-| Option | Value | Why | Cheapest reversible test |
+| Option | Value | Why | Cheapest test that can be undone |
 |---|---|---|---|
-| <option> | High / Conditional / Low | <reason> | <test> |
 
 ## Common mistakes
 
-- <mistake>
-- <mistake>
-
 ## Related notes
+- [[NN-Other-Note]]
 
-- [[knowledge/<related-note>]]
+## Sources
 ```
 
-## Authoring rules
-
-- One durable concept per note; use an index/MOC to connect the series.
-- Use numbered, hyphenated filenames and avoid spaces in wikilink targets.
-- Explain every unit (`Ω`, `dB`, `Hz`, `mW`, `Vrms`) on first use.
-- Distinguish technical performance from tuning preference.
-- Include a “what it does not prove” column to prevent marketing claims from becoming conclusions.
-- Tie examples to the user's actual chain, but do not make the concept note dependent on one transient session.
-- Prefer a cheap test, listening comparison, or existing setting before a purchase recommendation.
+- One concept per note. Numbered, hyphenated file names; no spaces in links.
+- Explain every unit the first time: Ω, dB, Hz, mW, Vrms.
+- The column "What it does not prove" is the point of the table: it stops a specification from becoming a promise.
+- Maker's figures, independent measurements and own listening are marked as such.
+- Afterwards: add the note to the index and check that every link opens.

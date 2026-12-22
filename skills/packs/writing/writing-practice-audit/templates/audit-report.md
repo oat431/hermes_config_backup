@@ -39,4 +39,4 @@
 
 ---
 
-<!-- Auditor notes: facts about reviewed media cannot be verified without the source — plot/factual accuracy stays the author's responsibility. Never rewrite the piece unless asked. -->
+<!-- What only the author can know stays unchecked: say so once. Public facts were checked: list them. -->

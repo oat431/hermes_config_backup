@@ -17,9 +17,9 @@ source_checked: 2026-12-22
 | Mind | `selfhood` | Points: helps to think, then to a person |
 | Learning | `selfhood` | Coaches and makes: lessons, notes, slides |
 | Meaning | `selfhood` | Points |
-| Home, People, Places | `sanctuarium` | |
-| Work, Money | `praeceptor` | |
-| Play and making | `artificium` | |
+| Home, Places | `sanctuarium` | |
+| Work, Money, People | `praeceptor` | |
+| Play and making | `artificium` | Makes things together; points for games and hobbies |
 
 **Which one, when two fit?** The purpose decides, not the activity.
 

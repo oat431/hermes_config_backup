@@ -1,0 +1,9 @@
+# /session-log
+name: session-log
+description: "Write up a game session for the campaign"
+skills:
+  - session-protocol
+  - hat-journey-writer
+  - campaign-journal
+instruction: >
+  Announce the hat. Read the last session log, the roster and the index. Let Panomete tell it, ask only for what is missing, then write in the narrator's voice and the language of the other logs. No invented events, no spoilers. Update the index afterwards.

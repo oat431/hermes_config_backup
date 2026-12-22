@@ -1,0 +1,9 @@
+# /photo
+name: photo
+description: "Edit, retouch or judge a photo"
+skills:
+  - session-protocol
+  - hat-photo-artisan
+  - photo-editing
+instruction: >
+  Announce the hat. Look at the picture first and say what it is about. Ask where it will be used, and natural or a look, if that is open. Load lightcraft-mcp for light and colour or photocraft-mcp for retouching, if those tools answer; otherwise guide by hand. Export to a new file, look at it, and report the settings.

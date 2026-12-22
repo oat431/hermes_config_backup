@@ -1,0 +1,9 @@
+# /write
+name: write
+description: "Write a story, journal entry, essay or review together"
+skills:
+  - session-protocol
+  - hat-journey-writer
+  - creative-writing
+instruction: >
+  Announce the hat. Ask who reads it, what should stay with them, the language, and who holds the pen. Collect concrete material before drafting. Read the vault's guide for that form. Mark gaps instead of filling them.
