@@ -133,7 +133,11 @@ Then detail each one:
   - [ ] Card: `hard-conversations`
   - [ ] Skill packs: `skills/Overview.md`, section Praeceptor. Start with `money-roadmap` and `career-coaching`
   - [ ] Create the own money book, and set up a backup for the document vault first
-- [ ] Sanctuarium: Home, Places (no v1 soul to start from)
+- [ ] `sanctuarium`: soul drafted 2026-12-22, new from top to bottom. **Panomete reviews it:**
+  - [ ] Soul: `souls/life-style/sanctuarium-soul.md`. The name "Haven" is a proposal
+  - [ ] The two modes, home keeper and trip planner: do they fit, or is something missing?
+  - [ ] **Later: decide on skills.** Candidates with a source: renting and moving (viewing list, money rules and phrases in `interview-preparation/relocation/`), settling in (`interview-preparation/life-in-bangkok/`), fire safety at home (NOTE 10 in `oralita_md`). Without a source: trip planning, cooking, cleaning and repairs
+  - [ ] Later: `agent-knowledge-base/sanctuarium/`, together with the first skill
 - [ ] Confirm the handoff table in [[03_Life-Style-V2]]
 
 ## Housekeeping
@@ -157,6 +161,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: `sanctuarium` soul drafted. All nine v2 profile souls exist as drafts now
 - [x] 2026-12-22: praeceptor fleet drafted (soul, 2 hats, 7 pack skills, 7 bundles, money book as a spreadsheet, knowledge base, `life-vault` card). The last two v1 life souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: artificium fleet drafted (soul, 3 hats, 9 pack skills and the shared phone skill, 7 bundles, knowledge base). The v1 `photo-artisan`, `audiophile` and `journey-writer` souls and the merged skill removed after a line-by-line check
 - [x] 2026-12-22: selfhood fleet drafted (soul, 5 hats, 20 pack skills, 8 bundles, knowledge base). The v1 `gym`, `health-guide`, `educator`, `book-summarizer` and `deck` souls and the merged skills removed after a line-by-line check

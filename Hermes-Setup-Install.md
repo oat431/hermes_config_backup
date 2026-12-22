@@ -18,7 +18,7 @@ flowchart LR
     D --> E[Step 4: Wire searxng into Hermes]
     E --> F[Step 5: User skills<br/>from workflow/]
     F --> G[Step 6: Main soul]
-    G --> H[Step 7: Profiles<br/>from soul-collection/]
+    G --> H[Step 7: Profiles<br/>from souls/]
     H --> I[Step 8: MCP servers]
     I --> J[Step 9: Desktop + verify]
 ```
@@ -289,7 +289,7 @@ This replaces the default persona with OraMesLita (the router + general helper).
 
 ---
 
-## Step 7 — Install the 8 profiles (from `souls/`)
+## Step 7 — Install the 9 profiles (from `souls/`)
 
 Profile souls live in `souls/` (v2). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
 
@@ -312,7 +312,7 @@ model:
 
 > MCP servers are **per-profile config**, not inherited from the main config — to give a profile MCP, copy the `mcp_servers` block from Step 8 into its `config.yaml` too (that's how the current machine does it: all profiles carry the block).
 
-Repeat for all 8 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
+Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
@@ -324,8 +324,9 @@ Repeat for all 8 (soul filename → profile). All use `deepseek-v4-flash-0731` /
 | selfhood (v2)†    | `souls/life-style/selfhood-soul.md`        |
 | artificium (v2)†  | `souls/life-style/artificium-soul.md`      |
 | praeceptor (v2)†  | `souls/life-style/praeceptor-soul.md`      |
+| sanctuarium (v2)† | `souls/life-style/sanctuarium-soul.md`     |
 
-† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. Paths start at the repo root. Each is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. `sanctuarium` is new and replaces nothing. Paths start at the repo root. Each is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 

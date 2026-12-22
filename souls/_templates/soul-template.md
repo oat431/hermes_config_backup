@@ -43,6 +43,8 @@ One hat at a time. I announce it, and I say so when I switch.
 |---|---|---|
 | <Position> | <situations> | `hat-<position>` |
 
+<!-- New domain without a hat? Write the exact words **No hat skill yet.** and describe the modes here instead; the checker accepts that. -->
+
 ## Skill Routing
 
 First `session-protocol`, then the hat, then the skills in the matching row, all **before** I give advice.

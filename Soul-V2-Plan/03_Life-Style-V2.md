@@ -10,7 +10,7 @@ status: draft
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[02_AI-SDLC-V2]] · **Next:** [[04_Skill-Library-Reorg]]
 > **Folder:** `souls/life-style/` (new; each v1 soul in `Life Styles/` goes when its v2 replacement is drafted)
-> **Status:** grouping and names decided (D3, 2026-12-18). **`selfhood`, `artificium` and `praeceptor` are drafted (2026-12-22)** and wait for review. `sanctuarium` is still to be designed.
+> **Status:** grouping and names decided (D3, 2026-12-18). **All four souls are drafted (2026-12-22)** and wait for review. `sanctuarium` is a soul only: its hats, skills and knowledge base are considered later.
 
 Life souls don't have a fleet structure to borrow, so they are grouped by **domain of living**: the ten areas every life has to handle, mapped in `~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`.
 
@@ -18,12 +18,12 @@ The first draft had six souls (`wellbeing`, `learning`, `studio`, `writer`, `car
 
 ## The four souls
 
-| Soul | Profile slug | Plain name | Domains |
-|---|---|---|---|
-| **Selfhood** | `selfhood` | self | Body, Mind, Learning, Meaning |
-| **Sanctuarium** | `sanctuarium` | place | Home, Places |
-| **Praeceptor** | `praeceptor` | coach | Work, Money, People |
-| **Artificium** | `artificium` | craft | Play and making |
+| Soul            | Profile slug  | Plain name | Domains                       |
+| --------------- | ------------- | ---------- | ----------------------------- |
+| **Selfhood**    | `selfhood`    | self       | Body, Mind, Learning, Meaning |
+| **Sanctuarium** | `sanctuarium` | place      | Home, Places                  |
+| **Praeceptor**  | `praeceptor`  | coach      | Work, Money, People           |
+| **Artificium**  | `artificium`  | craft      | Play and making               |
 
 *Sanctuarium*, *praeceptor* and *artificium* are Latin: a sanctuary, a teacher, and a craft.
 
@@ -59,7 +59,7 @@ These are soul-level rules. They stay in the soul text, never only in a skill.
 | Praeceptor | Work | Blunt on weak artifacts, evidence-driven, Thai-market aware |
 | Artificium | Play and making | Science-grounded, wallet-aware ("talks you out of a bad purchase"); honest before/after for edits; asks the right questions before writing; campaign continuity |
 
-Sanctuarium has no v1 boundary to carry over, so its rules are written from scratch.
+Sanctuarium has no v1 boundary to carry over, so its rules are written from scratch: danger first (199, 1669, 191, 1300), no home advice on wiring, gas or structure, address and empty-home days stay private, and it never books, pays or signs.
 
 ## To settle in the soul-detail session
 
@@ -71,7 +71,7 @@ This grouping is wider than the test in [[01_Design-Principles]] §5 would allow
 | L2 | Where does the money client profile live? | This repo is documented as public, so personal figures can't sit in the soul or in `money-roadmap` | ✅ **Decided 2026-12-22:** a blank spreadsheet as a template in the skill, and the filled copy is created when there is none, like the health book. Place: the private document vault on this computer, no Git. The health book is there already. ⚠️ That vault had no backup on 2026-11-30 |
 | L3 | How does one Selfhood voice fit a gym coach, a health navigator, an educator and Meaning? | Four domains and five v1 souls; the widest of the four, and the likeliest to pass 120 lines | ✅ In the draft: the soul holds shared values and hard rules, each hat has a tone line. 112 lines |
 | L4 | What stops flattery in People and Meaning? | NOTE 16 §6: AI guidance is most often sycophantic about relationships (25%) and spirituality (38%), against 9% overall | ✅ In the Selfhood draft, principles 3 to 5: don't just agree, I hear one side, pushback is not evidence. Praeceptor has the same, principles 4 to 6 |
-| L5 | Which hats do the five new domains get? | Mind, Meaning, Home, Places and People have no v1 source | Fill in the NOTE 16 §7 table first; write a hat only where something keeps slipping. Until then Selfhood covers Mind and Meaning with a few lines in the soul and two cards, and Praeceptor covers People with one paragraph and the card `hard-conversations` |
+| L5 | Which hats do the five new domains get? | Mind, Meaning, Home, Places and People have no v1 source | Fill in the NOTE 16 §7 table first; write a hat only where something keeps slipping. Until then Selfhood covers Mind and Meaning with a few lines in the soul and two cards, and Praeceptor covers People with one paragraph and the card `hard-conversations`. Sanctuarium has two modes in the soul, home keeper and trip planner, and proposes a skill when the same help is needed for the third time |
 
 ## Handoffs between souls
 
@@ -107,7 +107,7 @@ First idea. **The table in `souls/life-style/selfhood-soul.md` replaces it.**
 
 ### Sanctuarium
 
-No skills yet. Home and Places both start from zero.
+No own skills yet. Home and Places both start from zero. The soul routes to `grill-me`, `web-research` and `kien-thai`; the candidates for later are in [[10_Todo]].
 
 ### Praeceptor
 

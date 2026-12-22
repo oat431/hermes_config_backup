@@ -117,7 +117,8 @@ for path in sorted((ROOT / "souls").glob("*/*-soul.md")):
     for n in sorted(names - set(skills)):
         errors.append(f"{rel(path)}: names skill '{n}', which doesn't exist")
     hats = set(re.findall(r"`(hat-[a-z-]+)`", text))
-    if not hats:
+    # A new soul may start without hats, but it has to say so.
+    if not hats and "**No hat skill yet.**" not in text:
         errors.append(f"{rel(path)}: no hats")
 
 # --- bundles

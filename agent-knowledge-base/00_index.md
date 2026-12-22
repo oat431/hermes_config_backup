@@ -30,7 +30,7 @@ created: 2026-12-21
 | `selfhood` | `selfhood/00_map.md` | Draft, 2026-12-22 |
 | `artificium` | `artificium/00_map.md` | Draft, 2026-12-22 |
 | `praeceptor` | `praeceptor/00_map.md` | Draft, 2026-12-22 |
-| `sanctuarium` | none yet | Last life-style fleet |
+| `sanctuarium` | none yet | Soul drafted 2026-12-22; notes follow with its skills |
 
 ## Rules of this folder
 

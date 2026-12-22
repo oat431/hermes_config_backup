@@ -3,7 +3,7 @@
 | Folder | Holds |
 |---|---|
 | `ai-sdlc/` | The five team souls: `operator`, `designer`, `manager`, `auditor` and `worker`. All are drafts |
-| `life-style/` | `selfhood`, `artificium` and `praeceptor`, all drafts. `sanctuarium` comes next |
+| `life-style/` | `selfhood`, `artificium`, `praeceptor` and `sanctuarium`, all drafts. `sanctuarium` is new: it has no hats, skills or knowledge base yet |
 | `_templates/` | `soul-template.md` and `hat-template.md` |
 | `scripts/` | `check_fleet.py`, which checks souls, hats, skills and bundles |
 

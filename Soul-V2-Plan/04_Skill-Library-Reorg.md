@@ -67,7 +67,7 @@ skills/
 | Soul | Installs packs |
 |---|---|
 | `selfhood` | `wellbeing`, `learning`, `presentation`, `language` |
-| `sanctuarium` | none yet (Home and Places are new domains) |
+| `sanctuarium` | none yet (Home and Places are new domains). Uses `shared`, and `kien-thai` from `language` |
 | `praeceptor` | `career`, `money` |
 | `artificium` | `studio`, `writing`, `language` |
 
