@@ -2,7 +2,7 @@
 title: "Life Style V2"
 tags: [hermes, soul, fleet, plan, v2, life-style]
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-22
 status: draft
 ---
 
@@ -10,7 +10,7 @@ status: draft
 
 > **Index:** [[00_Soul-V2-Plan-Index]] · **Prev:** [[02_AI-SDLC-V2]] · **Next:** [[04_Skill-Library-Reorg]]
 > **Folder:** `souls/life-style/` (new; each v1 soul in `Life Styles/` goes when its v2 replacement is drafted)
-> **Status:** grouping and names decided (D3, 2026-12-18). Soul details (hats, voice, routing) are still to be designed, together with the AI-SDLC fleet.
+> **Status:** grouping and names decided (D3, 2026-12-18). **`selfhood` is drafted (2026-12-22)** and waits for review. `artificium`, `praeceptor` and `sanctuarium` are still to be designed.
 
 Life souls don't have a fleet structure to borrow, so they are grouped by **domain of living**: the ten areas every life has to handle, mapped in `~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`.
 
@@ -65,13 +65,13 @@ Sanctuarium has no v1 boundary to carry over, so its rules are written from scra
 
 This grouping is wider than the test in [[01_Design-Principles]] §5 would allow on its own. These points are where that could bite:
 
-| # | Question | Why it matters | Suggested default |
+| # | Question | Why it matters | Suggested default, or what was done |
 |---|---|---|---|
 | L1 | How does Praeceptor keep money figures away from Work and People sessions? | v1 says financial data never leaves the `financial-advisor` profile. Memory is per profile, so all three domains now share one | Hard rule: figures are used only under the money hat, and never quoted in Work or People answers |
-| L2 | Where does the money client profile live? | This repo is documented as public, so personal figures can't sit in the soul or in `money-roadmap` | ⏳ Decide when the finance skill is built (later, 2026-12-21). The knowledge base is public now, so suggested: a public blank template, with the filled-in copy git-ignored (P1 in [[12_Pre-Flight-Script]]). Same question for health |
-| L3 | How does one Selfhood voice fit a gym coach, a health navigator, an educator and Meaning? | Four domains and five v1 souls; the widest of the four, and the likeliest to pass 120 lines | Keep the soul to shared values and hard rules; let the hats carry the tone |
-| L4 | What stops flattery in People and Meaning? | NOTE 16 §6: AI guidance is most often sycophantic about relationships (25%) and spirituality (38%), against 9% overall | "Don't just agree" as a hard rule in Selfhood and Praeceptor |
-| L5 | Which hats do the five new domains get? | Mind, Meaning, Home, Places and People have no v1 source | Fill in the NOTE 16 §7 table first; write a hat only where something keeps slipping |
+| L2 | Where does the money client profile live? | This repo is documented as public, so personal figures can't sit in the soul or in `money-roadmap` | ⏳ Decide when the finance skill is built (later, 2026-12-21). The knowledge base is public now, so suggested: a public blank template, with the filled-in copy git-ignored (P1 in [[12_Pre-Flight-Script]]). Same question for health: the skill has a blank structure only, and the place of the filled-in book is **not chosen**. It must not be a public repo, and `oralita_md` is one |
+| L3 | How does one Selfhood voice fit a gym coach, a health navigator, an educator and Meaning? | Four domains and five v1 souls; the widest of the four, and the likeliest to pass 120 lines | ✅ In the draft: the soul holds shared values and hard rules, each hat has a tone line. 112 lines |
+| L4 | What stops flattery in People and Meaning? | NOTE 16 §6: AI guidance is most often sycophantic about relationships (25%) and spirituality (38%), against 9% overall | ✅ In the Selfhood draft, principles 3 to 5: don't just agree, I hear one side, pushback is not evidence. Praeceptor gets the same |
+| L5 | Which hats do the five new domains get? | Mind, Meaning, Home, Places and People have no v1 source | Fill in the NOTE 16 §7 table first; write a hat only where something keeps slipping. Until then Selfhood covers Mind and Meaning with a few lines in the soul and two cards |
 
 ## Handoffs between souls
 
@@ -91,6 +91,8 @@ First draft, to confirm in the soul-detail session.
 Only domains with existing skills are listed. New domains get rows when their hats are designed.
 
 ### Selfhood
+
+First idea. **The table in `souls/life-style/selfhood-soul.md` replaces it.**
 
 | Trigger | Mode | Load first |
 |---|---|---|

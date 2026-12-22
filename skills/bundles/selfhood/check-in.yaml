@@ -1,0 +1,10 @@
+# /check-in
+name: check-in
+description: "Weekly review of training, food, sleep and body numbers"
+skills:
+  - session-protocol
+  - hat-fitness-coach
+  - weekly-training-review
+  - fitness-coaching
+instruction: >
+  Announce the hat. Collect the week from the logs, ask only for what is missing, compare averages with earlier weeks, and propose one change at most. Write the review where the vault keeps it.

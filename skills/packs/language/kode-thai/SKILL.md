@@ -1,6 +1,13 @@
 ---
 name: kode-thai
-description: Run an iterative audit-and-fix loop on Thai prose using the kien-thai skill — repeats audit/fix passes until a full pass produces zero new edits. TRIGGER when user invokes `/kode-thai`, asks for "audit loop" / "วน audit" / "ตรวจวนๆ" / "ขัดภาษาไทยให้สุด" on Thai writing, says variants of "แก้ไปเรื่อยๆ จนกว่าจะไม่เจอที่ผิด", or explicitly requests repeated review passes on Thai prose. DO NOT TRIGGER for single-pass rewrites or one-off Thai edits (use kien-thai directly), or for non-Thai content.
+description: "Use when Thai prose needs repeated check-and-fix passes until nothing is left: /kode-thai, audit loop, วน audit, ตรวจวนๆ, ขัดภาษาไทยให้สุด. For one single pass use kien-thai."
+version: 2.0.0
+author: chakrit (kien-thai)
+license: MIT
+metadata:
+  hermes:
+    tags: [thai, audit, editing]
+    related_skills: [kien-thai, thai-translation-pipeline]
 ---
 
 # kode-thai

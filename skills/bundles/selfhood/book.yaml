@@ -1,0 +1,8 @@
+# /book
+name: book
+description: "Turn a book, a series or a paper into notes"
+skills:
+  - session-protocol
+  - hat-book-summarizer
+instruction: >
+  Announce the hat. Look at the source, then load the one skill that fits: technical-book-summaries, narrative-book-summaries, fiction-book-summaries or research-paper-summaries. Confirm source, shape and destination before writing. Never invent a page or a quote.

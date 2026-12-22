@@ -7,7 +7,7 @@ required section order, Memorable Quotes verbatim against the extract
 wikilinks restricted to the vault's own note stems.
 
 Usage:
-  python check_chapter_notes.py --vault "F:/vault/Book/Title" \
+  python check_chapter_notes.py --vault "C:/vault/Book/Title" \
       --extracts "C:/temp/run/extracts" \
       --expect "C:/temp/run/expect.json" \
       [--skip "Title - Overview.md"]

@@ -17,7 +17,7 @@ Maintenance operations that keep a multi-vault Obsidian setup healthy: wikilink 
 
 ## Post-Batch Verification (After Sub-Agent Batches)
 
-After delegating batch work where sub-agents write .md files (common in the `oralita-book-sum-obs` pipeline), run these checks on EVERY batch before proceeding to the next batch or claiming completion. For the full scope, staging, resolver, and evidence checklist, see `references/post-batch-verification-gates.md`.
+After delegating batch work where sub-agents write .md files (common in the `technical-book-summaries` pipeline), run these checks on EVERY batch before proceeding to the next batch or claiming completion. For the full scope, staging, resolver, and evidence checklist, see `references/post-batch-verification-gates.md`.
 
 ### 1. Language Check (Triage, Not Auto-Rewrite)
 

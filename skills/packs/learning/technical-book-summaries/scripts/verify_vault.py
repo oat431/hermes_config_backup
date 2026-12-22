@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify an Oralita book-to-Obsidian run.
+"""Verify a book-to-vault run.
 
 The verifier checks manifest/path safety, expected outputs, basic Markdown
 structure, source markers, frontmatter when PyYAML is available, and wikilinks.

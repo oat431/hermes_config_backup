@@ -7,9 +7,9 @@ description: Fill incomplete Obsidian vaults from overview files + web sources. 
 
 Take an incomplete Obsidian vault (overview/stubs only) and fill all missing topic notes with structured content, visuals, and cross-links.
 
-## Overlap with `oralita-book-sum-obs`
+## Overlap with `technical-book-summaries`
 
-For PDF-based book summarization, use `oralita-book-sum-obs` — it has the full extraction + sub-agent pipeline. For overview-driven vault filling from web sources or body-of-knowledge documents, use this skill. For the direct book synthesis pattern (reading extracted PDF text and writing chapter files inline), see `oralita-book-sum-obs` → `references/direct-book-synthesis.md`.
+For PDF-based book summarization, use `technical-book-summaries` — it has the full extraction + sub-agent pipeline. For overview-driven vault filling from web sources or body-of-knowledge documents, use this skill. For the direct book synthesis pattern (reading extracted PDF text and writing chapter files inline), see `technical-book-summaries` → `references/direct-book-synthesis.md`.
 
 ## Overlap with `obsidian-vault-builder`
 

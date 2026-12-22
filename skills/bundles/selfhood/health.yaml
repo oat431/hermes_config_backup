@@ -1,0 +1,9 @@
+# /health
+name: health
+description: "Which door for a symptom or injury, and what to bring"
+skills:
+  - session-protocol
+  - hat-health-navigator
+  - thai-health-navigation
+instruction: >
+  Check for emergency signs before anything else, and lead with 1669 if there is one. Then ask who it is for and which coverage they have. Give the door, what to bring, what to say, and when to go sooner. No diagnosis.

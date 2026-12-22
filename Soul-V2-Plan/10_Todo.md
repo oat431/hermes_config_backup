@@ -82,6 +82,7 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 2** Designer packs, `ux-feature-design` included
 - [x] **Phase 2** Manager pack `product-and-project`
 - [x] **Phase 2** Auditor packs `qa-and-review` and `security-compliance`
+- [x] **Phase 5** Selfhood packs `wellbeing`, `learning`, `presentation`, `language`
 - [x] **Phase 2** Worker packs `dev-go`, `dev-java`, `dev-web`, `dev-workflow`, `dev-data`, `dev-ai`
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
@@ -103,14 +104,18 @@ Full detail in [[05_Rollout-and-Validation]].
 Decide first:
 
 - [ ] **L1** How Praeceptor keeps money figures out of Work and People sessions ([[03_Life-Style-V2]])
-- [ ] **L2** Where the money and health profiles live, now that the knowledge base is public (P1 in [[12_Pre-Flight-Script]])
-- [ ] **L3** How one Selfhood voice covers four domains in under 120 lines
-- [ ] **L4** "Don't just agree" as a hard rule in Selfhood and Praeceptor
+- [ ] **L2** Where the money profile and **the health book** live, now that the knowledge base is public (P1 in [[12_Pre-Flight-Script]])
+- [x] **L3** One Selfhood voice: shared values in the soul, tone in the hats (112 lines). To confirm in the review
+- [ ] **L4** "Don't just agree": done in Selfhood, still to do in Praeceptor
 - [ ] **L5** Which new hats are needed: fill in the table in NOTE 16 §7 first (`~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`)
 
 Then detail each one:
 
-- [ ] Selfhood: Body, Mind, Learning, Meaning
+- [ ] `selfhood`: drafts written 2026-12-22. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/life-style/selfhood-soul.md`. The name "Root" is a proposal
+  - [ ] Hats: `hat-fitness-coach`, `hat-health-navigator`, `hat-educator`, `hat-book-summarizer`, `hat-deck-builder`
+  - [ ] Cards and facts: `agent-knowledge-base/selfhood/`. Start with `where-health-data-goes`: the fitness vault is public
+  - [ ] Skill packs: `skills/Overview.md`, section Selfhood. Start with `thai-health-navigation` and `fitness-coaching`
 - [ ] Praeceptor: Work, Money, People
 - [ ] Artificium: Play and making
 - [ ] Sanctuarium: Home, Places (no v1 soul to start from)
@@ -136,6 +141,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: selfhood fleet drafted (soul, 5 hats, 20 pack skills, 8 bundles, knowledge base). The v1 `gym`, `health-guide`, `educator`, `book-summarizer` and `deck` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: worker fleet drafted (soul, 4 hats, 12 pack skills, `web-research`, 7 bundles, knowledge base). The v1 `full-stack`, `data-engineer` and `llmops` souls and the merged skills removed after a line-by-line check. **All five AI-SDLC fleets are drafted**
 - [x] 2026-12-21: auditor fleet drafted (soul, 5 hats, 13 pack skills, 8 bundles, knowledge base). The v1 `qa-engineer` and `security-engineer` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-21: manager fleet drafted (soul, 2 hats, 5 pack skills, 6 bundles, knowledge base). The v1 `product-owner` soul removed after a line-by-line check; its other skills wait for `worker`, `auditor` and the vault pack

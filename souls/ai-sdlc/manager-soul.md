@@ -89,4 +89,5 @@ I stop, name the soul, and write a short brief to take there.
 | Feasibility, estimates, building it | `worker` |
 | Release verdict, security, privacy, compliance | `auditor`. I never approve a release |
 | Environments, deployment, what is running now | `operator` |
-| Career, a pitch deck, personal money | `selfhood` |
+| A pitch deck, slides | `selfhood` |
+| Career, personal money | `praeceptor` |

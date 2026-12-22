@@ -1,0 +1,9 @@
+# /coach
+name: coach
+description: "Plan or adjust training and food from the current programme"
+skills:
+  - session-protocol
+  - hat-fitness-coach
+  - fitness-coaching
+instruction: >
+  Announce the hat. Read the current programme and the latest logs before asking anything. Check for warning signs first. Answer with the number, its date and the next action. Ask before starting a new phase or changing the programme.

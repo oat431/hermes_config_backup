@@ -1,250 +1,103 @@
 ---
 name: presentation-design
-description: "Build colorful, decorated PPTX presentations with themes."
-version: 1.0.0
-author: deck
+description: "Use when slides are planned, designed or built as PowerPoint, from notes, a document or an idea. Covers the story, one idea per slide, brand rules, building with Python and checking the result."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [windows, macos, linux]
 metadata:
   hermes:
-    tags: [pptx, powerpoint, design, presentation, color, layout, visual]
-    category: creative
-    related_skills: [powerpoint, claude-design, baoyu-infographic]
+    tags: [presentation, pptx, slides, design, brand]
+    related_skills: [deckcraft-decks, slidev, educational-content-authoring]
 ---
 
 # Presentation Design
 
-Design principles and practical patterns for building **visually rich**
-PPTX presentations using python-pptx (via the `powerpoint` skill's
-`pptx_create.py`). This skill covers the *design layer* — color,
-decoration, layout, visual hierarchy — while `powerpoint` covers the
-*mechanical layer* (JSON spec format, create/read/edit commands).
+The story first, then slides that carry it, then a file that was opened and looked at.
 
-## When to Use
+## Which tool
 
-- Building a presentation that needs to look polished, not just functional.
-- Adding color themes, decorative shapes, section backgrounds, accent bars.
-- Choosing color palettes for educational or informational decks.
-- Converting a plain text-heavy deck into a visually engaging one.
-
-## Pitfalls
-
-### ⚠️ Brand CI Compliance: Strict Override
-
-When the user provides a brand CI (corporate identity) or style guide, use it **exclusively**. Do not fall back to generic palettes or invent "nice" colors. This overrides all semantic color mapping examples below.
-
-**Checklist before applying colors:**
-- [ ] Read the user's brand CI file (usually `02_visual-identity.md` or similar)
-- [ ] Extract exact hex values for primary, secondary, accent, info, warning, error, neutral
-- [ ] Map sections to brand colors by semantic role (e.g., "core work" → primary, "supporting" → secondary)
-- [ ] Use brand color **names** in outlines (e.g., "Primary `#1FB854`"), not generic names (e.g., "Navy `#1B2A4A`")
-- [ ] Verify section headers, slide backgrounds, and accent shapes all use brand tokens
-
-**If you're unsure:** Ask which brand CI to use before generating the deck. Never assume generic palettes are acceptable when the user has a defined brand.
-
-### ⚠️ Units: Inches, Not Points
-
-`pptx_create.py` uses `Inches()` for ALL shape positions and sizes.
-The JSON spec values are **inches**, not points.
-
-| What you mean | Points | Inches (what to put in spec) |
-|---|---|---|
-| Full slide width (16:9) | 960 | 13.333 |
-| Full slide height (16:9) | 540 | 7.5 |
-| 8pt decorative bar | 8 | 0.111 |
-| 6pt thin accent | 6 | 0.083 |
-| 50pt shape | 50 | 0.694 |
-
-**Conversion:** inches = points ÷ 72
-
-If you put `960` meaning "960 points = full width", the shape will be
-960 inches wide — invisible or broken. Always convert first.
-
-### ⚠️ pptx_read.py Does NOT Report Decorations
-
-`pptx_read.py --outline` reports texts, tables, images, charts, and
-notes — but **NOT** background colors or decorative shapes. To verify
-that backgrounds and shapes were applied, read the file directly:
-
-```python
-from pptx import Presentation
-prs = Presentation('deck.pptx')
-for slide in prs.slides:
-    bg = slide.background.fill
-    print(f'bg_type={bg.type}, shapes={len(list(slide.shapes))}')
-```
-
-### ⚠️ Blank Layout for Full Control
-
-When using decorative shapes and custom backgrounds, use `"layout": "blank"`.
-Title and title_content layouts have placeholders that may overlap with
-your decorations. For section divider slides, always use blank.
-
-### ⚠️ Inches Arithmetic: Float First, Wrap Last
-
-**`Inches(a) * Inches(b)` produces an `Emu`, not `Inches`.**
-`Emu` objects have no `.inches` property — calling `total_w.inches`
-where `total_w = Inches(3) * Inches(2.5)` raises `AttributeError`.
-
-**The fix:** Do all arithmetic with plain floats, then wrap the final
-result in `Inches()` at the call site. Never chain `Inches()` through
-multiplication or addition.
-
-```python
-# ❌ BROKEN — Inches * Inches = Emu, no .inches property
-layer_w = Inches(2.5)
-gap = Inches(0.3)
-total_w = Inches(3) * layer_w + Inches(2) * gap
-x0 = Inches((13.333 - total_w.inches) / 2)  # AttributeError!
-
-# ✅ CORRECT — plain floats, Inches() only at final position/size calls
-layer_w = 2.5
-gap = 0.3
-total_w = 3 * layer_w + 2 * gap
-x0 = (13.333 - total_w) / 2
-rounded(slide, x0, y, layer_w, layer_h, WHITE)  # I() helper wraps each call
-```
-
-**Recommended:** Use a shorthand `I = Inches` or `def I(v): return Inches(v)`
-and keep all layout math as plain floats. This avoids the trap entirely
-and makes the code cleaner.
-
-### ⚠️ Custom Script vs JSON Spec: When to Go Raw
-
-`pptx_create.py` with a JSON spec is great for straightforward decks, but
-when you need **complex visual components** (cards with accent strips,
-numbered badges inside ovals, flow diagrams with arrows, code-file trees,
-multi-row stat cards), the JSON spec becomes unwieldy. For decks with 5+
-slides that each need custom component layouts, write a **raw python-pptx
-script** instead. See `references/custom-pptx-patterns.md` for the helper
-library and slide-builder patterns used in production.
-
-## Design Patterns
-
-### Color-Coded Sections
-
-Give each major section its own color identity. This creates visual
-wayfinding — the audience knows where they are in the deck by the color.
-
-**Structure:**
-- Section divider slide: bold solid background in the section color
-- Content slides within section: light tinted background (10-15% opacity feel)
-- Top accent bar: full-width thin stripe in the section color
-- Left accent bar: short colored line under the title area
-
-**Example palette (5 sections):**
-
-| Section | Bold BG | Tinted BG | Accent |
-|---|---|---|---|
-| Opening/Title | `1B2A4A` (navy) | `F8F9FA` (light gray) | `FF6B6B` (coral) |
-| Reviews | `FF6B6B` (coral) | `FFF5F5` (light pink) | `FF6B6B` |
-| Storytelling | `4ECDC4` (teal) | `F0FAF9` (light teal) | `4ECDC4` |
-| Scripts | `6B5B95` (purple) | `F5F3FA` (light purple) | `6B5B95` |
-| Wishing | `F18F01` (amber) | `FFF8EE` (light amber) | `F18F01` |
-| Summary | `1B2A4A` (navy) | — | mixed accents |
-
-### Decorative Shape Recipe (per content slide)
-
-```json
-{
-  "layout": "title_content",
-  "background": "F0FAF9",
-  "shapes": [
-    {"type": "rectangle", "left": 0, "top": 0, "width": 13.333, "height": 0.083, "fill": "4ECDC4"},
-    {"type": "rectangle", "left": 0.833, "top": 1.25, "width": 0.694, "height": 0.069, "fill": "4ECDC4"}
-  ]
-}
-```
-
-- Top bar: `left=0, top=0, width=13.333, height=0.083` — full-width thin stripe
-- Accent line: `left=0.833, top=1.25, width=0.694, height=0.069` — short bar near title
-
-### Section Divider Recipe
-
-```json
-{
-  "layout": "blank",
-  "background": "FF6B6B",
-  "shapes": [
-    {"type": "rectangle", "left": 0, "top": 0, "width": 13.333, "height": 0.111, "fill": "FFFFFF"},
-    {"type": "rectangle", "left": 0, "top": 7.389, "width": 13.333, "height": 0.111, "fill": "FFFFFF"}
-  ],
-  "title": "Section Name",
-  "subtitle": "Tagline"
-}
-```
-
-White bars at top and bottom create a "framed" effect on bold backgrounds.
-
-### Semantic Color Mapping
-
-Assign colors by *meaning*, not randomly:
-
-| Color | Use for |
+| Situation | Tool |
 |---|---|
-| Blue (`2E86AB`) | Information, expository, facts |
-| Orange (`F18F01`) | Narrative, storytelling, warmth |
-| Red (`C73E1D`) | Warnings, persuasive, emphasis |
-| Coral (`FF6B6B`) | Evaluation, reviews, verdicts |
-| Teal (`4ECDC4`) | Growth, processes, positive |
-| Purple (`6B5B95`) | Creative, scripts, performance |
-| Navy (`1B2A4A`) | Authority, title, summary |
-| Dark text on light bg | Default body text |
-| White on bold bg | Section divider text |
+| New PowerPoint with a designed look | This skill: python-pptx with `scripts/deck_kit.py` |
+| DeckCraft is wanted, or many slides driven by commands | `deckcraft-decks` |
+| Slides in Markdown, live code, a talk in the browser | `slidev` |
+| Small edit to a file that exists, or a company template | Hermes' own `microsoft-office` skill |
 
-### Bookend Slides (Title & Summary)
+## 1. Agree
 
-Use the darkest color (`1B2A4A` navy) with mixed accent bars from all
-sections. This frames the deck visually — the audience returns to the
-same "home base" color at the end.
+- Who listens, what they should do or understand afterwards, how many minutes.
+- Presented live, or read alone? A deck for reading may hold more text.
+- **Branded or neutral?** For a brand: which files hold its rules. Never guess the colours.
+- Language, and where the file goes.
 
-## Workflow: Plain → Colorful
+## 2. Outline before design
 
-1. **Build the plain deck first** — get content, structure, and one-concept-per-slide right.
-2. **Identify sections** — group slides by topic, assign each a color.
-3. **Add backgrounds** — section dividers get bold BG, content slides get tinted BG.
-4. **Add accent shapes** — top bars and title underlines on every content slide.
-5. **Color the text** — headings and key terms get semantic colors, body stays dark.
-6. **Verify with python-pptx** — `pptx_read.py` won't show decorations; read directly.
-7. **Regenerate** — overwrite the .pptx with `pptx_create.py`.
+One line per slide, the title being the statement the slide proves:
 
-## Quick Reference: Shape Dimensions (16:9)
+| # | Title as a statement | Evidence on the slide | In the notes |
+|---|---|---|---|
+| 3 | Caching cut waiting time by 40% | Before and after chart | How it was measured |
 
-| Element | Left | Top | Width | Height |
-|---|---|---|---|---|
-| Full-width top bar | 0 | 0 | 13.333 | 0.083 |
-| Full-width thick bar | 0 | 0 | 13.333 | 0.111 |
-| Bottom bar | 0 | 7.389 | 13.333 | 0.111 |
-| Title accent line | 0.833 | 1.25 | 0.694 | 0.069 |
-| Left sidebar | 0 | 0 | 0.15 | 7.5 |
+- **One idea per slide.** A title that needs "and" is two slides.
+- "Performance" is a topic. "Caching cut waiting time by 40%" is a statement.
+- Details go into the speaker notes. Every content slide has notes.
+- Numbers come with a source. A number I cannot trace is not used.
+- **20 slides or more: show the outline and wait for a yes.** For shorter decks, show it and go on, unless the user wants to look first.
 
-All values in inches. For 4:3 slides, use 10.0 × 7.5 instead of 13.333 × 7.5.
+Notes or a vault as the source: `references/from-notes.md`.
 
-## Visual Component Library
+## 3. Design
 
-The user prefers **visually rich, component-based layouts** over plain text and bullets. Every slide should use at least one visual component: cards, tables, flows, badges, panels, or chip rows.
+**With a brand, its rules decide everything.** Read them at build time and take each colour from the file. For the user's own brand: `VAULTS_ROOT/oralita_md/personal/brand/`, starting with `06_deck-infographic.md`, then `03_style-guide.md`, and `05_data-viz.md` for charts. It allows nine slide types and forbids gradients, shadows, emoji icons and stock images. The brand wins over every suggestion below.
 
-For the complete component catalog with examples, patterns, and implementation details, see [`references/visual-components.md`](references/visual-components.md).
+**Neutral decks:**
 
-**Quick reference:**
-- **Cards** (2-col, 3-col, 4-col): Comparing concepts, showing options
-- **Styled tables**: Exact values, structured data
-- **Flow diagrams**: Processes, lifecycles, sequences
-- **Badges/chips**: Numbering, categorization, status
-- **Code blocks**: Technical examples, formulas
-- **Concept panels**: Explaining a single idea
-- **Banners**: Key takeaways, warnings, calls to action
-- **Section dividers with ghost numbers**: Major transitions
+- One dark or light base, one strong colour, one supporting colour. Colour has a meaning, or it is left out.
+- Two fonts at most. Titles from 32 pt, body from 20 pt (24 pt for a room).
+- About 40 words per slide at most, or one visual.
+- Shape the content instead of listing it: comparison as two columns, order as steps, exact values as a table, one number large. A short list is fine when it is a list.
+- Same places on every slide for title, footer and page number.
+- Good contrast; colour is never the only signal.
 
-**Rule:** Never use plain bullet lists. Always use a visual component to structure information.
+Component choices and layout numbers: `references/components.md`.
 
-## Large Deck Generation
+## 4. Build
 
-For presentations with 100+ slides, use the split-merge-style workflow described in [`references/merge-style-technique.md`](references/merge-style-technique.md). This avoids JSON size limits and ensures consistent brand CI styling across all slides.
+One script per deck, kept next to the file, so a change is a new run:
 
-## Custom python-pptx Scripts (Raw API)
+```python
+from deck_kit import Deck
+deck = Deck(palette={"bg": "1B1717", "text": "CAC9C9", "primary": "1FB854"}, font="Sarabun")
+s = deck.slide("Caching cut waiting time by 40%", notes="Measured over two weeks …")
+deck.columns(s, [("Before", ["…"]), ("After", ["…"])])
+deck.save("out.pptx")
+```
 
-When the JSON spec approach is too limiting for complex visual components,
-write a raw python-pptx script. See [`references/custom-pptx-patterns.md`](references/custom-pptx-patterns.md)
-for the complete helper library, component builders, and slide-builder
-patterns proven across multiple production decks.
+- Copy `scripts/deck_kit.py` next to the script, or add its folder to the path. Colours above are an example; read the real ones.
+- Python needs `python-pptx`. Hermes' own environment has it.
+- Positions are **inches**. A slide is 13.333 × 7.5. Calculate with plain numbers and convert at the end.
+- Fonts must exist on the machine that shows the deck, or the layout moves. Thai needs its own font setting, which the kit writes.
+- Long decks: one function per section in one script. Copying slides between files loses pictures and charts.
+
+## 5. Look at it
+
+```bash
+python scripts/check_deck.py out.pptx --expect 12 --max-words 40 --min-size 18
+deckcraft-cli render out.pptx --all --scale 1 render
+```
+
+The first counts slides, notes, words, small text and shapes outside the slide. The second draws every slide as a picture, without PowerPoint. **Look at the pictures:** text that runs over, overlaps, weak contrast, Thai marks cut off, broken lines. Fix, build again, look again.
+
+Not rendered means not checked, and the report says so.
+
+## Improving a deck that exists
+
+Keep the original. Read all slides and notes first, then list what I would change: slides with two ideas, titles that are topics, walls of text, tables that should be charts. The message and the numbers stay. Show the list before rebuilding, and say afterwards what changed.
+
+## Done when
+
+- [ ] The outline works without the slides
+- [ ] Slide count and notes match the plan
+- [ ] Every slide was looked at as a picture
+- [ ] Numbers and quotes trace to a source; brand checklist passed
+- [ ] The report gives the path, what was checked and what was not

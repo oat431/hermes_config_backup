@@ -1,6 +1,6 @@
-# CLRS Exercise Patterns — Advanced Algorithm Notes
+# Exercises for theory-heavy notes
 
-Patterns for creating exercises and assignments for CLRS-style advanced algorithm topics.
+Patterns for graduate-level algorithm notes. Chapter numbers follow *Introduction to Algorithms* (CLRS), 3rd edition; other editions differ.
 
 ## Exercise Type Mix
 
@@ -90,7 +90,7 @@ Assignments for CLRS chapters mix:
 
 ### NP-Completeness (Ch 34)
 - Exercises: write formal reductions
-- Assignments: prove P=NP implications, reduction chain exercises
+- Assignments: what would follow if one NP-complete problem were in P; chains of reductions
 
 ### Approximation (Ch 35)
 - Exercises: trace approximation algorithms by hand

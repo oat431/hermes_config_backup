@@ -143,7 +143,7 @@ Never invent a persona. Run the interview (via `grill-me`, or manually if the us
 Push back on vague answers; each follow-up question makes the SOUL sharper. A "sharp specialist" beats a "blurry generalist" every time.
 
 ### 2. Naming & layout convention
-- `[position]-soul.md` (e.g. `product-owner-soul.md`, `educator-soul.md`)
+- `[position]-soul.md` (e.g. `product-owner-soul.md`, `journey-writer-soul.md`)
 - Collection root with domain subfolders:
   ```
   soul-collection/<DOMAIN>/          e.g. soul-collection/AI-SDLC/

@@ -1,6 +1,13 @@
 ---
 name: slidev
-description: Create and present web-based slidedecks for developers using Slidev with Markdown, Vue components, code highlighting, animations, and interactive features. Use when building technical presentations, conference talks, code walkthroughs, teaching materials, or developer decks.
+description: "Use when slides are written in Markdown and shown in a browser with Slidev: technical talks, code walkthroughs, lessons with live code, animations, or export to PDF."
+version: 2.0.0
+author: Slidev community, local additions by Panomete
+license: MIT
+metadata:
+  hermes:
+    tags: [slidev, presentation, markdown, vue]
+    related_skills: [presentation-design, deckcraft-decks]
 ---
 
 # Slidev - Presentation Slides for Developers

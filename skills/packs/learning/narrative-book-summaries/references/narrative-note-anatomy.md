@@ -1,56 +1,38 @@
-# Narrative Note Anatomy — Full Spec + Sapiens Case Study
+# Narrative note: sizes, shorter version, overview
 
-## Per-section budgets (full-length version)
+## Sizes
 
 | Section | Budget | Rule |
 |---|---|---|
-| Key Idea | ~250–350 words | Thesis + why it matters; mentor voice, no index-speak |
-| The Argument | 4–6 bold-led bullets | 2–4 sentences each; evidence spine in own words; preserve reframes ("x is actually y") |
-| Key Concepts | 3–7 `###` blocks | define + chapter evidence/example + why it matters later in the book |
-| Memorable Quotes | 2–4 blockquotes | verbatim from extract, `(PDF p. N)` from markers |
-| Connections | 2–6 bullets | only real callbacks/foreshadowing; overview link last |
-| Takeaway | 1 line | optionally bold-led |
+| Key Idea | 250–350 words | Thesis and why it matters, spoken to a reader |
+| The Argument | 4–6 points, 2–4 sentences each | Evidence in order. Keep the author's reversals ("x is really y") |
+| Key Concepts | 3–7 blocks | Definition, example from the chapter, why it returns |
+| Memorable Quotes | 2–4 | Exact, `> "…" (PDF p. N)` |
+| Connections | 2–6 | Only real callbacks. Overview last |
+| Takeaway | 1 line | |
 
-## Compression-pass rules (when the user asks for shorter notes)
+A thin chapter gets a thin note. Do not pad to match the others.
 
-- Target ~1,100–1,400 words per note.
-- Key Idea: keep full. The Argument: compress to 4–6 bullets. Key Concepts: keep the 3–4 most load-bearing. Quotes: cut to 2–3. Connections + Takeaway unchanged.
-- Trim first, never pad. Expect natural variance (900–1,550 words is fine; don't equalize artificially).
+## Shorter version
 
-## Sapiens case study (approved 2026-09-03)
+When the user finds the notes too long: aim for 1,100 to 1,400 words. Key Idea stays. The Argument is tightened. Keep the three or four concepts everything else rests on. Two or three quotes. Trim whole points before trimming explanations.
 
-- Source: calibre-converted PDF, 439 pages, 4 parts × 20 chapters + Afterword; no printed folio numbers → all citations PDF pages, `printed pp. unknown`.
-- 21 files: 20 chapter notes + `Sapiens - Overview.md`; underscore stems (local convention); part tags: cognitive-revolution / agricultural-revolution / unification-of-humankind / scientific-revolution.
-- Extraction: pymupdf per-chapter ranges from TOC, `[PDF p. N]` marker per page; boundaries verified via head/tail text.
-- Validation: `check_chapter_notes.py` passed all 20 notes (quotes byte-verbatim, page attribution exact); claim spot-check on ch05 = 18/18 matched the source (search with whitespace-flattened phrases — extracts are line-wrapped).
-- Em-dash purge: 497 em-dashes replaced (362 → commas, 21 headings → colons, 110 connection bullets → colons, 3 mermaid labels → colons, 1 quoted fragment kept to source en-dash). Guard: blockquote lines and fenced blocks exempt.
+## Overview
 
-### Diagram map (14 added; one per qualifying chapter)
+- **What is this:** the book's argument in two to four sentences.
+- **Chapter map:** table by part: link, thesis in one line, pages.
+- **Argument map:** one Mermaid diagram, not several.
+- **Reading paths:** full order, quick tour, one or two themes.
+- **Core ideas:** five to nine, linked to chapters.
+- **Footer:** how pages are cited, what could not be extracted.
 
-| Ch | Diagram | Type |
-|---|---|---|
-| 02 | information → gossip (150 cap) → fiction → imagined orders → mass cooperation | flowchart |
-| 05 | luxury trap cycle (wheat → camps → villages → population → no way back) | flowchart LR |
-| 06 | 3-storey ontology: objective / subjective / inter-subjective | flowchart TD |
-| 07 | brain limits → Sumerian writing → retrieval problem → bureaucracy → binary | flowchart LR |
-| 08 | vicious circle: accident → stigma → exclusion → "proof" → stigma | stateDiagram-v2 |
-| 10 | money ladder: barley → shekel → coin → electronic data → trust | flowchart LR |
-| 11 | imperial cycle: conquest → standardisation → assimilation → new "they" | flowchart LR |
-| 12 | religion taxonomy: polytheism / monotheism / dualism / natural-law / humanism | flowchart TD |
-| 13 | level-two chaos: forecast → reaction → course change → prediction fails | stateDiagram-v2 |
-| 14 | science ↔ politics ↔ economics feedback loop | flowchart LR |
-| 15 | science ↔ empire ↔ capital triangle | flowchart TD |
-| 16 | capitalist magic circle: credit → investment → growth → profits | flowchart LR |
-| 17 | knowledge loop: shortage → research → new resource → growth | flowchart LR |
-| 20 | natural selection → intelligent design → three paths → post-Homo sapiens | flowchart TD |
+## Diagram patterns that worked
 
-Overview keeps one argument-map flowchart (four revolutions). Skipped: ch01 (species list), ch03 (forager debates), ch19 (psychological findings) — prose serves better.
-
-## Overview/MOC shape
-
-- `What Is This?` — the book's argument in 2–4 sentences + why it matters
-- Chapter Map — table grouped by part: `[[Stem]] | thesis in one line | Source (PDF pp.)`
-- Mermaid argument map (one, not several)
-- Reading Paths — table: goal → start notes (full order, fast tour, thematic lenses)
-- Core Ideas — the 5–9 load-bearing ideas with chapter links
-- Footer: honest generation note (counts, citation scheme, extraction limitations)
+| Idea in the chapter | Shape |
+|---|---|
+| A trap nobody can step back from | Loop, `flowchart LR` |
+| Exclusion that produces its own proof | `stateDiagram-v2` |
+| Each step more abstract than the last | Ladder, `flowchart LR` |
+| Kinds of something | Tree, `flowchart TD` |
+| Science, money and power feeding each other | Triangle |
+| Several possible futures | Branches from one node |

@@ -243,14 +243,14 @@ Skills that haven't moved to `skills/` yet. Fastest way on a new machine: clone 
 git clone https://github.com/oat431/hermes_config_backup.git D:\hermes-backup
 
 # copy each skill folder into the skills tree, e.g.:
-Copy-Item -Recurse D:\hermes-backup\workflow\oralita-book-sum-obs $env:LOCALAPPDATA\hermes\skills\personal-agents-skill\
+Copy-Item -Recurse D:\hermes-backup\skills\packs\learning\technical-book-summaries $env:LOCALAPPDATA\hermes\skills\personal-agents-skill\
 Copy-Item -Recurse D:\hermes-backup\skills\packs\dev-go\go-backend $env:LOCALAPPDATA\hermes\skills\software-development\
 ```
 
 Or one-by-one via URL (no clone needed):
 
 ```powershell
-hermes skills install "https://raw.githubusercontent.com/oat431/hermes_config_backup/main/workflow/oralita-book-sum-obs/SKILL.md"
+hermes skills install "https://raw.githubusercontent.com/oat431/hermes_config_backup/main/skills/packs/learning/technical-book-summaries/SKILL.md"
 ```
 
 > Category folder is cosmetic grouping — Hermes indexes every `SKILL.md` it finds under `skills\`. Put each skill wherever it fits; just keep one skill per folder.
@@ -259,13 +259,13 @@ Current user skill set (as of 2026-08-22):
 
 | Category | Skills |
 |---|---|
-| Book/vault | oralita-book-sum-obs ⭐, bok-essential-documents, vault-completion, obsidian-vault-filling, obsidian-vault-builder, obsidian-vault-maintenance |
+| Book/vault | technical-book-summaries ⭐ (v2, in `skills/packs/learning/`), bok-essential-documents, vault-completion, obsidian-vault-filling, obsidian-vault-builder, obsidian-vault-maintenance |
 | Docs/spec | document_template-authoring, md-project-document_templates, project-document_templates, skill-library-maintenance. Spec writing moved to `skills/packs/spec-and-docs/` |
-| Decks | pptx-deck-series, presentation-from-vault |
+| Decks | Moved to `skills/packs/presentation/` (v2, 2026-12-22). They belong to the `selfhood` profile |
 | Dev | mcp-server-patterns, hermes-profile-setup. Go, React, Spring and AI skills moved to `skills/packs/` (v2, 2026-12-22). They belong to the `worker` profile |
 | Homelab | Moved to `skills/packs/` (v2, 2026-12-21). They belong to the `operator` profile, see `skills/Overview.md` |
 
-⭐ = protected skill (`oralita-book-sum-obs`) — never delete.
+⭐ = protected skill, never delete. It is the former `oralita-book-sum-obs`, renamed and rewritten as a v2 draft. A running Hermes may still have it under the old name: keep that one until the new one has been tried. The old text is at commit `c840c86`.
 
 Verify:
 
@@ -289,17 +289,17 @@ This replaces the default persona with OraMesLita (the router + general helper).
 
 ---
 
-## Step 7 — Install the 12 profiles (from `soul-collection/` and `souls/`)
+## Step 7 — Install the 9 profiles (from `soul-collection/` and `souls/`)
 
-Souls live in `souls/ai-sdlc/` (dev roles, v2) and `soul-collection/Life Styles/` (life roles). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
+Souls live in `souls/` (v2) and `soul-collection/Life Styles/` (life roles that have not moved yet). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
 
 ```powershell
 $H = "$env:LOCALAPPDATA\hermes\profiles"
 $S = "D:\hermes-backup\soul-collection"   # from the clone in Step 5
 
-# example: educator
-mkdir -Force "$H\educator"
-Copy-Item "$S\Life Styles\educator-soul.md" "$H\educator\SOUL.md"
+# example: journey-writer
+mkdir -Force "$H\journey-writer"
+Copy-Item "$S\Life Styles\journey-writer-soul.md" "$H\journey-writer\SOUL.md"
 ```
 
 Minimal profile `config.yaml` (this is the whole file — every profile uses the same model):
@@ -314,7 +314,7 @@ model:
 
 > ⚠️ `financial-advisor` soul is **gitignored** (private) — copy it from USB/private storage, not the repo.
 
-Repeat for all 12 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
+Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
@@ -323,15 +323,12 @@ Repeat for all 12 (soul filename → profile). All use `deepseek-v4-flash-0731` 
 | operator (v2)†    | `souls/ai-sdlc/operator-soul.md`           |
 | auditor (v2)†     | `souls/ai-sdlc/auditor-soul.md`            |
 | designer (v2)†    | `souls/ai-sdlc/designer-soul.md`           |
-| educator          | `Life Styles/educator-soul.md`             |
-| book-summarizer   | `Life Styles/book-summarizer-soul.md`      |
+| selfhood (v2)†    | `souls/life-style/selfhood-soul.md`        |
 | career-coach      | `Life Styles/career-coach-soul.md`         |
 | financial-advisor | `Life Styles/financial-advisor-soul.md` 🔒 |
-| gym               | `Life Styles/gym-soul.md`                  |
 | journey-writer    | `Life Styles/journey-writer-soul.md`       |
-| deck*             | `Life Styles/deck-soul.md`                 |
 
-\* = soul exists, profile may not be installed — create only if wanted. 🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 
@@ -389,10 +386,10 @@ Checklist (in order):
 - [ ] `hermes --version` works
 - [ ] `hermes doctor` — no red flags
 - [ ] Chat test: *"hello"* — responds via deepseek-v4-flash-0731
-- [ ] Profile test: switch to `educator`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
+- [ ] Profile test: switch to `journey-writer`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
 - [ ] Search test: *"search the web for X"* — searxng returns live results
 - [ ] MCP test: ask any profile to *"list github repos"* — github MCP responds
-- [ ] `hermes skills list` — oralita-book-sum-obs present
+- [ ] `hermes skills list` — technical-book-summaries present
 - [ ] `hermes profile list` — all created profiles present
 - [ ] Docker (Option B only): `docker ps` shows `searxng-core` + `searxng-valkey` running
 

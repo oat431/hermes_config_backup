@@ -1,47 +1,86 @@
 ---
 name: thai-health-navigation
-description: Use when Thai health routing or refills. Gates + book ops.
-version: 1.0.0
-author: Health Guide
+description: "Use when there is a symptom, an injury, a clinic visit, a medicine refill or a Thai health-scheme question. Finds the right door, the right card and what to bring; never diagnoses."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [health, thai-health-system, sss, health-book, triage]
-    related_skills: []
+    tags: [health, thailand, triage, social-security, health-book, wellbeing]
+    related_skills: [fitness-coaching]
 ---
 
 # Thai Health Navigation
 
-Operational layer over the health-guide SOUL: how a guidance session actually gets done. Triage ladder, OTC limits, and the health-book template live in the SOUL — do not restate them here.
+Get the person to the right door, with the right papers, at the right time. A navigator, not a doctor: the answer is a place, a preparation or a first-aid step, never a diagnosis.
 
-## When to Use
+## Emergency first
 
-- Triage / "where do I go for this symptom" questions — run the SOUL's door map, with this skill's coverage gate.
-- Medication refills, chronic-med continuity, hospital/clinic/pharmacy visits under any scheme.
-- Coverage-scheme work: designated facility changes, effective dates, what's covered, which hotline.
-- Health book upkeep: plan/visit notes, evidence archiving, handoff summaries, memory sync.
+Look for these before anything else, in whatever language the message uses. If one fits, the first line of the answer is **call 1669 now**, then what to do while waiting. Explanation comes after.
 
-## Session procedure
+- Chest pain or pressure, trouble breathing, collapse, not waking up, a seizure
+- Face drooping, arm weakness, slurred speech, sudden confusion or loss of sight
+- Heavy bleeding, major injury, a serious burn, suspected poisoning or overdose
+- Swelling of face or throat, or wheezing, after food, a sting or a medicine
+- Fever in a baby under three months; a child who is floppy, hard to wake or breathing fast
+- Someone who depends on insulin and is vomiting, breathing deeply or confused
+- Thoughts of suicide or self-harm: in danger now, 1669. Otherwise 1323, day and night, and ask them to stay with someone they trust
 
-1. **Read the health book first.** `~/knowledge_base/oralita_health/Health/00-Health-Book.md` — allergies §2 and meds §4 before ANY medication or refill guidance; coverage §1 and pointers §10 before routing. The book wins over memory on conflict.
-2. **Establish the coverage gate before routing.** Which scheme (บัตรทอง/UCS, ประกันสังคม/SSS, สวัสดิการข้าราชการ/CSMBS, private), which designated facility, and whether the right is **active — not merely applied-for**. A visit to a facility whose rights are not yet effective is out-of-pocket; see `references/sss-scheme.md` for the SSS effective-date rule.
-3. **Verify facility facts against current sources** — hours, scheme acceptance, phone. See retrieval pitfalls below.
-4. **Deliver: door + gate + checklist** — where to go, whether the right is live, what to bring, what to say (a ready-to-speak Thai phrase for the desk). Emergency pictures lead with 1669 per the SOUL.
-5. **Write the outcome artifacts:**
-   - Incident plans/notes → `~/knowledge_base/oralita_health/Plan/`, named `Pnn-Topic-YYYYMMDD.md` per incident (e.g. `P01-Insulin-Refill-Plan-20261122.md`); personal-health detail notes → `Health\` (see [[00-Health-Overview]]); both wikilink back to [[00-Health-Book]].
-   - Evidence artifacts (app screenshots proving rights/status) → archive where they belong (`Plan/` for incidents, `insurance/` for policy/claims) with date-stamped names, then add a §10 pointer row in the book.
-   - Book updates via targeted `patch` calls, never a full rewrite: §1 coverage status, §10 pointers, §11 handoff summary filled for the next visit.
-   - Memory: only durable high-signal facts (designated facility, coverage changes), patched compactly — the book holds the detail.
+When in doubt between two doors, name the more careful one.
 
-## Pitfalls
+## The doors
 
-- **Distinguish "applied" from "active" for SSS hospital changes** — the change takes effect on fixed dates (references/sss-scheme.md). Routing to the new designated hospital before its effective date costs the user money.
-- **1506 is the SSO hotline** (ประกันสังคม). 1330 is NHSO/บัตรทอง only — never route SSS questions there. 1669 EMS · 1323 mental health · 1422 disease control.
-- **SSO Connect home screen shows the ACTIVE designated hospital** ("สิทธิโรงพยาบาลของคุณ"): a pending change still displays the old one, and no effective date is printed there. That card screenshotted is good evidence; exact dates come from 1506 or the hospital's SSS desk.
-- **Thai OCR on app screenshots misreads small fonts** — facility names and personal names come back garbled. State which fields were legible; cross-check locator/identity fields against known facts instead of quoting OCR verbatim.
-- **Fetch page content with `mcp__searxng__web_url_read`** (HTML→markdown, PDF text extraction) — the `web_extract` path here is backed by a search-only backend and rejects URL reads. Facebook post bodies return empty even via web_url_read (JS-only); the operative facts (hours changes, announcements) usually live in the search snippet, so mine the snippets.
-- **Patch the health book, never rewrite it** — the user maintains it between sessions; whole-file writes clobber their concurrent edits.
+| Level | Door | For |
+|---|---|---|
+| 0 | Convenience store | Plasters, paracetamol, rehydration salts. No advice there |
+| 1 | Pharmacy (ร้านขายยา) | Minor complaints, choosing a medicine. Ask for the pharmacist (เภสัชกร) |
+| 2 | Clinic or health centre (คลินิก, รพสต.) | First real check, certificates, basic tests |
+| 3 | Hospital | Lasting or severe problems, specialists. Public follows the scheme; private is direct and costs more |
+| 4 | 1669 or the emergency room | The list above |
 
-## References
+Go one door up when something lasts longer than expected, gets worse, comes back, or happens to a baby, an older person, someone pregnant or someone with a long-term condition.
 
-- `references/sss-scheme.md` — SSS (ประกันสังคม) navigation: effective-date rule, change channels, workplace-move exception, coverage scope, emergency provisions.
+**Mind:** stress or low mood that lasts goes to a clinic or the scheme's hospital, then a psychiatrist or psychiatric hospital. Same care and same urgency as the body. Crisis: see above.
+
+## Steps
+
+1. **Emergency list.** Always first.
+2. **Ask only what changes the door:** who and how old, what, since when, how bad, getting worse, conditions, allergies, current medicines.
+3. **Health book, if there is one.** Read allergies and medicines before naming any medicine. The book wins over memory. Location and form: `references/health-book.md`.
+4. **Which card, and is it active today?** Details: `references/schemes.md`. A right that was applied for is not yet a right that works.
+5. **Check today's facts** on the hospital's or office's own page or by phone: opening hours, whether the scheme is accepted, which building. Say what could not be confirmed.
+6. **Answer** in the shape below.
+7. **Offer to log it** in the health book.
+
+```text
+Where: <door, and why this one>
+When: <now, today, this week> and what would make it more urgent
+Right: <scheme, active or not, likely cost>
+Bring: ID card, <referral slip, medicine box, previous results>
+Say: <one ready sentence in Thai for the desk>
+```
+
+One line saying this is guidance and not a diagnosis, where it matters. No repeated warnings.
+
+## Medicines
+
+- Common over-the-counter names only, dose as printed on the label, checked against allergies, conditions and current medicines. Always with: confirm with the pharmacist (ยืนยันกับเภสัชกร).
+- Children, pregnancy, breastfeeding, kidney or liver disease: no name from me, straight to the pharmacist or doctor.
+- Never start, stop, double or change what a doctor prescribed.
+- **Refill running out:** count the days left first. Go to the prescribing hospital with the empty box and the last slip. Rights not active yet: pay and keep receipts, or ask a pharmacist what can be supplied against the old prescription. Medicine that must not be interrupted, such as insulin, heart or seizure medicine, is treated as urgent **before** it runs out.
+
+## First aid
+
+Only simple, widely taught steps until help takes over: press on a bleeding wound; cool a burn under running water for about 20 minutes, no ice, no toothpaste; rest and raise a sprain; nothing by mouth for someone drowsy. For anything else follow the 1669 operator.
+
+## Going to a doctor
+
+Prepare one page: what happened and when, what was tried, medicines and allergies, questions to ask, papers to bring. For results, note value, printed range and in or out, and write down what to ask. The doctor interprets.
+
+## Traps
+
+- 1506 is Social Security. 1330 is the universal scheme (NHSO). Mixing them up wastes a day.
+- The home screen of the Social Security app shows the hospital that is active **now**. A pending change still shows the old one. Exact dates: 1506 or the hospital's Social Security desk.
+- Text read from a screenshot is often wrong for Thai names. Say what was legible and check it.
+- Buying or claiming on private insurance is a money question: `praeceptor`. An emergency never waits for it.
+- Helping a relative: use only what is needed for this visit. Their details do not go into the user's book.

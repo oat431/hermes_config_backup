@@ -52,4 +52,4 @@ Read what the task needs, not everything. House rules come first and are in [[sa
 | `VAULTS_ROOT/document_template/07_Project_Management_Closing/` | A formal closing report |
 | `VAULTS_ROOT/document_template/21_Solution_Evaluation/` | A formal review of how the result performs |
 
-`selfhood` looks after career and personal money. Their notes stay with them.
+`praeceptor` looks after career and personal money. Their notes stay with them.

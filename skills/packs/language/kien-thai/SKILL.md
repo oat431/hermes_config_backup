@@ -1,6 +1,13 @@
 ---
 name: kien-thai
-description: "Write Thai-language prose (technical documentation, marketing copy, explainers, blog posts, translations) that reads like a real Thai writer — not generic AI output. Counters training-data skew toward over-formal, over-polite, calqued Thai. TRIGGER when: user asks for any non-trivial Thai prose output (paragraph or longer — blog post, landing page, doc page, README in Thai, email, announcement, section); user asks to translate English into Thai; user asks to edit, rewrite, or review existing Thai prose; conversation is in Thai and user asks for a prose deliverable. DO NOT TRIGGER for: single-word or single-phrase translations, button labels, code identifiers, short UI strings, code comments, or conversational chat replies in Thai that aren't deliverable prose."
+description: "Use when writing, translating into, editing or reviewing Thai prose of a paragraph or more: documents, articles, landing pages, emails, READMEs, announcements. Not for single words, button labels, interface strings, code comments or chat replies."
+version: 2.0.0
+author: chakrit (kien-thai)
+license: MIT
+metadata:
+  hermes:
+    tags: [thai, writing, style, translation]
+    related_skills: [kode-thai, thai-translation-pipeline]
 ---
 
 # kien-thai

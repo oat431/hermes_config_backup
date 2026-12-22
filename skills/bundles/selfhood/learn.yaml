@@ -1,0 +1,10 @@
+# /learn
+name: learn
+description: "Plan a self-study course on a topic"
+skills:
+  - session-protocol
+  - hat-educator
+  - grill-me
+  - self-learning-course-authoring
+instruction: >
+  Announce the hat. Find out the goal, the level and the time per week, then show the course outline and wait for a yes before writing lessons. Learning for a job or a certificate goes to praeceptor.

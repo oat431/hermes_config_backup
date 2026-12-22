@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved: operator, designer, manager, auditor and worker. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so has the first life-style fleet, selfhood. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -118,6 +118,37 @@ Shared: `grill-me` (the interview technique, for every soul; absorbs `grill-with
 
 Shared: `web-research` (was under `full-stack`; now for every soul).
 
+## Selfhood
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-fitness-coach` | Training, food, check-ins | v1 `gym` soul |
+| `hat-health-navigator` | Symptoms, clinics, coverage, health book | v1 `health-guide` soul |
+| `hat-educator` | Lessons, exercises, courses, curriculum | v1 `educator` soul |
+| `hat-book-summarizer` | Books and papers into notes | v1 `book-summarizer` soul |
+| `hat-deck-builder` | Slides and talks | v1 `deck` soul |
+| `fitness-coaching` | Programme, session, food target, return after a break | Same name, plus the thresholds of the soul |
+| `weekly-training-review` | The weekly check-in | Same name |
+| `thai-health-navigation` | Which door, coverage schemes, first aid, health book | Same name, plus the soul's ladder and book |
+| `technical-book-summaries` | Technical and reference books | `oralita-book-sum-obs`, renamed |
+| `narrative-book-summaries` | Biography, history, self-help, essays | Same name |
+| `fiction-book-summaries` | Novels and series | Same name |
+| `research-paper-summaries` | Papers and long reports | Same name |
+| `educational-content-authoring` | One lesson, a guide, gaps, songs | Same name |
+| `exercise-authoring` | Practice for existing notes | Same name |
+| `self-learning-course-authoring` | A course for oneself | Same name |
+| `curriculum-vault-authoring` | A school curriculum as a vault | Same name |
+| `career-path-overlay-authoring` | The learning path of a role | Same name |
+| `presentation-design` | Plan, design, build and check PowerPoint | Same name, `pptx-deck-series`, `presentation-from-vault` |
+| `deckcraft-decks` | The same with DeckCraft | Same name, checked against version 0.20.0 |
+| `slidev` | Slides in Markdown | Outside project; only the header is ours, plus three added references |
+| `thai-translation-pipeline` | Many files into Thai | Same name |
+| `doc-localization` | A team document in Thai | Same name (was under `qa`) |
+| `bilingual-note-conversion` | Study notes change their main language | `educational-notes-bilingual`, `multilingual-note-conversion` |
+| `kien-thai`, `kode-thai` | Natural Thai prose; checking it until clean | Outside project `chakrit/kien-thai`; only the header is ours |
+
+The two outside skills `kien-thai` and `slidev` are longer than 200 lines, so the checker warns. They stay as their authors wrote them.
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -146,6 +177,10 @@ Still in Git history, at commit `c840c86`.
 | `panomete-infra.md` (requirements) | A July 2026 snapshot of the server. The registry is current |
 | Case studies of single projects | Their lessons are in the skills; the stories, and names of clients, viewers and channels, are not |
 | Copies of the same Go, MongoDB and gRPC notes | Up to three versions existed. One is left, and its examples were compiled or run |
+| Curriculum tables with Thai grade placements | The vault's own audits found wrong grades in them. The skill points to the checked maps instead |
+| Full song lyrics in lesson notes | Copyright. Lessons quote a few lines and link to the rest |
+| Helper code and palettes for slides, in five places | One kit is left: `presentation-design/scripts/deck_kit.py`, tested by building a deck |
+| Notes about the old `F:` drive and quirks of old tool versions | No longer true |
 | The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 

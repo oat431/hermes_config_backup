@@ -1,156 +1,77 @@
 ---
 name: deckcraft-decks
-description: "Build branded PPTX decks with DeckCraft CLI/MCP."
-version: 1.0.0
-author: deck
+description: "Use when a deck is built, changed or rendered with DeckCraft, through its command line or MCP tools, or when such a build puts shapes on the wrong slide or stops half-way."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [windows, macos, linux]
 metadata:
   hermes:
-    tags: [deckcraft, pptx, presentation, mcp, brand-ci]
-    category: creative
-    related_skills: [presentation-design, powerpoint]
+    tags: [deckcraft, pptx, presentation, cli, mcp]
+    related_skills: [presentation-design, slidev]
 ---
 
 # DeckCraft Decks
 
-## When to Use
+DeckCraft is a presentation program where every action is a command. `presentation-design` holds the story, the design and the checks; this skill holds the tool.
 
-- Building a PPTX/PDF deck with DeckCraft (CLI `deckcraft-cli` or the
-  `mcp__deckcraft__*` tools) — especially branded, multi-slide decks.
-- Automating slide production from notes, a brand CI, or a JSON outline.
-- Debugging a DeckCraft build where shapes land on the wrong slide, ids do not
-  resolve, or a long command run aborts mid-way.
+Checked against version 0.20.0. Run `deckcraft-cli --version` first. On Windows it is at `C:/Program Files/DeckCraft/deckcraft-cli.exe`. Give it paths like `C:/work/deck.pptx`, not `/c/work/…`.
 
-DeckCraft is a Rust PowerPoint reimplementation (`deckcraft-cli`) whose every UI
-action is a command. Drive it headless through the CLI or the MCP server
-(`mcp__deckcraft__*`) to build branded decks. Use this skill for anything built
-with DeckCraft; use `presentation-design` for the design layer and `powerpoint`
-for python-pptx work.
-
-## Discover the command surface first (never guess)
+## Ask the tool, do not guess
 
 ```bash
-deckcraft-cli commands            # 226 commands as JSON (id, params, menu)
-deckcraft-cli describe design.colors
+deckcraft-cli commands            # every command, one per line
+deckcraft-cli describe slide.new  # one command with its parameters
+deckcraft-cli help run            # how to write and save a run
 ```
-
-Only a subset of commands have MCP wrappers. `run_command` / `batch` cover the rest,
-and anything the CLI can do is a command id + JSON params.
-
-Commands that matter when building a slide deck:
 
 | Need | Command |
 |---|---|
-| New file / theme | `file.new {blank?: true, theme?}`, `design.theme {name}`, `design.themes` |
-| Brand palette | `design.colors {colors: {accent1..6, dk1, lt1, dk2, lt2}}`, `design.fonts {major, minor}` |
-| Slides | `slide.new {layout, at}`, `slide.notes {index, text}`, `slide.inspect {index}`, `section.add {name, at}` |
-| Background | `design.background {color, index?, all?}` |
-| Shapes | `shape.insert {preset, rect:[x,y,w,h] pt, text}`, `shape.fill {color, transparency}`, `shape.line` |
-| Text | `insert.textBox {rect, text}` (`\n` = new paragraph), `text.set {id, text}` |
-| Formatting | `edit.select {ids:[...]}` then `format.font/size/color/bold/align/anchor/margins/lineSpacing` |
-| Tables | `insert.table {rows, cols, rect}` + `table.style{none}`, `table.cellFill {id, cells}`, `table.columnWidth`, `table.rowHeight`, `text.edit {id, cell:[r,c]}` + `insert/selectAll/format` + `text.exit` |
-| Export | `file.export {path, format: pptx\|pdf\|png\|outline, slide?, all?, scale?, layout?}` |
-| Verify visually | `file.export {format:"png", all:true, scale:1}` then read the PNGs |
+| Facts about a file | `deckcraft-cli info FILE` |
+| Pictures of all slides | `deckcraft-cli render FILE --all --scale 1 FOLDER` (`.pptx` works too) |
+| Another format | `deckcraft-cli convert IN OUT` (`.pptx`, `.pdf`, `.md`, …) |
+| Edit | `deckcraft-cli run --cmd 'slide.new={"title":"…"}' --save deck.deckcraft` |
 
-Slide size is in **points**: 16:9 is `960 x 540`. Note `file.new {blank:true}` creates
-**zero** slides — any insert before the first `slide.new` fails with "no slides".
+Many commands: `--cmd-file FILE`, one command per line. It avoids quoting trouble and the limit on command length.
 
-## The eight pitfalls that break long builds
+## Commands for building
 
-1. **`slide.new` inserts after the current slide, and a fresh CLI session sits on
-   slide 0.** Always pass `at`: `slide.new {layout:"blank", at:<index>}`. Without it,
-   slides created in later sessions land in the middle of the deck and shapes scatter.
-2. **Chunk only at slide boundaries.** A chunk that starts mid-slide inherits the
-   session's active slide (0) and parks that slide's remaining shapes there.
-   Pack whole slides per invocation, never a fixed command count.
-3. **Shape ids are not stable across sessions.** The ids printed by inserts are
-   *not* the ids in the saved file (the counter jumps between runs). After the
-   creation pass, call `slide.inspect {index}` for every slide and zip the returned
-   shape ids to your emitted order — inspect returns shapes in creation order.
-4. **Shape-addressed commands act on the active slide only.** Emit `slide.go {index}`
-   before styling a slide, and before `chart.options {id}` (a chart cannot be
-   `edit.select`-ed — pass `id` explicitly).
-5. **`format.*` with no `edit.select` first fails** ("nothing selected"), and a
-   failing command aborts the run: the `--save` never happens, so a long run that
-   fails at the end loses everything. Chunk moderately and keep groups intact.
-6. **Every slide needs an explicit background.** New slides inherit the theme
-   default (light), so `design.background {color, index}` right after each
-   `slide.new`; dark deck = one background command per slide.
-7. **`shape.fill` / `shape.line` `ids` resolve only on the ACTIVE slide.** A batch
-   referencing shapes on other slides fails with "no such shape" — emit
-   `slide.go {index}` before each `ids`-bearing command. Creation-printed ids are
-   valid *within one continuous server session* (inspect confirms), but re-verify
-   with `slide.inspect` after any file reload.
-8. **`shape.insert` draws a default outline in theme `accent1`.** For flat/borderless
-   designs run `shape.line {none:true, ids:[...]}` on every drawn shape (once per
-   slide, with `slide.go` first) — otherwise every chip/ellipse carries a thin
-   accent-colored hairline, invisible in thumbnails but visible at 2x zoom.
-9. **Never emit white text on a saturated brand fill** when the CI says
-   primary-content is black; that rule exists for a contrast reason.
-8. **Charts keep their own text colours.** Axis/label text stays dark, so a chart
-   on a dark slide is unreadable — put it on a light inset panel or draw the data
-   with shapes (proportional bars) instead.
+| Need | Command |
+|---|---|
+| Start, colours, fonts | `file.new`, `design.colors`, `design.fonts`, `design.background` |
+| Slides | `slide.new {layout, at, title, body}`, `slide.go`, `slide.notes`, `slide.inspect`, `section.add` |
+| Shapes | `shape.insert {preset, rect, text}`, `shape.fill`, `shape.line` |
+| Text | `insert.textBox`, `text.set`, `edit.select` then `format.size`, `format.color`, `format.bold` … |
+| Tables | `insert.table`, `table.cellFill`, `table.columnWidth` |
 
-## Two-phase build pattern
+Geometry is in **points**: 960 × 540. Slides count from **0**. Layouts: title, titleAndContent, sectionHeader, twoContent, comparison, titleOnly, blank, contentWithCaption, pictureWithCaption.
 
-```
-# phase 1: file.new + slide.new{at} + background + all inserts, per-slide groups
-# phase 1b: slide.inspect every slide -> idmap (emission order == inspect order)
-# phase 2: per slide: slide.go + grouped edit.select + shape.fill + format.*
-# phase 3: section.add + file.saveAs
-```
+## What breaks long builds
 
-Group styling aggressively: select *many* shapes that share a style in one
-`edit.select`, then one `format.size` / `format.color` applies to all of them.
-This cuts command counts by roughly 5x versus per-shape formatting. Fills still
-need one `shape.fill` per colour group.
+1. **A failed command stops the run and nothing is saved.** Build in parts and save after each.
+2. **Cut parts between slides,** never in the middle of one. A new run starts on slide 0.
+3. **Always give `at`** with `slide.new`. Without it the slide lands after the current one.
+4. **`slide.go` before shape commands.** They act on the active slide only.
+5. **Shape ids change** when a file is opened again. Ask `slide.inspect` for the current ones; it lists shapes in the order they were made.
+6. **`edit.select` before `format.*`.** A new shape is already selected.
+7. **Each slide gets its own background** right after it is made.
+8. **New shapes have an outline** in the first accent colour. `shape.line {"none": true}` removes it.
+9. **Text in charts stays dark.** On a dark slide, put the chart on a light panel.
 
-Express the document with a tiny helper layer rather than raw commands:
+## Build in two passes
 
-```python
-def C(cmd, params=None):     # command -> 'cmd=json' string
-    return cmd if params is None else cmd + "=" + json.dumps(params, ensure_ascii=False)
-# Ref = handle emitted during creation; styling commands carry a sentinel token
-# (e.g. '@@REF12@@') substituted with the real id once phase 1b resolved the map.
-```
+1. **Content:** file, slides with `at`, backgrounds, shapes and text, slide by slide.
+2. **Ids:** `slide.inspect` for each slide.
+3. **Style:** per slide `slide.go`, then one selection for all shapes that share a style, then the formats.
+4. **Finish:** notes, sections, save, export.
 
-Use `json.dumps` for params — hand-written JSON breaks on a stray brace, and a
-naive `"token" in raw_json` guard misses tokens because `json.dumps` escapes
-control characters into `\u0001` text.
+Write the command file with a small script and `json.dumps`; braces typed by hand break.
 
-## Brand CI
+## Brand
 
-Read the brand file at build time (`02_visual-identity.md`, `03_style-guide.md`)
-and drive every hex from it — never from memory. Map sections to brand tokens by
-semantic role, keep the CI's two-font rule, and respect its content-on-colour
-rule (e.g. black on the primary fill, never white). Tint surfaces with
-`transparency` and use the brand's neutral/border tokens for hairlines so the
-deck reads as one system.
+Colours and fonts are read from the brand files when building. Text on a filled shape follows the brand's rule for that colour; for the user's brand it is black on green, never white. Check that the fonts are installed and draw Thai and special signs once before the whole deck uses them.
 
-## Windows / environment notes
+## Check
 
-- CLI path: `C:\Program Files\DeckCraft\deckcraft-cli.exe`; pass **native**
-  forward-slash paths (`F:/dir/file.pptx`) — MSYS `/f/...` paths are not translated
-  for the native binary.
-- Shape geometry is points; python-pptx `Inches` math does not apply.
-- Transparency is the tint tool: `shape.fill {color, transparency: 0.88}` renders a
-  12% tint of the colour over the slide background (cards on a dark deck).
-- Fonts come from the system: check the brand font is installed before assuming a
-  mono/display family will render. Verify glyph coverage (✓ ✗ → ✱ ▲, Thai) with a
-  throwaway render before relying on symbols in body text.
-- Exporting PNG/PDF works headless; `soffice`/`pdftoppm` are not needed.
-
-## Always verify by rendering
-
-```bash
-deckcraft-cli run --in deck.deckcraft --cmd 'file.export={"path":"render/slide","format":"png","all":true,"scale":1}' --print
-```
-
-Build PIL contact sheets (3x2 per sheet) and inspect them with vision, zooming into
-individual slides where geometry is custom. Renders catch what JSON cannot: clipped
-text, dark-on-dark, overlaps, text boxes collapsed to a 10pt-wide column (a
-proportional bar wider than `width - 250` starves the note text beside it).
-Also verify the exported PPTX independently: it is a zip — count
-`ppt/slides/slideN.xml` and `ppt/notesSlides/notesSlideN.xml` with `zipfile`
-to confirm slide count and that speaker notes survived the export.
+- [ ] `render --all`, and every picture looked at
+- [ ] The exported `.pptx` opened by another tool: the checker in `presentation-design` counts slides, notes and words
+- [ ] The report says which version built it and what was not checked

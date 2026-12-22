@@ -6,7 +6,7 @@
 
 ---
 
-> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`. With the `auditor` soul: the review, checklist, security, privacy and ISO skills. On 2026-12-22 with the `worker` soul: the Go, React, Spring, repository, publishing, construction document and AI skills, and `web-research`.
+> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`. With the `auditor` soul: the review, checklist, security, privacy and ISO skills. On 2026-12-22 with the `worker` soul: the Go, React, Spring, repository, publishing, construction document and AI skills, and `web-research`. With the `selfhood` soul on 2026-12-22: fitness, Thai health, all book and paper summaries (`oralita-book-sum-obs` is now `technical-book-summaries`), lessons, exercises, courses, curriculum and learning paths, slides, and the Thai language skills. The older notes further down keep the old names.
 
 ## Skills Map
 
@@ -14,7 +14,6 @@
 
 | Skill | Use when |
 |-------|---------|
-| **oralita-book-sum-obs** | Summarizing a PDF book (200-1000pp) into Obsidian vault as cross-linked `.md` files. 5-phase pipeline: TOC → topic mapping → chapter extraction → parallel sub-agents → overview + polish. Proven on Clean Code, Clean Coder. |
 | **bok-essential-documents** | Extracting only the essential/reference documents from a body-of-knowledge PDF — skips narrative, keeps rules, checklists, and catalogs. |
 
 ### 🏗️ Obsidian Vault Management
@@ -36,10 +35,7 @@
 
 ### 🎬 Presentations
 
-| Skill | Use when |
-|-------|---------|
-| **pptx-deck-series** | Creating a series of `.pptx` decks from vault content — consistent theming across multiple presentations. |
-| **presentation-from-vault** | Extracting Obsidian vault content into a structured presentation outline, ready for deck assembly. |
+Moved to v2: `skills/Overview.md`, section Selfhood.
 
 ### 💻 Development
 
@@ -69,14 +65,11 @@ Skills created inside individual specialist profiles (not in the main library). 
 |---------|----------|-------|
 | product-owner | 2 | knowledge-base-quality-audit, vault-restructuring ★ |
 | full-stack | 4 | interview-prep-coaching, interview-answer-cards, job-hunting-loop-repo ★, knowledge-base-maintenance |
-| educator | 10 | curriculum-vault-authoring, educational-content-authoring, career-guidance-authoring, career-path-overlay-authoring, educational-notes-bilingual, multilingual-note-conversion, obsidian-note-authoring, obsidian-vault-restructuring, exercise-authoring, self-learning-course-authoring ★ |
-| qa | 4 | knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★, doc-localization ★ |
+| educator | 3 | career-guidance-authoring, obsidian-note-authoring, obsidian-vault-restructuring |
+| qa | 3 | knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★ |
 | journey-writer | 8 | campaign-journal, wiki-lore-research, writing-practice-audit, online-profile-cards ★, mermaid-render-validation ★, swe-knowledge-vault-refine ★, wish-snippet-library ★, wishes-snippet-library ★ |
 | career-coach | 3 | career-artifact-prep, career-coaching, career-path-vault-authoring ★ |
-| book-summarizer | 2 | narrative-book-summaries ★, research-paper-summaries ★ |
-| gym | 2 | fitness-coaching, weekly-training-review |
 | llmops | 1 | note-plaintext-cleanup ★ |
-| deck | 1 | presentation-design |
 | audiophile | 1 | personal-audio-guidance ★ |
 | financial-advisor | 0 | soul backed up in `soul-collection/`; no custom skills yet |
 
@@ -90,7 +83,7 @@ Skills created inside individual specialist profiles (not in the main library). 
 
 ```
 1. Place PDF in accessible location (e.g., F:\books\)
-2. Load skill: /skill oralita-book-sum-obs
+2. Load skill: /skill technical-book-summaries
 3. Run: "Summarize F:\books\my-book.pdf into F:\projects\orlita_md\My Vault\"
 4. Pipeline auto-runs: TOC → topic map → extract → sub-agents → overview
 5. Result: cross-linked .md vault with checklist, wikilinks, code examples

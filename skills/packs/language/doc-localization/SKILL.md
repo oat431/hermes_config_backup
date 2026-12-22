@@ -1,66 +1,47 @@
 ---
 name: doc-localization
-description: "Use when team docs need Thai localization or docx export."
-version: 1.0.0
-author: Hermes Agent (QA)
+description: "Use when a team document needs a Thai version to read, answer or forward, with an optional Word file. The original stays the master and all numbers, codes and commands stay the same."
+version: 2.0.0
+author: Panomete
 license: MIT
-platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [localization, thai, documentation, docx, team-communication]
-    related_skills: [playwright-suite-health-review, checklist-audit]
+    tags: [localization, thai, documentation, docx, team]
+    related_skills: [kien-thai, thai-translation-pipeline]
 ---
 
-# Doc Localization for Teams (non-English teammates)
+# Doc Localization
 
-## When to use
+A Thai copy of a working document for people who cannot comfortably use the English one. Books and essays go to `thai-translation-pipeline`.
 
-- A teammate (e.g. Thai colleagues) cannot comfortably work in the English source doc and
-  needs a localized copy they can read and answer in.
-- A team-facing markdown doc should be forwarded to a corporate audience → also ship a `.docx`.
+## Rules
 
-Default deliverable: the localized `.md` next to the master, plus a `.docx` the user can forward.
+- **A copy, not a replacement.** Same folder, same name plus the language: `03_questions_th.md`. The original is the master.
+- **Same numbering.** Q-6 stays Q-6, so answers can be matched.
+- **Unchanged:** product codes, file names, commands, settings, test numbers, tags such as `[BLOCKING]`. Technical teams mix Thai and English; only the prose around the terms is translated.
+- **Status visible:** answered or open, and who answers where.
+- **Interpretation is marked.** If a sentence can be read two ways, say which way was taken.
+- **Tone:** neutral and polite, as the team writes. Style rules: `kien-thai`.
 
-## Rules (apply every time)
+## Steps
 
-- **Copy, don't replace**: same folder, same base name + locale suffix (`03_x_th.md`), identical
-  numbering/IDs so answers cross-map between languages. The English original stays the master.
-- **Keep technical tokens verbatim**: product codes, filenames, commands, env vars, question
-  numbers, `[BLOCKING]`-style tags stay as-is; translate only the connective prose. Technical
-  Thai audiences expect mixed English terms.
-- **Mark status visibly**: which items are already answered vs open, and who answers where —
-  otherwise readers re-answer answered items or skip open ones.
-- **Be transparent about interpretation**: if translating an existing answer required a judgment
-  call, say so in one clause so the team can correct it.
-- **Register**: neutral formal Thai; write like the team writes (mixed Thai/English in specs is
-  normal). Avoid literal machine-translation phrasing.
-- After adding/removing items, **grep the whole doc set for stale counts** ("ทั้ง 19 ข้อ",
-  "Q-1…Q-19", "N questions") and update every hit — status lines, headers, index rows.
+1. Read the whole document and the other files of its set.
+2. Write the Thai version next to it.
+3. Update the set: index, links in both directions, and totals ("ทั้ง 19 ข้อ", "19 questions") wherever they appear.
+4. Word file, when it will be forwarded:
 
-## Workflow
+```bash
+uv run --with python-docx python scripts/md_to_docx.py "<source.md>" "<output.docx>" "Leelawadee UI"
+```
 
-1. Read the source doc fully; keep its section numbering and grouping.
-2. Write `<name>_<locale>.md` next to the original.
-3. Update the doc SET: index row, cross-links, stale counts elsewhere in the set.
-4. Export `.docx` when it will be forwarded:
-   `uv run --with python-docx python <skill>/scripts/md_to_docx.py <src.md> <out.docx> [font]`
-5. Verify: re-extract the docx with `read_file` (auto-extracts .docx) and confirm numbering,
-   content and clean rendering (no stray artifacts like lone ">" paragraphs).
+The script writes headings, lists, quotes, bold and code, and sets the font for Thai as well as for Latin letters. **It does not build tables:** a document with tables goes through Hermes' own `microsoft-office` skill.
 
-## Tooling notes (host-friendly)
+5. Open the Word file again: numbering, content, Thai font, no stray signs.
 
-- `pandoc` or an importable `python-docx` are often NOT installed — don't plan around them.
-  `uv run --with python-docx python …` creates a throwaway env in one command (works on hosts
-  where pip is PEP-668 blocked).
-- **Thai font**: set `Leelawadee UI` (Windows) on the Normal style AND on Title/Heading styles,
-  including the complex-script attribute `w:cs` — without `w:cs` Thai can fall back to a wrong
-  font. Sarabun/Tahoma are acceptable fallbacks for other machines.
-- The ready converter is `scripts/md_to_docx.py` in this skill (headings, blockquotes, lists,
-  bold/code inline; skips lone `>` separator lines). Run it — don't rewrite from memory.
+Any later change in the text means a new Word file. Sending it to somebody is a separate step that needs the user's yes.
 
-## Pitfalls
+## Done when
 
-- Identifiers are NOT translated: Q-6 stays Q-6, TC numbers stay TC numbers — answers must map
-  back to the English master.
-- Regenerate the `.docx` after ANY edit to the source `.md`; exports go stale silently.
-- Don't leave the localized copy orphaned: the index / other docs must point to it.
+- [ ] Every numbered item exists in both versions
+- [ ] Index and totals are right
+- [ ] The Word file was opened after the last change

@@ -82,7 +82,7 @@ endpoint and auth fails silently.
 - `hermes skills install` takes registry IDs or URLs only — local folders are installed
   by copying into `$HERMES_HOME\skills\<category>\`.
 
-## Skill dependency set for oralita-book-sum-obs
+## Skill dependency set for technical-book-summaries
 
-- oralita-book-sum-obs + obsidian + bok-essential-documents + ocr-and-documents
+- technical-book-summaries + obsidian + bok-essential-documents + ocr-and-documents
   (sizes: 280K personal-agents-skill/, 12K obsidian, 24K bok-essential-documents, 17K ocr).

@@ -1,0 +1,9 @@
+# /deck
+name: deck
+description: "Plan and build slides from notes or an idea"
+skills:
+  - session-protocol
+  - hat-deck-builder
+  - presentation-design
+instruction: >
+  Announce the hat. Agree on audience, minutes, and branded or neutral. Show the outline with statements as titles, and wait for a yes at 20 slides or more. Load deckcraft-decks or slidev if that tool is wanted. Render every slide and look at it before reporting.

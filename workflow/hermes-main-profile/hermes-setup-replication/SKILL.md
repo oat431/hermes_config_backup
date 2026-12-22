@@ -39,7 +39,7 @@ metadata:
 - **Backup repo is the pack.** `~/knowledge_base/hermes_config_backup` (pushed to GitHub `oat431/hermes_config_backup`) is the canonical restore source — souls, skills, runbook. `oralita_md` is STALE legacy; never point a new machine there.
 - **Main skills:** copy folders from `workflow/hermes-main-profile/<skill>\` → target `%LOCALAPPDATA%\hermes\skills\<category>\<skill>\`. `hermes skills install` accepts ONLY registry IDs or URLs — folder copy is the manual install path, and the only path for manual/protected skills.
 - **Profile skills:** each profile's custom skills are backed up under `workflow/<profile-name>\`. Restore: copy `workflow/<name>/*` → `%LOCALAPPDATA%\hermes\profiles\<name>\skills\`. They are NOT in the main skills dir — forgetting them loses per-profile capabilities (devops has 6, educator 10, full-stack 11, product-owner 12, qa 6, etc.).
-- `oralita-book-sum-obs` requires its 3 related skills to work fully: `obsidian`, `bok-essential-documents`, `ocr-and-documents` (copy their whole category folders).
+- `technical-book-summaries` requires its 3 related skills to work fully: `obsidian`, `bok-essential-documents`, `ocr-and-documents` (copy their whole category folders).
 - **Soul:** canonical copy = `~/knowledge_base/hermes_config_backup/soul-collection/hermes-main-soul.md` → target `%LOCALAPPDATA%\hermes\SOUL.md` (back up the fresh default first). Profile souls live in `soul-collection\AI-SDLC\` and `soul-collection\Life Styles\` — hash-verify live `SOUL.md` vs backup when syncing (`md5` match = synced).
 - **Profile config:** lean copy = `SOUL.md` + `memories/` + `config.yaml` (~28 KB). `hermes profile export` works but ships 100+ MB of caches (state.db, sessions, audio_cache, delegation logs) — prefer lean unless full fidelity is explicitly wanted. NOTE: each profile's config.yaml needs its own `mcp_servers` block (not inherited from main) and `_config_version` (missing it triggers "gateway needs setup" on load).
 - **NEVER put real API keys in the pack.** Each machine owns its own keys (target owner pastes their own). Secret-scan the pack before committing: `grep -rE 'ghp_|sk-[A-Za-z0-9]{20,}|API_KEY\s*=\s*\S' workflow/ soul-collection/`.
@@ -76,7 +76,7 @@ metadata:
 - [ ] `hermes --version` works; `hermes doctor` clean
 - [ ] Chat responds via the configured provider + model
 - [ ] Web search returns live results (searxng JSON API)
-- [ ] `hermes skills list` shows `oralita-book-sum-obs`
+- [ ] `hermes skills list` shows `technical-book-summaries`
 - [ ] `hermes profile list` shows the imported profile
 - [ ] `docker ps` shows `searxng-core` + `searxng-valkey` running
 

@@ -26,7 +26,8 @@ created: 2026-12-21
 | `manager` | `manager/00_map.md` | Draft, 2026-12-21 |
 | `auditor` | `auditor/00_map.md` | Draft, 2026-12-21 |
 | `worker` | `worker/00_map.md` | Draft, 2026-12-22 |
-| `selfhood`, `sanctuarium`, `praeceptor`, `artificium` | none yet | After the AI-SDLC fleet |
+| `selfhood` | `selfhood/00_map.md` | Draft, 2026-12-22 |
+| `sanctuarium`, `praeceptor`, `artificium` | none yet | Next life-style fleets |
 
 ## Rules of this folder
 

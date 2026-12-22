@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [bok, essential-documents, obsidian, sdlc, swebok, babok, pmbok, sebok, cybok, dmbok, ux-ui, profile]
-    related_skills: [obsidian, obsidian-vault-builder, oralita-book-sum-obs]
+    related_skills: [obsidian, obsidian-vault-builder, technical-book-summaries]
 ---
 
 # BOK Essential Documents Extraction

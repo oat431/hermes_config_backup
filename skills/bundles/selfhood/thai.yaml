@@ -1,0 +1,8 @@
+# /thai
+name: thai
+description: "Write, translate or polish Thai text"
+skills:
+  - session-protocol
+  - kien-thai
+instruction: >
+  Agree on reader and tone. For many files or a whole book load thai-translation-pipeline, for a team document doc-localization, for repeated checking kode-thai. Facts, numbers, names, code and links stay as they are.

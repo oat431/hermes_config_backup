@@ -4,7 +4,7 @@ Recipe for pulling plot/character text from Wikipedia and fandom wikis when no b
 
 ## Endpoints and fallback ladder
 
-For a wiki at `HOST` (e.g. `en.wikipedia.org`, `divergent.fandom.com`):
+For a wiki at `HOST` (e.g. `en.wikipedia.org`, `<series>.fandom.com`):
 
 1. **`/api.php?action=parse&prop=text&page=TITLE&format=json&redirects=1`** (Wikipedia also serves this at `/w/api.php`). Returns rendered HTML of the content area. Primary route for both wikis.
 2. **Wikipedia REST:** `https://en.wikipedia.org/api/rest_v1/page/html/TITLE` (underscores for spaces).

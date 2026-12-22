@@ -86,10 +86,10 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | Requirements interview | `grill-me`, `grill-with-docs` (shared), `grill-me-requirements`, `po-requirements-elicitation` (product-owner) | `grill-me` (shared) + `requirements-elicitation` |
 | PR review | `github-pr-qa-followup` (full-stack), `github-pr-follow-up-review` (qa) | `pr-follow-up-review` |
 | Checklists | `checklist-review` (full-stack), `checklist-audit` (qa), `evidence-based-document-audit` (product-owner) | `checklist-audit` + `document-audit` |
-| Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | `presentation-design`, `deckcraft-decks`, `slidev`; fold the two main skills in |
+| Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | ✅ `presentation-design`, `deckcraft-decks`, `slidev`; the two main skills are folded in |
 | Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | `interview-prep` |
 | Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | `wishes-snippet-library` |
-| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between the `career` (praeceptor) and `learning` (selfhood) packs |
+| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between the `career` (praeceptor) and `learning` (selfhood) packs. `career-path-overlay-authoring` is in `learning`; the other three wait for praeceptor |
 
 ## 3. Misplaced skills to move
 
@@ -165,6 +165,16 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Some v1 advice was wrong and is corrected:** the Tailwind 4 setup had no Vite plugin, Fiber v3 does answer 405 by itself, the Spring test class moved instead of disappearing, and the YouTube list shows subscribers with public subscriptions, not the most recent ones.
 - **`construction-docs` follows the kit** and starts with `AGENTS.md`. The old numbers are in `spec-authoring`.
 - **The interview skills stay in `workflow/full-stack/`.** They go to `praeceptor`.
+
+### Selfhood
+
+- **No hat for Mind and Meaning.** The plan says to write one only where something keeps slipping, and that table is still empty. The soul has a short rule for both, and the knowledge base two cards.
+- **The curriculum data was dropped, not moved.** The vault's own audits found wrong grade placements in it. The skill now points to the checked maps for science and mathematics.
+- **`oralita-book-sum-obs` is now `technical-book-summaries`.** The name says when to use it, next to its three siblings.
+- **Two pairs were merged:** the note conversion skills, and the two PowerPoint skills of the main profile into `presentation-design`.
+- **One slide kit instead of five sets of helper code.** It was tested by building, checking and rendering a deck.
+- **Blood pressure at home: see a doctor from 135/85** on average, instead of 140/90, which is the value for measurements in a clinic.
+- **`career-guidance-authoring` and the two note skills stay in `workflow/educator/`.** They go to `praeceptor` and the `vault` pack.
 
 ## 6. Skill quality bar (every v2 skill)
 

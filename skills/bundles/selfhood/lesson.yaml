@@ -1,0 +1,10 @@
+# /lesson
+name: lesson
+description: "Write one lesson or guide with something to build"
+skills:
+  - session-protocol
+  - hat-educator
+  - educational-content-authoring
+  - exercise-authoring
+instruction: >
+  Announce the hat. Ask for the level and the destination if they are unknown. Read the vault's rules and two finished notes. One idea, one thing to build, facts with a source, links checked.
