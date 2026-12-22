@@ -11,7 +11,7 @@ from pathlib import Path
 
 KB = Path(__file__).resolve().parents[1]
 AGENTS = {"operator", "worker", "auditor", "designer", "manager",
-          "selfhood", "sanctuarium", "praeceptor", "artificium"}
+          "selfhood", "sanctuarium", "praeceptor", "artificium", "main"}
 CARD_LINES = 60
 PER_AGENT = {"00_map", "01_skill-routing"}  # same name in every agent folder; session-protocol opens them
 errors, warnings = [], []

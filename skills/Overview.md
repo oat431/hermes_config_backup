@@ -185,9 +185,9 @@ The `language` pack is installed too.
 
 `money-roadmap` brings a blank spreadsheet, `templates/money-book.xlsx`. The filled copy lives outside every repository. `career-path-vault-authoring` was the same job as `career-path-overlay-authoring` (section Selfhood) and is merged into it. The `language` pack is installed too.
 
-## Moved, but not the operator's
+## Main
 
-They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
+These sat in the v1 `devops` folder. Moved with small changes to the header; the `main` soul names them now. The other skills of the main profile, eleven of them named in `agent-knowledge-base/main/01_skill-routing.md`, are still in `workflow/`.
 
 | Skill | Pack | For |
 |---|---|---|
@@ -195,7 +195,7 @@ They sat in the v1 `devops` folder and belong to others. Moved with small change
 | `hermes-mcp-diagnosis` | `hermes-admin` | Main profile |
 | `knowledge-vault-curation` | `vault` | To be merged with the other vault skills |
 
-The checker warns that no soul or routing table names these three. That is right until those souls exist.
+The checker lists the eleven that are still v1.
 
 ## Left out on purpose
 

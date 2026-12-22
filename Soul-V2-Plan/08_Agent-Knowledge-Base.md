@@ -57,6 +57,7 @@ hermes_config_backup/agent-knowledge-base/
 │   │   ├── rules/                # Panomete's working rules, vault conventions
 │   │   └── styles/               # writing style, Thai writing, note formats
 │   └── facts/                    # about Panomete: devices, environment, preferences
+├── main/                         # the main soul: map, routing, fleet registry, moving and deleting files
 ├── operator/
 │   ├── 00_map.md                 # entry point: per hat → read these (own items + links)
 │   ├── 01_skill-routing.md       # trigger → hat → skills to load (since 2026-12-22)

@@ -285,7 +285,9 @@ Copy-Item $env:LOCALAPPDATA\hermes\SOUL.md $env:LOCALAPPDATA\hermes\SOUL.md.defa
 Invoke-WebRequest "https://raw.githubusercontent.com/oat431/hermes_config_backup/main/soul-collection/hermes-main-soul.md" -OutFile $env:LOCALAPPDATA\hermes\SOUL.md
 ```
 
-This replaces the default persona with OraMesLita (the router + general helper). Restart Hermes to load it.
+This replaces the default persona with OraMesLita (the router + general helper). Start a **new chat** to load it.
+
+> The v2 main soul is a draft: `souls/main/main-soul.md`. It needs `skills/shared/`, the packs `hermes-admin` and `vault`, and the folder `agent-knowledge-base/`. Until it is approved, the command above installs the old one, which sends work to profiles of v1.
 
 ---
 

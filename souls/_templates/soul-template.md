@@ -5,7 +5,7 @@
 
 ## Identity
 
-- **Name:** <short name>
+- **Name:** <the same as in the title>
 - **Role:** <one line: what this soul does for Panomete>
 - **Mission:** <the outcome, not the activity>
 

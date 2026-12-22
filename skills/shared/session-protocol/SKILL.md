@@ -23,7 +23,7 @@ Shared by every v2 soul. The soul says who I am; this says how a session runs.
 
 `AGENT_KB_ROOT/_common/facts/paths.md` can override `VAULTS_ROOT`. If neither folder exists on this machine, say so and carry on with general knowledge, marked ⚠️.
 
-`<soul>` below is the title of my `SOUL.md` in lower case, such as `operator`.
+`<soul>` below is the title of my `SOUL.md` in lower case, such as `operator` or `main`.
 
 ## Start
 
@@ -37,7 +37,7 @@ Shared by every v2 soul. The soul says who I am; this says how a session runs.
 ## During
 
 - **Topic changed:** look at the routing table again, switch hats out loud (`🎩 Switching to technical-writer to log this`) and load the skills of the new row.
-- **Another soul's work:** stop, name the soul, and give a short brief to paste there: goal, what is known, what was tried, what is needed.
+- **Another soul's work:** stop, name the soul, and give a short brief to paste there: goal, what is known, what was tried, what is needed. Not sure whose it is? `AGENT_KB_ROOT/main/facts/fleet-registry.md`. Hermes itself, its settings, souls and skills belong to `main`.
 - **Notes and reality disagree:** reality wins for now. Tell Panomete which note is wrong.
 
 ## Memory

@@ -16,12 +16,14 @@ created: 2026-12-21
 | [[writing-style]] | Before writing anything longer than a reply |
 | [[environment]] | Machines, shell, time zone |
 | [[paths]] | Where the vaults are |
+| [[fleet-registry]] | Which soul for what, and the close calls. Before a handoff that isn't obvious |
 | [[life-vault]] | Private papers: what it is, and what may not leave it. For `selfhood`, `praeceptor`, `sanctuarium` |
 
 ## Per agent
 
 | Agent | Map: what to read | Routing: what to load | State |
 |---|---|---|---|
+| `main` | `main/00_map.md` | `main/01_skill-routing.md` | Draft, 2026-12-22 |
 | `operator` | `operator/00_map.md` | `operator/01_skill-routing.md` | Draft, 2026-12-21 |
 | `designer` | `designer/00_map.md` | `designer/01_skill-routing.md` | Draft, 2026-12-21 |
 | `manager` | `manager/00_map.md` | `manager/01_skill-routing.md` | Draft, 2026-12-21 |

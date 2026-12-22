@@ -85,7 +85,7 @@ This is the nearest thing Hermes has to a "soul standard" for sharing: the soul 
 |---|---|---|
 | v1 specialists (110–350 lines) | Persona, overloaded | ❌ Vault paths, template tables, curricula inside the soul: the exact "project details" the docs warn against. v2 already fixes this by moving them into hat skills |
 | v2 role souls (≤120 lines, [[01_Design-Principles]] §3) | Persona | ✅ Mostly. Hats name **skills**, not paths or commands, so they stay soul-level. The routing table moved to the knowledge base on 2026-12-22. Keep vault paths out |
-| Main soul (161 lines, wide: "move this, delete that, back up this", routing, soul creation) | Persona + router | ⚠️ Check in its own review: what is voice, what is routing, what should be a skill |
+| Main soul (161 lines, wide: "move this, delete that, back up this", routing, soul creation) | Persona + router | ✅ Rewritten 2026-12-22, 95 lines: voice, modes and hard rules stay; triggers and close calls are in the fleet registry; how to move and delete safely is a card |
 | Graph/bot nodes | Node | Use the Kanban node template shape; pair with `skills.auto_load` |
 
 ### Merged template (proposal, to confirm)
@@ -141,7 +141,7 @@ Keep from today's creator: grill-first, the review-first gate, the install check
 | S3  | Keep the Voice / Persona / Node classes?                                    | Yes                                                                            |
 | S4  | Session Protocol + Memory & Continuity: in every soul, or one shared skill? | One shared skill (fewer lines per soul)                                        |
 | S5  | Ship each v2 soul as an agent distribution?                                 | Later, after the pilot. Decide it together with P2 in [[12_Pre-Flight-Script]] |
-| S6  | Review the main soul against this before building the creator?              | Yes, it is the creator's home                                                  |
+| S6  | Review the main soul against this before building the creator?              | ✅ Done 2026-12-22                                                               |
 
 ## Sources
 

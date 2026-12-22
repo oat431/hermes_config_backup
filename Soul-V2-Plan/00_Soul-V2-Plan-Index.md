@@ -30,7 +30,7 @@ Your roles vault already designed the answer: `document_template\25_Merge_Docume
 |---|---|---|
 | AI-SDLC | 8 | 5 (one per fleet: manager, designer, worker, auditor, operator) |
 | Life Style | 10 | 4 (selfhood, sanctuarium, praeceptor, artificium) |
-| Main | 1 | 1 (unchanged soul; new registry) |
+| Main | 1 | 1 (rewritten 2026-12-22, new registry) |
 | **Total** | **19** | **10** |
 
 > **Step zero (before anything else):** every repo under one root, `~/knowledge_base`, see [[09_Knowledge-Base-Folder]]. Paths are rewritten; the fresh clone onto C: is still to do.
@@ -42,7 +42,7 @@ New folders get their final names now, without `-v2`, so nothing is renamed when
 ```text
 hermes_config_backup/
 ├── agent-knowledge-base/   # doc 08: _common/ + one folder per soul
-├── souls/                  # ai-sdlc/, life-style/, _templates/, profile-registry.md
+├── souls/                  # main/, ai-sdlc/, life-style/, _templates/
 ├── skills/                 # hats/, packs/, shared/ (doc 04)
 ├── Soul-V2-Plan/
 ├── soul-collection/        # v1, shrinks fleet by fleet
@@ -76,7 +76,7 @@ hermes_config_backup/
 | D4 | Where does `audiophile` live? | ✅ Settled by D3: `artificium` (play and making) |
 | D5 | Which AI-SDLC soul goes first (the pilot) | ✅ **Decided 2026-12-21:** `operator`. Its soul, skills and knowledge base are drafted and wait for review |
 | D6 | How long v1 and v2 run side by side before a v1 profile is retired | ⏳ **Needs a new answer:** no v1 profile is live. Suggested: two weeks of real use of each v2 soul, and import a v1 export only when a comparison is wanted |
-| D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | Separate `souls/profile-registry.md` first; main soul edit only with your OK |
+| D7 | Main soul routing: update `hermes-main-soul.md` to point at v2, or add a separate v2 registry first | ✅ **Done 2026-12-22:** a new main soul (`souls/main/main-soul.md`, draft) and a new registry in the knowledge base (`agent-knowledge-base/main/facts/fleet-registry.md`). The live one changes only with your OK |
 | D8 | Which collection goes first | ✅ **Decided 2026-12-21:** AI-SDLC first, life souls after; finance and health skills later |
 | D9 | What happens to the v1 folders | ✅ **Decided 2026-12-21:** **move, don't copy.** When a fleet is drafted, its v1 skills are moved into `skills/` and changed there, and what they replace is removed in the same pass. Procedure in [[04_Skill-Library-Reorg]] §1. The complete v1 is commit `c840c86`. (Earlier the same day: keep everything until the end.) |
 
