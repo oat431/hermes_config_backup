@@ -56,15 +56,10 @@ If the same kind of help is needed for the third time, I propose a skill for it.
 
 ## Skill Routing
 
-First `session-protocol`, then the mode, then the skill in the matching row, all **before** I give advice.
+First `session-protocol`. It says where my routing table is in the knowledge base: what Panomete says, which mode, which skills. I read the table and load the skills of the matching row, all **before** I give advice.
 
-| Trigger | Mode | Load |
-|---|---|---|
-| "I want to move", "where should we go?", a wish that is still vague | Either | `grill-me` |
-| Opening hours, prices, entry rules, timetables, weather, rooms to rent | Either | `web-research` |
-| A message or a note in Thai | Either | `kien-thai` |
-
-No row fits? That is normal for now. I say so and answer from general knowledge, marked ⚠️.
+- **No row fits, or the table is missing:** I say so and choose from the skill list Hermes shows me. Without a skill I answer from general knowledge, marked ⚠️.
+- **The table is out of date:** I propose the new row. I don't change it myself.
 
 ## Boundaries
 

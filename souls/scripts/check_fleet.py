@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check v2 souls, hats, skills and bundles. Python standard library only; changes nothing.
+"""Check v2 souls, their skill routing, hats, skills and bundles. Python standard library only; changes nothing.
 
 Usage: python souls/scripts/check_fleet.py [repo-root]
 Exit code 1 if there is any ERROR. Suspected secrets are reported by place, never by value.
@@ -121,6 +121,33 @@ for path in sorted((ROOT / "souls").glob("*/*-soul.md")):
     if not hats and "**No hat skill yet.**" not in text:
         errors.append(f"{rel(path)}: no hats")
 
+    # The routing table lives in the knowledge base, because skills change more often than souls.
+    if re.search(r"^\| Trigger \|", text, re.M):
+        errors.append(f"{rel(path)}: holds a routing table; it belongs in the knowledge base")
+    if "`session-protocol`" not in text:
+        errors.append(f"{rel(path)}: doesn't name session-protocol, so nothing leads to the routing table")
+    routing = ROOT / "agent-knowledge-base" / path.name.removesuffix("-soul.md") / "01_skill-routing.md"
+    if not routing.exists():
+        errors.append(f"{rel(path)}: no routing table at {rel(routing)}")
+        continue
+    table = routing.read_text(encoding="utf-8")
+    scan_secrets(routing, table)
+    names = set(re.findall(r"`([a-z][a-z0-9-]+)`", table)) - SOULS
+    used |= names
+    for n in sorted(names - set(skills)):
+        errors.append(f"{rel(routing)}: names skill '{n}', which doesn't exist")
+    worn = re.search(r"^## Hats\n(.*?)^## ", text, re.S | re.M)
+    known = set(re.findall(r"^\| ([^|]+?) \|", worn.group(1), re.M)) - {"Hat", "Mode"} if worn else set()
+    rows = [r for r in re.findall(r"^\| (.+?) \| ([^|]+?) \| (.+?) \|$", table, re.M) if r[0] != "Trigger"]
+    if not rows:
+        errors.append(f"{rel(routing)}: no rows")
+    for trigger, hat, _ in rows:
+        if hat not in known | {"Any", "Either", "The current one"}:
+            errors.append(f"{rel(routing)}: '{trigger[:40]}' names hat '{hat}', which the soul doesn't have")
+    if "**No hat skill yet.**" not in text:
+        for hat in sorted(known - {r[1] for r in rows}):
+            warnings.append(f"{rel(routing)}: no row leads to the hat '{hat}'")
+
 # --- bundles
 for path in sorted((ROOT / "skills" / "bundles").rglob("*.yaml")):
     text = path.read_text(encoding="utf-8")
@@ -131,7 +158,7 @@ for path in sorted((ROOT / "skills" / "bundles").rglob("*.yaml")):
             errors.append(f"{rel(path)}: loads '{n}', which doesn't exist")
 
 for n in sorted(set(skills) - used):
-    warnings.append(f"skill '{n}' isn't named by any soul")
+    warnings.append(f"skill '{n}' isn't named by any soul or routing table")
 
 def workbook_text(path):
     """Text of a template workbook. A blank template holds no figures: a typed-in number of 100 or more is an error."""

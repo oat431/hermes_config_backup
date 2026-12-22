@@ -59,6 +59,7 @@ hermes_config_backup/agent-knowledge-base/
 │   └── facts/                    # about Panomete: devices, environment, preferences
 ├── operator/
 │   ├── 00_map.md                 # entry point: per hat → read these (own items + links)
+│   ├── 01_skill-routing.md       # trigger → hat → skills to load (since 2026-12-22)
 │   ├── topics/
 │   │   ├── delivery/             # owned here: CI/CD belongs to the devops-engineer hat
 │   │   ├── network/
@@ -78,6 +79,7 @@ hermes_config_backup/agent-knowledge-base/
 | Folder | Holds | Example (operator) |
 |---|---|---|
 | `00_map.md` | Entry point, organized by hat: own items, links to other agents' items, pointers to learning vaults | "SRE hat → read network ladder card, homelab facts, incident-response source" |
+| `01_skill-routing.md` | What Panomete says → hat → skills. Read at the start of every session | "Disk, heat, memory → site reliability engineer → `hardware-ops`" |
 | `topics/` | Distilled cards about a domain this agent owns | `topics/network/dns-ownership.md` |
 | `guides/` | Standards only this agent uses, too long for a soul | Audit-note format, runbook shape |
 | `facts/` | Truths this agent owns | Homelab inventory, what runs where |

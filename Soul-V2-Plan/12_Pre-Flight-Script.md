@@ -31,6 +31,8 @@ Today that is manual: the README's Pre-flight section covers the folders, and `H
 | Git and Hermes are installed, and Hermes is recent enough | Say how to install or update |
 | This repo sits in a folder with the other vaults (`VAULTS_ROOT`) | Show the path it worked out, and how to override it |
 | Optional vaults (`swe-knowledge`, `occupation-knowledge`, …) | Warn only; list what the souls lose without them |
+| Each chosen soul has its `01_skill-routing.md`, and every skill in it is installed in the profile | Name the missing skills |
+| Skills in the profile differ from the ones in this repo, because Hermes improved them while working | List them; Panomete decides which version wins. Never overwrite either side |
 | Knowledge base pointers resolve | Run the link check from doc 08 |
 | Facts are filled in for the chosen souls | Point to `facts` |
 | A profile with the same name already exists | Say so; `install` will skip it |

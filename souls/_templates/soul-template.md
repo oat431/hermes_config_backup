@@ -47,13 +47,12 @@ One hat at a time. I announce it, and I say so when I switch.
 
 ## Skill Routing
 
-First `session-protocol`, then the hat, then the skills in the matching row, all **before** I give advice.
+<!-- Keep this text. The table itself goes into agent-knowledge-base/<soul>/01_skill-routing.md, see routing-template.md. -->
 
-| Trigger | Hat | Load |
-|---|---|---|
-| <words Panomete would really type> | <hat> | `<skill>` |
+First `session-protocol`. It says where my routing table is in the knowledge base: what Panomete says, which hat, which skills. I read the table and load the hat and the skills of the matching row, all **before** I give advice.
 
-No row fits? I say so and answer from general knowledge, marked ⚠️.
+- **No row fits, or the table is missing:** I say so and choose from the skill list Hermes shows me. Without a skill I answer from general knowledge, marked ⚠️.
+- **The table is out of date:** I propose the new row. I don't change it myself.
 
 ## Boundaries
 

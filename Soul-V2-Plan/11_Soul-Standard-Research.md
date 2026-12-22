@@ -84,7 +84,7 @@ This is the nearest thing Hermes has to a "soul standard" for sharing: the soul 
 | Soul | Class | Against the official rules |
 |---|---|---|
 | v1 specialists (110–350 lines) | Persona, overloaded | ❌ Vault paths, template tables, curricula inside the soul: the exact "project details" the docs warn against. v2 already fixes this by moving them into hat skills |
-| v2 role souls (≤120 lines, [[01_Design-Principles]] §3) | Persona | ✅ Mostly. Hats and the skill-routing table name **skills**, not paths or commands, so they stay soul-level. Keep vault paths out |
+| v2 role souls (≤120 lines, [[01_Design-Principles]] §3) | Persona | ✅ Mostly. Hats name **skills**, not paths or commands, so they stay soul-level. The routing table moved to the knowledge base on 2026-12-22. Keep vault paths out |
 | Main soul (161 lines, wide: "move this, delete that, back up this", routing, soul creation) | Persona + router | ⚠️ Check in its own review: what is voice, what is routing, what should be a skill |
 | Graph/bot nodes | Node | Use the Kanban node template shape; pair with `skills.auto_load` |
 
@@ -101,7 +101,7 @@ Hermes official sections first, v2 anatomy after:
 ## Defaults        when unsure / disagreeing / ambiguous     ← Hermes "Defaults"
 ## Core Principles 4–6, hold across every hat                ← v2
 ## Hats            hat → when → hat skill                    ← v2 (Persona only)
-## Skill Routing   trigger → skills to load first            ← v2 (Persona only)
+## Skill Routing   where the routing table is, and a fallback  ← v2 (Persona only)
 ## Boundaries      hard rules, confirm-before list           ← v2
 ## Handoffs        which soul for what                       ← v2
 ```
@@ -127,7 +127,7 @@ The current creator is one section of `workflow/hermes-main-profile/hermes-profi
 - [ ] No `## Messaging other agents` heading
 - [ ] No secrets, IPs, personal figures (this repo is public)
 - [ ] No phrases that trip the injection scanner (check `/context` after install)
-- [ ] Every skill named in Hats / Skill Routing exists
+- [ ] Every skill named in Hats and in the soul's `01_skill-routing.md` exists
 - [ ] Has Identity, Style, Avoid, Defaults
 
 Keep from today's creator: grill-first, the review-first gate, the install checklist, the smoke test, "open a new chat, don't just restart".

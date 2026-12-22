@@ -11,7 +11,7 @@ The v2 skill library. Skills **move** here from `workflow/` one fleet at a time,
 | Folder | Holds |
 |---|---|
 | `hats/` | One skill per position: mission, how it decides, what it owns, what it must not do |
-| `packs/` | Procedures, grouped by topic. A profile installs only the packs its soul names |
+| `packs/` | Procedures, grouped by topic. A profile installs only the packs its routing table names (`agent-knowledge-base/<soul>/01_skill-routing.md`) |
 | `shared/` | Skills every v2 soul installs |
 | `bundles/<soul>/` | Slash commands that load a hat and its packs together |
 
@@ -195,7 +195,7 @@ They sat in the v1 `devops` folder and belong to others. Moved with small change
 | `hermes-mcp-diagnosis` | `hermes-admin` | Main profile |
 | `knowledge-vault-curation` | `vault` | To be merged with the other vault skills |
 
-The checker warns that no soul names these three. That is right until those souls exist.
+The checker warns that no soul or routing table names these three. That is right until those souls exist.
 
 ## Left out on purpose
 

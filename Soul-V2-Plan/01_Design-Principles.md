@@ -14,7 +14,7 @@ status: draft
 ```text
             ┌──────────────── soul (always loaded) ────────────────┐
  session →  │ who I am · values · safety rules · hats I can wear   │
-            │ routing table: "topic X → load skill Y first"        │
+            │ first step: session-protocol → my routing table      │
             └──────────────────────────┬───────────────────────────┘
                                        │ loads on demand
               ┌────────────────────────┼────────────────────────┐
@@ -33,10 +33,12 @@ A persona mostly sets tone, judgment and boundaries. Answer quality comes from t
 | 4–6 core principles that hold across every hat | Curriculum / career-path anchors (the "Knowledge Base" sections of v1 souls) |
 | Safety rules that apply to every task (confirm before restarting shared services, medical boundary, no investment trades) | Procedures, checklists, runbooks, scripts |
 | The hats this soul can wear | Document templates, output formats, slide types, Excel formulas |
-| Skill routing table | Gear inventories, client profiles, market notes |
+| One line that leads to the routing table (the table is in the knowledge base) | Gear inventories, client profiles, market notes |
 | Handoffs to other v2 souls | Examples and worked cases |
 
 **Rule of thumb:** if a section would be wrong or useless for half of this soul's sessions, it is a skill.
+
+> **Changed 2026-12-22 (Panomete's idea):** the skill routing table moved out of the soul, to `agent-knowledge-base/<soul>/01_skill-routing.md`. Skills change while Hermes is used; a soul should not. It took up a quarter of most souls, and changing `SOUL.md` needs an approval and a new copy in the profile. **Hats, hard rules and handoffs stay in the soul,** because the soul is the only part that is always loaded.
 
 ## 3. Soul anatomy (v2 template)
 
@@ -48,7 +50,7 @@ Every v2 soul follows the same skeleton and stays **under 120 lines**.
 ## Core Principles          (4–6, each 1–3 lines)
 ## Identity                 (name, role, vibe, mission)
 ## Hats                     (table: hat → when → hat skill to load)
-## Skill Routing            (table: trigger words → pack skill(s) to load BEFORE answering)
+## Skill Routing            (points to agent-knowledge-base/<soul>/01_skill-routing.md, and says what to do without it)
 ## Boundaries               (what I never do; safety rules; confirm-before list)
 ## Handoffs                 (which v2 soul for what; independence rules)
 ## Session Protocol         (announce the hat, load skills, then work)
@@ -91,7 +93,7 @@ Keep them in **separate** souls if any of these hold:
 
 | Risk | Mitigation |
 |---|---|
-| Skill not loaded → generic answer | Routing table in the soul + session protocol step 2; sharp `description:` fields ("Use when …") |
+| Skill not loaded → generic answer | Soul names `session-protocol`; its step 1 opens the routing table before the first answer; without the table, the skill list Hermes shows; sharp `description:` fields ("Use when …") |
 | Too many similar skills → wrong one triggers | Dedupe first ([[04_Skill-Library-Reorg]]); each profile only installs the packs its routing table names |
 | Hat switching hides a conflict of interest | Handoffs section; auditor independence is a soul-level rule, not a skill |
 | Shared memory mixes topics | Group only roles that pass §5; vault trail per hat (e.g. `audit\server\` for SRE) |

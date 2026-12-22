@@ -13,6 +13,7 @@ created: 2026-12-21
 | **Pack** | Skills that belong together by topic |
 | **Bundle** | A slash command that loads a hat and its packs in one go |
 | **Map** | `00_map.md`: an agent's reading list, by hat |
+| **Routing table** | `01_skill-routing.md`: what Panomete says → which hat → which skills to load |
 | **Card** | A short distilled note in `topics/` |
 | **Fact** | Something true about Panomete's own world. Replace these when sharing |
 | **Owner / audience** | The one agent that keeps an item / the agents expected to read it |

@@ -326,7 +326,7 @@ Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` /
 | praeceptor (v2)†  | `souls/life-style/praeceptor-soul.md`      |
 | sanctuarium (v2)† | `souls/life-style/sanctuarium-soul.md`     |
 
-† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. `sanctuarium` is new and replaces nothing. Paths start at the repo root. Each is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. `sanctuarium` is new and replaces nothing. Paths start at the repo root. Each is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its routing table names, `shared/`) and the folder `agent-knowledge-base/`, where that table is: `<soul>/01_skill-routing.md`.
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 

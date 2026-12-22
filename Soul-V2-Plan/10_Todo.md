@@ -87,7 +87,8 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 5** Praeceptor packs `career`, `money`
 - [x] **Phase 2** Worker packs `dev-go`, `dev-java`, `dev-web`, `dev-workflow`, `dev-data`, `dev-ai`
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
-- [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
+- [ ] **Phase 3** In the pilot, watch whether the routing table is really opened before the first answer
+- [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]]). Include the comparison of skills in the profile with this repo
 
 ## Later
 
@@ -161,6 +162,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: **skill routing moved** from the nine souls to `agent-knowledge-base/<soul>/01_skill-routing.md` (106 rows, unchanged apart from two hat names of the operator written out). `session-protocol` opens it at the start; the checker compares it with souls and skills
 - [x] 2026-12-22: `sanctuarium` soul drafted. All nine v2 profile souls exist as drafts now
 - [x] 2026-12-22: praeceptor fleet drafted (soul, 2 hats, 7 pack skills, 7 bundles, money book as a spreadsheet, knowledge base, `life-vault` card). The last two v1 life souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: artificium fleet drafted (soul, 3 hats, 9 pack skills and the shared phone skill, 7 bundles, knowledge base). The v1 `photo-artisan`, `audiophile` and `journey-writer` souls and the merged skill removed after a line-by-line check

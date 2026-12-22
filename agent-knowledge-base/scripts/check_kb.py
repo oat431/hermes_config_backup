@@ -13,6 +13,7 @@ KB = Path(__file__).resolve().parents[1]
 AGENTS = {"operator", "worker", "auditor", "designer", "manager",
           "selfhood", "sanctuarium", "praeceptor", "artificium"}
 CARD_LINES = 60
+PER_AGENT = {"00_map", "01_skill-routing"}  # same name in every agent folder; session-protocol opens them
 errors, warnings = [], []
 
 
@@ -37,7 +38,7 @@ by_name = {}
 for p in notes:
     by_name.setdefault(p.stem, []).append(p)
 for name, where in by_name.items():
-    if len(where) > 1 and name != "00_map":
+    if len(where) > 1 and name not in PER_AGENT:
         errors.append(f"name '{name}' is used by {', '.join(map(rel, where))}")
 
 linked, missing_vaults = set(), set()
@@ -86,7 +87,7 @@ for p in notes:
             errors.append(f"{rel(p)}: pointer to a missing note: VAULTS_ROOT/{pointer}")
 
 for p in notes:
-    if p not in linked and p.stem not in {"00_index", "01_glossary", "00_map"} and not p.name.startswith("_template-"):
+    if p not in linked and p.stem not in PER_AGENT | {"00_index", "01_glossary"} and not p.name.startswith("_template-"):
         errors.append(f"{rel(p)}: nothing links to it, so no agent will find it")
 
 if missing_vaults:
