@@ -67,6 +67,10 @@ Afterwards `/reload-mcp`, or restart the app. A chat that is open keeps its old 
 
 **`lazy: true` is set, but everything starts anyway?** That is a known fault in Hermes, and each Hermes update brings it back: `references/lazy-start-bug.md`, with a script that checks and repairs.
 
+## Connectors are something else
+
+Connectors in the desktop app run at the provider, so they cost no process on this computer. The sign-in counts for the whole account, but each one is **switched on per agent**. They are not in `config.yaml`. Before promising one as a replacement for a local server, look whether it is in the list: GitHub, draw.io, Postgres, SearXNG and local files had none when this was last checked.
+
 ## Finished When
 
 - [ ] `hermes mcp test` is fine, and one tool did something real in a new chat

@@ -248,8 +248,8 @@ The old folders are deleted, not archived in place: copies would keep turning up
 
 - [x] Every v1 skill is either in `skills/` or on the list "Left out on purpose" in `skills/Overview.md`
 - [x] `Hermes-Setup-Install.md` and `README.md` no longer point at `soul-collection/` or `workflow/`
-- [ ] The main soul from `souls/main/main-soul.md` is live. **Until then the live one reads `soul-collection/profile-registry.md`, which is gone.** It only listed profiles that no longer exist
-- [ ] The live `hermes-profile-setup` skill is replaced by the new one
+- [x] The main soul from `souls/main/main-soul.md` is live (2026-12-22)
+- [x] The live `hermes-profile-setup` skill is replaced by the new one
 - [ ] The live memory (`MEMORY.md`, `USER.md`) no longer names the old folders
 - [ ] All nine profile souls are live and past the trial week (D6)
 - [ ] Tag the last complete v1, not the current commit: `git tag v1-final c840c86`, then `git push origin v1-final`

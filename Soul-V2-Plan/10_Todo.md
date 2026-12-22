@@ -18,16 +18,17 @@ Decided 2026-12-22: the souls fit. Panomete tries them for a week, then we revie
 
 ### Before the week starts
 
-- [ ] Install the main soul, its skills and its two slash commands. The live soul still sends work to 18 profiles that no longer exist, and reads a registry that is gone
-- [ ] Install the other souls, all or the ones needed this week. Each needs its hats, packs, `skills/shared/` and slash commands
-- [ ] Replace the live `hermes-profile-setup`, and correct the old folder names in the live memory
+- [x] 2026-12-22: main soul, 19 skills and two slash commands installed. The old soul and the three replaced skills are in `profile-exports/main-before-v2-20261222` of the Hermes folder
+- [ ] Install the other nine (Panomete): `Hermes-Setup-Install.md`, Step 7, with `souls/scripts/install_soul.ps1`
+- [x] 2026-12-22: the two lines with old folder names in the live `MEMORY.md` corrected
+- [ ] Old skills still live in the main profile and covered by new ones: `hermes-mcp-lazy-ttl-fix`, `grill-with-docs`, `find-skills` (twice), `hermes-desktop-plugins`, `yuanbao`. Remove them?
 - [ ] Run the test prompts of each installed soul once ([[05_Rollout-and-Validation]])
 
 ### During the week
 
 Write down only what surprises, one line each: what was asked, what came, what was expected.
 
-- [ ] Is the routing table really opened before the first answer?
+- [ ] Is the routing table really opened before the first answer? First tries with `main`: yes for a repair and for a money question, no for "only answer, don't start"
 - [ ] Is the hat announced, and is it the right one?
 - [ ] Which soul talks too much, asks too much, or agrees too easily?
 - [ ] Which soul was not used at all?

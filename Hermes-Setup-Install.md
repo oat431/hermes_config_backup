@@ -286,18 +286,21 @@ This replaces the default persona with OraMesLita (everyday helper, keeper of He
 
 ## Step 7 — Install the 9 profiles (from `souls/`)
 
-Profile souls live in `souls/` (v2). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
+For each soul: create the profile, then let the script copy its soul, skills and slash commands. Example `manager`:
 
 ```powershell
-$H = "$env:LOCALAPPDATA\hermes\profiles"
-$S = "$HOME\knowledge_base\hermes_config_backup\souls"   # from the clone in Step 5
-
-# example: praeceptor
-mkdir -Force "$H\praeceptor"
-Copy-Item "$S\life-style\praeceptor-soul.md" "$H\praeceptor\SOUL.md"
+hermes profile create manager --no-skills
 ```
 
-Minimal profile `config.yaml` (this is the whole file — every profile uses the same model):
+```powershell
+powershell -ExecutionPolicy Bypass -File $HOME\knowledge_base\hermes_config_backup\souls\scripts\install_soul.ps1 manager -Apply
+```
+
+- Without `-Apply` the script only shows what it would copy. It reads the routing table of the soul, never overwrites a skill, and keeps the profile's first `SOUL.md` as `SOUL.md.before-v2`.
+- **Don't use `--clone`.** It copies the skills of the main profile as well.
+- A new profile takes over model and keys from the main one, unless you say `--no-credentials`. Check it: `hermes -p manager config check`.
+
+If the model is missing, this is the block for the profile's `config.yaml`:
 
 ```yaml
 model:
@@ -305,9 +308,9 @@ model:
   provider: xiaomi
 ```
 
-> MCP servers are **per-profile config**, not inherited from the main config — to give a profile MCP, copy the `mcp_servers` block from Step 8 into its `config.yaml` too (that's how the current machine does it: all profiles carry the block).
+> MCP servers are **per-profile config**, not inherited from the main config. Give each profile only what it needs: copy that part of the `mcp_servers` block from Step 8.
 
-Repeat for all 9 (soul filename → profile). All use the model from the block above:
+The nine:
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
@@ -321,7 +324,7 @@ Repeat for all 9 (soul filename → profile). All use the model from the block a
 | praeceptor (v2)†  | `souls/life-style/praeceptor-soul.md`      |
 | sanctuarium (v2)† | `souls/life-style/sanctuarium-soul.md`     |
 
-† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. `sanctuarium` is new and replaces nothing. Paths start at the repo root. Each also needs its skills from `skills/` (`hats/`, the packs its routing table names, `shared/`) and the folder `agent-knowledge-base/`, where that table is: `<soul>/01_skill-routing.md`.
+† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. `sanctuarium` is new and replaces nothing. Paths start at the repo root. Each soul reads the folder `agent-knowledge-base/` in place.
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 

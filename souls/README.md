@@ -2,11 +2,11 @@
 
 | Folder | Holds |
 |---|---|
-| `main/` | The main soul, OraMesLita: everyday helper, keeper of Hermes, maker of souls. Draft |
+| `main/` | The main soul, OraMesLita: everyday helper, keeper of Hermes, maker of souls. Installed 2026-12-22 |
 | `ai-sdlc/` | The five team souls: `operator`, `designer`, `manager`, `auditor` and `worker`. All are drafts |
 | `life-style/` | `selfhood`, `artificium`, `praeceptor` and `sanctuarium`, all drafts. `sanctuarium` is new: it has no hats, skills or knowledge base yet |
 | `_templates/` | `soul-template.md`, `routing-template.md` and `hat-template.md` |
-| `scripts/` | `check_fleet.py`, which checks souls, routing tables, hats, skills and bundles |
+| `scripts/` | `check_fleet.py` checks souls, routing tables, hats, skills and bundles. `install_soul.ps1` copies one soul with its skills into a fresh profile |
 
 A soul holds no skill table. Which skill to load for what is in `agent-knowledge-base/<soul>/01_skill-routing.md`, because skills change more often than souls.
 

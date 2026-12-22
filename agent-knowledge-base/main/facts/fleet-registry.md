@@ -10,7 +10,7 @@ audience: [all]
 
 Which soul, and which of its hats, for what Panomete says. Every soul may use it for a handoff. Ten souls: these nine, and `main` for everyday help, files and Hermes itself.
 
-**State 2026-12-22:** all are written and approved for a trial week. None is installed yet. `hermes profile list` shows what is really there.
+**State 2026-12-22:** all are written and approved for a trial week. `main` is installed since 2026-12-22, the other nine follow. `hermes profile list` shows what is really there.
 
 ## Work
 
