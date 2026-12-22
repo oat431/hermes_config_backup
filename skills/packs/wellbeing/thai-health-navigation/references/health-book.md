@@ -2,7 +2,12 @@
 
 A record the person owns and takes to a real doctor. It turns a short visit into a useful one.
 
-**Where:** the place the user names. It must not be in a public repository. No place chosen yet: ask once, and until then write nothing down. Memory keeps only where the book is, unless the user asks for more.
+**Where:** the fact card `where-health-data-goes` names the place. It must never be in a public repository.
+
+**It exists:** read it, keep its own order and headings, change only the row that changed.
+**It doesn't exist:** say where it would go, get a yes, then create it with the sections below. No place named: ask once, and until then write nothing down.
+
+Memory keeps only where the book is, unless the user asks for more.
 
 ## Sections
 

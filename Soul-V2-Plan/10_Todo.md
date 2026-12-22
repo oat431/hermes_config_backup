@@ -10,7 +10,7 @@ status: active
 
 > **Index:** [[00_Soul-V2-Plan-Index]]
 > **What this is:** the one place to see what is left. The reasoning stays in the linked docs; tick things off here.
-> ⚠️ This repo is public. Personal facts are fine since 2026-12-21; credentials and other people's details are not. Money and health figures wait until L2 is settled.
+> ⚠️ This repo is public. Personal facts are fine since 2026-12-21; credentials and other people's details are not. Money and health figures never go in here (L2).
 
 ## 🎯 Now: AI-SDLC soul details
 
@@ -84,6 +84,7 @@ Full detail in [[05_Rollout-and-Validation]].
 - [x] **Phase 2** Auditor packs `qa-and-review` and `security-compliance`
 - [x] **Phase 5** Selfhood packs `wellbeing`, `learning`, `presentation`, `language`
 - [x] **Phase 5** Artificium packs `studio`, `writing`
+- [x] **Phase 5** Praeceptor packs `career`, `money`
 - [x] **Phase 2** Worker packs `dev-go`, `dev-java`, `dev-web`, `dev-workflow`, `dev-data`, `dev-ai`
 - [ ] **Phase 3** Pilot `operator`: after the review, create the profile and run the ten test prompts in [[05_Rollout-and-Validation]]
 - [ ] **Phase 3** Pre-flight script, `check` only ([[12_Pre-Flight-Script]])
@@ -92,7 +93,7 @@ Full detail in [[05_Rollout-and-Validation]].
 
 - [ ] **Phase 4** The other four AI-SDLC souls, one at a time (suggested order in [[05_Rollout-and-Validation]])
 - [ ] **Phase 5** `selfhood` → `artificium` → `praeceptor` → `sanctuarium`
-- [ ] **Phase 5** Finance skill (`money-roadmap`) and health skills; settle L1 and L2 first
+- [x] **Phase 5** Finance skill (`money-roadmap`) and health skills
 - [ ] **Phase 6** Write `souls/profile-registry.md`, update the main soul, retire v1 pair by pair
 - [ ] **Phase 6** Pre-flight script, `install` ([[12_Pre-Flight-Script]])
 - [ ] **Phase 7** Remove what is left of `soul-collection/` and `workflow/` (checklist in [[05_Rollout-and-Validation]])
@@ -104,10 +105,10 @@ Full detail in [[05_Rollout-and-Validation]].
 
 Decide first:
 
-- [ ] **L1** How Praeceptor keeps money figures out of Work and People sessions ([[03_Life-Style-V2]])
-- [ ] **L2** Where the money profile and **the health book** live, now that the knowledge base is public (P1 in [[12_Pre-Flight-Script]])
+- [x] **L1** (figures only under the money hat) How Praeceptor keeps money figures out of Work and People sessions ([[03_Life-Style-V2]])
+- [x] **L2** (blank templates here, filled copies in the private document vault, created if missing) Where the money profile and **the health book** live, now that the knowledge base is public (P1 in [[12_Pre-Flight-Script]])
 - [x] **L3** One Selfhood voice: shared values in the soul, tone in the hats (112 lines). To confirm in the review
-- [ ] **L4** "Don't just agree": done in Selfhood, still to do in Praeceptor
+- [x] **L4** "Don't just agree": done in Selfhood and Praeceptor
 - [ ] **L5** Which new hats are needed: fill in the table in NOTE 16 §7 first (`~/knowledge_base/oralita_md/personal/note/NOTE_16_domains-of-living.md`)
 
 Then detail each one:
@@ -124,7 +125,14 @@ Then detail each one:
   - [ ] Card: `writing-about-real-people`
   - [ ] Skill packs: `skills/Overview.md`, section Artificium. Start with `photo-editing` and `campaign-journal`
   - [ ] Wire LightCraft and PhotoCraft when the profile exists (skill `artcraft-mcp-wiring`)
-- [ ] Praeceptor: Work, Money, People
+- [ ] `praeceptor`: drafts written 2026-12-22. **Panomete reviews them**, in this order:
+  - [ ] Soul: `souls/life-style/praeceptor-soul.md`. The name "Mentor" is taken over from v1
+  - [ ] Money book: open `skills/packs/money/money-roadmap/templates/money-book.xlsx` and try it. Do the items fit?
+  - [ ] Hats: `hat-career-coach`, `hat-financial-advisor`
+  - [ ] Facts: `where-money-data-goes`, `career-vault`, `life-vault`
+  - [ ] Card: `hard-conversations`
+  - [ ] Skill packs: `skills/Overview.md`, section Praeceptor. Start with `money-roadmap` and `career-coaching`
+  - [ ] Create the own money book, and set up a backup for the document vault first
 - [ ] Sanctuarium: Home, Places (no v1 soul to start from)
 - [ ] Confirm the handoff table in [[03_Life-Style-V2]]
 
@@ -137,7 +145,8 @@ Then detail each one:
 
 Found while writing this list, 2026-12-18.
 
-- [ ] **Money soul and git.** `Hermes-Setup-Install.md` (lines 63 and 315) says `financial-advisor-soul.md` is gitignored, but it is tracked and public. Its client profile table is blank in every version. Either ignore and untrack it, or correct the guide. Keep real figures out until then.
+- [x] **Money soul and git.** Settled 2026-12-22: the v1 soul is replaced, and the guide no longer says it is gitignored.
+- [ ] **Old finance templates.** `oralita_md/templates/finance/` is public. Income is masked in the text but not inside some formulas. Clean them, or replace them by a link to the money book.
 - [ ] **Mark the fresh clone as done.** Nine repos are real clones under `~/knowledge_base` since 2026-12-14, but [[09_Knowledge-Base-Folder]] (phase 4) and the index still say "to do".
 - [ ] **Check the hand-copied files.** A search of F: and the home folder, six levels deep, did not find these items from doc 09: `oralita_health`, `panomete-tech`, and `MIGRATION_PLAN.md` from `occupation-knowledge`. Confirm they were moved or removed on purpose.
 - [ ] **`psychology_book` and `sre-knowledge`** turned up only in the 2026-09-17 backup. Restore them, or let them go.
@@ -148,6 +157,7 @@ Found while writing this list, 2026-12-18.
 
 ## Done
 
+- [x] 2026-12-22: praeceptor fleet drafted (soul, 2 hats, 7 pack skills, 7 bundles, money book as a spreadsheet, knowledge base, `life-vault` card). The last two v1 life souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: artificium fleet drafted (soul, 3 hats, 9 pack skills and the shared phone skill, 7 bundles, knowledge base). The v1 `photo-artisan`, `audiophile` and `journey-writer` souls and the merged skill removed after a line-by-line check
 - [x] 2026-12-22: selfhood fleet drafted (soul, 5 hats, 20 pack skills, 8 bundles, knowledge base). The v1 `gym`, `health-guide`, `educator`, `book-summarizer` and `deck` souls and the merged skills removed after a line-by-line check
 - [x] 2026-12-22: worker fleet drafted (soul, 4 hats, 12 pack skills, `web-research`, 7 bundles, knowledge base). The v1 `full-stack`, `data-engineer` and `llmops` souls and the merged skills removed after a line-by-line check. **All five AI-SDLC fleets are drafted**

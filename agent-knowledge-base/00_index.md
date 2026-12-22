@@ -16,6 +16,7 @@ created: 2026-12-21
 | [[writing-style]] | Before writing anything longer than a reply |
 | [[environment]] | Machines, shell, time zone |
 | [[paths]] | Where the vaults are |
+| [[life-vault]] | Private papers: what it is, and what may not leave it. For `selfhood`, `praeceptor`, `sanctuarium` |
 
 ## Per agent
 
@@ -28,7 +29,8 @@ created: 2026-12-21
 | `worker` | `worker/00_map.md` | Draft, 2026-12-22 |
 | `selfhood` | `selfhood/00_map.md` | Draft, 2026-12-22 |
 | `artificium` | `artificium/00_map.md` | Draft, 2026-12-22 |
-| `sanctuarium`, `praeceptor` | none yet | Next life-style fleets |
+| `praeceptor` | `praeceptor/00_map.md` | Draft, 2026-12-22 |
+| `sanctuarium` | none yet | Last life-style fleet |
 
 ## Rules of this folder
 

@@ -1,31 +1,26 @@
-#!/bin/bash
-# Resume build script — generates PDF from resume.yml using yamlresume + xelatex
-# Handles: font fixes (Linux Libertine → Times New Roman), CJK removal (English-only)
-# Place in the resume project directory alongside resume.yml
-# Usage: bash scripts/build_resume.sh  (or: bash build.sh from project root)
-set -e
-cd "$(dirname "$0")/.."  # go to project root (parent of scripts/)
+#!/usr/bin/env bash
+# resume.yml -> resume.tex -> patched -> First-Last-Resume.pdf
+#   bash build_resume.sh <folder with resume.yml> <First-Last> [city]
+# Needs: node (npx), python, xelatex. Works in <folder>/build and leaves the source alone.
+set -euo pipefail
 
-echo "==> Step 1: Generate resume.tex from YAML..."
-npx yamlresume build resume.yml --no-pdf --no-validate 2>&1 || true
+src="${1:?folder with resume.yml}"; name="${2:?First-Last}"; city="${3:-}"
+here="$(cd "$(dirname "$0")" && pwd)"
+[ -f "$src/resume.yml" ] || { echo "no resume.yml in $src" >&2; exit 1; }
+for tool in npx xelatex; do command -v "$tool" >/dev/null || { echo "missing: $tool" >&2; exit 1; }; done
+py=python; "$py" -c "" 2>/dev/null || py=python3
 
-echo ""
-echo "==> Step 2: Patch resume.tex (fix fonts, remove CJK)..."
-python3 "$(dirname "$0")/patch_tex.py"
+mkdir -p "$src/build"; cd "$src/build"
+cp ../resume.yml .; rm -f resume.tex resume.pdf resume.log
+npx yamlresume build resume.yml --no-pdf --no-validate > yamlresume.log 2>&1 || true
+[ -f resume.tex ] || { echo "yamlresume made no resume.tex:" >&2; tail -15 yamlresume.log >&2; exit 1; }
 
-echo ""
-echo "==> Step 3: Compile PDF with xelatex (2 passes for cross-refs)..."
-xelatex -interaction=nonstopmode resume.tex > /dev/null 2>&1 || true
-xelatex -interaction=nonstopmode resume.tex > /dev/null 2>&1 || true
+"$py" "$here/patch_tex.py" resume.tex --city "$city"
 
-echo ""
-echo "==> Done! resume.pdf is ready."
-echo "    Location: $(pwd)/resume.pdf"
+for pass in 1 2; do xelatex -interaction=nonstopmode resume.tex > /dev/null 2>&1 || true; done
+[ -f resume.pdf ] || { echo "no PDF. End of the log:" >&2; tail -20 resume.log >&2; exit 1; }
 
-# Show page count
-PAGES=$(grep -oP 'Output written.*\(\d+ pages\)' resume.log | grep -oP '\d+ pages')
-if [ -n "$PAGES" ]; then
-  echo "    Pages: $PAGES"
-else
-  echo "    ERROR: PDF not generated. Check resume.log"
-fi
+cp resume.pdf "$name-Resume.pdf"
+grep -a "Output written" resume.log | sed 's/.*(\([0-9]* page[s]*\).*/pages: \1/'
+if grep -aq "^! " resume.log; then echo "LaTeX reported errors, look at the PDF:"; grep -a -m5 "^! " resume.log; fi
+echo "built: $PWD/$name-Resume.pdf"

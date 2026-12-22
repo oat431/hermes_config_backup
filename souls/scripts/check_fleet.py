@@ -6,6 +6,7 @@ Exit code 1 if there is any ERROR. Suspected secrets are reported by place, neve
 """
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
@@ -131,15 +132,34 @@ for path in sorted((ROOT / "skills" / "bundles").rglob("*.yaml")):
 for n in sorted(set(skills) - used):
     warnings.append(f"skill '{n}' isn't named by any soul")
 
+def workbook_text(path):
+    """Text of a template workbook. A blank template holds no figures: a typed-in number of 100 or more is an error."""
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xml")}
+    for name, xml in parts.items():
+        if not name.startswith("xl/worksheets/"):
+            continue
+        for ref, attrs, body in re.findall(r'<c r="([A-Z]+\d+)"([^>/]*)>(.*?)</c>', xml, re.S):
+            value = re.search(r"<v>([^<]+)</v>", body)
+            if 't="e"' in attrs:
+                errors.append(f"{rel(path)}: {name} {ref} is a formula error")
+            elif value and "<f>" not in body and 't="s"' not in attrs and abs(float(value.group(1))) >= 100:
+                errors.append(f"{rel(path)}: {name} {ref} holds a typed-in figure; a template must be blank")
+    return "\n".join(parts.values())
+
+
 # --- all v2 files
 for base in ("souls", "skills"):
     for path in sorted((ROOT / base).rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts or path.suffix in {".png", ".jpg"} or path == Path(__file__).resolve():
             continue
         try:
-            text = path.read_text(encoding="utf-8")
+            text = workbook_text(path) if path.suffix == ".xlsx" else path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             errors.append(f"{rel(path)}: not UTF-8")
+            continue
+        except zipfile.BadZipFile:
+            errors.append(f"{rel(path)}: not a readable workbook")
             continue
         scan_secrets(path, text)
         for n, line in enumerate(text.splitlines(), 1):

@@ -6,7 +6,7 @@
 
 ---
 
-> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`. With the `auditor` soul: the review, checklist, security, privacy and ISO skills. On 2026-12-22 with the `worker` soul: the Go, React, Spring, repository, publishing, construction document and AI skills, and `web-research`. With the `selfhood` soul on 2026-12-22: fitness, Thai health, all book and paper summaries (`oralita-book-sum-obs` is now `technical-book-summaries`), lessons, exercises, courses, curriculum and learning paths, slides, and the Thai language skills. With the `artificium` soul the same day: `lightcraft-mcp`, `personal-audio-guidance`, `campaign-journal`, `wiki-lore-research`, `writing-practice-audit` and `wishes-snippet-library` (with `wish-snippet-library` merged in). The older notes further down keep the old names.
+> **Moved to v2 on 2026-12-21:** the homelab, DevOps, Windows PC and phone skills, with `nginx-streaming-proxy`, `artcraft-mcp-wiring`, `hermes-mcp-diagnosis` and `knowledge-vault-curation`. They are in `skills/`, listed in `skills/Overview.md`. The same day, with the `designer` soul: requirements, spec writing, system design, trade studies, decision notes, draw.io, brand and FigCraft skills, and `grill-me`. Rows further down that carry a date are history and still name them. With the `manager` soul: `requirements-to-backlog`, now also `project-planning`. With the `auditor` soul: the review, checklist, security, privacy and ISO skills. On 2026-12-22 with the `worker` soul: the Go, React, Spring, repository, publishing, construction document and AI skills, and `web-research`. With the `selfhood` soul on 2026-12-22: fitness, Thai health, all book and paper summaries (`oralita-book-sum-obs` is now `technical-book-summaries`), lessons, exercises, courses, curriculum and learning paths, slides, and the Thai language skills. With the `artificium` soul the same day: `lightcraft-mcp`, `personal-audio-guidance`, `campaign-journal`, `wiki-lore-research`, `writing-practice-audit` and `wishes-snippet-library` (with `wish-snippet-library` merged in). With the `praeceptor` soul the same day: all career, interview and job search skills, `online-profile-cards`, `occupation-vault-authoring` (with `career-guidance-authoring` merged in) and `career-path-vault-authoring` (merged into `career-path-overlay-authoring`). The older notes further down keep the old names.
 
 ## Skills Map
 
@@ -64,13 +64,12 @@ Skills created inside individual specialist profiles (not in the main library). 
 | Profile folder | # Skills | New since 2026-08-24 marked ★ |
 |---------|----------|-------|
 | product-owner | 2 | knowledge-base-quality-audit, vault-restructuring ★ |
-| full-stack | 4 | interview-prep-coaching, interview-answer-cards, job-hunting-loop-repo ★, knowledge-base-maintenance |
-| educator | 3 | career-guidance-authoring, obsidian-note-authoring, obsidian-vault-restructuring |
+| full-stack | 1 | knowledge-base-maintenance |
+| educator | 2 | obsidian-note-authoring, obsidian-vault-restructuring |
 | qa | 3 | knowledge-vault-audit, obsidian-vault-audit, knowledge-vault-scaffolding ★ |
-| journey-writer | 5 | online-profile-cards ★, mermaid-render-validation ★, swe-knowledge-vault-refine ★, vault-note-cleanup, vault-readme-enhance |
-| career-coach | 3 | career-artifact-prep, career-coaching, career-path-vault-authoring ★ |
+| journey-writer | 4 | mermaid-render-validation ★, swe-knowledge-vault-refine ★, vault-note-cleanup, vault-readme-enhance |
+| career-coach | 1 | hermes-soul-maintenance |
 | llmops | 1 | note-plaintext-cleanup ★ |
-| financial-advisor | 0 | soul backed up in `soul-collection/`; no custom skills yet |
 
 **Restore:** copy `workflow/<profile-name>/*` → `%LOCALAPPDATA%\hermes\profiles\<profile-name>\skills\` on a new machine.
 

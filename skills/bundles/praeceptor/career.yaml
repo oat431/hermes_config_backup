@@ -1,0 +1,10 @@
+# /career
+name: career
+description: "Direction at work: where am I, where to, what is missing"
+skills:
+  - session-protocol
+  - hat-career-coach
+  - career-coaching
+  - grill-me
+instruction: >
+  Announce the hat. Read the tracker and master profile in the career vault first. Ask what is to be decided and by when. End with at most three gaps and one next step with a date.

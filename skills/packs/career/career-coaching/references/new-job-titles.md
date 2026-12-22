@@ -14,14 +14,14 @@ After Stewart Brand's pace layering (*The Clock of the Long Now*, 1999): fast la
 | Tasks & skills | years | O*NET work activities; ESCO v1.2: 13,939 skills |
 | Job titles | months | job boards, LinkedIn Jobs on the Rise (each January); nobody official |
 
-Vault rule: notes for slow layers, register rows for fast layers. A title earns its own note only when it survives (an official code, or years of sustained postings).
+A title earns its own note only when it survives: an official code, or years of postings.
 
 ## Decode any title in five questions
 
 1. **Tasks:** what does the person do on a Tuesday? Verbs, not nouns.
 2. **Parent occupation:** which existing occupation already does most of those tasks? Give the O*NET / ISCO code.
 3. **What is genuinely new:** a tool, a context, or a new combination of old tasks.
-4. **Knowledge domains** it draws on (bridge to `meta-learning/domain-of-knowledge/` in oralita_md).
+4. **Knowledge domains** it draws on.
 5. **Lifecycle stage:** coin -> hype -> graduate (own code) / absorb (folded into a parent occupation) / die.
 
 Then classify the kind: new occupation (rare), specialization, practice, or rename. Vibe coding is a practice, not a job; FDE is a software-developer specialization carrying sales-engineering and integration tasks.
@@ -48,22 +48,6 @@ Then classify the kind: new occupation (rare), specialization, practice, or rena
 | prompt engineer | Entertainers and Performers, Gambling supervisors; first IT occupation at #46 | not parsed |
 | forward deployed engineer | Command and Control Center Officers, Infantry, Freight Forwarders; first IT hit #8 Web Administrators | not parsed (read as military) |
 
-## Lineage questions ("job X comes from job Y")
+## Where a job comes from
 
-User preference (2026-12-01): the general-work series in oralita_md should read as a family tree of jobs, framed by ISIC Rev.4; O*NET is too granular to be a backbone (keep it, at most, as a leaf-level lookup).
-
-- **Separate degree lineage from job lineage.** "SE <- CPE <- EE" is the Thai faculty (degree) line. The job also descends from scribe -> clerk -> human "computer" -> programmer (ENIAC's first programmers were picked from human computers), and the theory from mathematics -> computer science (Purdue split CS out of its Division of Mathematical Sciences, Oct 1962). The three lines meet at "software engineering", the deliberately provocative title of the NATO 1968 Garmisch conference.
-- **Draw networks, not trees.** Label every edge: split (specialization), merge, new tool, status climb (barber-surgeons' company 1540 -> surgeons left 1745 -> Royal College of Surgeons), or death/absorption. Theory: Abbott, *The System of Professions* (1988): occupations compete for jurisdiction over tasks.
-- **ISIC is habitat, not ancestry.** It classifies the employer's activity and holds no occupations, so it cannot carry "X comes from Y"; use it as a column. Its revision history is a fossil record: Rev.4 (2008; 21 sections, 88 divisions, 238 groups, 419 classes) assembled a new section J from publishing (ex-manufacturing), telecom (ex-transport), and computer services (ex-business services); Rev.5 (endorsed March 2023) split J in two. Thailand's TSIC 2009 is built on ISIC Rev.4.
-- **Roots are a mapping decision:** propose about a dozen ancestral occupations (grower, hunter/fisher, maker, builder, warrior, healer, priest/scholar, scribe, ruler/steward, merchant, carrier, performer, carer). Oldest job list: the Sumerian Standard Professions List (Uruk IV, c. 3200 BCE), a hierarchical inventory of officials and occupations.
-- **Official classifications keep lineage only in their correspondence tables** (old code -> new code between versions); mine those for modern split/merge edges.
-
-## Where the series lives, and how to extend it
-
-- `~/knowledge_base/occupation-knowledge/` (PUBLIC, repo `oat431/occupation-knowledge`): `00_OCCUPATION/` holds the work series (00 overview … 12 job hunting). The 13 ancestors (things -> people -> data: 01 grower, 02 hunter/fisher/gatherer, 03 maker, 04 builder, 05 carrier, 06 warrior, 07 healer, 08 carer, 09 performer, 10 merchant, 11 ruler, 12 priest/scholar, 13 scribe) are tree notes at `NN_<LINEAGE>/NN_<name>.md`, and each lineage folder also holds its occupations (`<occupation>/00_overview.md`, `00_guide.md`, `00_path.md`, study notes). Migrated 2026-12-03 from `oralita_md/personal/work/`; that folder is removed in Phase 3.
-- Extend a tree by the five rules in `00_OCCUPATION/00_lineage-of-work-overview.md`, with the same section shape as `07_HEALER/07_healer.md`. Draw the tree as two `flowchart LR` parts with short edge labels (move plus date). If a forest-table row is still "planned", flip it to a link and add the tree to `00_OCCUPATION/00_work-overview.md`.
-- **Research fallbacks:** the built-in `web_search` goes empty after a burst of about 40 queries, because its SearXNG engines get throttled (DuckDuckGo CAPTCHA, Google CSE rate limit). Switch to the Wikipedia API (`action=query&prop=extracts&explaintext=1`, at least 4 s between calls, back off on 429) plus the searxng MCP, and grep the extracts for the dates.
-
-## Vault lesson
-
-If a work-domain folder is built beside `domain-of-knowledge/` in oralita_md, suffix its notes with `-work`: knowledge-domain basenames (e.g. `09_computing-and-ict`) already exist in the same vault, and wikilinks resolve by basename. Keep work-domain lists occupation-based (what you do); industry (ISIC) and employment form (platform, unpaid, informal) are crosswalk columns, not domains.
+The vault `occupation-knowledge` tells it as a family tree of 13 old kinds of work. Read `00_OCCUPATION/00_lineage-of-work-overview.md` and `03_how-new-jobs-are-born.md`. Writing there: `occupation-vault-authoring`.

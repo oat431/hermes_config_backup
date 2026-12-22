@@ -1,0 +1,9 @@
+# /profile-card
+name: profile-card
+description: "GitHub profile or online card with character"
+skills:
+  - session-protocol
+  - hat-career-coach
+  - online-profile-cards
+instruction: >
+  Announce the hat. Ask who reads it and in which mood, and what must stay out. Take facts from the master profile, open every image address, and let the user publish.

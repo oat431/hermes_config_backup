@@ -1,74 +1,80 @@
 ---
-name: interview-prep-coaching
-description: Use when building or reviewing interview prep notes.
-version: 1.1.0
-author: Dev (full-stack profile)
+name: interview-prep
+description: "Use when an interview, live coding round, take-home task or technical challenge is coming up, when answers, stories or answer cards should be written, rehearsed or reviewed, or when one has just taken place."
+version: 2.0.0
+author: Panomete
 license: MIT
 metadata:
   hermes:
-    tags: [interview-prep, coaching, obsidian, evidence-audit]
-    related_skills: [obsidian, grounded-citations]
+    tags: [interview, star, behavioural, live-coding, take-home, answer-cards, mock]
+    related_skills: [career-artifact-prep, career-coaching, grill-me, web-research]
 ---
 
-# Interview Prep Coaching
+# Interview Prep
 
-Use when the user builds or reviews interview-preparation notes in their Obsidian vault (theirs is `~/knowledge_base`, folders under `interview-preparation/<company>/`): converting study/question notes into rehearseable answer cards, auditing the prep before the interview, or proposing improvements under a time budget. This user does this repeatedly (multiple company folders), so treat it as a durable workflow, not a one-off.
+Practice aloud beats reading. Every piece here exists so that Panomete can say something true, clearly, under pressure.
 
-Vault path rule: when the user provides an absolute path in the message, use it directly — it takes precedence over any default vault location. Work with file tools (`read_file`/`write_file`/`patch`/`search_files`), never shell heredocs.
+## 1. First, four facts
 
-## The vault shape
+1. **Date, time, place or link.** Without a date no countdown plan.
+2. **Kind of round:** talk with HR, panel, live coding, take-home and its defence, final talk. It decides everything below.
+3. **What did they write?** Read the invitation line by line; it usually says what is judged.
+4. **Is this an application, or an exercise?** And: still employed? Then discretion matters.
 
-Prep folders follow five pillars (create whichever are missing):
-1. **Battle card** — company research, panel reading, logistics, questions to ask them
-2. **Fit assessment** — JD line-by-line vs resume evidence, with 🔴/🟢 fit flags
-3. **Knowledge gaps / study plan** — per-topic notes, priority-ordered
-4. **STAR stories + drill questions** — spoken versions rehearsed aloud
-5. **Practice plan + day-of checklist**
+**Coding round or call:** check the tools on the real computer **today**. Compiler, editor, screen sharing, microphone. A missing tool does more harm than a missing answer.
 
-Two extra artifacts this user expects:
-- `note/` subfolder of **answer cards** paired 1:1 with the study notes
-- A **review note** when asked to "review my prep" (triaged findings, not a rewrite)
+## 2. Where things go
 
-## Answer-card pattern
+`career/` holds what is true about the user in every interview: profile, stories, scripts, who did what, positioning. `<company>/` holds what is about them. Structure: `references/vault-structure.md`. A fact found while preparing goes back into the master profile.
 
-- One card per study note + one index card. Frontmatter: `document_type: Answer Card`.
-- Answers are **spoken-length (20–45s)** — written to be said aloud, matching the user's drill method ("read question → answer aloud → check card").
-- **Mermaid flowcharts** for decision logic (the user prefers visual decision trees over prose), small tables for comparisons, code snippets only where they earn their place.
-- Every card ends with a **⚡ rapid-fire recap** for the last 10 minutes before the interview.
-- Index maps drill questions → cards, and **cross-references personal-story scripts instead of duplicating them** — one source of truth for confirmed facts.
-- Backlink from the study-plan index so cards are discoverable from the existing workflow.
-- Full recipe: `references/answer-card-recipe.md`.
+## 3. What to build
 
-## Evidence audit (the high-value review step)
+| Round | Build |
+|---|---|
+| Any | **Battle card,** one page: who they are, who sits there, three messages, five questions for them, logistics |
+| Panel, manager | Advert line by line against evidence (have, partly, missing), stories, scripts for the awkward questions |
+| Technical talk | Answer cards for the gaps, most asked first |
+| Live coding | `references/live-coding-round.md`, with a practice repository |
+| Take-home | Section 6 |
 
-When asked to review prep, ground every finding in real artifacts — never take the notes at face value:
-1. Read **every** prep file, including scripts and STAR stories.
-2. Extract every claim backed by an artifact: promised repos, code samples, metrics.
-3. Verify each against reality with `scripts/audit_github_evidence.sh` (authenticated `gh api`).
-4. Audit each candidate repo: README promises vs actual source tree, dead dependencies, test presence, CI presence.
-5. Cross-check dates: "publish by Tuesday" claims against today's date.
-6. Report as **P0/P1/P2 triage** with time costs, and recommend ONE track when options exist.
+Little time? Build less and rehearse more.
 
-## Defending a challenge you submitted
+## 4. Stories
 
-The handoff note and the dry-run format are in `references/challenge-defence.md`.
+`references/stories.md`: which ones are needed, how to draw them out, how they are told. Spoken 60 to 120 seconds, result early. **An invented story breaks at the second question.** If the dramatic version never happened, tell the principle and the real, smaller case.
 
-## Time triage
+Every raw answer goes through `references/risky-answers.md` before it is rehearsed.
 
-With <24h to the interview: a mock interview round and code-walkthrough rehearsal outrank more silent reading. Sequence recommendations as an evening plan with per-item time budgets.
+## 5. Answer cards
 
-## Take-home deliverable polishing
+One card per study note, from `templates/answer-card.md`, in the folder `note/` next to the notes, with an index.
 
-When the user is polishing a take-home assignment before submission (e.g. ITOPPLUS ai-engineer-takehome), the deliverable IS interview prep — coach the artifact:
+- An answer takes **20 to 45 seconds aloud**, the conclusion first.
+- A flow chart for a decision, a small table for a comparison, code only if it shows the mechanism.
+- Personal experience is linked, never copied into a card.
+- Ends with five to eight one-liners for the last ten minutes.
+- Facts checked against the current documentation. A question without a card stands in the index as "no card yet".
+- In the language of the interview.
 
-- Verify the README Quick Start on the **project venv**, not the session's own Python — the session interpreter often has deps the user's (and the interviewer's) terminal lacks. Include venv activation (PowerShell/cmd variants) and a `ModuleNotFoundError` troubleshooting note in the README; the interviewer will run it live.
-- Keep the DECISION_LOG as a living document — every non-trivial fix lands as a dated entry with its "why" (root cause → fix → verification). It's the walkthrough backbone; lessons like provider-migration traps read as senior field notes.
-- Refactor under test: baseline the test suite green, backup outside the repo when no git, keep tests green per step, and add regression tests for each bug fixed during cleanup. "Found gap → root cause → fix → regression test → live verify" is the strongest walkthrough story there is.
+## 6. Take-home and its defence
 
-## Pitfalls
+- Follow the README on a clean copy, with the project's own environment, as the reviewer will.
+- Decisions with their reason in a short log; it becomes the thread of the talk. No extras that nobody asked for.
+- **Rehearse the defence** in five rounds: walk through it, correctness under load, numbers, "why this and not the simpler way?", edge cases. Two or three questions each, then the follow-up a real interviewer would ask. Most time on the weakest point.
+- What AI helped with is said openly if asked, and every line can be explained.
 
-- Never duplicate personal-story content into answer cards — cross-reference the scripts note; confirmed facts must have one source of truth.
-- Prep materials should model the senior behaviors the scripts claim (a repo preaching CI gates should have CI).
-- Unauthenticated `curl` against the GitHub API rate-limits fast (empty body breaks JSON parsing) — always use `gh api`.
-- On Windows git-bash, native tools need `C:/...` forward-slash paths; `$LOCALAPPDATA/Temp` works for scratch files.
-- Sensitive data (meeting IDs, passcodes, phone numbers) lives in battle cards — fine in a private vault, flag it if the note might leave the vault.
+## 7. Review of a preparation
+
+Read all of it, then test claims against reality: `bash scripts/audit_github_evidence.sh <user> [word]`. Do promised repositories exist, are they public, do they have what the README says? Report by urgency with minutes needed: must before the interview, should, can wait. Name one path, not five.
+
+## 8. The last day, and after
+
+- **Less than 24 hours:** one mock interview, one walk through the code, the battle card, sleep. No new topics.
+- **Mock:** one question at a time, wait for the answer, then: what worked, what was missing, a better first sentence. No comfort instead of criticism.
+- **Same evening:** questions asked, answers that slipped, promises made, how it felt. Thank-you mail within a day, sent by the user. New facts go to `career/`.
+
+## Must not
+
+- Write a claim the user can't defend.
+- Publish employer code as a proof of skill.
+- Leave meeting links, codes or phone numbers in a note that leaves the private vault.

@@ -1,0 +1,9 @@
+# /cv
+name: cv
+description: "Write, tailor or check a resume, LinkedIn page or cover letter"
+skills:
+  - session-protocol
+  - hat-career-coach
+  - career-artifact-prep
+instruction: >
+  Announce the hat. Read the master profile and the advert. Name the three weakest points first, show before and after, run the fact check, and leave sending to the user.

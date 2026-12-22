@@ -87,9 +87,9 @@ Confirm each by `diff -r` in Phase 1 before merging. Keep the richer one, fold t
 | PR review | `github-pr-qa-followup` (full-stack), `github-pr-follow-up-review` (qa) | `pr-follow-up-review` |
 | Checklists | `checklist-review` (full-stack), `checklist-audit` (qa), `evidence-based-document-audit` (product-owner) | `checklist-audit` + `document-audit` |
 | Presentations | `pptx-deck-series`, `presentation-from-vault` (main), `deckcraft-decks`, `presentation-design` (deck), `slidev` (shared) | ✅ `presentation-design`, `deckcraft-decks`, `slidev`; the two main skills are folded in |
-| Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | `interview-prep` |
+| Interview prep | `interview-answer-cards`, `interview-prep-coaching` (full-stack), interview refs inside `career-coaching` | ✅ `interview-prep` |
 | Snippets | `wish-snippet-library`, `wishes-snippet-library` (the second has `references/`) | ✅ `wishes-snippet-library` |
-| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | Check overlap; likely keep all four but split cleanly between the `career` (praeceptor) and `learning` (selfhood) packs. `career-path-overlay-authoring` is in `learning`; the other three wait for praeceptor |
+| Career vault | `career-path-vault-authoring`, `occupation-vault-authoring` (career-coach) vs `career-guidance-authoring`, `career-path-overlay-authoring` (educator) | ✅ Two are left: `career-path-overlay-authoring` (`learning`) for software roles, `occupation-vault-authoring` (`career`) for every other job |
 
 ## 3. Misplaced skills to move
 
@@ -164,7 +164,7 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Four skills are new:** `issue-to-pull-request` and `spring-boot-service` (their text was hidden in references of other skills), `data-pipelines` and `ai-feature-evals` (their knowledge sat in two souls).
 - **Some v1 advice was wrong and is corrected:** the Tailwind 4 setup had no Vite plugin, Fiber v3 does answer 405 by itself, the Spring test class moved instead of disappearing, and the YouTube list shows subscribers with public subscriptions, not the most recent ones.
 - **`construction-docs` follows the kit** and starts with `AGENTS.md`. The old numbers are in `spec-authoring`.
-- **The interview skills stay in `workflow/full-stack/`.** They go to `praeceptor`.
+- **The interview skills** went to `praeceptor` on 2026-12-22.
 
 ### Selfhood
 
@@ -174,7 +174,7 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Two pairs were merged:** the note conversion skills, and the two PowerPoint skills of the main profile into `presentation-design`.
 - **One slide kit instead of five sets of helper code.** It was tested by building, checking and rendering a deck.
 - **Blood pressure at home: see a doctor from 135/85** on average, instead of 140/90, which is the value for measurements in a clinic.
-- **`career-guidance-authoring` and the two note skills stay in `workflow/educator/`.** They go to `praeceptor` and the `vault` pack.
+- **The two note skills stay in `workflow/educator/`** for the `vault` pack. `career-guidance-authoring` went to `praeceptor`.
 
 ### Artificium
 
@@ -184,7 +184,19 @@ Drafts for review; the full list with sources is in `skills/Overview.md`. Three 
 - **Stricter about people in photos.** v1 would deliver heavy changes and say so. v2 doesn't reshape bodies or faces, and puts nobody in a scene that did not happen.
 - **No hat for play.** Games and hobbies get a few lines in the soul and one card.
 - **The campaign vault is private and in another folder than v1 said.** A fact card has the place; no player's name is in this repo.
-- **Five skills stay in `workflow/journey-writer/`:** `online-profile-cards` goes to `praeceptor`, the other four to the `vault` pack.
+- **Four skills stay in `workflow/journey-writer/`** for the `vault` pack. `online-profile-cards` went to `praeceptor`.
+
+### Praeceptor
+
+- **The money soul had no skill.** Now there is `money-roadmap`, with a blank spreadsheet and a script that creates a copy only if none exists and refuses a Git repository.
+- **The text templates had formula mistakes:** the first day of the next month was counted twice, and income and target were written into formulas. The spreadsheet has neither, and was calculated in Excel with made-up figures.
+- **Debt comes into the order.** v1 went from tracking straight to three months of savings. Now: one month saved, expensive debt, then the rest.
+- **No products.** v1 named funds and a share for crypto.
+- **Four authoring skills became two,** and three interview sources became one.
+- **The CV build script stops when the template has changed.** The old one skipped the repair and dropped unknown sections without a word.
+- **Personal stories are out of the skills.** They are in the private career vault.
+- **Command names were compared with Hermes.** `/resume` is taken, so it is `/cv`. Selfhood's `/learn` was taken too and is now `/study`.
+- **`hermes-soul-maintenance` stays in `workflow/career-coach/`** for the main profile.
 
 ## 6. Skill quality bar (every v2 skill)
 

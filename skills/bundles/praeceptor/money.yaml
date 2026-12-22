@@ -1,0 +1,9 @@
+# /money
+name: money
+description: "Track spending, plan the month, safety fund, debt, tax"
+skills:
+  - session-protocol
+  - hat-financial-advisor
+  - money-roadmap
+instruction: >
+  Announce the hat. Find the money book from the fact card; if there is none, say where it would go and create it from the template after a yes. Name the current phase and one next step.

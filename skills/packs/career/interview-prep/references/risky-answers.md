@@ -1,43 +1,24 @@
-# Interview Prep Fill-Review — Trap Detection Playbook
+# Answers that do harm
 
-Screen every candidate [CONFIRM] fill against this list before it becomes a rehearsed interview answer. Real cases from the MISUMI Senior ReactJS prep (Aug 2026).
+Each raw answer is checked against this list before it is rehearsed.
 
-## Phrases that must never leave the vault
-
-| Raw fill | Why it's fatal | Reframe |
+| Raw answer | Heard as | Better |
 |---|---|---|
-| "I never understand / I don't know X" where X is JD-named (Redux, Cypress…) | Instant red flag on a required skill | Deliberate-choice framing: "I chose Y because…; I'd reach for X when…" PLUS mandate a 2–3h crash course on X before the interview — the script is a bluff until backed by study |
-| "No conflict" (asked about conflict) | Dodges the question; implies zero navigation experience | "A difference of technical views we navigated respectfully" + the real arc: listened → proposed with reasoning → disagree-and-commit → delivery + relationship intact |
-| "I guess they didn't want to…" (motive-guessing about colleagues) | Unprofessional, invites probing | State what the system/process did, never what people thought |
-| "The architect decided, I don't know" | Reads as disengaged | Attach reasoned understanding: "It was the SA team's decision; my understanding is [reasoning], and I've since studied the trade-off space" |
-| "I'm not sure" about past project decisions | Reads as disengaged | Clean close: "It was deprioritized to ship; I left that project before it was revisited" |
-| Casual intimacy ("we eat lunch together") | Too informal for a panel, esp. Japanese | "The working relationship stayed strong" |
-| Employer complaints ("outsource, no ownership, limited access") | Reads as blaming; Japanese panels weigh this heavily | Growth-pull framing: product ownership over project rotation, deep-own-one-product, new-industry breadth at the candidate's age |
-| Volunteered sloppiness ("hardcoded timing checks") | Sounds careless when unforced | "Timing instrumentation" first; upgrade honestly to "today I'd use OpenTelemetry-style tracing" only if pressed |
+| "I don't know X", and X stands in the advert | Unfit | "I chose Y because … I'd take X when …", **and** two or three hours with X before the interview. Without them it is a bluff |
+| "I've never had a conflict" | Dodging | A difference of opinion: listened, proposed with a reason, went along with the decision, relationship intact |
+| "I guess they didn't want to …" | Gossip | What the process did, not what people thought |
+| "The architect decided, I don't know why" | Not interested | "It was the architects' decision. As I understand it, because …" |
+| "I'm not sure" about one's own project | Not involved | "It was postponed; I left before it was taken up again" |
+| "No ownership here, they limit everything" | Complaining | What one is moving towards: one product, for longer, more responsibility |
+| Unasked: "we hard-coded that" | Careless | Only if asked, together with what one would do today |
+| "I'm a perfectionist" | Prepared phrase | A real weakness, small enough, and what one does about it |
 
-## Principles, not anecdotes
+## Rules
 
-When the dramatic version of a story never happened (caught someone gaming tests, prod meltdown, heroic fix), do NOT let the candidate fabricate it — probing collapses it. Reframe as a principle earned from real work: e.g., "Coverage numbers can lie — so my review checks test *quality*, not just coverage." Principles backed by real work survive probing; invented war stories don't.
+- **Principle instead of a war story.** "Coverage can lie, so I read what the tests check" is worth more than a drama that didn't happen.
+- **A gap is named with its number:** "about a year of X", then the evidence of speed. Never stretched.
+- **A fact that changes the picture** (one year instead of three) changes the assessment in the vault as well, and is said bluntly to the user.
+- **Who did what** stands in one table: built, reviewed, supervised. Reviewing someone's work well is a story of its own.
+- **Proof repositories:** new code only, small, finished and building the day before; otherwise not mentioned.
 
-## Spoken-version pattern
-
-Candidates cannot speak raw bullet fills. Every approved fill gets a 🗣️ spoken version: 60–120 seconds, conclusion-first, quantified, rehearse-ready. This is the actual deliverable of the fill-review round.
-
-## Evidence repos (GitHub showcase idea)
-
-When the candidate proposes publishing proof-of-skill repos:
-- Fresh code ONLY — never publish employer code (write new examples)
-- Mention in the interview ONLY if the repo exists and builds by the day before — never promise vapor
-- Time-box 2–3 hours; keep scope modest (one component + one hook + one util + clean README). An over-engineered showcase raises the bar for the technical questions it invites
-- Learning artifacts (crash-course app) live in a separate repo — the commit history itself evidences the learning
-
-## Facts that change the strategy
-
-When a fill reveals a fact that materially changes fit (e.g., ~1 year React vs a 3+ year requirement), immediately:
-1. Revise the fit verdict honestly in the vault (e.g., ~80% → ~60%) and say so bluntly to the candidate
-2. Write an honest pivot script: name the honest number, then pivot to velocity/evidence proof ("I took three legacy modules from zero tests to 90% coverage under delivery pressure")
-3. Explicitly forbid inflation in the vault — honesty framed as trust-building, not confession
-
-## Attribution hygiene in fills
-
-Candidate fills often blur ownership ("we built X"). Under probing, split-ownership stories collapse. Enforce per-artifact attribution tables in the fit assessment: who built it vs who reviewed/supervised it. Reviewing every line of a junior's work is its own strong story — don't let it get claimed as authorship.
+Every approved answer gets a spoken version. Notes can't be read aloud.

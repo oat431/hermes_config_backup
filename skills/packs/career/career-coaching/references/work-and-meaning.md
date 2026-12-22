@@ -1,55 +1,45 @@
-# Ikigai / Meaning Exploration — Workflow Depth
+# Work and meaning
 
-Standing rules live in SKILL.md ("Meaning / Ikigai Exploration"). This file is the depth: layout, skeletons, scorecard, verified citations.
+For "I like it as a hobby, but not as a job", "what am I doing this for?", "should I do something completely different?"
 
-## Vault layout (`interview-preparation/ikigai/`)
+## Two questions, kept apart
 
-| File | Purpose |
+- **What makes my days worth living?** Mostly small, several things, with people, unpaid. → also `selfhood`
+- **Which work fits me?** What I can do, what I like doing, what somebody pays for, what is needed.
+
+The popular picture with four circles is a Western checklist for the second question. It isn't what ikigai means in everyday Japanese. Mixed too early, the next love becomes the next job that one resents.
+
+## Find the drain
+
+| Look at | Ask |
 |---|---|
-| `00-Index` | Hub: the two questions (life ikigai vs work fit), status table with dated passes, working rules, frameworks table |
-| `01-Evidence-Snapshot` | Homework: sharing-pattern timeline, per-job drain comparison, tensions table, market-signals table, money runway, OCEAN lens |
-| `02-Question-Bank` | 7 parts, ID'd questions (A1…G6), ⭐ core, 🔥 grill-touched, a `> ✍️` answer slot under each, 3-pass plan |
-| `03-Observation-Log` | 14-day log: best moment, felt needed, drain + tag, energy −2…+2, engagement 1–5, sharing form → audience; AEIOU weekly reviews |
-| `04-Hypotheses-and-Experiments` | Ranked hypotheses (claim / for / against / experiment / confirm-kill), /30 scorecard, mermaid timeline, decision rules written before data |
-| `05-Grill-Log` | Verbatim-answer table + "what it changed", verdict, open threads as checkboxes, next session date |
+| Say, skill, belonging | Which of the three is missing at work? |
+| Conditions | Pace, way to work, noise, talk about money |
+| Life around it | New city, new job, bad sleep. Give it time before judging the work |
+| The loved thing | Which moment exactly? With whom? Would it survive the 40th time, a schedule, an audience one didn't choose? |
 
-Tracker: add one dated item linking `[[ikigai/00-Index|Ikigai hub]]`; fold the scoring into the next scheduled career check-in instead of inventing a new review.
+An answer that ignores all my options means that my question was wrong. Write the answer down as it was said and ask a better one.
 
-## Question-bank skeleton (reuse the parts, rewrite every question with the user's own evidence)
+## Two-week log
 
-- **A · Diagnose the drain** — SDT needs (autonomy, competence, relatedness) + conditions (pace, commute, culture/money talk) + confounds (new city, probation). Include a reverse test: "if the conditions were fixed, would the feeling be gone?"
-- **B · Small ikigai** — Kamiya's needs (esp. #4 being needed), Mogi's pillars (start small, joy of small things), Kumano's five mechanisms; what the user left behind in a move.
-- **C · The loved thing, dissected** — form, audience ranking, the exact reward mechanism of the best moment, the loop it satisfies, the repetition test (40th time), the paid test (syllabus, schedule, scores, unchosen audience), revealed preference (unpaid hours).
-- **D · Four circles as a checklist** — evidence per circle, strongest overlap + missing circle, job / career / calling.
-- **E · Money & life design** — floor computed from the budget note, Workview/Lifeview, Odyssey Plans (3 five-year plans; gauges: resources, likeability, confidence, coherence).
-- **F · Fit by weekly artifacts** — career-library table; user fills the energy guess before reading the evidence column.
-- **G · Long view** — regret, envy-as-data, close-the-loop sentence with one dated experiment.
+One line a day: the best moment, the heaviest, its tag (`work`, `pace`, `money`, `commute`, `city`, `other`), energy −2 to +2, whether somebody needed me. Then count the tags. They answer "the work or its conditions?" better than memory.
 
-## Drain tags (tailor to the user's named drains)
+## Tests before decisions
 
-`WORK` · `RUSH` · `MONEY` · `COMMUTE` · `CITY` · `OTHER`. The tag counts are the evidence for "conditions vs work". Add a load-gauge rule for high-stability users (two consecutive −2 days → say it out loud, cut one thing).
+Smallest first, best inside the current job: give an internal session, take over onboarding, one talk at a meetup. Afterwards score 1 to 5 each: energy after, wish to do it again within a week, felt needed, right pace, would do it unpaid, survives repetition.
 
-## Scorecard (6 × 5 = 30)
+- 24 or more of 30: a larger test
+- 18 to 23: change one thing and repeat
+- below: put it away, and write why
 
-Energy after · wanted to repeat within a week · felt needed by someone specific · pace felt right · would do it unpaid · survives repetition.
-≥24 commit to a bigger test · 18–23 rerun with one variable changed · <18 park and write why. Write the decision rules (which result means what) before any experiment runs.
+**The rule for what follows is written before the test.**
 
-## Verified citations (checked 2026-11-30)
+## Research, if asked
 
-- Lepper, Greene & Nisbett (1973), *JPSP* — overjustification hypothesis
-- Deci, Koestner & Ryan (1999), *Psychological Bulletin* — meta-analysis of 128 experiments; controlling rewards undermine intrinsic motivation
-- Wrzesniewski, McCauley, Rozin & Schwartz (1997), *J. Research in Personality* — jobs, careers, callings
-- Wrzesniewski & Dutton (2001), *Academy of Management Review* — job crafting: task, relational, cognitive
-- Vallerand et al. (2003), *JPSP* — harmonious vs obsessive passion
-- Burnett & Evans (2016), *Designing Your Life* — Good Time Journal (engagement + energy), AEIOU, Workview/Lifeview, Odyssey Plans
-- Kahneman et al. (2004), *Science* — Day Reconstruction Method; commuting among the least pleasant daily activities
-- Stutzer & Frey (2008), *Scandinavian Journal of Economics* — the commuting paradox
-- Thai B.E. 2565 bachelor's curriculum standard, clause 10.1.3 — instructors need ≥ master's or an assistant-professor title
+- Paying for something people love can weaken their own drive: Lepper, Greene and Nisbett 1973; Deci, Koestner and Ryan 1999.
+- Job, career, calling: Wrzesniewski and others 1997. Shaping one's job: Wrzesniewski and Dutton 2001.
+- Passion that serves or rules a person: Vallerand and others 2003.
+- Commuting is among the least pleasant parts of a day: Kahneman and others 2004; Stutzer and Frey 2008.
+- Exercises with three possible lives: Burnett and Evans, *Designing Your Life*, 2016.
 
-## Thai market signals for knowledge-sharing roles (Nov 2026 — re-check before reuse; signals rot)
-
-- DevRel: rare and senior — NVIDIA Bangkok "Senior Developer Relations Manager – Gen AI" (10–12 yrs); LINE Thailand DevRel team, Tech Evangelist 10+ yrs.
-- Community record tracks: Google Developer Experts, AWS Community Builders/Heroes, Microsoft MVP.
-- First-talk stages: LINE Thailand Developer Conference, Cloud Native Bangkok, AgentCon Bangkok, vLLM Bangkok Day.
-- Trainer roles exist (bank IT end-user training, IT trainer listings) — pay unverified.
-- Employer education arms count: ITOPPLUS runs iTopClass (non-IT professional courses).
+Teaching at a Thai university needs a master's degree as a rule; check the current standard before advising it.

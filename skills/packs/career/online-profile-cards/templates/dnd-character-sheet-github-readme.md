@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚔️ {{Display Name}} <!-- e.g. Sahachan "Oralita" Tippimwong -->
+# ⚔️ {{Display Name}} <!-- e.g. Jane "Moss" Doe -->
 
 ### *{{Role}} · {{Specialization}} · Level {{N}}* <!-- e.g. Software Engineer · Full Stack · Level 3 -->
 
@@ -17,7 +17,7 @@
 | 🎭 Attribute | 📝 Value |
 |:---|:---|
 | **Class** | {{Your Job Title}} |
-| **Race** | {{Your Race}} — {{Your Lineage}} <!-- e.g. Human — CMU/CAMT lineage -->
+| **Race** | {{Your Race}} — {{Your Lineage}} <!-- e.g. Human, of the northern library -->
 | **Education** | {{Degree}} — {{University}} ({{Honors}}, {{Year}}) |
 | **Background** | {{Your Background}} <!-- e.g. Artisan (Backend Specialization) -->
 | **Alignment** | {{Alignment}} — {{Two-word vibe}} <!-- e.g. Chaotic Good — coffee-fueled, meme-capable -->
@@ -97,7 +97,7 @@ Uncomment this section when you're ready to add project history. Projects get ra
 
 <!-- 2-3 sentences about what you're doing right now. Where you work, what you're learning, what you're looking for. -->
 
-{{At Gosoft Thailand building backend systems for CP All...}}
+{{Building …, learning …, looking for …}}
 
 ---
 

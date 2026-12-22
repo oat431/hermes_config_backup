@@ -4,7 +4,7 @@ Where authoritative Thai facts live when researching occupation notes. Use this 
 
 | Fact you need | Authoritative source | Notes |
 |---|---|---|
-| Salary schedules by rank/level | ราชกิจจานุเบกษา — บัญชีอัตราเงินเดือนแนท้าย พ.ร.บ./กฎกระทรวงนั้น ๆ | Blog compilations (jobtopgun etc.) quote the gazette tables well but always cite which act/edition; the same pay band is reused wrongly across categories (e.g. conscripts vs NCOs) in social posts |
+| Salary schedules by rank/level | ราชกิจจานุเบกษา — บัญชีอัตราเงินเดือนแนบท้าย พ.ร.บ./กฎกระทรวงนั้น ๆ | Blog compilations (jobtopgun etc.) quote the gazette tables well but always cite which act/edition; the same pay band is reused wrongly across categories (e.g. conscripts vs NCOs) in social posts |
 | Entry salary for a qualification | กฎกระทรวงกำหนดหลักเกณฑ์...การบรรจุ...ล่าสุด | Superseded every few years — check the newest edition |
 | Rank lists and Thai↔English rank translations | กรมการกงสุล (consular.mfa.go.th) rank tables; service academy textbooks (tds.rta.mi.th, navy logis PDFs) | These are legal instruments — transcribe, don't reconstruct |
 | Program length of an academy/degree | The academy's own site (crma.ac.th, rpca.ac.th, rtna.ac.th, nkrafa.rtaf.mi.th) | Exam-prep sites publish stale durations |
@@ -15,5 +15,5 @@ Where authoritative Thai facts live when researching occupation notes. Use this 
 ## Secondary-source pitfalls
 
 - Exam-prep sites (snamsob, serazu, guruacademy) round or merge pay components: "รายได้ต่อเดือน" totals often sum salary + allowance + food allowance. In notes, list components separately.
-- When two secondary figures conflict (e.g. tattoo size limits), state both and rule the stricter one, per SKILL.md.
+- When two secondary figures conflict (e.g. tattoo size limits), state both and rule the stricter one, as in SKILL.md.
 - Official bodies explain controversial figures on their own news pages (e.g. RTA clarifying daily allowances) — those clarifications are citable and preferable to press paraphrase.

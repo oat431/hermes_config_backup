@@ -1,45 +1,21 @@
-# Assessment Interpretation Protocol
+# Personality and values tests
 
-How to intake, interpret, and file personality/values test results for coaching. Standing rules live in SKILL.md ("Personality & Values Assessment Coaching"); this file is the depth.
+**Which are worth something?** Big Five (IPIP) for a look at oneself. Moral Foundations for values, as a second step. MBTI, DISC and political compasses are entertainment: words to talk with, not findings. Free Big Five test: `openpsychometrics.org/tests/IPIP-BFFM/` (worked on 2026-12-22). Check a link before giving it.
 
-## Intake
+## Reading a result
 
-1. Read the user's raw-results note first. openpsychometrics IPIP-BFFM exports embed the score graphic as a remote URL `BIG5-graphic.php?EXT=&EST=&AGR=&CSN=&IIM=` — **the query params ARE the raw scores**, in order: Extraversion, Emotional Stability, Agreeableness, Conscientiousness, Intellect/Openness. Parse the params; do not eyeball the bars.
-2. Percentiles exist only inside the graphic: `vision_analyze` the image URL and transcribe the factor / label / raw / percentile table exactly.
-3. Record instrument + item count — short (50-item) vs long form sets the noise band below.
+1. Which test, how many questions, which date? A 50-question form is rough: only very high or very low values say something (about 90 and above, 10 and below).
+2. The comparison group is people who took the test online, not the Thai population.
+3. The shape first: flat with one peak, or wide apart?
+4. Each trait against **behaviour** from the master profile: confirmed, not captured, or contradicted. Behaviour wins.
+5. Every strong trait has a cost. Name it, with one countermeasure. Very calm people, for example, notice overload late: a weekly look at the load.
+6. Repeat after half a year or a big change. Don't squeeze more out of one evening.
 
-## Confidence caveats (state in every interpretation)
+## In use
 
-- 50-item short form ⇒ ~±10 percentile noise per trait; treat only far-out scores (≈ ≥90 or ≤10) as real signal.
-- Percentile base = self-selected online test-takers, not the user's national working population.
-- Single sitting, single mood; schedule the next data point (~6 months, or after a major load/life change) instead of over-analyzing one sitting.
-- Self-report: it measures the self described that day, not a fixed trait.
+- **Results never go into a CV, LinkedIn, a letter or an interview answer.** Values stay private altogether.
+- They don't choose a career. They may explain why some work costs more energy.
+- **A test the employer demands:** answer honestly and steadily. Such tests often look for contradictions. A fair question back: "How does the team use the results?"
+- A very calm narrator tells failure stories without feeling. One honest sentence about what was at stake helps.
 
-## Interpretation order
-
-1. Profile shape first (flat + one spike vs broad spread) — that is the headline.
-2. Per trait: score → behavioral cross-check from the master profile → label **corroborated / under-captured / contradicted**.
-3. Under-capture pattern: pragmatic, artifact-first users score low on imagination/aesthetic items despite high intellectual curiosity — trust the behavior, name the scale artifact explicitly.
-4. Any trait ≥70 or ≤30 percentile gets a shadow + countermeasure row in the analysis and in the tracker.
-
-## Career-mapping rules
-
-- High stability + high conscientiousness + mid agreeableness ⇒ senior IC track (SE → Staff, SRE/Platform, Architect); route to EM/PM only with social-energy evidence, not extrapolation.
-- Mid openness entering a fast-moving field (AI/ML roles): coach a visible vetting ritual (timeboxed experiment → evidence → adopt, stated out loud) so pragmatism does not read as resistance on a new team.
-- Mid agreeableness + high stability ⇒ build two direct-disagreement stories for the conflict dimension; stability is a negotiation asset (hold anchors calmly, use silence).
-
-## Vault output layout
-
-`interview-preparation/personality_test/`
-- `draft/` — user's raw export, untouched
-- `summary/00-Index.md` — index, standing rules (mirror-not-map, evidence outranks scores), assessments-taken table
-- `summary/01-<Test>-Results.md` — scores table, honest per-trait read, behavioral cross-checks, caveats
-- `summary/02-Career-Implications.md` — path fit, interview coaching rules, trait-shadow watch-outs table, role-window specifics
-
-Action items flow from `02` into the career improvement tracker via wikilinks — never duplicated as free text.
-
-## Recommendation queue
-
-1. IPIP-BFFM (openpsychometrics.org/tests/IPIP-BFFM/) — first assessment.
-2. Moral Foundations (moralfoundations.org/questionnaires/) — values follow-up; if the official site serves unscored items, score them from the user's raw answers yourself.
-3. Any other instrument (facet-level Big Five, compass variants): verify the host live first. University-hosted mirrors and old mirror paths go dark without notice — when no live host exists, say skip; never send the user to a dead link.
+Raw results and readings stand in the private career vault, folder `personality_test/`. Never in a public one.

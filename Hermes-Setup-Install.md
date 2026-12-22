@@ -59,8 +59,8 @@ git commit -m "chore: sync souls/skills/guide"
 git push
 ```
 
-- What lives where: `soul-collection/` (souls + `profile-registry.md`), `workflow/` (user skills), `Hermes-Setup-Install.md` (this guide).
-- ⚠️ Repo is **public** — anything pushed is world-readable. The `.gitignore` already excludes the **financial-advisor soul** (personal finance details). Keep it that way; carry that one on USB if needed.
+- What lives where: `souls/` and `skills/` (v2), `soul-collection/` (main soul + `profile-registry.md`), `workflow/` (skills that have not moved yet), `Hermes-Setup-Install.md` (this guide).
+- ⚠️ Repo is **public** — anything pushed is world-readable. Money and health figures are never in here: the repo has blank templates only. The filled-in money book and health book, and the private document vault, exist on one computer. Carry them over on an encrypted drive.
 - **Offline fallback (USB):** zip the repo (or copy `soul-collection/` + `workflow/`) — steps 5–7 then read from USB instead of the internet.
 
 ---
@@ -289,17 +289,17 @@ This replaces the default persona with OraMesLita (the router + general helper).
 
 ---
 
-## Step 7 — Install the 9 profiles (from `soul-collection/` and `souls/`)
+## Step 7 — Install the 8 profiles (from `souls/`)
 
-Souls live in `souls/` (v2) and `soul-collection/Life Styles/` (life roles that have not moved yet). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
+Profile souls live in `souls/` (v2). Workflow: copy the soul as the profile's `SOUL.md`, then write a small `config.yaml` (model + MCP block).
 
 ```powershell
 $H = "$env:LOCALAPPDATA\hermes\profiles"
-$S = "D:\hermes-backup\soul-collection"   # from the clone in Step 5
+$S = "D:\hermes-backup\souls"   # from the clone in Step 5
 
-# example: career-coach
-mkdir -Force "$H\career-coach"
-Copy-Item "$S\Life Styles\career-coach-soul.md" "$H\career-coach\SOUL.md"
+# example: praeceptor
+mkdir -Force "$H\praeceptor"
+Copy-Item "$S\life-style\praeceptor-soul.md" "$H\praeceptor\SOUL.md"
 ```
 
 Minimal profile `config.yaml` (this is the whole file — every profile uses the same model):
@@ -312,9 +312,7 @@ model:
 
 > MCP servers are **per-profile config**, not inherited from the main config — to give a profile MCP, copy the `mcp_servers` block from Step 8 into its `config.yaml` too (that's how the current machine does it: all profiles carry the block).
 
-> ⚠️ `financial-advisor` soul is **gitignored** (private) — copy it from USB/private storage, not the repo.
-
-Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
+Repeat for all 8 (soul filename → profile). All use `deepseek-v4-flash-0731` / `alibaba`:
 
 | Profile           | Soul file                                  |
 | ----------------- | ------------------------------------------ |
@@ -325,10 +323,9 @@ Repeat for all 9 (soul filename → profile). All use `deepseek-v4-flash-0731` /
 | designer (v2)†    | `souls/ai-sdlc/designer-soul.md`           |
 | selfhood (v2)†    | `souls/life-style/selfhood-soul.md`        |
 | artificium (v2)†  | `souls/life-style/artificium-soul.md`      |
-| career-coach      | `Life Styles/career-coach-soul.md`         |
-| financial-advisor | `Life Styles/financial-advisor-soul.md` 🔒 |
+| praeceptor (v2)†  | `souls/life-style/praeceptor-soul.md`      |
 
-🔒 = private, not in repo. † = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`. Its path starts at the repo root, not `soul-collection/`. It is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
+† = v2: `operator` replaces `devops`, `designer` replaces `ui-ux`, `manager` replaces `product-owner`, `auditor` replaces `qa` and `security-engineer`, `worker` replaces `full-stack`, `data-engineer` and `llmops`, `selfhood` replaces `gym`, `health-guide`, `educator`, `book-summarizer` and `deck`, `artificium` replaces `photo-artisan`, `audiophile` and `journey-writer`, `praeceptor` replaces `career-coach` and `financial-advisor`. Paths start at the repo root. Each is a draft until its pilot passes, and it also needs its skills from `skills/` (`hats/`, the packs its soul names, `shared/`).
 
 Check: `hermes profile list`. Full-fidelity alternative: `hermes profile import <profile.tar.gz>`.
 
@@ -386,7 +383,7 @@ Checklist (in order):
 - [ ] `hermes --version` works
 - [ ] `hermes doctor` — no red flags
 - [ ] Chat test: *"hello"* — responds via deepseek-v4-flash-0731
-- [ ] Profile test: switch to `career-coach`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
+- [ ] Profile test: switch to `praeceptor`, ask *"what model are you"* — deepseek-v4-flash-0731 via alibaba
 - [ ] Search test: *"search the web for X"* — searxng returns live results
 - [ ] MCP test: ask any profile to *"list github repos"* — github MCP responds
 - [ ] `hermes skills list` — technical-book-summaries present

@@ -1,66 +1,64 @@
 ---
 name: occupation-vault-authoring
-description: Use when authoring notes in the occupation-knowledge vault.
-tags: [obsidian, career, occupation, vault, research, knowledge-base]
-version: 1.0
-author: "career-coach"
-license: "MIT"
+description: "Use when an occupation is added, extended or checked in occupation-knowledge: how to get into a job, licence, admission, pay, career steps, which lineage it belongs to."
+version: 2.0.0
+author: Panomete
+license: MIT
 metadata:
   hermes:
-    tags: [obsidian, career, occupation, vault, research, knowledge-base]
-    related_skills: [career-coaching, obsidian]
+    tags: [occupation, career-guide, thailand, admission, licence, obsidian]
+    related_skills: [career-path-overlay-authoring, career-coaching, web-research, curriculum-vault-authoring]
 ---
 
 # Occupation Vault Authoring
 
-Fill and extend `~/knowledge_base/occupation-knowledge/` — a career knowledge vault organized by the 13 lineages of work. Every occupation lives under exactly one lineage with three core notes (overview / guide / path) plus a source register. The vault's own README and HANDOFF define the layout and migration state; this skill is the procedure and the pitfalls for adding content without breaking its conventions.
+`VAULTS_ROOT/occupation-knowledge` describes occupations under 13 old lineages of work. Readers include pupils and parents who decide with it, so a wrong rule does real harm.
 
-## When to Use
+**Elsewhere:** software roles from senior upwards → `career-path-overlay-authoring`. Advice on one's own career → `career-coaching`.
 
-- User asks to fill or extend an occupation folder in the occupation-knowledge vault (e.g. firefighter, soldier, security guard, study notes)
-- User asks which occupations a lineage contains or what to write first in a lineage
-- User asks to research and write career-guide content (entry paths, licensing, salaries, career ladders) into an Obsidian vault
+## 1. Before writing
 
-## Procedure
+1. Read the vault's `README.md`. It is the rule for folders, sections and links and is right where this page differs.
+2. Read `07_HEALER/doctor/`, the model, and the family tree note of the lineage.
+3. Agree on **one** occupation. Several wishes: propose an order and let the user choose. An empty lineage is no defect.
+4. Which kind is it? It decides the structure:
 
-### 1. Load the vault's conventions before writing anything
-- Read `README.md` (lineage layout, folder shape, linking conventions) and `HANDOFF.md` (migration state, migration tools, linkcheck baseline).
-- Open one already-filled occupation folder (e.g. `07_HEALER/nurse/`) and mirror its file names, frontmatter keys, section order, and bilingual tone. It is the template of record.
+| Kind | Example | Look for |
+|---|---|---|
+| Degree, then licence | Nurse, teacher | Council, exam, renewal |
+| Longer study for the protected part | Psychologist | What one may do without it |
+| One degree, several careers | Lawyer | The separate gate of each career |
+| Many fields, licence for some | Engineer | Which fields are controlled |
+| No licence | Agriculture, chef, trader | What employers look at instead |
+| Entry by competition | Soldier, police | Doors, age, physical rules, each round |
 
-### 2. Propose scope before writing (standing user preference)
-- For a lineage with no occupation folders, list the candidate occupations mapped to the family-tree branches and recommend a fill order (richest public career data first), then let the user pick.
-- Fill ONE occupation per session unless told otherwise; never mass-fill a lineage unprompted. Numbered study notes come after the user has seen the core set.
+## 2. Research
 
-### 3. Research before writing
-- Every current fact — entry exams, qualifications, salary schedules, promotion rules, quotas — must come from web research with sources kept for the register; nothing goes in from memory.
-- Search with `hermes_tools.web_search`; fetch pages with the searxng MCP's `web_url_read` (via tool_search → tool_call): HTML→markdown and PDF text extraction both work. Pages over ~5 MB are rejected (find a mirror or summary page); very large results (e.g. Wikipedia articles) spill to a cache file that `read_file`/`execute_code` can page through.
-- Prefer official sources: agency/ministry sites, acts and regulations, academy or exam-board announcements. Secondary sources (exam-prep sites, finance blogs) are acceptable for compiled tables only when labeled secondary in the register. Where each kind of Thai official fact lives (salary schedules, rank tables, program lengths, intake criteria) is mapped in `references/thai-official-source-map.md`.
+**Nothing current from memory.** Admission, licence, fees, pay and quotas come from a page that was opened. Where Thai facts live: `references/thai-official-source-map.md`.
 
-### 4. Create the folder and write the notes
-Skeleton for all four notes: `templates/occupation-notes-skeleton.md`.
+- Law and council first, then the school itself, then the press. Tutoring sites are leads: they are often a round behind.
+- ✅ opened and read. 🔎 only seen in a search summary. A site that refuses automatic reading stays 🔎, and the note says so.
+- Two sources disagree: write both, follow the stricter one until it is settled. Unknown stays "unknown".
+- Pay in parts: salary, allowances, extra work. Never one sum.
+- Tables of ranks and equivalents are copied from an official table, never remembered.
 
-- **00_overview.md** — what the occupation is: regulator and legal framework, rank/level systems, Thai/English terminology table, education-pathway mermaid, reading paths. Future study notes are listed as plain-text "Status: planned" items.
-- **00_guide.md** — Part A, how to get in: one section per entry door (qualification + exam tables, timeline). Round-sensitive criteria live behind a warning block telling the reader to verify against the official announcement.
-- **00_path.md** — Part B, how to grow: ladders and promotion rules, salary table with its named legal source, work settings and specializations, international comparison, honest life-in-the-job notes.
-- **source.md** — source register: official vs secondary sections, "Last Verified" table, unverified or conflicting figures marked as such.
+## 3. Four notes
 
-### 5. Wire and verify before reporting done
-- Update the README lineage-table row and link the folder from the lineage family-tree note (and from its entry-stub section when one exists).
-- Run the linkcheck: `cd <vault> && PYTHONIOENCODING=utf-8 py -3 .migration/linkcheck.py .` — the unresolved count must equal the baseline recorded in HANDOFF.md; any broken link from new files is fix-before-deliver.
-- Confirm the files and edits exist on disk before claiming completion.
+`00_overview.md`, `00_guide.md` (how to get in), `00_path.md` (how to grow) and `source.md`, from `templates/occupation-notes-skeleton.md`. Sections as in the README. Nothing beyond these four until they are solid.
 
-## Pitfalls
+- English text with the Thai terms, and a table of terms.
+- Figures that change each round stand under a warning with year and source.
+- No ranking of universities.
+- The honest part belongs to it: hours, risks, who leaves and why.
 
-- Path-qualify wikilinks from the vault root for repeated filenames (`00_overview`, `00_guide`, `00_path`, `source`) — bare names resolve ambiguously across occupations.
-- Escape alias pipes on table rows (`[[target\|alias]]`) or Obsidian splits the cell.
-- Never wikilink a note that does not exist yet; planned notes are plain-text list items, because every dangling link erodes the linkcheck baseline the whole vault relies on.
-- Entrance criteria, physical standards, salaries, and quotas change every intake round: each such figure carries a verify-against-announcement warning and a dated register row; when two conflicting numbers circulate in secondary sources, state both and rule the stricter one.
-- Transcribe equivalency or translation tables (military/police ranks across services, credential mappings) from an official table source, never from recall — a recalled mapping produces plausible-but-wrong rows that neither the writer nor the reader can spot.
-- Cross-check program lengths and organizational facts against the institution's own site: exam-prep resellers and study-guide blogs recycle stale numbers (wrong durations, superseded curricula), and their copy is what search returns first.
-- Quote mermaid labels whenever they contain parentheses, colons, or slashes — unquoted special characters break diagram rendering in Obsidian.
-- Run the vault's migration scripts with `py -3` (the MSYS default python lacks Windows long-path support); keep new paths short under `13_SCRIBE_AND_RECORD_KEEPER/software_engineer/`, which is already near the 260-char Windows limit.
+## 4. Connect and check
 
-## Related Skills
+- [ ] README row, lineage note, and the notes of other parents link to it
+- [ ] Inside the vault `[[path/from/root|name]]`, because `00_overview` exists many times; `\|` inside tables
+- [ ] Other vaults by GitHub address
+- [ ] No link to a note that isn't written; planned notes as plain text
+- [ ] Mermaid: `flowchart`, every label in quotes
+- [ ] `check_vault_notes.py` from `curriculum-vault-authoring` runs clean over the folder
+- [ ] Every figure has a line in `source.md` with a date
 
-- `career-coaching` — its new-job-titles reference maps titles to occupations and work domains when deciding what belongs in a lineage.
-- `obsidian` — generic vault reading and editing mechanics.
+Report what is confirmed, what is only 🔎, and which statement somebody from the job should read. Nothing is committed unless the user asks.

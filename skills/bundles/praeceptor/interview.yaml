@@ -1,0 +1,9 @@
+# /interview
+name: interview
+description: "Prepare, rehearse or review an interview"
+skills:
+  - session-protocol
+  - hat-career-coach
+  - interview-prep
+instruction: >
+  Announce the hat. Ask for date, kind of round and the invitation text. For a coding round check the tools first. Build only what this round needs, then rehearse aloud, one question at a time.

@@ -1,0 +1,10 @@
+# /offer
+name: offer
+description: "Judge an offer or prepare the talk about pay"
+skills:
+  - session-protocol
+  - hat-career-coach
+  - career-coaching
+  - money-roadmap
+instruction: >
+  Announce the career hat. Collect the whole package and market data with source and date. Switch openly to the money hat for the household question, answer it in one sentence, and switch back without figures. The user negotiates.

@@ -1,32 +1,33 @@
 ---
+title: "Answers NN: <topic>"
 document_type: Answer Card
 tags: [interview-prep, <company>, <topic>, answer-card]
+created: YYYY-MM-DD
 ---
 
-# Answers NN — <Topic> 🗂️
+# Answers NN: <topic>
 
-> Pairs with [[NN_Source_Study_Note]]. One-line framing: the senior angle every answer here should carry.
+> Belongs to [[NN_Study_Note]]. Read the question, answer aloud, then look.
 
-## <Section name — group related questions>
+### Q1. <as an interviewer would ask it>
 
-### Q1. <Interview question, verbatim or close to it>
-**A:** <Spoken answer, 20–45 seconds when read aloud. Lead with the key point, then 1–2
-sentences of support. If the user has a confirmed personal story for this question, do NOT
-restate it — write: → Script X in [[Scripts_A_to_F]].>
+<20 to 45 seconds. Conclusion first, then one or two sentences why, then what it costs.>
+
+### Q2. <a question about a choice>
+
+<One sentence.>
 
 ```mermaid
 flowchart TD
-    A[Decision point] --> B{Criterion?}
-    B -->|case 1| C[Option 1]
-    B -->|case 2| D[Option 2]
+    A["What decides?"] -->|"case 1"| B["Option 1"]
+    A -->|"case 2"| C["Option 2"]
 ```
-<!-- Use Mermaid for decision trees / selection criteria; use a small table only for
-     2–4 column trade-off comparisons. -->
 
-### Q2. <Next question>
-**A:** <Answer>
+### Q3. <a question about own experience>
 
-## ⚡ Rapid-fire recap
-- <One-liner — the 5–8 facts to re-say in the last 10 minutes before the interview>
-- <One-liner>
-- <One-liner>
+→ [[<scripts or stories note>]], section <…>
+
+## Last ten minutes
+
+- <one line>
+- <one line>

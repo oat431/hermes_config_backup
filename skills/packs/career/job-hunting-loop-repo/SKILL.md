@@ -1,29 +1,41 @@
 ---
 name: job-hunting-loop-repo
-description: "Use when editing F:/projects/job-hunting-loop (Bun loop)."
+description: "Use when working on or running the job-hunting loop: fetching postings, screening, tailored resumes in targets, the human review list, its schedule, or a failed run."
+version: 2.0.0
+author: Panomete
+license: MIT
+metadata:
+  hermes:
+    tags: [job-search, loop, bun, automation, resume]
+    related_skills: [career-artifact-prep, career-coaching]
 ---
 
-# job-hunting-loop (F:\projects\job-hunting-loop)
+# Job Hunting Loop
 
-Scheduled loop: fetch JDs → dedup → prefilter → LLM screen/tailor/honesty-check → LaTeX build → targets/ + human-review. Bun + TS, `yaml` is the only runtime dep (AGENTS.md constraint — keep it).
+The repository `job-hunting-loop` (its place is in the fact card `career-vault`) is a scheduled program that fetches postings, sorts out duplicates, screens them, tailors the resume from fixed facts, checks it for honesty, builds the PDF and **stops in front of a human**.
 
-## Layout (post-refactor 2026-09-17, branch refactor/ports-and-tests)
-- `engine/domain/` pure types+rules (prefilter, profile gate, config validator, stage-output validators) — zero I/O
-- `engine/ports.ts` — ModelGateway/JobStore/ReviewQueue/ProfileStore/Toolchain/Source/Publisher/PromptReader
-- `engine/app/` — `loop.ts` orchestrator with single `dispose()` transition funnel, `stages.ts`, `report.ts` (pure renderers)
-- `engine/adapters/` — llm (instance Budget, 429/5xx retry-once backoff), state (JSONL + derived human-review.md), build (patchTex reports missing anchors), sources, profile
-- `engine/run.ts` — composition root / CLI only
-- `tests/fakes.ts` — stage-keyed FakeGateway + mem ports; runLoop takes injectable `now`/`log`
+**Read `AGENTS.md` in the repository first.** It holds the architecture and the red lines and is right where this page differs.
+
+## Three uses
+
+| The user wants | Do |
+|---|---|
+| To see what it found | Read `loop/state/last-run.md`, `human-review.md`, then `targets/`. Give a short list: company, role, why it fits, what is open |
+| Better hits | Compare rejected and accepted postings with `config.yml` and the positioning text. Propose the change, show which past postings would come out differently |
+| A change to the program | A technical task: specification and tests first, usually with the `worker` soul |
 
 ## Commands
-`bun test` (65 tests, no network), `bun run typecheck` (bundle-check), `bun run gate`, `bun run master-pdf` (master resume → master-resume.pdf via the shared toolchain; build.sh delegates to engine/master-build.ts), `bun run seed-test` (needs real LLM key — nightly CI only).
 
-## Hermes cron wiring (live since 2026-09-17)
-- Job af36b9605452, `every 2h`, no_agent watchdog → `profiles/full-stack/scripts/job-hunting-loop-tick.py` (MUST be .py — Hermes runs .sh through WSL bash, absent on this box). Script runs the one-shot loop, reads runs.jsonl tail, prints digest only on error/escalated/tailored; silent on nothing_new. Requires full gateway (hermes gateway install) running.
-- The script resolves bun via shutil.which + npm-shim fallback (`~/AppData/Roaming/npm/bun.cmd`) — Python subprocess PATH on Windows may not see it.
+`bun run gate` (is the profile complete?), `bun run loop` (one full run, costs model calls), `bun run jd <file>` (one posting), `bun run master-pdf`, `bun test` (no network, seconds), `bun run typecheck`, `bun run seed-test` (does the honesty check find a planted lie? needs a key and costs a little).
 
-## Pitfalls
-- State in `loop/state/` is live user data — never delete records; smoke-test artifacts must be filtered out of jobs.jsonl after runs.
-- `skipped_budget` is NON-terminal in dedup (deferred postings reconsider next run); all other statuses suppress.
-- CI seed-test job requires repo secrets LLM_API_KEY/LLM_BASE_URL; silently skips when absent.
-- Honesty red line tests: check-fail must mean zero toolchain.build calls — don't 'optimize' that path.
+## Lines not to cross
+
+- **Never applies, writes or uploads.** The user does that.
+- `profile/` is only read by the program. Facts are changed in the master profile, by hand.
+- `loop/state/` is real data: nothing is deleted. Test entries are named to the user before they are taken out.
+- The honesty check is never weakened. If it fails, no PDF is built.
+- Personal profile and `.env` stay out of commits.
+
+## When it is silent
+
+No news is normal: it reports only a hit, a question or a failure. Doubtful? Look at the last line of `loop/state/runs.jsonl` and its date. Then: is the scheduler running, does the job find `bun` (Windows: `~/AppData/Roaming/npm/bun.cmd`), is the budget used up? Postings skipped for budget come back in the next run. The schedule itself is a Hermes cron job without a model; changing it needs the user's yes.

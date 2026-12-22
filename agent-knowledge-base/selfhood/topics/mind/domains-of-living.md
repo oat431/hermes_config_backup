@@ -18,7 +18,8 @@ source_checked: 2026-12-22
 | Learning | `selfhood` | Coaches and makes: lessons, notes, slides |
 | Meaning | `selfhood` | Points |
 | Home, Places | `sanctuarium` | |
-| Work, Money, People | `praeceptor` | |
+| Work, Money | `praeceptor` | Coaches; the money book and the career vault hold the facts |
+| People | `praeceptor` | Points: helps to find the words |
 | Play and making | `artificium` | Makes things together; points for games and hobbies |
 
 **Which one, when two fit?** The purpose decides, not the activity.

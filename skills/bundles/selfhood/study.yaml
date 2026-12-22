@@ -1,5 +1,5 @@
-# /learn
-name: learn
+# /study
+name: study
 description: "Plan a self-study course on a topic"
 skills:
   - session-protocol

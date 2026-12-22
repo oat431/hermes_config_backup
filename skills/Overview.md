@@ -6,7 +6,7 @@ created: 2026-12-21
 
 # Skills (v2)
 
-The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so have two life-style fleets, selfhood and artificium. They are **drafts for review**: none of them is installed in Hermes yet.
+The v2 skill library. Skills **move** here from `workflow/` one fleet at a time, so each skill exists once. All five AI-SDLC fleets have moved (operator, designer, manager, auditor and worker), and so have three life-style fleets, selfhood, artificium and praeceptor. They are **drafts for review**: none of them is installed in Hermes yet.
 
 | Folder | Holds |
 |---|---|
@@ -169,6 +169,22 @@ The two outside skills `kien-thai` and `slidev` are longer than 200 lines, so th
 
 The `language` pack is installed too.
 
+## Praeceptor
+
+| Skill | Use it for | Built from (v1) |
+|---|---|---|
+| `hat-career-coach` | Direction, CV, interviews, offers | v1 `career-coach` soul |
+| `hat-financial-advisor` | Spending, safety fund, debt, tax | v1 `financial-advisor` soul |
+| `career-coaching` | Where to, gaps, promotion, offer, stay or go | Same name, shorter, plus offer and raise |
+| `career-artifact-prep` | CV, LinkedIn, cover letter, fact check, PDF | Same name, with both checklists and a tested build script |
+| `interview-prep` | Preparing, rehearsing, reviewing | `interview-prep-coaching`, `interview-answer-cards`, and the interview parts of the two above |
+| `job-hunting-loop-repo` | Running or changing the search loop | Same name; the repository's `AGENTS.md` leads |
+| `online-profile-cards` | GitHub profile, character sheet | Same name |
+| `occupation-vault-authoring` | A job described for `occupation-knowledge` | Same name, plus `career-guidance-authoring` |
+| `money-roadmap` | Phases, money book, "can I afford it?" | New, from the v1 soul and the finance templates |
+
+`money-roadmap` brings a blank spreadsheet, `templates/money-book.xlsx`. The filled copy lives outside every repository. `career-path-vault-authoring` was the same job as `career-path-overlay-authoring` (section Selfhood) and is merged into it. The `language` pack is installed too.
+
 ## Moved, but not the operator's
 
 They sat in the v1 `devops` folder and belong to others. Moved with small changes to the header, and still to be reviewed with their own soul.
@@ -204,8 +220,12 @@ Still in Git history, at commit `c840c86`.
 | Session notes in `writing-practice-audit` | A diary of one day, with a server address. Its lessons are in the skill |
 | Notes about the old `F:` drive and quirks of old tool versions | No longer true |
 | The branch strategy inside the implementation plan | `CON-02-Git-Workflow` owns it; the plan links there |
+| Personal examples in the career skills | Employers, colleagues' work, pay, a phone number. The facts are in the private career vault |
+| Salary ranges for 2024 and 2025 | No source, and old. Two dated public sources instead |
+| The investing order with named funds and a share for crypto | That is product advice. The skill gives a rule: broad, cheap, speculative last and tiny |
+| Five guides to single occupations, and five repair scripts | The finished notes are in `occupation-knowledge`; the scripts belonged to the old folder |
 | Paths into `project_spec` | That folder is gone. The kit replaces it; `spec-authoring` keeps the mapping |
 
-Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Two files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, and the challenge dry-run to `interview-prep-coaching`.
+Backlog and phase plans went to the manager's skills. The framework defaults from `project-launch-checklist` are a fact now: `agent-knowledge-base/designer/facts/stack-preferences.md`. Two files went to skills that will belong to other souls: the template library audits to `document-template-authoring`, and the challenge dry-run to `interview-prep`.
 
 Addresses are replaced by placeholders such as `<server-lan-ip>`, so the skills work for anyone's server. The real values are in `agent-knowledge-base/operator/facts/`.

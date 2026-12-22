@@ -159,7 +159,7 @@ source_checked: 2026-12-12           # last time the card was compared with its 
 
 - **Public repo.** Anything committed here is public, and git history keeps it after a delete. Personal facts are fine (decided 2026-12-21); passwords, keys and tokens never are.
 - **Other people's details stay out.** No names or private details of family, friends or coworkers: that isn't only Panomete's data.
-- **Money and health facts wait.** They come with the finance and health skills, later. How they are stored is still open: see L2 in [[03_Life-Style-V2]] and P1 in [[12_Pre-Flight-Script]].
+- **Money and health figures never come in here.** Since 2026-12-22 the cards say where they are: `where-money-data-goes`, `where-health-data-goes` and `life-vault`. See L2 in [[03_Life-Style-V2]].
 - **No copies.** If a card grows into a full lesson, it belongs in a learning vault, and the card points to it.
 - **Cards stay short** (one screen). The source is one hop away.
 - **Vault conventions:** YAML frontmatter (`title`, `tags`, `created`), Hyphenated wikilinks, numbered split docs where it makes sense.

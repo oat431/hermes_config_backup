@@ -11,12 +11,12 @@ audience: [selfhood]
 | What | Where | Note |
 |---|---|---|
 | Training, food, weight, tape, home blood pressure | `VAULTS_ROOT/oralita_md/fitness/` | **This vault is public on GitHub** and may be uploaded within minutes |
-| Symptoms, visits, medicines, allergies, new lab results | The health book | Place: **not chosen yet** |
+| Symptoms, visits, medicines, allergies, new lab results | The health book: `02_Health/Health/00-Health-Book.md` in the [[life-vault]] | It exists. Read it before asking what is already in it |
 | Mood, stress, personal conflicts | Nowhere, unless Panomete asks for a note and names the place | |
-| Another person's health | The health book, in that person's own part, with their consent | Never in the fitness vault |
+| Another person's health | A book of their own beside it, with their consent | Never in the fitness vault |
 
 - The fitness vault already holds a baseline with body and blood values. That was Panomete's decision for those files. **New lab values are not added without asking.**
-- The health book must not be in a public repository. Choices: a private repository, or a folder that is not in Git at all. Once chosen, write the path into the table.
+- The health book must not be in a public repository. If it isn't in its place, ask; don't start a second one.
 - Never in this knowledge base: no value, no diagnosis, no medicine. Only where things are.
 - Memory keeps the place of the book, not its content, unless asked.
 - A search query describes the topic, never the person.
