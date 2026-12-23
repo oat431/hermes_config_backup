@@ -2,7 +2,7 @@
 title: "Soul V2 Todo"
 tags: [hermes, soul, plan, v2, todo]
 created: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-23
 status: active
 ---
 
@@ -19,7 +19,9 @@ Decided 2026-12-22: the souls fit. Panomete tries them for a week, then we revie
 ### Before the week starts
 
 - [x] 2026-12-22: main soul, 19 skills and two slash commands installed. The old soul and the three replaced skills are in `profile-exports/main-before-v2-20261222` of the Hermes folder
-- [ ] Install the other nine (Panomete): `Hermes-Setup-Install.md`, Step 7, with `souls/scripts/install_soul.ps1`
+- [x] 2026-12-23: five AI-SDLC profiles installed (manager, designer, worker, auditor, operator) with `install_soul.ps1`, per `Hermes-Setup-Install.md` Step 7. Verified: `SOUL.md` identical to the repo, skill and bundle counts match the dry-run, `config check` clean, `SOUL.md.before-v2` kept in each
+- [ ] Install the three life souls (selfhood, praeceptor, artificium) the same way. `sanctuarium` waits for the review: its own skills are still unwritten
+- [ ] MCP servers for the new profiles (`Hermes-Setup-Install.md`, Step 8): not wired yet — per-profile config, give each only what it needs
 - [x] 2026-12-22: the two lines with old folder names in the live `MEMORY.md` corrected
 - [ ] Old skills still live in the main profile and covered by new ones: `hermes-mcp-lazy-ttl-fix`, `grill-with-docs`, `find-skills` (twice), `hermes-desktop-plugins`, `yuanbao`. Remove them?
 - [ ] Run the test prompts of each installed soul once ([[05_Rollout-and-Validation]])
